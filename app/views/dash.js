@@ -33,7 +33,7 @@ export function render(app) {
   const cards = h('section', { class: 'grid two course-grid' }, COURSES.map(c => courseCard(app, c)));
   const board = leaderboardCard(app);
   const orders = h('div', { class: 'stack' }, dailyOrders(app), h('a', { class: 'card shop-link', href: '#/settings' }, icon('amphora', { size: 28, tone: 'gold' }), h('div', null, h('h3', null, 'The shop'), h('p', { class: 'small muted' }, 'Crests, emblems, cloaks, banners and the war table, for denarii.'))));
-  return h('div', { class: 'dash stack', style: { gap: '1.4rem' } }, hero, h('div', { class: 'page-head' }, h('div', null, h('h2', null, 'Your campaigns'), h('p', null, 'One legion, two wars. Each course keeps its own mastery and readiness; XP and coins from both feed one rank.'))), cards, h('section', { class: 'grid two' }, board, orders));
+  return h('div', { class: 'dash stack', style: { gap: '1.4rem' } }, hero, h('div', { class: 'page-head' }, h('div', null, h('h2', null, 'Your campaigns'), h('p', null, 'One legion, three wars. Each course keeps its own mastery and readiness; XP and coins from all of them feed one rank.'))), cards, h('section', { class: 'grid two' }, board, orders));
 }
 
 function syncLabel(syncer) { const s = syncer ? syncer.status : 'off'; return { idle: 'Saved', saved: 'Saved', pending: 'Saving…', saving: 'Saving…', offline: 'Offline', error: 'Sync error', off: 'Local only' }[s] || s; }

@@ -340,8 +340,13 @@ function katexHtml(latex) {
   try { return K.renderToString(latex, { displayMode: false, throwOnError: true, strict: 'ignore', trust: false, output: 'html' }); } catch (e) { return null; }
 }
 /** Prose with inline maths → DocumentFragment (text nodes + <span class="math">). */
+let TYPESET = true;
+/** A course pack without formulas (pack.math === false) turns inline typesetting off, so prose such as "the 80/20
+ *  rule" or "yes/no" is never mistaken for a fraction. */
+export function setMathTypesetting(on) { TYPESET = on !== false; }
 export function mathText(src) {
   const frag = document.createDocumentFragment();
+  if (!TYPESET) { frag.appendChild(document.createTextNode(src == null ? '' : String(src))); return frag; }
   for (const seg of segments(src)) {
     if (seg.math) { const html = katexHtml(seg.math); if (html) { const span = document.createElement('span'); span.className = 'math'; span.innerHTML = html; span.setAttribute('aria-label', seg.text); frag.appendChild(span); continue; } }
     frag.appendChild(document.createTextNode(seg.text));

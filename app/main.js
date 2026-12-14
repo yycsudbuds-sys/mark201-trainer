@@ -8,6 +8,7 @@ import { checkAchievements } from './achievements.js';
 import * as Audio from './audio.js';
 import { SceneDirector, sceneForRoute } from './scene-director.js';
 import { icon } from './icons.js';
+import { setMathTypesetting } from './math.js';
 import { getDenarii } from './cosmetic.js';
 import { brazier, clepsydra, legionaryAvatar } from './legion.js';
 import { ceremony } from './cutscene.js';
@@ -75,6 +76,7 @@ const app = {
   async setCourse(id) {
     const pack = await loadPack(id);
     this.pack = pack; this.course = id; this.content = pack.content; this.index = buildIndex(pack.content);
+    setMathTypesetting(pack.math !== false);
     this.store.setCourse(id);
     if (!this.state.settings.examDate && pack.exam && pack.exam.date) this.state.settings.examDate = pack.exam.date;
     safeSet(DEVICE_KEY, Object.assign(safeGet(DEVICE_KEY) || {}, { lastCourse: id }));
@@ -139,14 +141,14 @@ function buildShell() {
     h('a', { class: 'brand', href: '#/dash' },
       h('div', { class: 'brand-mark', html: brandSvg() }),
       h('div', null, h('div', { class: 'brand-name' }, title), h('div', { class: 'brand-sub' }, sub))),
-    NAV.map(([key, ico, label, roman]) => h('a', { class: 'nav-link', href: '#/' + key, dataset: { route: key } }, h('span', { class: 'ico' }, icon(ico, { size: 20, tone: 'gold' })), h('span', { class: 'nav-text' }, h('span', { class: 'nav-main' }, label), h('span', { class: 'nav-sub' }, roman)), key === 'drill' ? h('span', { class: 'badge quiet', dataset: { due: '1' } }, '') : null)),
+    NAV.map(([key, ico, label, roman]) => h('a', { class: 'nav-link', href: '#/' + key, dataset: { route: key } }, h('span', { class: 'ico' }, icon(ico, { size: 20, tone: 'gold' })), h('span', { class: 'nav-text' }, h('span', { class: 'nav-main' }, key === 'exam' ? examTitle() : label), h('span', { class: 'nav-sub' }, roman)), key === 'drill' ? h('span', { class: 'badge quiet', dataset: { due: '1' } }, '') : null)),
     h('div', { class: 'nav-foot small muted' }, h('div', { dataset: { profileName: '1' } }), h('div', { class: 'tiny faint' }, app.content ? `${app.content.stats.questions} questions · ${app.content.stats.concepts} concepts` : '')),
   );
   headerEl = h('div', { class: 'topbar' });
   mainEl = h('main', { class: 'main', id: 'main' }, headerEl, h('div', { class: 'view' }));
   bottomEl = h('nav', { class: 'bottom-nav', 'aria-label': 'Main' },
     NAV.filter(([k]) => ['dash', 'home', 'campaign', 'drill', 'exam', 'progress'].includes(k)).map(([key, ico, label]) =>
-      h('a', { href: '#/' + key, dataset: { route: key } }, h('span', { class: 'ico' }, icon(ico, { size: 22, tone: 'gold' })), label === 'Midterm Simulation' ? 'Midterm' : label === 'Smart Drill' ? 'Drill' : label)));
+      h('a', { href: '#/' + key, dataset: { route: key } }, h('span', { class: 'ico' }, icon(ico, { size: 22, tone: 'gold' })), key === 'exam' ? examShort() : label === 'Smart Drill' ? 'Drill' : label)));
   shell = h('div', { class: 'shell' }, navEl, mainEl, bottomEl);
   root.appendChild(shell);
 }
@@ -204,6 +206,8 @@ function parseHash() {
 const CALM = new Set(['dash', 'legion', 'home', 'progress', 'learn', 'settings']);
 function isCalmRoute() { return CALM.has(parseHash().key) && !/\/(drill|boss|go)\b/.test(location.hash); }
 
+function examTitle() { return (app.pack && app.pack.exam && app.pack.exam.title) || 'Midterm Simulation'; }
+function examShort() { return (app.pack && app.pack.exam && app.pack.exam.short) || 'Midterm'; }
 let routing = false;
 function route() {
   if (!app.profile) { showLogin(); return; }

@@ -80,6 +80,6 @@ export function nextAction(app, ctx = {}) {
   if (due >= 8) return { title: `${due} concepts are due for review`, desc: 'Spaced review is where memory becomes durable. A 20-question drill clears most of these.', href: '#/drill', cta: 'Review now' };
   if (unfinished && r.score < 0.75) return { title: `Continue Chapter ${unfinished.chapter}`, desc: `${unfinished.title}: pass its checkpoints and clear the chapter boss.`, href: `#/campaign/${unfinished.chapter}`, cta: 'Continue the conquest' };
   const exams = st.exams || [];
-  if (!exams.length || (Date.now() - exams[exams.length - 1].t) > 3 * 3600000) return { title: 'Run a midterm simulation', desc: 'Timed, mixed, no feedback until the end. Your misses feed straight back into Smart Drill.', href: '#/exam', cta: 'Midterm Simulation' };
+  if (!exams.length || (Date.now() - exams[exams.length - 1].t) > 3 * 3600000) return { title: app.pack && app.pack.exam.short === 'Final' ? 'Run a final exam simulation' : 'Run a midterm simulation', desc: 'Timed, mixed, no feedback until the end. Your misses feed straight back into Smart Drill.', href: '#/exam', cta: 'Midterm Simulation' };
   return { title: 'Hunt the weak spots', desc: 'Everything below Solid, plus anything you have missed. Then rest: a later session is required for Mastered.', href: '#/drill/weak', cta: 'Weak Spot Hunter' };
 }

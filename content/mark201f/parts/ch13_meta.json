@@ -1,0 +1,547 @@
+{
+  "chapter": 13,
+  "title": "Integrated Marketing Communications: Promotional Tools",
+  "topics": [
+    {"id": "t13-1", "order": 1, "title": "The promotional tools and designing advertising", "summary": "Marketers combine many promotional tools, and each has typical strengths and weaknesses (advertising gives control but low credibility; PR gives credibility but no control). Advertising is paid, non-personal communication. This topic walks through the major advertising decisions, message appeals (fear, sex, humour), choosing a believable USP, the social responsibility review and execution, then scheduling, reach and frequency, and how ads are tested.", "concepts": ["c13-promotional-tools", "c13-advertising", "c13-advertising-decisions", "c13-message-appeals", "c13-message-strategy", "c13-ad-scheduling", "c13-reach-frequency", "c13-ad-testing"]},
+    {"id": "t13-2", "order": 2, "title": "Advertising media choices", "summary": "Each advertising medium has signature advantages and disadvantages that exam questions use as cues. Broadcast (TV, radio) is perishable; magazines and direct mail can carry complex detail, while newspapers are local, fast and cheap; out-of-home is cheap, local and hard to avoid; online media (social, display, email, mobile, search) are targetable and measurable but each has its own weakness.", "concepts": ["c13-media-tv-radio", "c13-media-print-direct-mail", "c13-media-out-of-home", "c13-media-online-ads"]},
+    {"id": "t13-3", "order": 3, "title": "Sponsorship, product placement and sales promotion", "summary": "Sponsorship pays a property for access to its commercial potential and must be activated; event marketing involves the brand in an experience. Product placement puts the product inside a movie or show, while branded entertainment builds the show around the brand. Sales promotion offers short-term incentives, to consumers (coupons, premiums, contests, sweepstakes, samples, loyalty programs, rebates, bonus packs, POP materials) or to the trade (trade shows, off-invoice and merchandising allowances, co-op advertising).", "concepts": ["c13-event-sponsorship", "c13-product-placement", "c13-sales-promotion", "c13-consumer-promotions", "c13-contests-sweepstakes", "c13-trade-promotions"]},
+    {"id": "t13-4", "order": 4, "title": "Personal selling, public relations and direct response", "summary": "Personal selling is two-way communication that builds relationships but is costly; it follows six stages from prospecting to follow-up. Public relations earns unpaid media exposure through tools like press releases and press conferences, and handles crises. Direct response marketing sends targeted messages with a call to action and measures the replies.", "concepts": ["c13-personal-selling", "c13-selling-process", "c13-public-relations", "c13-pr-tools", "c13-crisis-management", "c13-direct-response"]},
+    {"id": "t13-5", "order": 5, "title": "Online tools and social media marketing", "summary": "Online marketing tools include websites and microsites, search engine marketing, influencer marketing and word-of-mouth marketing. Social media shifts communication from one-to-one to many-to-many, so brands share control with consumers. This topic covers user-generated content, the six strategic buckets and planning questions, content marketing, real-time marketing, and how social programs are measured with engagement and optimization metrics.", "concepts": ["c13-websites", "c13-search-engine-marketing", "c13-influencer-wom", "c13-social-media", "c13-ugc", "c13-social-media-strategy", "c13-content-marketing", "c13-real-time-marketing", "c13-social-media-metrics"]},
+    {"id": "t13-6", "order": 6, "title": "Mobile marketing", "summary": "The phone is the central connector to all other media and is with consumers along the whole path-to-purchase. Mobile marketing allows one-to-one, location-based targeting, but consumers guard their devices, so best practices and Canadian regulations (CASL, the CRTC Wireless Code, CTA short code guidelines, the MMA code) matter.", "concepts": ["c13-mobile-marketing", "c13-path-to-purchase", "c13-mobile-regulations"]}
+  ],
+  "concepts": [
+    {
+      "id": "c13-promotional-tools",
+      "topic": "t13-1",
+      "term": "Promotional mix tools: strengths and weaknesses",
+      "definition": "Chapter 13 compares the tools a marketer can combine in an IMC program (advertising, public relations, sales promotion, direct response marketing, event marketing and sponsorship, product placement and branded entertainment, personal selling, online marketing, social media marketing and mobile marketing), each with characteristic strengths and weaknesses.",
+      "explain": "No single tool does everything, so marketers mix them. The exam loves the trade-offs: advertising gives control but low credibility; PR gives credibility but no control; sales promotion lifts short-term sales but invites promotional wars and trains people to wait for deals; personal selling builds relationships but is expensive and inconsistent; digital tools are cheap and two-way but cluttered and dependent on technology.",
+      "example": "A Calgary e-bike start-up runs Instagram ads (controlled message), sends a press release about its launch (credible coverage), offers a spring rebate (short-term sales boost) and uses in-store sales reps for its $4,000 models (relationships for an expensive product).",
+      "contrast": "Control vs credibility is the classic split: advertisers control the message but it has low credibility; PR messages are highly credible because the media spreads them, but the firm cannot control them. Measurable results are a strength of sales promotion and direct response; results that are hard to evaluate are a weakness of PR, offline advertising and sponsorship.",
+      "trap": "Watch for swapped strengths: 'advertisers control messaging' belongs to advertising, not PR; 'consumers may wait for a promotion before purchasing' and 'promotional wars' belong to sales promotion; 'requires a well-constructed database' belongs to direct response; 'potential immediate negative feedback' belongs to social media; 'formatting challenge' belongs to mobile; 'becoming ubiquitous' belongs to product placement.",
+      "mnemonic": "Ads = control, PR = credibility, Promo = quick sales, Selling = relationships.",
+      "figure": {"type": "table", "title": "Promotional tools: strengths and weaknesses", "head": ["Tool", "Strengths", "Weaknesses"], "rows": [
+        ["Advertising", "Efficient way to reach large numbers online and offline; affordable online options for small budgets; online and offline work together; advertisers control messaging", "Higher cost offline; offline hard to evaluate; high clutter; low credibility; viewers avoid it"],
+        ["Public relations", "Highly credible when spread by the media; inexpensive (especially social media); new measurable tools via social media; integrates into IMC", "Unable to control media messaging; hard to influence how many messages spread; results hard to evaluate"],
+        ["Sales promotion", "Effective at increasing short-term sales; many online and offline options; social media spreads offers cheaply; measurable; integrates into IMC", "Fraud; promotional wars; easily duplicated by competitors; consumers may wait for a promotion; complex legal regulations"],
+        ["Direct response marketing", "Targeted online and offline; facilitates customer relationships; measurable", "High cost; negative customer reactions; clutter; requires a well-constructed database"],
+        ["Event marketing and sponsorship", "Small events create buzz and viral messages; major sponsorships reach large audiences and create positive associations; integrate into IMC; carried online; buzz via microsites and social media", "Large sponsorships may be limited to awareness-building messages; costly and difficult to evaluate; results hard to measure"],
+        ["Product placement and branded entertainment", "Seamless integration into programming; positive association with a movie or TV show", "Can be expensive; product placement is becoming ubiquitous"],
+        ["Personal selling", "Builds lasting relationships; online approaches enhance them; important for expensive products; used by large and small firms; strong product differentiation", "Expensive with large salesforces; consistency of approach and messaging is difficult; people may not want to engage"],
+        ["Mobile marketing", "Number of mobile users increasing rapidly; integrates easily with other promotional tools", "Mobile message clutter; dependence on technology; formatting challenge"],
+        ["Online marketing", "Two-way communication; relatively inexpensive", "Online message clutter; dependence on technology"],
+        ["Social media marketing", "Two-way communication; relatively inexpensive; many platforms to choose from", "Online message clutter; dependence on technology; potential immediate negative feedback"]
+      ]}
+    },
+    {
+      "id": "c13-advertising",
+      "topic": "t13-1",
+      "term": "Advertising",
+      "definition": "A paid form of media used for non-personal communication to consumers about an organization, good, service, or idea; the message usually focuses on key benefits that are important to a prospective buyer, giving informational and persuasive content for trial and adoption decisions.",
+      "explain": "Two words carry the definition: paid (the firm buys the space or time) and non-personal (one message goes to many people at once, not a conversation). Because the firm pays, it controls what is said, where and when. Ads inform (what the product is and does) and persuade (why buy it), focusing on benefits that matter to the buyer. In this chapter the 'types' of advertising are mainly the media types: TV, radio, magazines, newspapers, out-of-home, direct mail and online formats.",
+      "example": "A Halifax seafood chain pays to run the same promo ad in a mobile app and in bus shelters across the city, stressing its 'fresh daily' benefit.",
+      "contrast": "Advertising is paid and non-personal; public relations relies on unpaid media exposure; personal selling is two-way and personal; sales promotion adds a short-term incentive rather than just a message. Product placement is paid but woven into a show rather than run as a separate ad.",
+      "trap": "If the firm does not pay for the media exposure (a news story about it), that is PR or publicity, not advertising. If the message is a two-way conversation with one buyer, it is personal selling. 'Non-personal' means mass delivery, not a cold tone.",
+      "mnemonic": "Paid + non-personal + benefits = advertising.",
+      "figure": null
+    },
+    {
+      "id": "c13-advertising-decisions",
+      "topic": "t13-1",
+      "term": "Major advertising decisions",
+      "definition": "The major advertising decisions (Figure 13.3) run from objectives setting (communication and sales objectives) to budget decisions (affordable approach, percent of sales, competitive parity, objective and task), then message decisions (message strategy and execution) alongside media decisions (reach, frequency, impact; major media types; specific media vehicles; media timing), and finally advertising evaluation (communication impact, sales and profit impact, return on advertising).",
+      "explain": "This is the advertising version of the Chapter 12 IMC planning steps. First decide what the ads must achieve, then how much to spend. Next come two parallel choices: what to say (message) and where and when to say it (media). Last, check whether it worked, both in communication terms (awareness, recall) and in money terms (sales, profit, return on advertising).",
+      "example": "A Saskatoon furniture store sets a goal of 20% awareness among new homeowners, sets its budget by objective and task, writes a 'free delivery in 48 hours' message, buys radio and Facebook ads timed to spring moving season, then compares sales against spending.",
+      "contrast": "Message decisions are WHAT to say and how (strategy, execution). Media decisions are WHERE and WHEN (reach, frequency, impact, media types, specific vehicles, timing). The budget methods (affordable, percent of sales, competitive parity, objective and task) come from Chapter 12; objective and task is the most logical because it starts from the objectives.",
+      "trap": "Reach, frequency, impact and media timing are MEDIA decisions, not message decisions. 'Return on advertising' and 'sales and profit impact' belong to evaluation. Objectives are set before the budget.",
+      "mnemonic": "Mission, Money, Message, Media, Measurement.",
+      "figure": {"type": "table", "title": "Major advertising decisions (Figure 13.3)", "head": ["Decision", "Includes"], "rows": [
+        ["Objectives setting", "Communication objectives; sales objectives"],
+        ["Budget decisions", "Affordable approach; percent of sales; competitive parity; objective and task"],
+        ["Message decisions", "Message strategy; message execution"],
+        ["Media decisions", "Reach, frequency, impact; major media types; specific media vehicles; media timing"],
+        ["Advertising evaluation", "Communication impact; sales and profit impact; return on advertising"]
+      ]}
+    },
+    {
+      "id": "c13-message-appeals",
+      "topic": "t13-1",
+      "term": "Message appeals: fear, sex and humour",
+      "definition": "Appeals are the types of informational and persuasive content in an ad. A fear appeal suggests the consumer can avoid a negative experience by buying or using the product or changing a behaviour; a sex appeal suggests the product will increase the user's attractiveness; a humorous appeal implies the product is more fun or exciting than competitors' offerings.",
+      "explain": "The appeal is the lever the ad pulls. Fear works for insurance, safety and public-service messages, but if it is too frightening people tune out. Sex appeals grab attention but can overshadow the brand or offend. Humour builds liking and memorability, but jokes wear out and can distract from the product.",
+      "example": "WWF's 'Stop climate change before it changes you' (a person with fish features) is a fear appeal; a Moncton insurance ad showing a flooded basement is also fear; a chip brand's slapstick TV spot is humour.",
+      "contrast": "The appeal is WHAT kind of persuasion is used; execution is HOW it is delivered (tone, style, format). The USP is the unique benefit being claimed; the appeal is the route used to communicate it.",
+      "trap": "'Avoid a negative outcome', 'risk', 'what could happen if' = fear, even when nobody on screen looks scared. 'More attractive or desirable' = sex appeal. 'Fun, exciting, laugh' = humour. Don't confuse a fear appeal with the social responsibility review, which checks whether an ad is appropriate.",
+      "mnemonic": "Fear = avoid the bad, Sex = be attractive, Humour = have fun.",
+      "figure": {"type": "list", "title": "Three appeals for informational and persuasive content", "items": ["Fear appeal: avoid a negative experience by buying/using the product or changing behaviour", "Sex appeal: the product will increase the user's attractiveness", "Humorous appeal: the product is more fun or exciting than competitors' offerings"]}
+    },
+    {
+      "id": "c13-message-strategy",
+      "topic": "t13-1",
+      "term": "Message strategy: USP selection, social responsibility review and execution",
+      "definition": "After appeals are chosen, the advertiser evaluates and selects the message, focusing on a believable unique selling proposition (USP) based on an extension of the positioning statement; a social responsibility review then ensures the ad is considered appropriate; and execution determines the ad's impact through how and what is communicated, including tone and style.",
+      "explain": "These are steps 2-4 of the slide sequence. Evaluation and selection asks which single benefit claim is unique and believable, building on the positioning statement from Chapter 6. The social responsibility review checks that the ad is not offensive, misleading or harmful. Execution turns the idea into the finished ad; the same idea can succeed or flop depending on tone, style, words and visuals.",
+      "example": "M&M's 'Melts in your mouth, not in your hands' and Shopify's 'The platform commerce is built on' are believable USPs. Before a Regina brewery runs a party-themed ad, its agency checks it for responsible-drinking concerns (social responsibility review).",
+      "contrast": "Evaluation and selection = choosing the believable USP; social responsibility review = checking appropriateness; execution = tone and style of delivery; appeals = the emotional or rational lever. Full slide order: appeals, evaluation and selection, social responsibility review, execution, scheduling, effectiveness evaluation.",
+      "trap": "A question about 'tone and style' points to execution, not appeal. 'Unique, believable claim based on the positioning statement' is evaluation and selection (USP). 'Ensure the ad is appropriate' is the social responsibility review, not a post-test.",
+      "mnemonic": "Pick the claim, check the conscience, craft the delivery.",
+      "figure": {"type": "list", "title": "Message strategy steps (slide order)", "items": ["1. Types of appeals: fear, sex, humour", "2. Evaluation and selection: a believable USP based on an extension of the positioning statement", "3. Social responsibility review: ensure the ad is considered appropriate", "4. Execution: impact depends on how/what is communicated, including tone and style", "5. Scheduling the advertising: buyer turnover, purchase frequency, forgetting rate", "6. Effectiveness evaluation: post-testing, especially aided vs unaided recall"]}
+    },
+    {
+      "id": "c13-ad-scheduling",
+      "topic": "t13-1",
+      "term": "Scheduling the advertising",
+      "definition": "Scheduling decides when and how often ads run. Three factors must be considered: buyer turnover (how often new buyers enter the market to buy the product), purchase frequency (the more frequently the product is purchased, the less repetition is required) and forgetting rate (the speed with which buyers forget the brand if advertising is not seen). Common schedules are continuous (steady), flighting (intermittent) and pulse (burst).",
+      "explain": "More repetition is needed when many new buyers keep arriving and when people forget quickly; less is needed when people buy the product often, because using it reminds them. Textbook patterns: a continuous schedule runs ads evenly all year; flighting alternates periods of advertising with periods of none; pulse keeps a base level all year with bursts at peak times.",
+      "example": "An Edmonton snow-tire retailer uses flighting (heavy in October and November, nothing in summer); a grocery chain advertises continuously; a soft-drink brand runs all year with extra summer bursts (pulse).",
+      "contrast": "Buyer turnover = new buyers entering the market; purchase frequency = how often buyers buy; forgetting rate = how fast the brand is forgotten. Flighting has gaps with NO advertising; pulse never drops to zero.",
+      "trap": "Direction matters: higher purchase frequency means LESS repetition, while higher buyer turnover and a faster forgetting rate mean MORE. 'A base level plus bursts' is pulse, not flighting.",
+      "mnemonic": "Turnover and forgetting push repetition up; frequent purchase pulls it down.",
+      "figure": {"type": "table", "title": "Scheduling factors and patterns", "head": ["Item", "Meaning", "Effect on repetition / use"], "rows": [
+        ["Buyer turnover", "How often new buyers enter the market to buy the product", "Higher turnover = more repetition needed"],
+        ["Purchase frequency", "How often the product is purchased", "More frequent purchase = less repetition needed"],
+        ["Forgetting rate", "Speed with which buyers forget the brand if advertising is not seen", "Faster forgetting = more repetition needed"],
+        ["Continuous (steady) schedule [textbook]", "Ads run evenly throughout the year", "Products bought regularly all year"],
+        ["Flighting (intermittent) schedule [textbook]", "Periods of advertising alternate with periods of none", "Seasonal products"],
+        ["Pulse (burst) schedule [textbook]", "Steady base level plus periodic bursts", "Year-round products with peak seasons"]
+      ]}
+    },
+    {
+      "id": "c13-reach-frequency",
+      "topic": "t13-1",
+      "term": "Reach, frequency and impact",
+      "definition": "Media measures used in media decisions and effectiveness evaluation: reach is the number or percentage of different people exposed to an ad at least once; frequency is the average number of times a person is exposed; impact is the qualitative value of an exposure in a given medium. Gross rating points (GRPs) = reach (rating) x frequency, and cost per thousand (CPM) is the cost of reaching 1,000 people.",
+      "explain": "Reach answers 'how many different people saw it?'; frequency answers 'how many times, on average?'. With a fixed budget a media plan trades them off: many people a few times, or fewer people many times. Impact recognizes that one exposure in a well-suited medium can be worth more than several in a poor one. GRPs combine reach and frequency into one number, and CPM compares the cost efficiency of different media.",
+      "example": "A Winnipeg campaign reaches 40% of its target audience an average of 3 times, so GRPs = 40 x 3 = 120. If a $6,000 ad reaches 200,000 people, CPM = $6,000 / 200 = $30.",
+      "contrast": "Reach counts different people once; frequency counts repeat exposures to the same people. In Figure 13-12, 'reach' is an ENGAGEMENT metric, while 'cost per thousand (CPM)' is an OPTIMIZATION metric.",
+      "trap": "Multiply reach by frequency for GRPs; don't add them. 'The same people seeing it again and again' = frequency, not reach. CPM is cost per THOUSAND (M is the Roman numeral for 1,000), not per million.",
+      "mnemonic": "Reach = how wide, Frequency = how often, Impact = how strong.",
+      "figure": null
+    },
+    {
+      "id": "c13-ad-testing",
+      "topic": "t13-1",
+      "term": "Evaluating advertising: pretests, post-tests, aided and unaided recall",
+      "definition": "Advertising effectiveness is evaluated with pretests (before an ad runs) and post-tests (after it runs); the course stresses post-testing, especially aided recall (respondents are prompted, for example shown the ad, and asked whether they remember it) versus unaided recall (respondents are asked which ads they remember with no prompting).",
+      "explain": "Post-tests show whether people noticed and remembered the ad. Unaided recall is the tougher test: if someone names your ad without any hint, it truly stuck. Aided recall gives a cue and measures recognition. The textbook also lists attitude tests (did opinions change?), inquiry tests (did people ask for more information?) and sales tests (did sales rise?).",
+      "example": "The day after a Hockey Night in Canada broadcast, researchers ask viewers 'Which car ads do you remember?' (unaided), then show a still from a Kia spot and ask 'Do you remember seeing this?' (aided).",
+      "contrast": "Pretest = before the ad runs (catch problems early); post-test = after it runs (measure effect). Aided = with prompting; unaided = without. The social responsibility review checks appropriateness before launch; it is not an effectiveness test.",
+      "trap": "If the interviewer shows the ad, names the brand or reads a list, it is AIDED recall. If the measurement happens after the ad has run, it is a post-test even if it looks like an ordinary survey.",
+      "mnemonic": "Aided = with a hint; Unaided = from memory alone.",
+      "figure": null
+    },
+    {
+      "id": "c13-media-tv-radio",
+      "topic": "t13-2",
+      "term": "Broadcast media: television and radio",
+      "definition": "Television reaches extremely large audiences, uses picture, print, sound and motion for effect, and can target specific audiences, but has a high cost to prepare and run ads, a short exposure time and perishable message, and makes complex information hard to convey. Radio is low cost, can target specific local audiences, can be placed quickly, and uses sound, humour and intimacy effectively, but has no visual element, a short exposure time and perishable message, and makes complex information hard to convey.",
+      "explain": "Both broadcast media share the 'perishable' problem: the ad is gone in 30 seconds, so complex details don't stick. TV is the big, expensive, high-impact option with sight, sound and motion. Radio is the cheap, fast, local option that relies on voice, music and humour but has no pictures.",
+      "example": "A national bank launches a new card with TV spots during the Stanley Cup playoffs; a Lethbridge car wash buys morning-drive radio spots on a local station two days before a long weekend.",
+      "contrast": "TV = huge audience + visuals + high cost. Radio = low cost + local + quick to place + no visuals. Both = short exposure, perishable message and poor for complex information, unlike magazines and direct mail, which handle complex information well.",
+      "trap": "'No visual element' = radio only. 'High cost to prepare and run ads' = TV. Both share 'difficult to convey complex information', so that cue alone cannot separate them; look for cost and visuals.",
+      "mnemonic": "TV: big, bright, expensive. Radio: local, quick, cheap, no pictures.",
+      "figure": {"type": "table", "title": "Television and radio", "head": ["Medium", "Advantages", "Disadvantages"], "rows": [
+        ["Television", "Reaches extremely large audience; uses picture, print, sound and motion; can target specific audiences", "High cost to prepare and run ads; short exposure time and perishable message; difficult to convey complex information"],
+        ["Radio", "Low cost; can target specific local audiences; ads placed quickly; uses sound, humour and intimacy effectively", "No visual element; short exposure time and perishable message; difficult to convey complex information"]
+      ]}
+    },
+    {
+      "id": "c13-media-print-direct-mail",
+      "topic": "t13-2",
+      "term": "Print and direct mail: magazines, newspapers and direct mail",
+      "definition": "Magazines can target specific audiences with high-quality colour, a long ad life, ads that can be clipped and saved, and complex information, but need a long time to place an ad, are relatively costly and compete with other magazine features. Newspapers offer excellent coverage of local markets, ads placed and changed quickly, ads that can be saved, quick consumer response and low cost, but ads compete with other features, have a short lifespan and poor colour. Direct mail offers high selectivity of audience, complex and personalized messages and high-quality graphics, but has a high cost per contact and a poor 'junk mail' image.",
+      "explain": "Magazines and direct mail can carry complex information because readers control how long they look (complex information is not a listed newspaper advantage). Magazines are niche, glossy and long-lived but slow to book. Newspapers are local, fast and cheap but short-lived with poor colour. Direct mail is the most selective because it goes only to chosen addresses, which makes each contact expensive.",
+      "example": "A Banff ski resort books a glossy ad in a ski magazine three months ahead; a Red Deer grocer changes its newspaper ad the night before to feature a price drop; a Kelowna dental clinic mails personalized cards only to households with young children.",
+      "contrast": "Long life + high-quality colour + long lead time = magazine. Short life + poor colour + quick placement + local = newspaper. High selectivity + high cost per contact + junk-mail image = direct mail. Direct mail is also a direct response marketing tool.",
+      "trap": "'Ads can be saved' appears for BOTH magazines and newspapers, so decide with colour quality, lifespan and lead time. 'Low selectivity' belongs to out-of-home, not direct mail.",
+      "mnemonic": "Magazine = glossy and slow; Newspaper = local and fast; Direct mail = picky and pricey.",
+      "figure": {"type": "table", "title": "Magazines, newspapers and direct mail", "head": ["Medium", "Advantages", "Disadvantages"], "rows": [
+        ["Magazines", "Can target specific audiences; high-quality colour; long life of ad; ads can be clipped and saved; can convey complex information", "Long time needed to place ad; relatively high cost; competes for attention with other magazine features"],
+        ["Newspapers", "Excellent coverage of local markets; ads placed and changed quickly; ads can be saved; quick consumer response; low cost", "Ads compete with other newspaper features; short lifespan; poor colour"],
+        ["Direct mail", "High selectivity of audience; can contain complex and personalized messages; high-quality graphics", "High cost per contact; poor image (junk mail)"]
+      ]}
+    },
+    {
+      "id": "c13-media-out-of-home",
+      "topic": "t13-2",
+      "term": "Out-of-home (OOH) advertising",
+      "definition": "Advertising that reaches consumers outside the home, such as billboards, transit shelters, transit ads and digital boards; its advantages are low cost, local market focus, high visibility and opportunity for repeat exposures, and its disadvantages are that the message must be short and simple, audience selectivity is low, and it is criticized as a traffic hazard.",
+      "explain": "OOH is hard to avoid: you can skip a TV ad or delete an email, but you drive past the same billboard every day. That makes it good for simple, local messages that need repeated exposure on a modest budget. It cannot carry detail, and it reaches everyone who passes, not a chosen segment.",
+      "example": "A Quebec City charity promoting a marathon on a small budget and short timeline puts posters in bus shelters and on billboards along busy commuter routes.",
+      "contrast": "OOH = local, cheap, highly visible, repeated and hard to avoid, but low selectivity. Direct mail is the opposite on selectivity (high) and cost per contact (high). TV also has a large audience but costs far more; email is cheap but easily ignored or flagged as spam; magazines need a long lead time.",
+      "trap": "Cues such as 'broad local audience', 'small budget', 'little time' and 'minimize avoidance' point to OOH. 'Traffic hazard' and 'message must be short and simple' are OOH disadvantages.",
+      "mnemonic": "OOH: Out there, On the way, Often seen.",
+      "figure": {"type": "table", "title": "Out-of-home advertising", "head": ["Advantages", "Disadvantages"], "rows": [
+        ["Low cost", "Message must be short and simple"],
+        ["Local market focus", "Low selectivity of audience"],
+        ["High visibility and opportunity for repeat exposures", "Criticized as a traffic hazard"]
+      ]}
+    },
+    {
+      "id": "c13-media-online-ads",
+      "topic": "t13-2",
+      "term": "Online advertising media: social, display, email, mobile and search",
+      "definition": "Online media choices: social media advertising (can track ads and target specific markets, increases awareness and engagement; allows negative user comments and can be disruptive); online display advertising (high targeting, builds brand awareness; low click-through rates and conversions, ad blocking); email marketing (cost-effective and scalable; volume irritates users and can be regarded as spam); mobile advertising (reaches consumers in real time wherever they are; interrupts the phone experience and can harm brand image); search engine marketing (measurable in real time, cost assessed per click, low-budget option; intrudes on regular online consumption, high competition).",
+      "explain": "Digital ads are precise and measurable, which is why they take a growing share of budgets, but each has a signature weakness: display banners get ignored or blocked, emails get treated as spam, mobile ads annoy people, social ads attract public negative comments, and search ads face heavy competition for keywords.",
+      "example": "A Victoria bike shop pays per click for search ads on 'e-bike repair Victoria', shows display banners on cycling sites, emails its customer list monthly and runs Instagram ads aimed at local riders.",
+      "contrast": "Pay per click and low budget = search engine marketing. Low click-through and ad blocking = display. Spam = email. Real time, wherever they are = mobile. Negative user comments = social media advertising.",
+      "trap": "Email's disadvantage is volume and spam, not low click-through (that is display). SEM's strengths are real-time measurement and per-click cost; its weakness is competition and intrusion, not ad blocking.",
+      "mnemonic": "Display gets blocked, email gets spammed, search gets clicked.",
+      "figure": {"type": "table", "title": "Online advertising media", "head": ["Medium", "Advantages", "Disadvantages"], "rows": [
+        ["Social media advertising", "Can track advertising and target specific markets; increases brand awareness and engagement", "Allows negative comments from users; can be disruptive"],
+        ["Online display advertising", "High targeting capability; helps develop brand awareness", "Low click-through rates and so low conversions; ad blocking"],
+        ["Email marketing", "Cost effective and scalable", "Volume irritates users; regarded as spam by email providers"],
+        ["Mobile advertising", "Reaches consumers in real time wherever they are", "Interrupts the mobile experience; can harm brand image"],
+        ["Search engine marketing", "Measurable in real time; cost assessed per click; low-budget option", "Intrusion in regular online consumption; high levels of competition"]
+      ]}
+    },
+    {
+      "id": "c13-event-sponsorship",
+      "topic": "t13-3",
+      "term": "Event marketing and sponsorship",
+      "definition": "Event marketing is the creation of, or involvement of a brand in, an experience or occasion that heightens its awareness, creates positive associations and generates a desired response. Sponsorship is a communications tactic defined by the International Events Group as 'a cash and/or in-kind fee paid to a property in return for access to the exploitable commercial potential associated with that property'; activation is essential to its success.",
+      "explain": "In a sponsorship a brand pays a property (an event, team, festival, venue or cause) for the right to associate with it. Paying the fee is not enough: activation (booths, contests, social content, experiential marketing) turns the association into consumer engagement. A sponsorship must fit the firm's marketing objectives, brand positioning and IMC plan. Small branded events create buzz; major sponsorships reach large audiences but are costly, hard to evaluate and often limited to awareness-building messages.",
+      "example": "ATB sponsors Edmonton's Fringe Theatre Festival and activates it with an on-site lounge and social-media giveaways; a Calgary energy-drink brand stages its own skateboarding event (event marketing).",
+      "contrast": "Sponsorship = paying for rights to someone else's property; event marketing = the brand creates or takes part in an experience. Product placement puts the product inside a movie or TV show; branded entertainment builds the whole program around the brand.",
+      "trap": "'Cash and/or in-kind fee paid to a property' = sponsorship; in-kind (goods or services instead of cash) still counts. A sponsorship with no activation is the classic mistake. Sponsorship is called a communications TACTIC on the slides.",
+      "mnemonic": "Pay the property, then activate the audience.",
+      "figure": {"type": "list", "title": "Sponsorship is a communications tactic that...", "items": ["Has the potential to reach and engage an audience", "Can be activated through experiential marketing", "Can be integrated with many different brand communications tools", "Needs to fit with the firm's marketing objectives, brand positioning and IMC plan", "IEG definition: a cash and/or in-kind fee paid to a property in return for access to its exploitable commercial potential", "Activation is essential to success: build consumer engagement"]}
+    },
+    {
+      "id": "c13-product-placement",
+      "topic": "t13-3",
+      "term": "Product placement and branded entertainment",
+      "definition": "Product placement is the inclusion of a product in a movie or TV program in return for payment. Branded entertainment is the creation of an entertainment program, such as a TV episode, that is highly focused on a brand, in exchange for payment.",
+      "explain": "Placement slips the brand into existing content (a character drinks a certain soda); branded entertainment makes the brand the centre of the content (an episode or web series built around it). Strengths: seamless integration into programming and a positive association with the show. Weaknesses: it can be expensive, and placement is becoming so common (ubiquitous) that it stands out less.",
+      "example": "Reese's Pieces in the movie E.T. is the classic product placement; a home-improvement retailer funding a renovation web series built around its tools is branded entertainment.",
+      "contrast": "Placement = the product appears IN someone else's content; branded entertainment = content is CREATED around the brand. Sponsorship pays for association with an event or property, not for appearing inside a program.",
+      "trap": "If the program itself exists because of the brand, it is branded entertainment, not placement. Both involve payment, so 'unpaid' options point to PR instead. 'Becoming ubiquitous' is a weakness of product placement.",
+      "mnemonic": "Placement: the brand in the show. Branded entertainment: a show about the brand.",
+      "figure": null
+    },
+    {
+      "id": "c13-sales-promotion",
+      "topic": "t13-3",
+      "term": "Sales promotion and program development",
+      "definition": "Sales promotion is a communications tool that provides short-term incentives to generate interest in a product or cause and encourages purchase or support; it can be B2C (consumer promotions) or B2B (trade promotions). Developing a program involves five considerations in order: size of incentive, conditions of participation, promotion and distribution of the program, length of the program, and evaluation of the program.",
+      "explain": "Sales promotion adds an extra reason to act now: a coupon, a contest, a free sample, an allowance to a retailer. It is effective at increasing short-term sales, measurable and easy to integrate with other tools, but promotions can be copied by competitors, spark promotional wars, invite fraud, face complex legal rules and train consumers to wait for a deal before buying.",
+      "example": "A drugstore offers 20 times the loyalty points this weekend only: it sets the incentive size (20x), the conditions (spend $50), how the offer is promoted (flyer and app), the length (three days), and then evaluates the sales lift.",
+      "contrast": "Sales promotion = a short-term incentive; advertising = a message without a built-in incentive. Consumer promotions target end buyers; trade promotions target wholesalers, distributors and retailers.",
+      "trap": "The five program considerations start with the SIZE of the incentive and end with EVALUATING the program. 'Consumers delay purchases until the next deal' is a sales promotion weakness, not an advertising one.",
+      "mnemonic": "Size, Conditions, Distribution, Length, Evaluate.",
+      "figure": {"type": "list", "title": "Sales promotion program development (in order)", "items": ["1. Size of incentive", "2. Conditions of participation", "3. Promotion and distribution of program", "4. Length of program", "5. Evaluate program"]}
+    },
+    {
+      "id": "c13-consumer-promotions",
+      "topic": "t13-3",
+      "term": "Consumer (B2C) sales promotion tools",
+      "definition": "Short-term incentives aimed at end consumers: coupons, premiums, contests, sweepstakes, samples, loyalty programs, rebates, bonus (special) packs and point-of-purchase materials (see table for each definition).",
+      "explain": "Each tool solves a different problem: samples drive trial of something new; coupons and rebates cut the price (a coupon at purchase, a rebate afterward by mail); premiums and bonus packs add value without a price cut; loyalty programs reward repeat buying; point-of-purchase materials grab attention in the store.",
+      "example": "A cereal brand offers a free water bottle for three proofs of purchase (premium), sells a box with 25% more cereal (bonus pack), hands out mini-boxes at Calgary Co-op (samples) and puts a floor decal in the cereal aisle (POP material).",
+      "contrast": "Coupon = instant price reduction in exchange for a paper or electronic document; rebate = price reduction supplied by mail in exchange for proof-of-purchase. Premium = merchandise free or at a big saving for proof-of-purchase; bonus pack = an oversized pack or bonus item attached to the original product. Sample = free product to try.",
+      "trap": "'Mail in your receipt to get $10 back' = rebate, not coupon. 'More product in the package' = bonus pack, not premium. A manufacturer paying a store to set up a display is a TRADE merchandising allowance; the in-store display materials themselves are POP materials.",
+      "mnemonic": "Coupon cuts now, rebate refunds later; premium adds a gift, bonus adds more.",
+      "figure": {"type": "table", "title": "Consumer sales promotion tools", "head": ["Tool", "Definition"], "rows": [
+        ["Coupons", "Price reductions offered in exchange for electronic or paper documents; distributed online, via mobile app, on-pack, through flyers or on shelf"],
+        ["Premiums", "Merchandise for free or at a significant saving in exchange for proof-of-purchase"],
+        ["Contests", "Participants require a skill to win a prize, such as creative submissions"],
+        ["Sweepstakes", "Pure games of chance; enter with a form and, if selected, answer a skill-testing question"],
+        ["Samples", "Free products to encourage consumers to try and purchase a product"],
+        ["Loyalty programs", "Encourage and reward ongoing purchases with points redeemable for rewards"],
+        ["Rebates", "A price reduction supplied via mail in exchange for proof-of-purchase"],
+        ["Bonus packs / special packs", "Oversized packs or bonus items attached to the original product"],
+        ["Point-of-purchase materials", "In-store merchandising such as display materials, banners, floor decals and posters"]
+      ]}
+    },
+    {
+      "id": "c13-contests-sweepstakes",
+      "topic": "t13-3",
+      "term": "Contests versus sweepstakes",
+      "definition": "Contests are offers where participants require a skill to win a prize, such as creative submissions or answering a skill-testing question; sweepstakes are offers that are pure games of chance, where consumers usually enter by completing an entry form and, if selected as a winner, answer a skill-testing question.",
+      "explain": "Ask 'does skill decide who wins?' If entrants write, design, film or answer something and the best entry wins, it is a contest. If winners are drawn at random, it is a sweepstakes. In Canada a randomly drawn winner must still answer a skill-testing question to claim the prize, but the draw itself is chance.",
+      "example": "A perfume maker asks consumers to submit taglines for a new scent and rewards the best one (contest); a coffee chain's roll-up-the-rim style prize draw is chance-based (sweepstakes).",
+      "contrast": "Contest = skill; sweepstakes = chance. Premiums and bonus packs give value to everyone who buys, not just to selected winners.",
+      "trap": "The skill-testing question in a Canadian sweepstakes does NOT turn it into a contest, because the winner was picked by chance. 'Submit', 'best entry', 'judged' = contest. 'Random draw', 'enter your name' = sweepstakes.",
+      "mnemonic": "Contest = Competence; Sweepstakes = Sheer luck.",
+      "figure": null
+    },
+    {
+      "id": "c13-trade-promotions",
+      "topic": "t13-3",
+      "term": "Trade (B2B) sales promotion tools",
+      "definition": "Trade promotions are short-term promotional tools used to generate support with wholesalers, distributors or retailers: trade shows, off-invoice allowances, merchandising allowances and co-op advertising (see table).",
+      "explain": "Manufacturers need retailers to stock, display and advertise their products, so trade promotions reward the channel for doing so (a push strategy from Chapter 12). The key is what the retailer does in return: buys within a time window (off-invoice allowance), sets up a display (merchandising allowance) or features the product in its own flyer (co-op advertising).",
+      "example": "A popcorn brand gives a supermarket a price reduction for stacking its pumpkin-spice flavour on the end-of-aisle display near checkout (merchandising allowance); a soup maker pays part of a grocer's flyer cost to be featured in it (co-op advertising).",
+      "contrast": "Merchandising allowance = discount for DISPLAYING; off-invoice allowance = discount for BUYING within a time frame; co-op advertising = funds for the RETAILER'S ad program; trade show = industry event. Consumer tools such as coupons, samples and bonus packs target shoppers, not the store.",
+      "trap": "A product suddenly featured on an end-of-aisle display signals a merchandising allowance, not coupons or bonus packs. 'Manufacturer pays part of the retailer's flyer' = co-op advertising, not a merchandising allowance. [Textbook, other editions, low priority: case and finance allowances, training of distributors' salesforces.]",
+      "mnemonic": "Display = Merchandising; Deadline = Off-invoice; Dollars for flyers = Co-op.",
+      "figure": {"type": "table", "title": "Trade (B2B) sales promotion tools", "head": ["Tool", "Explanation"], "rows": [
+        ["Trade shows", "Participation in industry events that showcase new products and initiatives"],
+        ["Off-invoice allowances", "A price reduction taken off the invoice of a purchase made within a specific time frame"],
+        ["Merchandising allowances", "A price reduction taken off a purchase in return for displaying the product"],
+        ["Co-op advertising", "Contribution of funds for inclusion in a wholesaler, distributor or retailer advertising program such as a flyer"]
+      ]}
+    },
+    {
+      "id": "c13-personal-selling",
+      "topic": "t13-4",
+      "term": "Personal selling",
+      "definition": "The two-way flow of communication between a buyer and seller, often face-to-face or facilitated through communication devices, designed to influence an individual's or group's purchase decision.",
+      "explain": "Personal selling is the only tool that is a real conversation, so the message can be adapted on the spot. Salespeople play a boundary-spanning role, linking the company and the customer, and can build lasting relationships (relationship selling). It matters most for expensive or complex products and can be a strong source of differentiation. Downsides: it is expensive (especially with large salesforces, because each message is customized), hard to keep consistent, and some people do not want to engage; the pushy used-car-salesman stereotype gives selling a bad rap.",
+      "example": "A Calgary software firm's account manager meets a hospital's purchasing team, adjusts the demo to their questions and checks in monthly after the sale.",
+      "contrast": "Personal selling is two-way and personal; advertising is one-way and non-personal; direct response asks for a reply but is not a live conversation. Personal selling's weaknesses are cost and inconsistency; advertising's are low credibility and clutter.",
+      "trap": "'Facilitated through communication devices' still counts: a phone or video call with a salesperson is personal selling. 'Boundary-spanning role' describes the salesperson linking the firm and the customer. 'Expensive due to message customization' is its key weakness.",
+      "mnemonic": "Two-way talk, tailored pitch, top price.",
+      "figure": null
+    },
+    {
+      "id": "c13-selling-process",
+      "topic": "t13-4",
+      "term": "The personal selling process (six stages)",
+      "definition": "Six stages: (1) prospecting: search for and qualify prospects; (2) pre-approach: gather information and decide how to approach the prospect; (3) approach: gain the prospect's attention, stimulate interest and transition to the presentation; (4) presentation: begin converting a prospect into a customer by creating desire for the product, involving the customer and responding to objections; (5) close: obtain a purchase commitment and secure a customer; (6) follow-up: ensure the customer is satisfied and resolve problems.",
+      "explain": "Prospecting finds leads through advertising, referrals and cold canvassing and qualifies them (a qualified prospect has the need, the ability to pay and the authority to buy). Pre-approach is homework before contact (personal observation, other customers, company salespeople). The approach is the first impression, opened with a common acquaintance, a referral or a product demonstration. The presentation is where objections are handled; textbook formats range from stimulus-response and formula (canned) selling to need-satisfaction (adaptive and consultative selling). A trial close tests readiness and can be used at any stage; an assumptive close acts as if the decision is made. Follow-up protects satisfaction and future sales.",
+      "example": "A Mississauga office-furniture rep finds firms moving into new towers (prospecting), studies each firm's floor plans (pre-approach), opens by mentioning a mutual client (approach), demos chairs and answers price concerns (presentation), asks 'Shall we book installation for March?' (assumptive close) and calls a month later (follow-up).",
+      "contrast": "Pre-approach = research BEFORE contact; approach = first contact and first impression. Objections are handled during the presentation. Follow-up comes after the sale. A lead may or may not be a good fit; a qualified prospect has need, ability to pay and authority.",
+      "trap": "'Identifying potential new clients who might benefit' = prospecting, not pre-approach. 'Learning about the prospect before the meeting' = pre-approach. 'Asks for the order' = close. A trial close is NOT limited to the end; it can be used at any stage.",
+      "mnemonic": "Please Prepare A Polished Close, then Follow up (P-P-A-P-C-F).",
+      "figure": {"type": "table", "title": "Personal selling: stages and objectives", "head": ["Stage", "Objective", "Comments"], "rows": [
+        ["1. Prospecting", "Search for and qualify prospects", "Start of the selling process; prospects generated through advertising, referrals and cold canvassing"],
+        ["2. Pre-approach", "Gather information and decide how to approach the prospect", "Sources include personal observation, other customers and company salespeople"],
+        ["3. Approach", "Gain attention, stimulate interest and make the transition to the presentation", "First impression is critical; references to common acquaintances, a referral or a product demonstration"],
+        ["4. Presentation", "Begin converting a prospect into a customer by creating a desire for the product or service", "Different formats are possible; involving the customer is critical; responding to objections is key; professional ethical approach needed"],
+        ["5. Close", "Obtain a purchase commitment from the prospect and secure a customer", "Salesperson asks for the order; trial close and assumptive close; trial close can be used at any stage"],
+        ["6. Follow-up", "Ensure the customer is satisfied with the product or service", "Resolve any problems to ensure satisfaction and future sales possibilities"]
+      ]}
+    },
+    {
+      "id": "c13-public-relations",
+      "topic": "t13-4",
+      "term": "Public relations (PR)",
+      "definition": "A communications tool that seeks to influence the opinions and attitudes of target groups through the use of unpaid media exposure; it targets the media to generate positive publicity for a company, product or individual, and is a form of crisis management and image management.",
+      "explain": "PR earns coverage instead of buying it. Because a journalist or other outside voice delivers the message, audiences find it highly credible, and it can be inexpensive, especially through social media. The catch: the firm cannot control what the media says or how many messages spread, and results are hard to evaluate. Publicity is the resulting media coverage.",
+      "example": "A Saskatoon tech start-up sends a news release about hiring 200 people; CBC runs the story at no charge, and the company shares the article on LinkedIn.",
+      "contrast": "PR = unpaid media exposure, high credibility, low control. Advertising = paid, controlled, lower credibility. Product placement and branded entertainment are paid; PR coverage is not.",
+      "trap": "'Unpaid media exposure', 'influence opinions and attitudes', 'positive publicity' and 'image' all point to PR. Paying an outlet for coverage would make it advertising. 'Unable to control media messaging' is PR's main weakness.",
+      "mnemonic": "PR: earned, not bought. Credible, not controllable.",
+      "figure": null
+    },
+    {
+      "id": "c13-pr-tools",
+      "topic": "t13-4",
+      "term": "PR tools: press releases, press conferences, special events and more",
+      "definition": "Common public relations tools include press releases (an announcement written by the organization and sent to the media), press conferences (the media are invited to an informational meeting where company executives and/or external experts are present), special events, company reports, social media releases and social media initiatives.",
+      "explain": "PR professionals choose the tool by how they want to reach the media. A press release is a written statement sent out to journalists. A press conference brings journalists in to hear and question executives live, which suits big or sensitive news. Special events create news (openings, launches, charity events); company reports (such as annual reports) inform stakeholders; social media releases package news with multimedia for online sharing.",
+      "example": "After changing its privacy policy, a social media company invites journalists to hear its CEO and legal experts explain the changes and take questions (press conference); a brewery emails reporters a one-page announcement of its new Edmonton plant (press release).",
+      "contrast": "Press release = WRITTEN and SENT to the media. Press conference = media INVITED to a live meeting. Neither is paid advertising, and the firm does not pay outlets for coverage. Branded entertainment, product placement, email marketing and mobile campaigns are other tools, not PR tools.",
+      "trap": "'Invites journalists', 'informational meeting', 'executives answer questions' = press conference, not press release. A press release is not a corporate advertisement and does not give the media financial incentives.",
+      "mnemonic": "A release goes OUT on paper; a conference brings reporters IN.",
+      "figure": {"type": "list", "title": "Common PR tools", "items": ["Press releases: an announcement written by the organization and sent to the media", "Press conferences: media invited to an informational meeting with executives and/or external experts", "Special events", "Company reports", "Social media releases", "Social media initiatives"]}
+    },
+    {
+      "id": "c13-crisis-management",
+      "topic": "t13-4",
+      "term": "Crisis management",
+      "definition": "A public relations function in which PR professionals help a company respond quickly to a damaging incident or public outcry, advising on the strategies to follow to rectify the situation and salvage the company's image.",
+      "explain": "When products harm people or a scandal breaks, silence is costly. Crisis management uses PR tools such as press conferences, statements, research findings and social media updates to explain what happened, show what is being done and protect reputation. Speed, honesty and a clear resolution are key. The slides name it as one of PR's two management roles (crisis management and image management).",
+      "example": "After customers become ill from a dietary supplement, a pharmaceutical firm quickly holds a press conference and releases a research paper explaining the cause and the fix.",
+      "contrast": "Crisis management responds to a specific negative event; image management builds reputation over time. A press conference is a TOOL that crisis management may use; the overall effort is crisis management.",
+      "trap": "When a stem describes a public outcry followed by a fast PR response, the answer is crisis management, not 'all of the above', 'corporate communications' or 'public outreach'. Don't answer 'press conference' when the question asks what the overall effort is an example of.",
+      "mnemonic": "Crisis: respond fast, explain, fix, rebuild.",
+      "figure": null
+    },
+    {
+      "id": "c13-direct-response",
+      "topic": "t13-4",
+      "term": "Direct response marketing",
+      "definition": "Marketing communications that reach consumers directly with targeted messages containing a clear call to action designed to generate an immediate, measurable response; common forms include direct mail, email, telemarketing, direct-response TV (infomercials) and catalogues.",
+      "explain": "Direct response asks the receiver to do something now: order, call, click or visit. Because each response can be counted, results are measurable, and targeting relies on a well-constructed database. The textbook names the responses sought: direct orders (buy now), lead generation (request more information, which becomes a sales lead) and traffic generation (visit a store or website). Weaknesses: high cost, clutter, and negative reactions when people feel spammed.",
+      "example": "A Burnaby solar-panel installer mails homeowners a postcard: 'Scan the QR code by June 30 for a free roof assessment' (lead generation).",
+      "contrast": "Direct response includes a call to action and tracks individual replies; mass advertising builds awareness without asking for an immediate reply. Personal selling is a live two-way conversation; direct response is not.",
+      "trap": "'Requires a well-constructed database' and 'negative customer reactions' are direct response weaknesses. 'Request more information' = lead generation; 'come to the store' = traffic generation; 'order now' = direct order.",
+      "mnemonic": "Direct response: Do something Now.",
+      "figure": {"type": "list", "title": "Responses direct response marketing seeks [textbook]", "items": ["Direct orders: the consumer buys in response to the message", "Lead generation: the consumer asks for more information, creating a sales lead", "Traffic generation: the consumer visits a store or website"]}
+    },
+    {
+      "id": "c13-websites",
+      "topic": "t13-5",
+      "term": "Websites and microsites",
+      "definition": "Websites are an online marketing tool with four main types: corporate websites (company and brand information for consumers, investors and the media), promotional websites (showcase products, services and promotions), transactional websites (e-commerce sites where consumers buy online) and microsites (small, often temporary sites built for a specific campaign or promotion).",
+      "explain": "Ask what the site is mainly for. Informing about the company = corporate. Showing off products and current offers = promotional. Letting you buy = transactional. A one-off site for a campaign, contest or launch = microsite. Large brands often run several types at once.",
+      "example": "Automakers' sites that showcase models, build options and current promotions are promotional websites; Canadian Tire's online store is transactional; a site built only for a summer contest is a microsite.",
+      "contrast": "Promotional sites showcase products and offers, while transactional sites exist to complete purchases. Microsites are narrow and campaign-specific; corporate sites cover the whole company (investors, careers, news).",
+      "trap": "'Showcase vehicle options and promotions' = promotional, not transactional, even if you can request a quote. 'Purchase online' = transactional. 'Investor relations and company news' = corporate.",
+      "mnemonic": "Corporate informs, Promotional shows, Transactional sells, Microsite focuses.",
+      "figure": {"type": "table", "title": "Types of websites", "head": ["Type", "Main purpose"], "rows": [
+        ["Corporate website", "Company and brand information for consumers, investors and the media"],
+        ["Promotional website", "Showcases products, services and promotions"],
+        ["Transactional website", "E-commerce: consumers buy online"],
+        ["Microsite", "Small, often temporary site for a specific campaign or promotion"]
+      ]}
+    },
+    {
+      "id": "c13-search-engine-marketing",
+      "topic": "t13-5",
+      "term": "Search engine marketing (SEM): SEO and pay-per-click",
+      "definition": "Search engine marketing increases a brand's visibility in search engine results through search engine optimization (SEO: designing, writing and coding a website so it ranks highly in unpaid, organic results) and paid search or pay-per-click (PPC) advertising (sponsored listings for which the advertiser pays only when someone clicks).",
+      "explain": "People search when they already want something, so appearing at the top catches high-intent buyers. SEO is earned over time through content, keywords and links; PPC buys placement immediately by bidding on keywords. As an ad medium, SEM is measurable in real time, costed per click and a low-budget option, but competition for keywords is high and it can intrude on online browsing.",
+      "example": "A Halifax moving company writes a 'moving to Halifax checklist' guide to climb the organic results (SEO) and bids on 'Halifax movers' so a sponsored ad appears above them (PPC).",
+      "contrast": "SEO = unpaid, organic ranking; PPC = paid placement charged per click. Online display ads appear as banners on other websites; search ads appear in response to a search query.",
+      "trap": "Paying only when someone clicks = PPC, not SEO and not CPM. SEO takes effort but has no per-click fee. SEM is the umbrella term that covers both.",
+      "mnemonic": "SEO earns the spot; PPC rents it.",
+      "figure": null
+    },
+    {
+      "id": "c13-influencer-wom",
+      "topic": "t13-5",
+      "term": "Influencer marketing and word-of-mouth marketing",
+      "definition": "Influencer marketing is the practice of focusing on the identification and recruitment of influencers to advocate a product, service and/or brand, based on the concept of personal influence. Word-of-mouth marketing is based on the spread of positive messages by listening to consumers, identifying influential individuals who can spread the word, and making it easier for them to do so; it works at viral, influencer and professional levels.",
+      "explain": "Both rely on personal influence: purchases are often shaped by the views, opinions and behaviour of others. Influencers work when they have perceived credibility, knowledge, authenticity and reliability and compelling content to share, and they must be transparent (disclose paid partnerships). Word-of-mouth marketing is broader: listen, find the people who spread the word, and make sharing easy. Word of mouth drives about $6 trillion of consumer spending, 13% of total consumer sales.",
+      "example": "A Montreal skincare brand recruits a dermatologist with a large TikTok following who discloses the paid partnership (influencer marketing); it also adds a 'give $10, get $10' referral link that makes it easy for happy customers to tell friends (word-of-mouth marketing).",
+      "contrast": "Influencer marketing recruits specific credible individuals; word-of-mouth marketing encourages and eases sharing among consumers generally. UGC is content consumers create; real-time marketing is a brand joining live events; viral marketing is a message spreading rapidly from person to person.",
+      "trap": "An influencer who hides that a post is paid breaks the transparency and authenticity requirement. 'Listen to consumers, identify influential individuals AND make it easier for them to spread the word' = word-of-mouth marketing.",
+      "mnemonic": "Influencer: recruit a voice. WOM: amplify many voices.",
+      "figure": null
+    },
+    {
+      "id": "c13-social-media",
+      "topic": "t13-5",
+      "term": "Social media and social media marketing",
+      "definition": "Social media represents a unique blending of technology and social interaction to create a communal experience and personal value for users; it can establish a public voice and online presence, amplify marketing messages, help monitor and obtain consumer feedback, promote customer engagement and direct sales efforts. Social media marketing is when brands reach out to consumers online through social networks where people connect with friends and contacts to share comments, articles, opinions, videos and images as a form of self-expression.",
+      "explain": "Social media shifted communication from one-to-one (the brand talks to each consumer separately) to many-to-many (the brand and consumers all talk to each other). Compared with traditional media it is immediate and flexible (posts can be changed after publishing), inexpensive but not free, and needs dedicated attention. Marketers no longer fully control the message, demographic data is not always available, consumers can screen out most messages, and hackers and fake news are risks. Networks include Facebook, Instagram, YouTube, TikTok, X, LinkedIn and Pinterest.",
+      "example": "Tim Hortons' #AlwaysFresh posts invite fans to reply and share; Spotify Wrapped turns users' listening data into posts they share with friends.",
+      "contrast": "Traditional media: one-way, fixed once published, marketer controls the message, audience demographics known. Social media: a conversation, editable, shared control, demographics often unknown. UGC is content consumers create; social media marketing is the brand's outreach through networks.",
+      "trap": "'Social media is free' is false (inexpensive, not free). 'Marketers keep full control of the message' is false. 'Many-to-many' describes social media; 'one-to-one' describes the older brand-to-consumer model.",
+      "mnemonic": "Social = conversation, not broadcast.",
+      "figure": {"type": "table", "title": "Social media compared with traditional media", "head": ["Social media", "What it means for marketers"], "rows": [
+        ["Available immediately, flexible, can be changed after publishing", "Fast to launch and adjust"],
+        ["Creates a conversation", "Marketers do not have full control over the messaging"],
+        ["Does not always provide demographic data", "Audience profile may be unclear"],
+        ["Can be produced inexpensively", "Not free; needs dedicated attention"],
+        ["Consumers can screen out most messages; behave differently in different spaces", "Content must earn attention"],
+        ["Hackers, vandals, fake news", "Reputation risks must be monitored"]
+      ]}
+    },
+    {
+      "id": "c13-ugc",
+      "topic": "t13-5",
+      "term": "User-generated content (UGC)",
+      "definition": "Any form of online media content that is publicly available and created by consumers or end users; it meets three criteria: (1) it is published on a publicly accessible website or social media site, (2) it shows a significant degree of original or creative effort, and (3) it is created by an individual outside of a professional or commercial organization.",
+      "explain": "UGC (also called consumer-generated content) includes videos, blogs, discussion forum posts, digital images and audio files made by ordinary people. It can be a consumer's first point of contact with a brand, and it is credible because it does not come from the company. Brands encourage it with hashtags and contests, but they cannot control it.",
+      "example": "A Calgary hiker posts her own YouTube review of an MEC tent; a fan films a TikTok of a homemade coffee-drink hack using a chain's cold brew.",
+      "contrast": "UGC is created by consumers; content marketing is created by the brand; a video produced by the brand's agency is business-generated. A simple share of a brand's post shows little original effort, so it is not really UGC.",
+      "trap": "All three criteria must be met: a private message is not public; a repost without creative effort fails criterion 2; content made by a professional or commercial organization fails criterion 3. Distractor names include 'business-generated content', 'social media posts' and 'cloud content'.",
+      "mnemonic": "Public, Personal effort, Private individual (3 Ps).",
+      "figure": {"type": "list", "title": "Three criteria for user-generated content", "items": ["Published on a publicly accessible website or social media site (can be a first point of contact)", "A significant degree of original or creative effort", "Created by an individual outside of a professional or commercial organization"]}
+    },
+    {
+      "id": "c13-social-media-strategy",
+      "topic": "t13-5",
+      "term": "Social media strategy: six buckets, planning questions and best practices",
+      "definition": "Social media programs should fit into six strategic buckets: branding and awareness, reputation protection, community building, facilitating and supplementing customer service, facilitating research and development, and directing sales or leads. Planning (Figure 13-11) answers questions about policies and guidelines, how the target market uses social media, integration with other programs, suitable content, who creates content and the budget, posting and interaction targets, who runs and monitors the program, which analytics platforms to use and which networks suit the brand.",
+      "explain": "Before posting, a brand decides what social media is FOR (the buckets) and answers the practical planning questions. Best practices: obtain senior management commitment and train people; set company-wide governance, policies and rules of engagement; set clear, measurable objectives; select a platform to deploy, monitor and measure activity; identify the networks to use; establish evaluation metrics; and integrate social media into overall marketing practices.",
+      "example": "WestJet answers delayed-flight complaints on X (customer service), asks followers to vote on a new onboard snack (research and development) and posts seat sales with booking links (directing sales).",
+      "contrast": "The six buckets are strategic purposes; Figure 13-11's nine questions are planning steps; engagement and optimization metrics measure results. Reputation protection guards the brand's image online; community building brings fans together.",
+      "trap": "Using social media to gather product ideas = facilitating research and development, not community building. Answering customer questions = customer service. Generating leads with links to buy = directing sales or leads.",
+      "mnemonic": "Brand, Reputation, Community, Customer service, R&D, Sales.",
+      "figure": {"type": "list", "title": "Social media strategy: six buckets", "items": ["Branding and awareness", "Reputation protection", "Community building", "Facilitating and supplementing customer service", "Facilitating research and development", "Directing sales or leads"]}
+    },
+    {
+      "id": "c13-content-marketing",
+      "topic": "t13-5",
+      "term": "Content marketing",
+      "definition": "Creating and sharing information, expertise or branded content on topics the audience is interested in (such as blogs, videos, guides, podcasts and newsletters) in order to engage people; its keys to success are excellent storytelling, careful channel selection and integration into the overall marketing strategy.",
+      "explain": "Instead of interrupting people with ads, the brand earns attention by being useful or entertaining, so people seek the content out (often through search). The content has to tell a good story, appear on the right channels and connect to the brand's wider plan.",
+      "example": "A Canmore outdoor retailer publishes trail-safety videos and a 'best Rockies day hikes' blog that rank in search and lead readers to its gear.",
+      "contrast": "Content marketing = brand-created, useful content; UGC = consumer-created content; advertising = paid interruption; real-time marketing = quick content tied to a live event or news.",
+      "trap": "The three keys are storytelling, channel selection and integration, not 'posting as often as possible' or 'lowest cost'. If consumers made the content, it is UGC, not content marketing.",
+      "mnemonic": "Story, Spot, Strategy.",
+      "figure": {"type": "list", "title": "Content marketing: keys to success", "items": ["Excellent storytelling", "Careful channel selection", "Integration into overall marketing strategy"]}
+    },
+    {
+      "id": "c13-real-time-marketing",
+      "topic": "t13-5",
+      "term": "Real-time marketing",
+      "definition": "A planned tactical approach where brands make themselves relevant online during events or newsworthy occurrences by diving into conversations as they occur with aligned short-term messaging that takes advantage of the current buzz; platforms such as X (formerly Twitter) enable it.",
+      "explain": "The brand prepares a team and a fast approval process in advance, then reacts within minutes to something everyone is talking about (a big game, an awards show, breaking news). The message must fit both the brand and the moment.",
+      "example": "During the Super Bowl power outage, Oreo posted 'You can still dunk in the dark' within minutes; a Toronto pizza chain posts a joke about a Raptors buzzer-beater seconds after it happens.",
+      "contrast": "Real-time marketing is PLANNED and tied to a live event or news; viral marketing describes a message spreading rapidly from person to person (an outcome, not a tactic); publicity is unpaid media coverage; content marketing is ongoing useful content, not event-timed.",
+      "trap": "'During events or news', 'as they occur' and 'current buzz' = real-time marketing, not viral marketing, publicity marketing or instant promotion. Although it is fast, it is planned, not accidental.",
+      "mnemonic": "Real-time = right moment, right message.",
+      "figure": null
+    },
+    {
+      "id": "c13-social-media-metrics",
+      "topic": "t13-5",
+      "term": "Measuring social media: analytics, monitoring, engagement and optimization metrics",
+      "definition": "Social media programs are measured through social media analytics (real-time interactive analysis), social media monitoring (tracking brand mentions, consumer sentiment, buzz and engagement), engagement metrics (how much and how often consumers interact) and optimization metrics (data that can point to adjustments or changes), as listed in Figure 13-12.",
+      "explain": "Engagement metrics show whether people are paying attention to and interacting with the brand. Optimization metrics are mostly costs and rates that show whether spending is efficient and what to change. Quick rule: if it is a 'cost per' or a 'rate' (CTR, CPC, CPM, CPA, cost per conversion, conversion rate, retention rate), it is optimization; reach and share of voice are the tricky engagement ones.",
+      "example": "A Toronto bakery sees 5,000 shares and rising positive sentiment (engagement), but a 0.4% click-through rate and a $9 cost per acquisition (optimization), so it changes its ad creative.",
+      "contrast": "Monitoring = listening to what people say (mentions, sentiment, buzz); analytics = real-time interactive analysis; engagement metrics = interaction; optimization metrics = efficiency and adjustment.",
+      "trap": "Retention rate is an OPTIMIZATION metric, not engagement. Reach, buzz, brand awareness and share of voice are ENGAGEMENT metrics. CPM appears here as an optimization metric.",
+      "mnemonic": "Costs and rates optimize; likes and buzz engage.",
+      "figure": {"type": "table", "title": "Figure 13-12 Social media metrics", "head": ["Engagement metrics", "Optimization metrics"], "rows": [
+        ["Followers", "Click-through rate (CTR)"],
+        ["Reach", "Cost per click (CPC)"],
+        ["Comments", "Cost per thousand (CPM)"],
+        ["Likes/Unlikes", "Cost per acquisition (CPA)"],
+        ["Shares", "Cost per conversion"],
+        ["Views", "Conversion rate"],
+        ["Clicks", "Retention rate"],
+        ["Sentiment", ""],
+        ["Buzz", ""],
+        ["Engagement", ""],
+        ["Brand awareness", ""],
+        ["Share of voice", ""]
+      ]}
+    },
+    {
+      "id": "c13-mobile-marketing",
+      "topic": "t13-6",
+      "term": "Mobile marketing",
+      "definition": "Marketing through mobile devices that provides a platform for one-to-one, personalized communications, with targeting more precise by demographics, device, interest and, in real time, exact location; tools include mobile websites, apps, mobile advertising, text messaging (SMS), QR codes and location-based (proximity) marketing.",
+      "explain": "The phone is the central connector to other media, a pillar of the multi-screen era, usually switched on, and used to communicate, gather information, be entertained and manage daily life. That makes mobile powerful but personal: consumers carefully guard their devices and are cautious about inviting marketers in. Strengths: a fast-growing user base and easy integration with other tools. Weaknesses: message clutter, dependence on technology and formatting challenges.",
+      "example": "A grocery co-op's app pushes a coupon when a member walks near the store (real-time location targeting), and the same offer appears on its website and in its flyer.",
+      "contrast": "Mobile advertising (ads shown on phones) is only one part of mobile marketing, which also includes apps, texts and location-based offers. Social media marketing centres on networks and conversations; mobile marketing centres on the device and the consumer's context.",
+      "trap": "'Formatting challenge' is a mobile weakness. 'Think mobile first' means creating content specifically for mobile, not shrinking desktop ads. Targeting in real time by exact location is a mobile strength.",
+      "mnemonic": "Mobile = personal, located, always on.",
+      "figure": {"type": "list", "title": "Mobile marketing best practices", "items": ["Think mobile first; generate creative specifically for mobile", "Communicate across multiple screens for a seamless experience", "Target audiences using rich mobile data, including location", "Integrate mobile marketing (apps) into traditional campaigns", "Offer great service, functionality and benefit", "Leverage every stage of the path-to-purchase (search, discovery, connecting, purchasing)", "Track, measure and adjust to improve results and ROI"]}
+    },
+    {
+      "id": "c13-path-to-purchase",
+      "topic": "t13-6",
+      "term": "Consumer path-to-purchase",
+      "definition": "The series of activities consumers go through on the way to buying, such as search and discovery, comparing prices, finding store locations, researching product features, connecting and purchasing; mobile devices have become relevant at every stage of it.",
+      "explain": "Shoppers use phones before, during and after shopping: to discover products, compare prices, find the nearest store, read reviews in the aisle and pay. Marketers need the right mobile content at each stage, which is why 'leverage every stage of the path-to-purchase' is a mobile best practice and why the slides list 'path to purchase' as a feature of the mobile market.",
+      "example": "A shopper at a Best Buy store scans a TV's barcode to compare prices online, checks reviews, finds another location with stock, then buys in the app.",
+      "contrast": "Path-to-purchase is the textbook term in mobile marketing; 'buying journey' and 'commercial decision process' are not. The Chapter 3 consumer purchase decision process is the general five-stage model; the path-to-purchase stresses the touch points, especially mobile, along the way.",
+      "trap": "When a stem lists phone activities such as comparing prices, locating stores, researching features and buying, the answer is the consumer path-to-purchase, not 'buying journey' or 'marketization of mobile devices'.",
+      "mnemonic": "Phone in hand at every step of the path.",
+      "figure": null
+    },
+    {
+      "id": "c13-mobile-regulations",
+      "topic": "t13-6",
+      "term": "Mobile marketing regulations in Canada",
+      "definition": "Mobile marketing in Canada is governed by Canada's anti-spam legislation (CASL), the Canadian Radio-television and Telecommunications Commission (CRTC) Wireless Code, the Canadian Telecommunications Association (CTA, formerly the CWTA) Common Short Code (CSC) Guidelines, and the Mobile Marketing Association (MMA) Global Code of Conduct.",
+      "explain": "CASL requires consent before sending commercial electronic messages (texts, emails) and an easy way to unsubscribe. The CRTC's Wireless Code protects consumers in wireless service contracts. The CTA's Common Short Code Guidelines govern text-message campaigns that use short codes (5- or 6-digit numbers). The MMA's Global Code of Conduct sets industry best practice for mobile marketers.",
+      "example": "A Winnipeg pizza chain that wants to text deals to customers must get their consent and include an opt-out under CASL, and its 'text PIZZA to 55555' campaign must follow the CTA short code guidelines.",
+      "contrast": "CASL = the anti-spam law on consent; CRTC = the government regulator (Wireless Code); CTA = the telecom industry association (short code guidelines); MMA = the global mobile industry association (code of conduct). Advertising Standards Canada and the Competition Bureau (Chapter 12) regulate advertising content more broadly.",
+      "trap": "Short code guidelines come from the CTA, not the CRTC. Consent for commercial texts = CASL. The MMA code is voluntary industry self-regulation, not a law. Older materials call the CTA the CWTA.",
+      "mnemonic": "CASL consent, CRTC contracts, CTA codes, MMA manners.",
+      "figure": {"type": "table", "title": "Mobile marketing regulations", "head": ["Body or law", "What it covers"], "rows": [
+        ["Canada's anti-spam legislation (CASL)", "Consent and unsubscribe rules for commercial electronic messages"],
+        ["CRTC", "Wireless Code"],
+        ["Canadian Telecommunications Association (CTA)", "Common Short Code (CSC) Guidelines"],
+        ["Mobile Marketing Association (MMA)", "Global Code of Conduct"]
+      ]}
+    }
+  ],
+  "activities": [
+    {"id": "a13-01", "type": "order", "concept": "c13-selling-process", "title": "Walk through a sale", "prompt": "Put the six stages of the personal selling process in the correct order.", "items": ["Prospecting: search for and qualify prospects", "Pre-approach: gather information and decide how to approach", "Approach: gain attention and stimulate interest", "Presentation: create desire and respond to objections", "Close: obtain a purchase commitment", "Follow-up: ensure the customer is satisfied"], "explanation": "Find and qualify prospects, research them before contact, make a strong first impression, present and handle objections, ask for the order, then follow up to secure satisfaction and future sales. A trial close can be attempted at any stage, but the formal close comes after the presentation."},
+    {"id": "a13-02", "type": "order", "concept": "c13-sales-promotion", "title": "Build a sales promotion program", "prompt": "Put the considerations for developing a sales promotion program in the order shown on the slide.", "items": ["Size of incentive", "Conditions of participation", "Promotion and distribution of program", "Length of program", "Evaluate program"], "explanation": "Decide how big the incentive is, who can take part and on what conditions, how the offer will be promoted and distributed, how long it runs, and finally evaluate the results."},
+    {"id": "a13-03", "type": "sort", "concept": "c13-trade-promotions", "title": "Consumer or trade promotion?", "prompt": "Sort each sales promotion tool into consumer (B2C) or trade (B2B).", "buckets": ["Consumer (B2C) promotion", "Trade (B2B) promotion"], "items": [{"text": "Coupons", "bucket": 0}, {"text": "Rebates", "bucket": 0}, {"text": "Bonus packs", "bucket": 0}, {"text": "Sweepstakes", "bucket": 0}, {"text": "Point-of-purchase materials", "bucket": 0}, {"text": "Loyalty programs", "bucket": 0}, {"text": "Trade shows", "bucket": 1}, {"text": "Off-invoice allowances", "bucket": 1}, {"text": "Merchandising allowances", "bucket": 1}, {"text": "Co-op advertising", "bucket": 1}], "explanation": "Consumer promotions target end buyers (coupons, rebates, bonus packs, sweepstakes, POP materials, loyalty programs). Trade promotions target wholesalers, distributors and retailers (trade shows, off-invoice and merchandising allowances, co-op advertising). POP materials are a consumer tool even though they sit in the store; paying the store to display is the trade merchandising allowance."},
+    {"id": "a13-04", "type": "sort", "concept": "c13-social-media-metrics", "title": "Engagement or optimization?", "prompt": "Sort each social media metric into the correct column of Figure 13-12.", "buckets": ["Engagement metric", "Optimization metric"], "items": [{"text": "Followers", "bucket": 0}, {"text": "Reach", "bucket": 0}, {"text": "Share of voice", "bucket": 0}, {"text": "Buzz", "bucket": 0}, {"text": "Sentiment", "bucket": 0}, {"text": "Shares", "bucket": 0}, {"text": "Click-through rate (CTR)", "bucket": 1}, {"text": "Cost per click (CPC)", "bucket": 1}, {"text": "Cost per thousand (CPM)", "bucket": 1}, {"text": "Cost per acquisition (CPA)", "bucket": 1}, {"text": "Conversion rate", "bucket": 1}, {"text": "Retention rate", "bucket": 1}], "explanation": "Engagement metrics measure how much and how often consumers interact (followers, reach, share of voice, buzz, sentiment, shares). Optimization metrics are costs and rates that point to adjustments (CTR, CPC, CPM, CPA, conversion rate, retention rate)."},
+    {"id": "a13-05", "type": "match", "concept": "c13-media-out-of-home", "title": "Match the medium to its signature trait", "prompt": "Match each advertising medium with the advantage/disadvantage combination that identifies it.", "pairs": [{"left": "Television", "right": "Extremely large audience with sight, sound and motion, but high cost to prepare and run"}, {"left": "Radio", "right": "Low cost and local, placed quickly, but no visual element"}, {"left": "Magazines", "right": "High-quality colour and long ad life, but long time needed to place an ad"}, {"left": "Newspapers", "right": "Excellent local coverage and quick placement, but short lifespan and poor colour"}, {"left": "Direct mail", "right": "High audience selectivity, but high cost per contact and a junk-mail image"}, {"left": "Out-of-home", "right": "High visibility and repeat exposures, but low selectivity and short, simple messages"}, {"left": "Search engine marketing", "right": "Cost assessed per click and measurable in real time, but high competition"}, {"left": "Online display advertising", "right": "High targeting capability, but low click-through rates and ad blocking"}], "explanation": "Each medium has a signature cue: TV = big and costly, radio = no visuals, magazines = long life and long lead time, newspapers = local, fast and poor colour, direct mail = selective but costly per contact, OOH = visible but unselective, SEM = pay per click, display = low click-through and ad blocking."},
+    {"id": "a13-06", "type": "match", "concept": "c13-websites", "title": "Name the online tool", "prompt": "Match each online marketing term with the example that fits it.", "pairs": [{"left": "Promotional website", "right": "An automaker's site showcasing its models and current offers"}, {"left": "Transactional website", "right": "An online store where shoppers check out and pay"}, {"left": "Microsite", "right": "A small site built only for one summer contest"}, {"left": "Pay-per-click advertising", "right": "A sponsored search listing billed only when someone clicks it"}, {"left": "Real-time marketing", "right": "A brand posts a witty reply minutes after a stadium blackout during a big game"}, {"left": "User-generated content", "right": "A customer's own YouTube review of a tent she bought"}, {"left": "Influencer marketing", "right": "A recruited creator with credibility discloses a paid skincare partnership"}], "explanation": "Promotional sites showcase products, transactional sites sell, microsites serve one campaign; PPC is paid search billed per click; real-time marketing joins live events as they happen; UGC is created by consumers outside any company; influencer marketing recruits credible individuals to advocate the brand."}
+  ]
+}

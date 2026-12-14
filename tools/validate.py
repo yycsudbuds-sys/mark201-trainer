@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate and merge chapter content parts.
 
-Usage: python tools/validate.py NN   (NN = two-digit chapter, e.g. 07)
+Usage: python tools/validate.py NN [course] [--meta-only]   (NN = two-digit chapter, e.g. 07; course = mark201 (default) | mark201f)
 Merges content/parts/chNN_meta.json + content/parts/chNN_q*.json into content/chNN.json
 and reports schema/coverage errors. Exit code 1 on errors.
 """
@@ -23,9 +23,19 @@ def load(path):
         return json.load(fh)
 
 
-def main(nn):
+# Per-course settings: content folder, and how many official practice questions each chapter must carry.
+COURSES = {
+    "mark201": {"dir": "content", "official": {}},
+    "mark201f": {"dir": os.path.join("content", "mark201f"), "official": {"02": 15, "03": 15, "04": 15, "05": 15, "13": 15, "14": 15, "15": 15, "16": 0}},
+}
+
+
+def main(nn, course="mark201", meta_only=False):
     errors, warnings = [], []
-    parts = os.path.join(ROOT, "content", "parts")
+    cfg = COURSES[course]
+    base = os.path.join(ROOT, cfg["dir"])
+    need_official = cfg["official"].get(nn, 10)
+    parts = os.path.join(base, "parts")
     meta_path = os.path.join(parts, f"ch{nn}_meta.json")
     if not os.path.exists(meta_path):
         print(f"ERROR: missing {meta_path}")
@@ -142,6 +152,13 @@ def main(nn):
                     errors.append(f"activity {aid}: bad pair {p}")
     if not 3 <= len(meta["activities"]) <= 8:
         warnings.append(f"{len(meta['activities'])} activities (expected 3-6)")
+    if meta_only:
+        for w in warnings:
+            print("WARN:", w)
+        for e in errors:
+            print("ERROR:", e)
+        print(f"META {'FAILED' if errors else 'OK'}: {len(cids)} concepts, {len(meta['topics'])} topics, {len(meta['activities'])} activities")
+        return 1 if errors else 0
 
     qids = set()
     per_concept = defaultdict(list)
@@ -218,8 +235,8 @@ def main(nn):
             errors.append(f"concept {cid}: needs a 'contrast' or 'not' question")
     if len(questions) < 110:
         errors.append(f"only {len(questions)} questions (need >=110)")
-    if official < 10:
-        errors.append(f"only {official} official questions (need 10)")
+    if official < need_official:
+        errors.append(f"only {official} official questions (need {need_official})")
     if aota > 3:
         warnings.append(f"{aota} questions use all/none of the above (max 3)")
     total = sum(diff.values()) or 1
@@ -243,7 +260,7 @@ def main(nn):
         "activities": meta["activities"],
         "questions": questions,
     }
-    out = os.path.join(ROOT, "content", f"ch{nn}.json")
+    out = os.path.join(base, f"ch{nn}.json")
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(merged, fh, ensure_ascii=False, indent=1)
     print(f"OK -> {os.path.relpath(out, ROOT)}")
@@ -251,7 +268,8 @@ def main(nn):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or not re.fullmatch(r"\d{2}", sys.argv[1]):
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if not args or not re.fullmatch(r"\d{2}", args[0]) or (len(args) > 1 and args[1] not in COURSES):
         print(__doc__)
         sys.exit(2)
-    sys.exit(main(sys.argv[1]))
+    sys.exit(main(args[0], args[1] if len(args) > 1 else "mark201", "--meta-only" in sys.argv))

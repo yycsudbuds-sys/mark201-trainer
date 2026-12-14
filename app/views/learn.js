@@ -18,7 +18,7 @@ export function render(app, params) {
 
 function list(app) {
   return h('div', null,
-    h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Learn'), h('p', null, app.pack && app.pack.learn === 'cards' ? 'One short card per concept: definition, formula, a worked example, what it is confused with and the exam trap, then a quick check. The Formula Vault mirrors the exam sheet.' : 'Lessons, one idea at a time: definition, plain English, a diagram you can poke, what it is confused with, then a quick check. Rereading alone is weak, so every scroll tests you as you go.')),
+    h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Learn'), h('p', null, app.pack && app.pack.learn === 'cards' && !app.pack.vault ? 'One short card per concept: definition, plain English, an example, what it is confused with and the exam trap, then a quick check. Each chapter has a cheat sheet with every table to memorise.' : app.pack && app.pack.learn === 'cards' ? 'One short card per concept: definition, formula, a worked example, what it is confused with and the exam trap, then a quick check. The Formula Vault mirrors the exam sheet.' : 'Lessons, one idea at a time: definition, plain English, a diagram you can poke, what it is confused with, then a quick check. Rereading alone is weak, so every scroll tests you as you go.')),
       app.pack && app.pack.vault ? h('a', { class: 'btn primary', href: '#/learn/vault' }, icon('tablet', { size: 16, tone: 'mono' }), 'Formula Vault') : null),
     h('div', { class: 'stack' }, app.content.chapters.map(ch => {
       const read = ch.concepts.filter(c => app.state.concepts[c.id]?.seen).length;

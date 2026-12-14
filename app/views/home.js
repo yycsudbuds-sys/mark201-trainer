@@ -50,7 +50,7 @@ export function render(app) {
     h('div', { class: 'cartridges' },
       cart('#/campaign', icon('map', { size: 28, tone: 'gold' }), 'Campaign', 'Chapter by chapter: lesson, checkpoint quiz, chapter boss.', '#C9A227', `${islands}/${app.content.chapters.length} chapters`),
       cart('#/drill', icon('swords', { size: 28, tone: 'gold' }), 'Smart Drill', 'Adaptive mix of every chapter. Misses trigger a pursuit.', '#8B1E1E', `${due} due · ${pursuits} pursuits`),
-      cart('#/exam', icon('scutum', { size: 28, tone: 'gold' }), 'Midterm Simulation', 'Timed, mixed, no feedback until the debrief.', '#6FA0B8', '20–80 Q'),
+      cart('#/exam', icon('scutum', { size: 28, tone: 'gold' }), (app.pack && app.pack.exam.title) || 'Midterm Simulation', 'Timed, mixed, no feedback until the debrief.', '#6FA0B8', app.pack && app.pack.exam.sizes ? `${app.pack.exam.sizes[0]}–${app.pack.exam.sizes[app.pack.exam.sizes.length - 1]} Q` : '20–80 Q'),
       cart('#/arcade/blitz', icon('gladius', { size: 28, tone: 'gold' }), 'Blitz', '90 s, three lives, combos.', '#D28C3C', `best ${st.stats.blitzBest || 0}`),
       cart('#/drill/weak', icon('scutum', { size: 28, tone: 'gold' }), 'Weak Spot Hunter', 'Only concepts below Solid.', '#C8683A', 'reinforce'),
       cart('#/arcade/duel', icon('gladius', { size: 28, tone: 'gold' }), 'Confusables Duel', 'Tell-apart and NOT questions.', '#A98BC9', `best ${st.stats.duelBest || 0}/15`),

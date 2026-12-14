@@ -3,6 +3,7 @@
 // the course id, so nothing can bleed between courses.
 export const COURSES = [
   { id: 'mark201', title: 'MARK 201', name: 'Imperium Marketing', sub: 'Midterm · Chapters 1, 6–12', ready: true, color: '#C9A227', load: () => import('./mark201/pack.js') },
+  { id: 'mark201f', title: 'MARK 201 Final', name: 'Imperium Marketing · Final', sub: 'Final · Ch 2–5, 13–15, Ethics & CSR', ready: true, color: '#B5483A', load: () => import('./mark201f/pack.js') },
   { id: 'fin201', title: 'FIN 201', name: 'Imperium Finance', sub: 'Midterm 2 · Chapters 8–13', ready: true, color: '#4FA3A5', load: () => import('./fin201/pack.js') },
 ];
 export const COURSE_IDS = COURSES.map(c => c.id);

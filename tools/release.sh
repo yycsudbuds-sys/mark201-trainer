@@ -8,8 +8,11 @@ cd "$(dirname "$0")/.."
 export PYTHONIOENCODING=utf-8
 echo "== validate FIN 201 chapters"
 for n in 08 09 10 11 12 13; do python tools/validate_fin201.py "$n" | tail -1; done
+echo "== validate MARK 201 final blocks"
+for n in 02 03 04 05 13 14 15 16; do python tools/validate.py "$n" mark201f | tail -1; done
 echo "== bundle"
 python tools/build_fin201.py
+python tools/build_mark201f.py
 python tools/build.py
 echo "== node tests"
 node tools/engine_test.mjs > /dev/null && echo "engine_test ok"
@@ -25,4 +28,5 @@ python tools/sync_test.py | tail -1
 python tools/smoke_test.py | tail -1
 python tools/checklist.py | tail -1
 python tools/probe_fin201.py | tail -1
+python tools/probe_mark201f.py | tail -1
 echo "release pipeline passed"

@@ -1,0 +1,716 @@
+[
+ {
+  "id": "q14-301",
+  "concept": "c14-privacy-pipeda",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "In Canada, PIPEDA is best described as the law that governs:",
+  "options": [
+   "where a firm's customer data may be physically stored",
+   "how private-sector firms collect, use and disclose personal information",
+   "how loyalty rewards must be priced for customers",
+   "what claims a firm may make in its advertising"
+  ],
+  "answer": 1,
+  "explanation": "PIPEDA is Canada's private-sector privacy law: it requires consent for collecting, using and disclosing personal information and requires that the information be protected. Where data is physically stored is the separate issue of data sovereignty.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-302",
+  "concept": "c14-privacy-pipeda",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Prairie Peak Outfitters of Red Deer launches a loyalty app that records every member's purchase history. Before launch, the legal team confirms that members consent to this collection and that the data will be safeguarded. Which CRM challenge is the team addressing?",
+  "options": [
+   "Regulatory compliance",
+   "Data sovereignty",
+   "Start-up and integration costs",
+   "Lack of top management support"
+  ],
+  "answer": 0,
+  "explanation": "Consent and protection of personal information are the heart of PIPEDA, the slide's example of regulatory compliance. Data sovereignty is the tempting distractor, but it concerns where data is stored and whose laws apply, not consent.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-303",
+  "concept": "c14-privacy-pipeda",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 3,
+  "stem": "Which statement correctly distinguishes PIPEDA from data sovereignty?",
+  "options": [
+   "PIPEDA deals with where data is stored; data sovereignty deals with consent for collecting personal information",
+   "PIPEDA deals with the cost of CRM software; data sovereignty deals with consent for collecting information",
+   "PIPEDA deals with analyzing customer data; data sovereignty deals with storing it in a central library",
+   "PIPEDA deals with consent and protection of personal information; data sovereignty deals with where data is stored and whose laws apply"
+  ],
+  "answer": 3,
+  "explanation": "Both are listed CRM challenges but they are different issues: PIPEDA is privacy law (consent, protection, regulatory compliance), while data sovereignty asks where the data physically sits. Swapping the two is the classic trap.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-304",
+  "concept": "c14-privacy-pipeda",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following would NOT be part of complying with PIPEDA in a CRM program?",
+  "options": [
+   "Obtaining customers' consent before collecting their personal information",
+   "Using personal information only in ways customers agreed to",
+   "Capping the prices the firm may charge its loyal customers",
+   "Safeguarding stored customer information from misuse"
+  ],
+  "answer": 2,
+  "explanation": "PIPEDA covers consent and protection of personal information when it is collected, used and disclosed. It is a privacy law and has nothing to do with setting or capping prices.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-305",
+  "concept": "c14-privacy-pipeda",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Lakeshore Fitness of Kelowna wants to mine its membership records to send tailored offers. Which step is MOST directly required by PIPEDA before it does so?",
+  "options": [
+   "Calculate the lifetime value of each member",
+   "Confirm members consented to how their data is used",
+   "Move all records into a central data warehouse",
+   "Raise the cash-back rate on the membership card"
+  ],
+  "answer": 1,
+  "explanation": "PIPEDA requires consent and appropriate protection for personal information. Building a warehouse or computing CLV may be useful for CRM, but neither addresses the legal requirement.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-306",
+  "concept": "c14-privacy-pipeda",
+  "also": [],
+  "type": "tf",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "PIPEDA is a Canadian law that restricts how competitors may set prices against one another.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "False. PIPEDA is the Personal Information Protection and Electronic Documents Act: a privacy law governing how private-sector organizations collect, use and disclose personal information, with consent and protection requirements.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-307",
+  "concept": "c14-database-marketing",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Which term describes using databases of customer information to tailor communications and offerings to customers and prospects?",
+  "options": [
+   "Data warehousing",
+   "Data mining",
+   "Customer journey mapping",
+   "Database marketing"
+  ],
+  "answer": 3,
+  "explanation": "Database marketing is the USE of customer data to tailor communications and offers. Data warehousing is only the storage and data mining is the analysis, so neither describes the tailoring itself.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-308",
+  "concept": "c14-database-marketing",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Maple & Main Pet Supply notices from its records that a customer bought puppy food six weeks ago, so it emails that customer a coupon for the next size up of food. This is an example of:",
+  "options": [
+   "data warehousing",
+   "data mining",
+   "database marketing",
+   "customer reacquisition"
+  ],
+  "answer": 2,
+  "explanation": "Using stored customer records to tailor a specific offer to a specific customer is database marketing. Data mining would be the earlier discovery of the patterns; reacquisition would apply only to a lapsed customer.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-309",
+  "concept": "c14-database-marketing",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 3,
+  "stem": "A marketing analyst says: 'We found that customers who buy puppy food come back for the next size within 8 weeks, so now we send each puppy-food buyer a coupon at week 7.' Which pairing of activities matches her two statements?",
+  "options": [
+   "Data warehousing (the finding), then data mining (the coupon)",
+   "Data mining (the finding), then database marketing (the coupon)",
+   "Database marketing (the finding), then data warehousing (the coupon)",
+   "Data mining (the finding), then customer reacquisition (the coupon)"
+  ],
+  "answer": 1,
+  "explanation": "Finding a relationship in the data is data mining; acting on it by tailoring a communication to individual customers is database marketing. The coupon goes to current customers, so it is not reacquisition.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-310",
+  "concept": "c14-database-marketing",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why do firms invest in database marketing?",
+  "options": [
+   "It lets them tailor messages and offers to individual customers",
+   "It lets them avoid collecting customers' consent",
+   "It lets them send the identical message to every household",
+   "It stores data in one indexed electronic library"
+  ],
+  "answer": 0,
+  "explanation": "The point of database marketing is tailoring: using what is known about customers to fit offers and communications to them. Storing data in an indexed library describes a data warehouse.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-311",
+  "concept": "c14-database-marketing",
+  "also": [],
+  "type": "mc",
+  "angle": "order",
+  "difficulty": 3,
+  "stem": "In the data flow from raw information to action, which activity comes immediately after data mining finds relationships in the data?",
+  "options": [
+   "Storing the data centrally in a data warehouse",
+   "Collecting customer data at the till and website",
+   "Contacting a lapsed customer to ask what happened",
+   "Using the insights to tailor offers (database marketing)"
+  ],
+  "answer": 3,
+  "explanation": "The flow is collect data, store it in a data warehouse, mine it for relationships, then use the insights in database marketing. Storing happens BEFORE mining.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-312",
+  "concept": "c14-database-marketing",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following is NOT an example of database marketing?",
+  "options": [
+   "Sending a birthday offer based on a member's purchase history",
+   "Emailing a discount to customers whose purchase frequency has dropped",
+   "Mailing an identical flyer to every address in a postal-code area",
+   "Recommending products based on a shopper's past orders"
+  ],
+  "answer": 2,
+  "explanation": "Database marketing tailors messages using customer data. An identical flyer to everyone is mass marketing and uses no customer-level information.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-313",
+  "concept": "c14-data-warehouse",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "A data warehouse is best described as:",
+  "options": [
+   "a process of finding relationships between variables in large data sets",
+   "a central electronic library where all customer data is stored and indexed",
+   "a program that rewards customers for repeat purchases",
+   "a method of tailoring offers to individual customers"
+  ],
+  "answer": 1,
+  "explanation": "The data warehouse is the PLACE where all customer data is stored and indexed. Finding relationships in the data is data mining, and tailoring offers is database marketing.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-314",
+  "concept": "c14-data-warehouse",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Northern Lights Telecom consolidates its sales records, website activity and call-centre notes into a single, indexed central location that every department can access. The firm has built a:",
+  "options": [
+   "data warehouse",
+   "data mine",
+   "loyalty program",
+   "touch-point map"
+  ],
+  "answer": 0,
+  "explanation": "Bringing all customer data together in one central, indexed location is a data warehouse. Data mining is what analysts later do with that data, not the place where it sits.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-315",
+  "concept": "c14-data-warehouse",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly contrasts a data warehouse with data mining?",
+  "options": [
+   "The warehouse analyzes the data; mining stores the data centrally",
+   "The warehouse tailors offers to customers; mining stores customer records",
+   "The warehouse is the process of finding patterns; mining is the electronic library",
+   "The warehouse is where the data is stored; mining is the process of analyzing it for relationships"
+  ],
+  "answer": 3,
+  "explanation": "Warehouse = location/storage; mining = analysis process. Cue words such as 'stored', 'located' and 'central library' point to the warehouse, while 'discovered a relationship' points to mining.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-316",
+  "concept": "c14-data-warehouse",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "Analysts at Bow Valley Bank search the bank's central customer database and discover that customers who cut their deposits for two months are far more likely to close their accounts. Which description is most accurate?",
+  "options": [
+   "The discovery is data warehousing, carried out on data held in a data mine",
+   "The discovery is database marketing, carried out to store the data centrally",
+   "The discovery is data mining, carried out on data held in the data warehouse",
+   "The discovery is customer reacquisition, carried out on data held in the warehouse"
+  ],
+  "answer": 2,
+  "explanation": "Discovering a relationship is data mining; the central store the analysts searched is the data warehouse. The discovery itself is not warehousing, which only stores data.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-317",
+  "concept": "c14-data-warehouse",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why would a firm centralize its customer data in a data warehouse?",
+  "options": [
+   "So that customers no longer need to give consent",
+   "So that data from different sources can be accessed and analyzed together",
+   "So that low-profit customers are automatically terminated",
+   "So that every customer receives the same message"
+  ],
+  "answer": 1,
+  "explanation": "A single indexed store lets sales, web and service data be combined for analysis such as data mining. It does not remove privacy duties and does not itself terminate or target anyone.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-318",
+  "concept": "c14-data-warehouse",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following is NOT a role of a data warehouse?",
+  "options": [
+   "Discovering previously unknown relationships between variables",
+   "Storing customer data in one central place",
+   "Indexing information like an electronic library",
+   "Serving as the location from which analysts pull CRM data"
+  ],
+  "answer": 0,
+  "explanation": "Discovering relationships is data mining. The warehouse only stores and indexes data so it can be mined.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-319",
+  "concept": "c14-data-mining",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Data mining is best defined as:",
+  "options": [
+   "the central place where all of a firm's customer data is stored and indexed",
+   "using stored customer data to tailor offers and messages to individual customers",
+   "a legal requirement to obtain consent and protect customers' personal information",
+   "an efficient way to sort through large amounts of data to find relationships between variables"
+  ],
+  "answer": 3,
+  "explanation": "Data mining analyzes large data sets for relationships between variables. The central indexed store is the warehouse, and tailoring offers is database marketing.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-320",
+  "concept": "c14-data-mining",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Prairie Grocer analyzes millions of loyalty-card transactions and finds that shoppers who buy barbecue charcoal on Fridays also tend to buy craft beer. The grocer then rearranges the aisles. The step that revealed the pattern is:",
+  "options": [
+   "data warehousing",
+   "a customer journey map",
+   "data mining",
+   "share of wallet"
+  ],
+  "answer": 2,
+  "explanation": "Sifting large amounts of data to uncover a relationship between purchases is data mining. The warehouse merely held the transactions; it did not find the pattern.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-321",
+  "concept": "c14-data-mining",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly distinguishes data mining from database marketing?",
+  "options": [
+   "Mining tailors offers to each customer; database marketing finds relationships in the data",
+   "Mining finds relationships in the data; database marketing uses customer information to tailor communications and offers",
+   "Mining stores the data centrally; database marketing analyzes it",
+   "Mining protects personal information; database marketing collects it"
+  ],
+  "answer": 1,
+  "explanation": "Mining is the analysis step that produces insights; database marketing is the use of customer data to tailor what each customer receives. Reversing the two is the usual trap.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-322",
+  "concept": "c14-data-mining",
+  "also": [],
+  "type": "mc",
+  "angle": "order",
+  "difficulty": 2,
+  "stem": "A firm collects customer data and stores it in a data warehouse. According to the data-flow sequence, what happens next?",
+  "options": [
+   "Data mining finds relationships and patterns in the stored data",
+   "Database marketing tailors offers before any analysis is done",
+   "The firm reacquires customers who have lapsed",
+   "The data is deleted once it has been collected"
+  ],
+  "answer": 0,
+  "explanation": "The sequence is collect, store in the warehouse, mine for relationships, then apply the insights through database marketing. Analysis must come before the insights can be used.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-323",
+  "concept": "c14-data-mining",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "Westgate Cinemas has five million ticket and concession records and wants to learn which customer characteristics are linked to lapsing. Which approach fits best?",
+  "options": [
+   "Customer journey mapping of one purchase path",
+   "A PIPEDA compliance audit",
+   "Building a brand community",
+   "Data mining of the stored customer records"
+  ],
+  "answer": 3,
+  "explanation": "Searching large volumes of records for relationships between variables is exactly what data mining does. Journey mapping examines the steps and time of interactions for a customer, not patterns across millions of records.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-324",
+  "concept": "c14-data-mining",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about data mining is NOT correct?",
+  "options": [
+   "It can reveal relationships between variables in large data sets",
+   "It helps firms make better marketing decisions",
+   "It is the central place where all customer data is stored",
+   "It is carried out on data that has been brought together, such as in a warehouse"
+  ],
+  "answer": 2,
+  "explanation": "The central place where data is stored is the data warehouse. Data mining is the PROCESS of analyzing stored data to find relationships.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-325",
+  "concept": "c14-data-mining",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why is data mining valuable to a marketer?",
+  "options": [
+   "It guarantees customers will consent to data collection",
+   "It turns large data sets into patterns for better decisions",
+   "It replaces the need to store customer data at all",
+   "It increases the number of touch points automatically"
+  ],
+  "answer": 1,
+  "explanation": "Data on its own is only raw material; mining extracts relationships and insights that improve marketing decisions. It does not replace storage or consent.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-326",
+  "concept": "c14-data-mining",
+  "also": [],
+  "type": "tf",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Data mining is the electronic library in which all of a firm's customer data is stored.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "False. That describes the data warehouse. Data mining is the process of sorting through large amounts of data to find relationships between variables.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-327",
+  "concept": "c14-clv",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Customer lifetime value (CLV) is the:",
+  "options": [
+   "percentage of a customer's category purchases a firm captures",
+   "share of total market sales held by a firm",
+   "proportion of sales coming from the top fifth of customers",
+   "value of a customer if that customer remains loyal to the firm over their lifetime"
+  ],
+  "answer": 3,
+  "explanation": "CLV is the value of ONE customer across the whole relationship. The category-purchases percentage is share of wallet and the top-fifth idea is Pareto's rule.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-328",
+  "concept": "c14-clv",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Brenda owns a dental clinic in Saskatoon. She estimates that a patient who stays loyal will visit for twenty years and treats each new patient as a long-term investment rather than a single appointment. Brenda is thinking in terms of:",
+  "options": [
+   "share of wallet",
+   "market share",
+   "customer lifetime value",
+   "Pareto's rule"
+  ],
+  "answer": 2,
+  "explanation": "Viewing each customer as an investment worth their whole future stream of purchases is customer lifetime value. Share of wallet measures how much of a customer's category spending is captured at one point.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-329",
+  "concept": "c14-clv",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly contrasts CLV with share of wallet?",
+  "options": [
+   "CLV is the percentage of a customer's category purchases; share of wallet is the value of a customer over their lifetime",
+   "CLV is the value of a customer over their lifetime; share of wallet is the percentage of a customer's category purchases a firm captures",
+   "CLV is a firm's share of total market sales; share of wallet is the value of a loyal customer",
+   "CLV and share of wallet both measure the firm's percentage of the whole market"
+  ],
+  "answer": 1,
+  "explanation": "CLV looks across time at one customer's total value; share of wallet looks at one category at one point in time and asks how much of the customer's spending the firm wins. Neither is market share.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-330",
+  "concept": "c14-clv",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "Foothills Mobile finds that customers who stay five or more years generate far more profit than average. It decides to spend more on retaining customers it expects to stay longest. Which idea best supports this decision?",
+  "options": [
+   "Customer lifetime value",
+   "Data sovereignty",
+   "Customer acquisition cost only",
+   "Collaborative CRM"
+  ],
+  "answer": 0,
+  "explanation": "CLV helps identify the most valuable customers and guides how much to spend to keep them. Collaborative CRM concerns internal consistency in culture and management support, not valuing customers.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-331",
+  "concept": "c14-clv",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following is NOT a feature of customer lifetime value?",
+  "options": [
+   "It treats each customer as an investment",
+   "It considers the customer's value over the whole relationship",
+   "It assumes the customer remains loyal to the firm",
+   "It measures the percentage of a customer's category spending won by the firm"
+  ],
+  "answer": 3,
+  "explanation": "The percentage of a customer's category spending is share of wallet. CLV is about a customer's value over their loyal lifetime.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-332",
+  "concept": "c14-clv",
+  "also": [],
+  "type": "tf",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Customer lifetime value treats each customer as an investment whose value accumulates over the whole relationship with the firm.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explanation": "True. CLV is the value of a customer if that customer remains loyal over their lifetime, which is why firms view customers as investments.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-333",
+  "concept": "c14-share-of-wallet",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Share of wallet refers to the:",
+  "options": [
+   "value of a customer to the firm over the customer's whole lifetime",
+   "percentage of a customer's purchases in a specific category that a company captures",
+   "percentage of total industry sales in a category that a company captures",
+   "percentage of a firm's customers who stay with it from one year to the next"
+  ],
+  "answer": 1,
+  "explanation": "Share of wallet is measured for one customer in one category. Total-industry percentage is market share and lifetime worth is CLV.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-334",
+  "concept": "c14-share-of-wallet",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "A customer spends $200 a month on groceries and $120 of that is at Fresh Valley Market. The 60% figure that Fresh Valley calculates for this customer is its:",
+  "options": [
+   "share of wallet",
+   "market share",
+   "customer lifetime value",
+   "retention rate"
+  ],
+  "answer": 0,
+  "explanation": "A percentage of ONE customer's category spending captured by the firm is share of wallet. Market share would compare Fresh Valley's sales with all grocery sales.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-335",
+  "concept": "c14-share-of-wallet",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which situation describes market share rather than share of wallet?",
+  "options": [
+   "A grocer learns it gets 25% of one shopper's grocery spending",
+   "A grocer learns one shopper gives it 40% of her food budget",
+   "A grocer learns one household buys 70% of its produce from the grocer",
+   "A grocer learns it holds 25% of all grocery sales in its city"
+  ],
+  "answer": 3,
+  "explanation": "Market share is a firm's percentage of total sales in the whole market; share of wallet is a percentage of one customer's purchases in a category. Only the 25% of all grocery sales in the city is a market-wide figure; the others describe one shopper's or one household's spending.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-336",
+  "concept": "c14-share-of-wallet",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Hudson Coffee notices its regulars buy one coffee a week from it but spend much more on coffee elsewhere. Which goal best captures the plan to sell those regulars more of their coffee, such as bags of beans and larger sizes?",
+  "options": [
+   "Reduce customer defection through reacquisition",
+   "Terminate low-profit customers",
+   "Increase share of wallet through cross-selling and up-selling",
+   "Raise market share by acquiring new customers"
+  ],
+  "answer": 2,
+  "explanation": "The customers already buy from Hudson, so the aim is winning a larger portion of their category spending: share of wallet via cross-selling (other products) and up-selling (pricier versions).",
+  "source": "generated"
+ },
+ {
+  "id": "q14-337",
+  "concept": "c14-share-of-wallet",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 3,
+  "stem": "Which action would NOT directly increase a firm's share of wallet among its existing customers?",
+  "options": [
+   "Cross-selling related products to current customers",
+   "Winning new customers who have never bought from the firm",
+   "Up-selling current customers to a premium version",
+   "Persuading a customer to shift category purchases from a rival to the firm"
+  ],
+  "answer": 1,
+  "explanation": "Share of wallet grows when current customers give the firm a larger percentage of their category spending. New customers raise the customer count and market share, not share of wallet among existing ones.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-338",
+  "concept": "c14-share-of-wallet",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "A customer visits Sunrise Pharmacy often but buys only 20% of her health and beauty products there. What does this reveal?",
+  "options": [
+   "The pharmacy has a low share of wallet and room to grow revenue from her",
+   "The pharmacy has a high customer lifetime value because she visits often",
+   "The pharmacy has lost the customer and must reacquire her",
+   "The pharmacy holds a large market share in her neighbourhood"
+  ],
+  "answer": 0,
+  "explanation": "Frequent visits do not mean a large share of her category spending: the pharmacy captures only 20%, so growing share of wallet is an opportunity. She is still a current customer, so reacquisition does not apply.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-339",
+  "concept": "c14-managing-customer-base",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 1,
+  "stem": "Which of the following is NOT one of the five ways of managing the customer base?",
+  "options": [
+   "Reduce customer defection",
+   "Increase customer longevity",
+   "Focus extra effort on high-profit customers",
+   "Acquire new customers regardless of profit"
+  ],
+  "answer": 3,
+  "explanation": "The five ways are: reduce defection, increase longevity, grow share of wallet through cross/up-selling, terminate low-profit customers, and focus on high-profit customers. Acquiring customers regardless of profit contradicts the profitability emphasis.",
+  "source": "generated"
+ },
+ {
+  "id": "q14-340",
+  "concept": "c14-managing-customer-base",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Ridgeline Wireless of Calgary creates a 'save team' that calls customers who ask to cancel and offers them a better plan. Which way of managing the customer base is this?",
+  "options": [
+   "Increasing share of wallet",
+   "Terminating low-profit customers",
+   "Reducing customer defection",
+   "Focusing on high-profit customers"
+  ],
+  "answer": 2,
+  "explanation": "Stopping current customers who are about to leave is reducing defection. Nothing here sells them more (share of wallet), drops them (terminating) or singles out the most profitable accounts (focusing on high-profit customers).",
+  "source": "generated"
+ }
+]

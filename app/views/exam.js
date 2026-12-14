@@ -23,7 +23,7 @@ function config(app) {
   const tSeg = h('div', { class: 'seg' }, EX.paces.map(([k, l]) => h('button', { class: per === k ? 'on' : '', onClick: e => { per = k; tSeg.querySelectorAll('button').forEach(b => b.classList.remove('on')); e.currentTarget.classList.add('on'); } }, l)));
   const history = (app.state.exams || []).slice().reverse();
   return h('div', { class: 'runner' },
-    h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Midterm Simulation'), h('p', null, 'Exam conditions: questions mixed across every chapter and weighted like the real test, no word from the Legatus until the field is cleared, a clock. Every miss becomes a pursuit in Smart Drill.'))),
+    h('div', { class: 'page-head' }, h('div', null, h('h1', null, EX.title || 'Midterm Simulation'), h('p', null, 'Exam conditions: questions mixed across every chapter and weighted like the real test, no word from the Legatus until the field is cleared, a clock. Every miss becomes a pursuit in Smart Drill.'))),
     h('div', { class: 'card stack' },
       h('div', { class: 'field' }, h('label', null, 'Chapters'), chapterPicker(app, selected)),
       h('div', { class: 'row wrap' }, h('div', { class: 'field' }, h('label', null, 'Questions'), nSeg), h('div', { class: 'field' }, h('label', null, 'Pace'), tSeg)),
@@ -50,7 +50,7 @@ function run(app, cfg) {
   host.cleanup = () => { host.dead = true; runner && runner.cleanup && runner.cleanup(); };
   return host;
   function build() { return createRunner(app, {
-    title: 'Midterm Simulation', subtitle: `${questions.length} questions · ${cfg.per ? fmtTime(cfg.per * questions.length) + ' total' : 'untimed'} · no feedback until the end`,
+    title: app.pack.exam.title || 'Midterm Simulation', subtitle: `${questions.length} questions · ${cfg.per ? fmtTime(cfg.per * questions.length) + ' total' : 'untimed'} · no feedback until the end`,
     mode: 'exam', questions, feedback: 'deferred', limit: questions.length, timer: cfg.per ? cfg.per * questions.length : null, pursuit: false,
     onFinish: (sum, reason) => {
       const byChapter = {};
