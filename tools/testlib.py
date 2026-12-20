@@ -23,13 +23,10 @@ _made = []  # every name handed out by test_name() in this process
 
 
 def config():
-    """(url, key) from app/config.js: the publishable key, or the legacy anon key while it still exists."""
+    """(url, key) from app/config.js: the publishable key."""
     cfg = open(os.path.join(ROOT, "app", "config.js"), encoding="utf-8").read()
     url = cfg.split("SUPABASE_URL = '")[1].split("'")[0]
-    for const in ("SUPABASE_KEY = '", "SUPABASE_ANON_KEY = '"):
-        if const in cfg:
-            return url, cfg.split(const)[1].split("'")[0]
-    raise RuntimeError("no Supabase key in app/config.js")
+    return url, cfg.split("SUPABASE_KEY = '")[1].split("'")[0]
 
 
 def key_headers(key):

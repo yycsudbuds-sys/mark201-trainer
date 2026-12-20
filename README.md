@@ -42,7 +42,7 @@ Practice testing and distributed practice are the two techniques with the strong
 index.html, sw.js        app shell and service worker
 app/                     ES modules: engine, store (profiles) + sync (Supabase), account, views, game layer
 app/courses/<id>/        course packs: pack.js (geography, scenes, commanders, exam settings), data.js (generated bundle)
-app/config.js            Supabase URL + public anon key
+app/config.js            Supabase URL + publishable key, APP_VERSION
 content/, content/fin201 chapter content (parts = source of truth, chNN.json = merged, review = verification logs)
 kb/                      ground-truth sources and the content/review specs
 docs/                    ARCHITECTURE.md, FIN201_MT2_COURSE_MAP.md

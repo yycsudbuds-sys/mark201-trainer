@@ -7,10 +7,9 @@ import { levelForXp } from './engine.js';
 
 const SUPABASE_URL = CFG.SUPABASE_URL;
 const BASE = SUPABASE_URL.replace(/\/$/, '') + '/rest/v1';
-// The publishable key (sb_publishable_...) travels in the apikey header only. A legacy JWT key, while config.js
-// still carries one, is a one-way fallback for this page load if the gateway refuses the publishable key.
-const LEGACY_KEY = CFG.SUPABASE_ANON_KEY || '';
-let activeKey = CFG.SUPABASE_KEY || LEGACY_KEY;
+// The publishable key (sb_publishable_...) travels in the apikey header only; a JWT-style key would also go in
+// the Authorization header.
+const activeKey = CFG.SUPABASE_KEY || '';
 const HEADERS = () => { const h = { apikey: activeKey, 'Content-Type': 'application/json', Accept: 'application/json' }; if (!activeKey.startsWith('sb_')) h.Authorization = `Bearer ${activeKey}`; return h; };
 /** 'publishable' | 'legacy': which key this page is using (the production check asserts 'publishable'). */
 export function keyKind() { return activeKey.startsWith('sb_') ? 'publishable' : 'legacy'; }
@@ -28,14 +27,9 @@ export function configured() { return /^https?:\/\//.test(SUPABASE_URL) && activ
 
 /** One REST call. Resolves with parsed JSON (or null), rejects with RestError (HTTP) or TypeError (network). */
 export async function rest(path, { method = 'GET', body, prefer, keepalive = false } = {}) {
-  const send = () => { const headers = HEADERS(); if (prefer) headers.Prefer = prefer; return fetch(BASE + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), keepalive, cache: 'no-store' }); };
-  let res = await send();
-  if (!res.ok) {
-    let j = null; try { j = await res.json(); } catch { /* no body */ }
-    // A 401 without a Postgres error code comes from the API gateway (the key itself was refused), not from a policy.
-    if (res.status === 401 && !(j && j.code) && LEGACY_KEY && activeKey !== LEGACY_KEY) { activeKey = LEGACY_KEY; console.warn('Imperium: publishable key refused, using the legacy key for this session'); res = await send(); if (!res.ok) { j = null; try { j = await res.json(); } catch { /* no body */ } throw new RestError(res.status, j); } }
-    else throw new RestError(res.status, j);
-  }
+  const headers = HEADERS(); if (prefer) headers.Prefer = prefer;
+  const res = await fetch(BASE + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), keepalive, cache: 'no-store' });
+  if (!res.ok) { let j = null; try { j = await res.json(); } catch { /* no body */ } throw new RestError(res.status, j); }
   if (res.status === 204) return null;
   const t = await res.text(); return t ? JSON.parse(t) : null;
 }

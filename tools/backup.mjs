@@ -8,7 +8,7 @@ import path from 'node:path';
 import { ROOT, loadContents, baselineFromRows, compareBaseline, isTestName } from './lib/baseline.mjs';
 import * as CFG from '../app/config.js';
 
-const KEY = CFG.SUPABASE_KEY || CFG.SUPABASE_ANON_KEY;
+const KEY = CFG.SUPABASE_KEY;
 const BASE = CFG.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1';
 async function all(table, order) {
   const rows = []; const page = 500;
