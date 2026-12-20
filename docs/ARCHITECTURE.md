@@ -256,3 +256,114 @@ Sections 1–7 describe the site as it was before the expansion; this section re
 `node tools/engine_test.mjs`, `node tools/nobleed_test.mjs`, `python tools/username_test.py`, `python tools/sync_test.py`,
 `python tools/smoke_test.py`, `python tools/checklist.py`, `python tools/verify_fin201.py`, `python tools/probe_fin201.py`,
 `python tools/contrast_audit.py`; after deploy `python tools/prod_check.py`.
+
+## 10. V3
+
+The V3 brief is saved verbatim in `docs/IMPERIUM_V3_BRIEF.md` (a local, gitignored file for now, because it names
+players). It ships in phases (0 to 8), each tested, tagged
+(`v3-phase-N`) and deployed before the next starts. This section describes the app as it is now and is updated in
+every phase. Sections 1 to 9 above are history; where they disagree with this section, this section is right.
+
+| Phase | What | Status |
+|---|---|---|
+| 0 | Safety net: backups, version history, migration test, version gate, publishable key, test cleanup | shipped 2026-12-19, `APP_VERSION` 3 |
+| 1 | Fix what is broken (contrast, diagrams, maths, drill card switch, exam dates, favicon) | not started |
+| 2 to 8 | Look and structure, progression and economy, question formats, rankings, duels, empire, handover | not started |
+
+### 10.1 Rules that hold in every phase
+
+- **Additive only.** No existing column, table, profile key, course-state key or `localStorage` key is dropped,
+  renamed, retyped or repurposed. New features get new tables, new nullable columns or new keys, and
+  `migrate()` / `migrateProfile()` fill defaults for old saves.
+- **The only destructive SQL** is `delete from profiles where username_key like 'zztest%'` (test rows).
+- **Old cached clients keep working.** New game data lives where an old client never writes.
+- **Player data never enters git.** `backups/` is gitignored; this repository is public.
+- **Risky features ship dark** behind `app/flags.js` and are switched on only after their phase passes.
+- **Study integrity.** Content, ids and the engine semantics in `engine.js` are frozen. Every graded interaction goes
+  through `app.answer()` once per concept tested.
+
+### 10.2 Database (Supabase project `imperium-study`, ref `znzfmpuzmqfcbngmtcch`)
+
+| Object | Purpose | Public key can |
+|---|---|---|
+| `profiles`, `course_progress` | player rows, unchanged in shape | read, insert, update; delete only `zztest%` rows |
+| `profiles_history`, `course_progress_history` | previous versions of each row (see below) | nothing (RLS on, no policies, no grants) |
+| `profiles_backup_20261219`, `course_progress_backup_20261219` | point-in-time copy taken before any V3 change (11 profiles, 21 course rows) | nothing |
+| `app_meta (key, value jsonb, updated_at)` | public settings; row `min_client` | read only |
+| `imperium_profiles_history()`, `imperium_course_history()` | `security definer` trigger functions (`search_path = ''`) behind the two `before update` triggers | not callable |
+
+**Version history.** Every update of a real player's row first copies the old row (`to_jsonb(old)`) into the history
+table. To make 20 versions span real time instead of 30 seconds of play (the client saves about every 1.5 s while
+answering), a version is written when the last one for that row is older than 10 minutes, and always when the update
+looks like a loss (`reason` = `xp-drop`, `owned-drop`, `concepts-drop`, `answers-drop`). Retention per row: the newest
+20 versions, plus the first version of each UTC day for 30 days. Test rows (`zztest%`) keep no history. A failure
+inside the history code is swallowed: history can never block a save.
+
+**Identity guard.** The same profile trigger refuses any update that changes a real profile's `username_key` or `id`
+(error `42501`). Without it the public key could rename a real profile to `zztest…` and then delete it. No client
+ever changes a name key, so nothing legitimate is affected. A future rename feature must go through a server function.
+
+**Hardening.** `truncate`, `references` and `trigger` were revoked from `anon` and `authenticated` on the two player
+tables (the API never exposed them).
+
+Restoring a row from history is a deliberate manual act in the Supabase SQL editor:
+
+```sql
+-- list the versions of one player
+select hid, saved_at, reason, data->>'total_xp' as xp, data->>'coins' as coins
+  from profiles_history where id = '<profile id>' order by hid desc;
+-- put one version back (same pattern for course_progress / course_progress_history, keyed by profile_id + course_id)
+update profiles p set total_xp = r.total_xp, level = r.level, coins = r.coins, cosmetics = r.cosmetics,
+       settings = r.settings, xp_week = r.xp_week, week_key = r.week_key, streak = r.streak, updated_at = now()
+  from (select (jsonb_populate_record(null::profiles, data)).* from profiles_history where hid = <hid>) r
+ where p.id = r.id;
+```
+
+The player's devices then merge the restored row with their local copy by the usual rules (§9), so a device that
+still holds the bad state must be cleared (log out, clear site data) or it will push it again.
+
+### 10.3 Backups and the baseline
+
+- `node tools/backup.mjs` exports both tables to `backups/export-<stamp>/` and writes `backups/baseline-<stamp>.json`:
+  per player total XP, coins, owned, equipped, and per course XP, answers, concepts tracked, the count at each mastery
+  level, questions seen, achievements, cleared topics and bosses, exams, study days. `--compare <older baseline>`
+  fails on any loss and lists values that moved through normal play.
+- `tools/lib/baseline.mjs` holds the shared, pure baseline code (uses the frozen `masteryLevel`).
+- `node tools/migration_test.mjs` loads the newest export into the current client code with the REST API replaced by
+  an in-memory stand-in and asserts the baseline is unchanged through five paths: fresh-device login, the rows the
+  client writes back, reload from `localStorage`, a stale device merging with the cloud, and export then import.
+  It runs in `tools/release.sh` and must pass at the end of every phase. Phases that add a migration add assertions here.
+- The first baseline is `backups/baseline-2026-12-19-1707.json` (11 profiles, 21 course rows, before the seven test
+  profiles were deleted). Player figures stay in `backups/`, never in this document.
+
+### 10.4 Client
+
+- **Key.** `app/config.js` exports `SUPABASE_KEY`, a publishable key (`sb_publishable_…`), sent in the `apikey` header
+  only (`app/sync.js`). Supabase retires legacy JWT anon keys at the end of 2026.
+- **Version gate.** `APP_VERSION` (now 3) in `app/config.js` is bumped every phase. `app/version.js` reads
+  `app_meta.min_client` at boot, when the tab becomes visible and every 15 minutes; a lower client shows
+  "A new version is ready", flushes its save, updates the service worker and reloads. After two automatic tries in a
+  tab it stops and offers a manual "Reload now" button, so a deploy that has not landed yet cannot cause a reload loop.
+  Offline or a service error skips the check. `min_client` is 2 today; raise it only after the matching deploy is live.
+- **Service worker.** Still network-first with a cache fallback. New in V3: install fetches the core files with
+  `cache: 'reload'`, and same-origin requests are revalidated on every load (`cache: 'no-cache'`), so a page never
+  mixes modules from two deploys while GitHub Pages' ten-minute HTTP cache is warm.
+- **Flags.** `app/flags.js`: `FLAGS` (shipped defaults, empty so far), `flag(name)`, and a device-only override in
+  `localStorage['imperium.flags.v1']` for testing. `window.__app.flag`, `.flags()`, `.version`, `.keyKind()`.
+- **Leaderboards** exclude `zztest%` rows in every query (`NO_TESTS` in `app/sync.js`).
+
+### 10.5 Tests
+
+Run `bash tools/release.sh` with `python -m http.server 8791` serving the repo. New in V3:
+
+| Tool | Checks |
+|---|---|
+| `tools/migration_test.mjs` | baseline unchanged for every real player (§10.3) |
+| `tools/version_test.py` | the version gate: banner, two reloads at most, manual button, no banner when current or offline |
+| `tools/sweep_tests.py` | deletes every `zztest%` profile and fails if one survives; `--check` only verifies |
+| `tools/prod_check.py` | now asserts the live `APP_VERSION`, the publishable key, a real cloud save and a clean leaderboard |
+
+Test profiles are cleaned in three layers: each test's `finally` block, an `atexit` hook in `tools/testlib.py` for every
+name it handed out, and the sweep that `release.sh` runs on exit. `tools/contrast_audit.py` still covers only the
+pre-V3 states and reports 274 of 3,309 text elements below AA; taking that to zero, with the answered state covered,
+is Phase 1.

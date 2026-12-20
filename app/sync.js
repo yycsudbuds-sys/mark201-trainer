@@ -1,12 +1,21 @@
 // Cloud sync: plain fetch calls to the Supabase REST API (PostgREST). No SDK, no auth beyond the public anon key.
 // The store flags what changed; the syncer pushes it (debounced, and immediately when the tab hides or closes),
 // pulls the latest on login, and exposes the leaderboard queries. Offline is a status, never an error.
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+import * as CFG from './config.js';
 import { mergeProfile, mergeCourseState, migrateProfile, nameKey, normalizeName } from './store.js';
 import { levelForXp } from './engine.js';
 
+const SUPABASE_URL = CFG.SUPABASE_URL;
 const BASE = SUPABASE_URL.replace(/\/$/, '') + '/rest/v1';
-const HEADERS = () => ({ apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json', Accept: 'application/json' });
+// The publishable key (sb_publishable_...) travels in the apikey header only. A legacy JWT key, while config.js
+// still carries one, is a one-way fallback for this page load if the gateway refuses the publishable key.
+const LEGACY_KEY = CFG.SUPABASE_ANON_KEY || '';
+let activeKey = CFG.SUPABASE_KEY || LEGACY_KEY;
+const HEADERS = () => { const h = { apikey: activeKey, 'Content-Type': 'application/json', Accept: 'application/json' }; if (!activeKey.startsWith('sb_')) h.Authorization = `Bearer ${activeKey}`; return h; };
+/** 'publishable' | 'legacy': which key this page is using (the production check asserts 'publishable'). */
+export function keyKind() { return activeKey.startsWith('sb_') ? 'publishable' : 'legacy'; }
+/** Test rows (zztest ...) never appear on a board: the second guard behind test cleanup. */
+const NO_TESTS = 'username_key=not.like.zztest*';
 
 export class RestError extends Error {
   constructor(status, body) {
@@ -15,13 +24,18 @@ export class RestError extends Error {
     this.taken = status === 409 || this.code === '23505';
   }
 }
-export function configured() { return /^https?:\/\//.test(SUPABASE_URL) && SUPABASE_ANON_KEY.length > 20; }
+export function configured() { return /^https?:\/\//.test(SUPABASE_URL) && activeKey.length > 20; }
 
 /** One REST call. Resolves with parsed JSON (or null), rejects with RestError (HTTP) or TypeError (network). */
 export async function rest(path, { method = 'GET', body, prefer, keepalive = false } = {}) {
-  const headers = HEADERS(); if (prefer) headers.Prefer = prefer;
-  const res = await fetch(BASE + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), keepalive, cache: 'no-store' });
-  if (!res.ok) { let j = null; try { j = await res.json(); } catch { /* no body */ } throw new RestError(res.status, j); }
+  const send = () => { const headers = HEADERS(); if (prefer) headers.Prefer = prefer; return fetch(BASE + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), keepalive, cache: 'no-store' }); };
+  let res = await send();
+  if (!res.ok) {
+    let j = null; try { j = await res.json(); } catch { /* no body */ }
+    // A 401 without a Postgres error code comes from the API gateway (the key itself was refused), not from a policy.
+    if (res.status === 401 && !(j && j.code) && LEGACY_KEY && activeKey !== LEGACY_KEY) { activeKey = LEGACY_KEY; console.warn('Imperium: publishable key refused, using the legacy key for this session'); res = await send(); if (!res.ok) { j = null; try { j = await res.json(); } catch { /* no body */ } throw new RestError(res.status, j); } }
+    else throw new RestError(res.status, j);
+  }
   if (res.status === 204) return null;
   const t = await res.text(); return t ? JSON.parse(t) : null;
 }
@@ -157,8 +171,10 @@ export class Syncer {
   async profileById(id) { const rows = await rest(`/profiles?id=eq.${encodeURIComponent(id)}&select=*`); return rows && rows[0] ? rows[0] : null; }
   /** Leaderboards. kind: 'overall' | 'week' | 'readiness' (with courseId). */
   async leaderboard(kind, courseId = null, limit = 50) {
-    if (kind === 'readiness' && courseId) return (await rest(`/course_progress?course_id=eq.${encodeURIComponent(courseId)}&select=profile_id,readiness,mastered_count,total_concepts,xp,updated_at,profiles(username,level,total_xp,cosmetics)&order=readiness.desc,xp.desc&limit=${limit}`)) || [];
-    if (kind === 'week') return (await rest(`/profiles?select=id,username,level,total_xp,xp_week,week_key,streak,cosmetics&order=xp_week.desc,total_xp.desc&limit=${limit}`)) || [];
-    return (await rest(`/profiles?select=id,username,level,total_xp,xp_week,week_key,streak,cosmetics&order=total_xp.desc&limit=${limit}`)) || [];
+    if (kind === 'readiness' && courseId) return (await rest(`/course_progress?course_id=eq.${encodeURIComponent(courseId)}&select=profile_id,readiness,mastered_count,total_concepts,xp,updated_at,profiles!inner(username,level,total_xp,cosmetics)&profiles.${NO_TESTS}&order=readiness.desc,xp.desc&limit=${limit}`)) || [];
+    if (kind === 'week') return (await rest(`/profiles?select=id,username,level,total_xp,xp_week,week_key,streak,cosmetics&${NO_TESTS}&order=xp_week.desc,total_xp.desc&limit=${limit}`)) || [];
+    return (await rest(`/profiles?select=id,username,level,total_xp,xp_week,week_key,streak,cosmetics&${NO_TESTS}&order=total_xp.desc&limit=${limit}`)) || [];
   }
+  /** One value from the public app_meta table (e.g. 'min_client'), or null. */
+  async meta(key) { const rows = await rest(`/app_meta?key=eq.${encodeURIComponent(key)}&select=value`); return rows && rows[0] ? rows[0].value : null; }
 }

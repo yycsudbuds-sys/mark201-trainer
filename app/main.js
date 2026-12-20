@@ -1,6 +1,9 @@
 // App bootstrap: profile gate, course packs, store + cloud sync, router, shell, shared services.
 import { Store, safeGet, safeSet } from './store.js';
-import { Syncer } from './sync.js';
+import { Syncer, keyKind } from './sync.js';
+import { APP_VERSION } from './config.js';
+import { flag, allFlags } from './flags.js';
+import { watchVersion } from './version.js';
 import { COURSES, courseMeta, loadPack, packIfLoaded } from './courses/index.js';
 import { recordAttempt, levelForXp, readiness, dueCount, LEVELS, masteryLevel } from './engine.js';
 import { h, clear, toast, confetti, bar } from './ui.js';
@@ -53,6 +56,7 @@ function buildIndex(content) {
 }
 
 const app = {
+  version: APP_VERSION, flag, flags: allFlags, keyKind,
   store: new Store(),
   syncer: null,
   pack: null, course: null, content: null, index: null,
@@ -286,6 +290,7 @@ function boot() {
   window.addEventListener('denarii', e => { document.querySelectorAll('[data-denarii]').forEach(c => { c.lastChild.textContent = String(e.detail.after); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && app.state) { app.store.touchSession(); renderHeader(); } });
   window.addEventListener('beforeunload', () => { app.store.flush(); app.syncer && app.syncer.flushNow({ keepalive: true }); });
+  watchVersion(app); // a client older than the server's min_client refreshes itself
   if (!app.store.loadActive()) { showLogin(); return; }
   enter({ pull: true });
 }

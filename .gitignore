@@ -14,3 +14,9 @@ tools/math_proof.html
 # MARK 201 final: raw course extracts stay local
 kb/mark201f/MARK_201_*.txt
 kb/mark201f/Extra_Chapter_*.txt
+
+# V3: backups and exports hold player data. Never commit them (this repo is public).
+backups/
+
+# The V3 brief names players and quotes a profile. Held out of the public repo until Austin confirms it may be published.
+docs/IMPERIUM_V3_BRIEF.md

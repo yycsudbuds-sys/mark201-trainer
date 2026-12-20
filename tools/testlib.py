@@ -1,5 +1,11 @@
 """Shared helpers for the Playwright tests: the profile gate, cloud REST access and cleanup of throwaway profiles.
-Test profiles are always named "zztest ..." so the database policy lets the anon key delete them again."""
+Test profiles are always named "zztest ..." so the database policy lets the public key delete them again.
+
+Cleanup has three layers, so a failed run never leaves a test row behind:
+  1. every test deletes its own profile in a finally block (cleanup(NAME));
+  2. every name handed out by test_name() is deleted again when the interpreter exits (atexit);
+  3. tools/sweep_tests.py (run by tools/release.sh on exit) deletes anything named zztest% and fails if a row survives."""
+import atexit
 import json
 import os
 import random
@@ -13,18 +19,30 @@ except Exception:
     pass
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_made = []  # every name handed out by test_name() in this process
 
 
 def config():
+    """(url, key) from app/config.js: the publishable key, or the legacy anon key while it still exists."""
     cfg = open(os.path.join(ROOT, "app", "config.js"), encoding="utf-8").read()
     url = cfg.split("SUPABASE_URL = '")[1].split("'")[0]
-    key = cfg.split("SUPABASE_ANON_KEY = '")[1].split("'")[0]
-    return url, key
+    for const in ("SUPABASE_KEY = '", "SUPABASE_ANON_KEY = '"):
+        if const in cfg:
+            return url, cfg.split(const)[1].split("'")[0]
+    raise RuntimeError("no Supabase key in app/config.js")
+
+
+def key_headers(key):
+    """Publishable keys (sb_publishable_...) travel in the apikey header only; legacy JWT keys also as a bearer."""
+    h = {"apikey": key, "Content-Type": "application/json"}
+    if not key.startswith("sb_"):
+        h["Authorization"] = "Bearer " + key
+    return h
 
 
 def rest(path, method="GET", body=None, prefer="return=representation"):
     url, key = config()
-    headers = {"apikey": key, "Authorization": "Bearer " + key, "Content-Type": "application/json", "Prefer": prefer}
+    headers = dict(key_headers(key), Prefer=prefer)
     req = urllib.request.Request(url + "/rest/v1" + path, method=method, headers=headers, data=json.dumps(body).encode() if body is not None else None)
     try:
         with urllib.request.urlopen(req, timeout=25) as r:
@@ -38,7 +56,9 @@ def rest(path, method="GET", body=None, prefer="return=representation"):
 
 
 def test_name(tag="t"):
-    return f"zztest {tag} {random.randint(1000, 9999)}"
+    name = f"zztest {tag} {random.randint(1000, 9999)}"
+    _made.append(name)
+    return name
 
 
 def key_of(name):
@@ -56,11 +76,40 @@ def cloud_courses(profile_id):
 
 
 def cleanup(*names):
+    """Delete the named test profiles (course rows cascade). Refuses any name outside the zztest namespace."""
     out = []
     for n in names:
+        if not key_of(n).startswith("zztest"):
+            out.append((n, "refused: not a test name", 0)); continue
         code, rows = rest(f"/profiles?username_key=eq.{urllib.parse.quote(key_of(n))}", method="DELETE")
         out.append((n, code, len(rows or []) if isinstance(rows, list) else rows))
     return out
+
+
+def cleanup_made():
+    """Delete every profile whose name this process generated with test_name()."""
+    return cleanup(*_made)
+
+
+def remaining_test_profiles():
+    code, rows = rest("/profiles?username_key=like.zztest*&select=username")
+    return [r["username"] for r in rows] if code == 200 and isinstance(rows, list) else None
+
+
+def purge_all_test_profiles():
+    code, rows = rest("/profiles?username_key=like.zztest*", method="DELETE")
+    return code, (len(rows) if isinstance(rows, list) else rows)
+
+
+@atexit.register
+def _sweep_on_exit():
+    # Second layer: runs after normal exit, sys.exit and uncaught exceptions. Quiet when the finally block already did it.
+    try:
+        left = [r for r in cleanup_made() if r[2]]
+        if left:
+            print("atexit cleanup removed:", left)
+    except Exception:
+        pass
 
 
 def gate_create(page, base, name):
@@ -92,8 +141,3 @@ def calm(page):
 
 def wait_saved(page, timeout_ms=15000):
     page.wait_for_function("() => window.__app.syncer && window.__app.syncer.status === 'saved' && !window.__app.syncer.hasDirty()", timeout=timeout_ms)
-
-
-def purge_all_test_profiles():
-    code, rows = rest("/profiles?username_key=like.zztest*", method="DELETE")
-    return code, (len(rows) if isinstance(rows, list) else rows)

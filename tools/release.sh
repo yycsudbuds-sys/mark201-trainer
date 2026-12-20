@@ -6,6 +6,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONIOENCODING=utf-8
+# Whatever happens below, no zztest profile is left in the database (the sweep also fails the run if one survives).
+trap 'python tools/sweep_tests.py | tail -1' EXIT
 echo "== validate FIN 201 chapters"
 for n in 08 09 10 11 12 13; do python tools/validate_fin201.py "$n" | tail -1; done
 echo "== validate MARK 201 final blocks"
@@ -19,14 +21,18 @@ node tools/engine_test.mjs > /dev/null && echo "engine_test ok"
 node tools/nobleed_test.mjs | tail -1
 node tools/math_check.mjs 2>/dev/null | head -1
 node tools/exam_format_test.mjs | tail -1
+echo "== migration test against the newest real backup (node tools/backup.mjs makes one)"
+node tools/migration_test.mjs | tail -1
 echo "== independent solver"
 python tools/verify_fin201.py 8 | tail -1
 if [ "${1:-}" = "--quick" ]; then echo "quick pipeline passed"; exit 0; fi
 echo "== browser suites (local server must be running on 127.0.0.1:8791)"
 python tools/username_test.py | tail -1
+python tools/version_test.py | tail -1
 python tools/sync_test.py | tail -1
 python tools/smoke_test.py | tail -1
 python tools/checklist.py | tail -1
 python tools/probe_fin201.py | tail -1
 python tools/probe_mark201f.py | tail -1
+python -W ignore tools/contrast_audit.py | grep -m1 "text elements checked"
 echo "release pipeline passed"
