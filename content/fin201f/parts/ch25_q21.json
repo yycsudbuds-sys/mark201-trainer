@@ -1,0 +1,170 @@
+[
+ {
+  "id": "q25-2041",
+  "concept": "c25-eso",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A firm grants employee options with a strike equal to today's share price. An analyst says they are worthless because their intrinsic value is zero. How should this be assessed?",
+  "options": [
+   "They have value from their long life and volatility",
+   "The analyst is right, since intrinsic value is the whole value",
+   "They are valued at the strike times the number of options",
+   "They are valuable only if the share pays dividends",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "An at-the-money option has no intrinsic value but a lot of time value: with roughly ten years to expiry and any volatility, the chance of finishing well in the money is significant.",
+  "source": "generated",
+  "ref": "TB 25.4"
+ },
+ {
+  "id": "q25-2042",
+  "concept": "c25-eso",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How does repricing underwater employee options differ from a regular new grant?",
+  "options": [
+   "Repricing creates options with a longer expiry",
+   "Repricing lowers the strike of existing options",
+   "A regular grant lowers the strike of old options",
+   "Repricing is paid for in cash by the employee"
+  ],
+  "answer": 1,
+  "explanation": "A regular grant issues fresh at-the-money options; repricing resets the strike of existing options after the share has fallen, which rewards poor performance and weakens incentives.",
+  "source": "generated",
+  "ref": "TB 25.4"
+ },
+ {
+  "id": "q25-2043",
+  "concept": "c25-eso",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why might a manager holding many employee stock options favour a riskier project?",
+  "options": [
+   "The options lose value when volatility rises",
+   "Risky projects reduce the strike price",
+   "Risky projects are free of tax for the firm",
+   "The options gain when volatility rises",
+   "Risky projects pay larger dividends"
+  ],
+  "answer": 3,
+  "explanation": "Option value rises with volatility because the holder keeps the upside while the downside is limited to zero, so an option-holding manager gains from risk shareholders may not want.",
+  "source": "generated",
+  "ref": "TB 25.4"
+ },
+ {
+  "id": "q25-2044",
+  "concept": "c25-eso",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "A board later chooses, as the grant date for executive options, a past day when the share price was at a low. What is this practice called?",
+  "options": [
+   "Vesting",
+   "Repricing",
+   "Hedging",
+   "Backdating",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Choosing a grant date after the fact so the strike is low is backdating, which became a scandal in 2006. Repricing changes the strike of existing options rather than the grant date.",
+  "source": "generated",
+  "ref": "TB 25.4"
+ },
+ {
+  "id": "q25-2045",
+  "concept": "c25-eso",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 1,
+  "stem": "Why can a cash-poor start-up find employee stock options attractive?",
+  "options": [
+   "They reward staff with no cash leaving at grant",
+   "They cost the firm nothing in any circumstance whatsoever",
+   "They are guaranteed to finish in the money at expiry",
+   "They can be sold immediately for cash",
+   "They carry no risk for the employees"
+  ],
+  "answer": 0,
+  "explanation": "No cash is paid when options are granted, so the firm can attract and motivate staff without wages; the cost arrives later as dilution if the options are exercised below the market price.",
+  "source": "generated",
+  "ref": "TB 25.4"
+ },
+ {
+  "id": "q25-2046",
+  "concept": "c25-eso",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A manager holds 6,000 vested employee stock options with a strike price of $18.50. The share is now $27.25. What is the total intrinsic value of the options? Answer in $.",
+  "answer": 52500.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1.0
+  },
+  "check": "6000*(27.25-18.5)",
+  "steps": [
+   {
+    "label": "Intrinsic value per option",
+    "value": 8.75,
+    "check": "27.25-18.5",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Total intrinsic value",
+    "value": 52500.0,
+    "check": "6000*(27.25-18.5)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Intrinsic value per option = S − K = 27.25 − 18.50 = $8.75",
+   "Total = 6,000 × 8.75 = $52,500"
+  ],
+  "keystrokes": [
+   "27.25 − 18.50 = 8.75",
+   "× 6,000 = 52,500"
+  ],
+  "errors": [
+   {
+    "id": "per-option-only",
+    "label": "Gave the value for one option",
+    "value": 8.75,
+    "check": "27.25-18.5",
+    "explain": "The question asks for all 6,000 options."
+   },
+   {
+    "id": "used-share-price",
+    "label": "Multiplied the share price by the options",
+    "value": 163500.0,
+    "check": "6000*27.25",
+    "explain": "The exercise cost reduces the value: use S − K."
+   },
+   {
+    "id": "used-strike",
+    "label": "Multiplied the strike by the number of options",
+    "value": 111000.0,
+    "check": "6000*18.5",
+    "explain": "The strike is what the manager pays, not what the options are worth."
+   }
+  ],
+  "explanation": "Intrinsic value of a call is max(S − K, 0) per option: (27.25 − 18.50) × 6,000 = $52,500 (an ESO's market value would be higher because of time value, but it cannot be sold).",
+  "source": "generated",
+  "ref": "TB 25.4"
+ }
+]

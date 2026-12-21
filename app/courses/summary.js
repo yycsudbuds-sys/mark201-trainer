@@ -18,5 +18,11 @@ export const SUMMARY = {
     "concepts": 104,
     "questions": 1718,
     "chapters": 6
+  },
+  "fin201f": {
+    "exam": "2026-12-22T09:00",
+    "concepts": 247,
+    "questions": 3653,
+    "chapters": 16
   }
 };

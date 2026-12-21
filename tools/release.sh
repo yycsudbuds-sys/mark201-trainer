@@ -12,9 +12,12 @@ echo "== validate FIN 201 chapters"
 for n in 08 09 10 11 12 13; do python tools/validate_fin201.py "$n" | tail -1; done
 echo "== validate MARK 201 final blocks"
 for n in 02 03 04 05 13 14 15 16; do python tools/validate.py "$n" mark201f | tail -1; done
+echo "== validate FIN 201 final chapters (chapters 8 to 13 come from the midterm course)"
+for n in 01 05 06 07 14 15 16 24 25 26; do python tools/validate_fin201.py "$n" fin201f | tail -1; done
 echo "== bundle"
 python tools/build_fin201.py
 python tools/build_mark201f.py
+python tools/build_fin201f.py
 python tools/build.py
 node tools/build_summary.mjs   # app/courses/summary.js: what the Atrium shows without loading a pack
 echo "== node tests"
@@ -29,6 +32,7 @@ echo "== migration test against the newest real backup (node tools/backup.mjs ma
 node tools/migration_test.mjs | tail -1
 echo "== independent solver"
 python tools/verify_fin201.py 8 | tail -1
+python tools/verify_fin201f.py 8 | tail -1
 if [ "${1:-}" = "--quick" ]; then echo "quick pipeline passed"; exit 0; fi
 echo "== browser suites (local server must be running on 127.0.0.1:8791)"
 python tools/username_test.py | tail -1
@@ -38,6 +42,7 @@ python tools/smoke_test.py | tail -1
 python tools/checklist.py | tail -1
 python tools/probe_fin201.py | tail -1
 python tools/probe_mark201f.py | tail -1
+python tools/probe_fin201f.py | tail -1
 python tools/v3_phase1_test.py | tail -1
 python tools/v3_phase2_test.py | tail -1
 echo "== contrast and cut-off audit: both themes, 1440x900 and 390x844 (about 25 minutes; zero failures or the release stops)"

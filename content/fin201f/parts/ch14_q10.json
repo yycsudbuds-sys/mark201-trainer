@@ -1,0 +1,1366 @@
+[
+ {
+  "id": "q14-1001",
+  "concept": "c14-cost-of-capital-meaning",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A student describes a concept this way: 'Seen from the investor's side it is the return required for an investment of a given risk; seen from the firm's side it is what the firm must earn on that investment to keep its funders satisfied.' What is being described?",
+  "options": [
+   "Coupon rate",
+   "Return on equity",
+   "Cost of capital",
+   "Book interest rate on debt",
+   "Dividend payout ratio"
+  ],
+  "answer": 2,
+  "explanation": "That is the cost of capital: the investor's required return R seen from the firm's side as k. The coupon rate is fixed when bonds are issued, return on equity is an accounting result, and the book interest rate is history; none of them is the return investors require today for the risk of the use of the funds.",
+  "source": "generated",
+  "ref": "L08 s3-4; TB 14.1"
+ },
+ {
+  "id": "q14-1002",
+  "concept": "c14-cost-of-capital-meaning",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Zephyr Shipping will fund a $20M refit with a bank loan at 4.2%. The refit is as risky as ordinary shares in the shipping industry. Which statement correctly contrasts the project's cost of capital with the loan's interest rate?",
+  "options": [
+   "The cost of capital reflects the refit's risk; 4.2% prices only one source of funds",
+   "The loan rate is the cost of capital, since the loan is what pays for the refit",
+   "The cost of capital is the loan rate scaled by the loan's share of firm value",
+   "The loan rate is a percentage while the cost of capital is the dollar size of the loan",
+   "The two are equal whenever the firm's tax rate is above zero"
+  ],
+  "answer": 0,
+  "explanation": "The cost of capital is set by the risk of the use of the funds, here the refit, so it is about what investors demand for shipping-industry risk (much more than 4.2%). The 4.2% is just what one lender charges, which depends on the firm's credit and the loan's security. Scaling the loan rate by weights is part of the WACC, not the project's own rate, and cost of capital is a percentage, not dollars.",
+  "source": "generated",
+  "ref": "TB 14 CTQ 3; SM 14-CTQ 9"
+ },
+ {
+  "id": "q14-1003",
+  "concept": "c14-cost-of-capital-meaning",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why must a firm expect to earn at least its cost of capital on a new investment before it goes ahead?",
+  "options": [
+   "The tax authority requires every project to return more than the firm's interest rate",
+   "A project must beat its financing cost in dollars, whatever its risk",
+   "The cost of capital is the dollar amount the firm has promised to repay its lenders",
+   "Investors can earn k elsewhere at similar risk, so less would leave them worse off"
+  ],
+  "answer": 3,
+  "explanation": "All investments of similar risk should offer similar returns. If the firm earns less than k, the people who supplied the money would have done better elsewhere at the same risk, and value is destroyed; earning more than k creates value. Tax rules, dollar repayment promises and dollar financing costs are not what sets the hurdle.",
+  "source": "generated",
+  "ref": "L08 s3; TB 14.1"
+ },
+ {
+  "id": "q14-1004",
+  "concept": "c14-cost-of-capital-meaning",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Rank these four claims from the lowest to the highest cost of capital: (i) 90-day Government of Canada T-bills; (ii) 20-year bonds of a major Canadian bank; (iii) preferred shares of that same bank; (iv) ordinary shares of a small gold-exploration company.",
+  "options": [
+   "ii, i, iii, iv",
+   "i, ii, iii, iv",
+   "i, ii, iv, iii",
+   "i, iii, ii, iv",
+   "iv, iii, ii, i"
+  ],
+  "answer": 1,
+  "explanation": "Cost of capital rises with risk. T-bills carry almost none, the bank's bonds a little default risk, the preferred shares rank behind that debt so they need a higher return, and exploration-company ordinary shares are the residual claim of a very risky firm. The ordering by dollar size, or the reverse, ignores the rule that cost of capital is a percentage reflecting risk.",
+  "source": "generated",
+  "ref": "PRAC q4; L08 s3"
+ },
+ {
+  "id": "q14-1005",
+  "concept": "c14-cost-of-capital-meaning",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Aurora Holdings has a regulated water utility (beta 0.5) and a drone start-up (beta 1.6). Both are financed 40% with debt from the same bank at the same rate. Which statement fits the professor's view of cost of capital?",
+  "options": [
+   "Both units share one cost of capital, because they have the same financing",
+   "The utility needs the higher rate, since its larger assets carry more debt",
+   "Neither unit has a cost of capital until its debt is repaid",
+   "Each unit's cost of capital is the bank's rate, as the bank supplies the debt",
+   "The start-up needs the higher rate, because the use of the funds is riskier"
+  ],
+  "answer": 4,
+  "explanation": "The cost of capital depends primarily on the use of the funds, not the source. Identical financing does not make the two units equally risky: the start-up's much higher beta means investors require a higher return on money put into it. Same lender, same debt weight and asset size do not change the risk of the use.",
+  "source": "generated",
+  "ref": "TB 14 CTQ 3; SM 14-CTQ 9"
+ },
+ {
+  "id": "q14-1006",
+  "concept": "c14-cost-of-capital-meaning",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Which of the following is measured as a percentage per annum, normally an EAR, rather than as a dollar amount?",
+  "options": [
+   "A firm's yearly interest bill",
+   "The amount raised in a new share issue",
+   "A firm's cost of capital",
+   "The market value of a firm's bonds",
+   "The firm's total market value"
+  ],
+  "answer": 2,
+  "explanation": "Cost of capital is a rate: the percentage return required for the risk of the use of the funds, and the professor expresses it as an EAR. The interest bill, the amount raised and the market value of bonds are all dollar figures; on the practice final, 'cost of capital is % not $'.",
+  "source": "generated",
+  "ref": "PRAC q4; L08 s6"
+ },
+ {
+  "id": "q14-1007",
+  "concept": "c14-pretax-cost-of-debt",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Kootenay Brewing has a $4M term loan at 9.0% per annum compounded quarterly. The tax rate is 30%. What before-tax cost of debt, as an EAR, goes into the WACC for this loan? Answer in % per annum to 4 decimals.",
+  "answer": 9.3083,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((1+0.09/4)**4-1)*100",
+  "steps": [
+   {
+    "label": "Quarterly rate = APR/4",
+    "value": 2.25,
+    "check": "0.09/4*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "k_D = (1 + 0.09/4)^4 − 1 (EAR)",
+    "value": 9.3083,
+    "check": "((1+0.09/4)**4-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "The loan is quoted as an APR compounded quarterly; the WACC needs an EAR.",
+   "k_D = (1 + 0.09/4)^4 − 1 = 1.0225^4 − 1 = 9.3083% p.a. EAR (before tax)."
+  ],
+  "keystrokes": [
+   "0.09 ÷ 4 = 0.0225; + 1 = 1.0225",
+   "y^x 4 = 1.093083; − 1 = 0.093083 → 9.3083%",
+   "Or ICONV: NOM = 9, C/Y = 4, CPT EFF = 9.3083"
+  ],
+  "errors": [
+   {
+    "id": "apr-for-ear",
+    "label": "Used the quoted APR",
+    "value": 9.0,
+    "check": "9.0",
+    "explain": "9.0% is a nominal rate; the professor converts every cost of capital to an EAR."
+   },
+   {
+    "id": "periodic-rate",
+    "label": "Used the quarterly rate",
+    "value": 2.25,
+    "check": "0.09/4*100",
+    "explain": "2.25% is the rate per quarter, not per year."
+   },
+   {
+    "id": "wrong-compounding",
+    "label": "Compounded monthly",
+    "value": 9.3807,
+    "check": "((1+0.09/12)**12-1)*100",
+    "explain": "The loan compounds quarterly, so M = 4, not 12."
+   }
+  ],
+  "explanation": "Convert the APR to an EAR with M = 4: (1.0225)^4 − 1 = 9.3083%. The (1 − T) comes later, in the WACC.",
+  "source": "generated",
+  "ref": "L08 s19; TB 14 Q&P 6 style"
+ },
+ {
+  "id": "q14-1008",
+  "concept": "c14-pretax-cost-of-debt",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Annapolis Cement has 7% semi-annual coupon bonds with $1,000 face value and 12 years left to maturity. They trade today at $1,060. The tax rate is 28%. Using the professor's convention, what is the before-tax cost of debt? Answer in % per annum (EAR) to 4 decimals.",
+  "answer": 6.3793,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((1+0.03140338169204171)**2-1)*100",
+  "steps": [
+   {
+    "label": "Semi-annual yield I/Y (N = 24, PV = −1060, PMT = 35, FV = 1000)",
+    "value": 3.1403,
+    "check": "0.03140338169204171*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.002
+    }
+   },
+   {
+    "label": "k_D = (1 + I/Y)² − 1",
+    "value": 6.3793,
+    "check": "((1+0.03140338169204171)**2-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "N = 12 × 2 = 24, PV = −1060, PMT = 70/2 = 35, FV = 1000.",
+   "CPT I/Y = 3.1403% per 6 months (below the 3.5% coupon because the bond trades above par).",
+   "k_D = (1 + 0.031403)² − 1 = 6.3793% EAR before tax."
+  ],
+  "keystrokes": [
+   "N = 24, PV = −1060, PMT = 35, FV = 1000, CPT I/Y",
+   "÷ 100 + 1, x², − 1 → EAR"
+  ],
+  "errors": [
+   {
+    "id": "coupon-for-yield",
+    "label": "Used the coupon rate",
+    "value": 7.0,
+    "check": "7.0",
+    "explain": "The 7% coupon was set at issue; the bond now sells above par, so its yield is lower."
+   },
+   {
+    "id": "current-yield",
+    "label": "Used coupon ÷ price",
+    "value": 6.6038,
+    "check": "70/1060*100",
+    "explain": "The current yield ignores the loss from paying 1060 for 1000 at maturity."
+   },
+   {
+    "id": "apr-for-ear",
+    "label": "Doubled the 6-month yield",
+    "value": 6.2807,
+    "check": "2*0.03140338169204171*100",
+    "explain": "Doubling gives the APR the market quotes; the professor compounds to an EAR."
+   }
+  ],
+  "explanation": "Solve today's 6-month yield from the price, then compound it: (1 + I/Y)² − 1. The coupon rate only supplies the payment.",
+  "source": "generated",
+  "ref": "L08 s21; TB 14 Q&P 6 style"
+ },
+ {
+  "id": "q14-1009",
+  "concept": "c14-pretax-cost-of-debt",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Sundre Lumber has semi-annual bonds with a 4% coupon and 20 years to maturity, quoted at 91.0 per 100 of face value. The tax rate is 30%. What before-tax cost of debt, as an EAR, does the professor use in the WACC?",
+  "options": [
+   "4.7542%",
+   "4.0000%",
+   "4.6990%",
+   "4.3956%",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "N = 40, PV = −91, PMT = 2, FV = 100 gives 2.3495% per half-year, so k_D = (1 + 0.023495)² − 1 = 4.7542% EAR. The 4.0000% coupon is history, 4.6990% doubles the 6-month yield (the APR quote), and 4.3956% is the current yield, which ignores the pull to par.",
+  "source": "generated",
+  "ref": "L08 s21; TB 14 Q&P 6 style"
+ },
+ {
+  "id": "q14-1010",
+  "concept": "c14-pretax-cost-of-debt",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "An analyst takes today's price of a firm's outstanding bonds, finds the rate per period that equates the present value of the remaining payments to that price, and converts it to an effective annual rate. What has she estimated?",
+  "options": [
+   "The firm's embedded cost of debt at the date of issue",
+   "The firm's current before-tax cost of debt",
+   "The firm's interest tax shield, stated in dollars",
+   "The firm's after-tax cost of debt, k_D(1 − T)",
+   "The firm's cost of ordinary shares by the CAPM"
+  ],
+  "answer": 1,
+  "explanation": "Solving the bond price for the yield and annualising it as an EAR gives today's before-tax cost of debt, k_D. The embedded cost is the coupon-based historical cost. The after-tax cost would also need the multiplication by (1 − T), and the interest tax shield is a dollar saving, not a rate.",
+  "source": "generated",
+  "ref": "L08 s20-21"
+ },
+ {
+  "id": "q14-1011",
+  "concept": "c14-pretax-cost-of-debt",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Spruce Valley's 5% semi-annual coupon bond has 8 years left and trades at 94% of face value. Which ordering of its coupon rate, its current yield (annual coupon ÷ price) and its yield to maturity (APR) is correct?",
+  "options": [
+   "Current yield < coupon rate < yield to maturity",
+   "Coupon rate < yield to maturity < current yield",
+   "Yield to maturity < current yield < coupon rate",
+   "Coupon rate < current yield < yield to maturity",
+   "Yield to maturity < coupon rate < current yield"
+  ],
+  "answer": 3,
+  "explanation": "For a discount bond the yield to maturity is the highest of the three: coupon 5.0000% < current yield 5.3191% < YTM 5.9536% (APR). Current yield beats the coupon because the price is below par, and it still falls short of the YTM because it ignores the gain from 94 to 100 at maturity. The professor's cost of debt uses the YTM (compounded to an EAR).",
+  "source": "generated",
+  "ref": "L08 s20-21; TB 14.2"
+ },
+ {
+  "id": "q14-1012",
+  "concept": "c14-pretax-cost-of-debt",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does the professor compound a bond's 6-month yield into an EAR instead of simply doubling it when he puts it into the WACC?",
+  "options": [
+   "The WACC formula on the sheet only accepts a semi-annual rate as an input",
+   "Doubling always understates the true coupon that the bond pays each year",
+   "Doubling gives the APR quote, while costs of capital are comparable EARs",
+   "Compounding is the step that applies the (1 − T) adjustment to the interest"
+  ],
+  "answer": 2,
+  "explanation": "Costs of capital are EARs so that loans, bonds, preferred and ordinary shares can be added on the same annual basis. Doubling the 6-month yield gives the APR the bond market quotes, which is not an effective annual rate. It has nothing to do with the coupon paid, the sheet's input form or the tax adjustment.",
+  "source": "generated",
+  "ref": "L08 s20-21; SM 14-7 professor's comment"
+ },
+ {
+  "id": "q14-1013",
+  "concept": "c14-pretax-cost-of-debt",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Tillsonburg Dairy has a $6M term loan at 8.0% per annum compounded monthly. The tax rate is 30%. What before-tax cost of debt, as an EAR, enters the WACC?",
+  "options": [
+   "8.0000%",
+   "8.1600%",
+   "5.8100%",
+   "0.6667%",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "The EAR is (1 + 0.08/12)^12 − 1 = 8.3000%, which is not listed. 8.0000% is the quoted APR, 8.1600% compounds semi-annually instead of monthly, 5.8100% is the after-tax cost (not asked) and 0.6667% is just the monthly rate.",
+  "source": "generated",
+  "ref": "L08 s19"
+ },
+ {
+  "id": "q14-1014",
+  "concept": "c14-after-tax-cost-of-debt",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Quantum Rail pays 8% EAR on a bank loan. Its tax rate is 25%, so each dollar of interest costs it only 75 cents after the tax saving. The resulting 6% figure is called the:",
+  "options": [
+   "After-tax cost of debt",
+   "Cost of preferred shares",
+   "Interest tax shield",
+   "Embedded cost of debt",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "k_D(1 − T) = 8% × 0.75 = 6% is the after-tax cost of debt, the figure that goes into the WACC. The interest tax shield is the dollar tax saving (T × interest), the embedded cost is the historical coupon-based rate, and the cost of preferred shares is D/P0 with no tax adjustment.",
+  "source": "generated",
+  "ref": "L08 s11-13"
+ },
+ {
+  "id": "q14-1015",
+  "concept": "c14-after-tax-cost-of-debt",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "A firm has a $1,000,000 loan at 8% EAR and a 30% tax rate. Which statement correctly contrasts its after-tax cost of debt with its interest tax shield?",
+  "options": [
+   "Cost is 2.4% a year, a percentage; the shield is $56,000 a year, a dollar saving",
+   "Cost stays 8% a year because tax is separate; the shield is $24,000 a year",
+   "Cost is 5.6% a year; the shield is $56,000 a year, the after-tax interest",
+   "Cost is 5.6% a year, a percentage; the shield is $24,000 a year, a dollar saving"
+  ],
+  "answer": 3,
+  "explanation": "After-tax cost = 8% × (1 − 0.30) = 5.6%, a rate. The tax shield = T × interest = 0.30 × $80,000 = $24,000, a dollar saving. Multiplying by T instead of (1 − T) gives the 2.4% (a tax saving rate), and $56,000 is the interest left after the shield, not the shield.",
+  "source": "generated",
+  "ref": "L08 s12; TB 14.2"
+ },
+ {
+  "id": "q14-1016",
+  "concept": "c14-after-tax-cost-of-debt",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Moncton Pharma issued bonds with a 7.5% coupon five years ago. Today the bonds yield 6.2% per annum effective, and the tax rate is 26%. What after-tax cost of debt goes into the WACC? Answer in % per annum to 3 decimals.",
+  "answer": 4.588,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "6.2*(1-0.26)",
+  "steps": [
+   {
+    "label": "After-tax k_D = 6.2% × (1 − 0.26)",
+    "value": 4.588,
+    "check": "6.2*(1-0.26)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "Use today's yield (6.2%), not the 7.5% coupon.",
+   "k_D(1 − T) = 6.2% × 0.74 = 4.588% p.a."
+  ],
+  "keystrokes": [
+   "6.2 × (1 − 0.26) = 4.588"
+  ],
+  "errors": [
+   {
+    "id": "coupon-for-yield",
+    "label": "Taxed the coupon rate",
+    "value": 5.55,
+    "check": "7.5*(1-0.26)",
+    "explain": "The coupon is history; the cost of debt is today's yield."
+   },
+   {
+    "id": "times-t",
+    "label": "Multiplied by T",
+    "value": 1.612,
+    "check": "6.2*0.26",
+    "explain": "k_D × T is the tax saving, not the after-tax cost."
+   },
+   {
+    "id": "forgot-tax",
+    "label": "Stopped at the pre-tax yield",
+    "value": 6.2,
+    "check": "6.2",
+    "explain": "The question asks for the after-tax cost: multiply by (1 − T)."
+   }
+  ],
+  "explanation": "Today's yield is 6.2%; multiply by (1 − 0.26) to get 4.588%.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 6 style; L08 s12"
+ },
+ {
+  "id": "q14-1017",
+  "concept": "c14-after-tax-cost-of-debt",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Peel Region Plastics has a loan at 6.0% per annum compounded monthly. The tax rate is 32%. What after-tax cost of debt, as an EAR, goes into its WACC?",
+  "options": [
+   "1.9737%",
+   "4.1941%",
+   "4.0800%",
+   "6.1678%",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "EAR = (1 + 0.06/12)^12 − 1 = 6.1678%, then × (1 − 0.32) = 4.1941%. 6.1678% forgets the tax adjustment, 4.0800% taxes the APR without converting to an EAR, and 1.9737% multiplies by T instead of (1 − T).",
+  "source": "generated",
+  "ref": "L08 s19; SM 14-7 professor's comment"
+ },
+ {
+  "id": "q14-1018",
+  "concept": "c14-after-tax-cost-of-debt",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Baffin Coastal Freight has bonds with 10 years to maturity and a 5% coupon paid semi-annually. They are quoted at 94.5% of face value. The tax rate is 28%. Using the professor's convention that costs of capital are EARs, what is the after-tax cost of debt? Answer in % per annum to 4 decimals.",
+  "answer": 4.1848,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((1+0.028650906812480392)**2-1)*72",
+  "steps": [
+   {
+    "label": "Semi-annual yield I/Y (N = 20, PV = −94.5, PMT = 2.5, FV = 100)",
+    "value": 2.8651,
+    "check": "0.028650906812480392*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.002
+    }
+   },
+   {
+    "label": "Pre-tax k_D = (1 + I/Y)² − 1",
+    "value": 5.8123,
+    "check": "((1+0.028650906812480392)**2-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "After-tax k_D = k_D × (1 − 0.28)",
+    "value": 4.1848,
+    "check": "((1+0.028650906812480392)**2-1)*72",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "N = 10 × 2 = 20, PV = −94.5, PMT = 5%/2 × 100 = 2.5, FV = 100.",
+   "CPT I/Y = 2.8651% per 6 months.",
+   "Pre-tax k_D = (1 + 0.028651)² − 1 = 5.8123% EAR.",
+   "After-tax k_D = 5.8123% × 0.72 = 4.1848% p.a."
+  ],
+  "keystrokes": [
+   "N = 20, PV = −94.5, PMT = 2.5, FV = 100, CPT I/Y",
+   "÷ 100 + 1, x², − 1 → pre-tax EAR",
+   "× 0.72 → after-tax"
+  ],
+  "errors": [
+   {
+    "id": "coupon-for-yield",
+    "label": "Taxed the coupon rate",
+    "value": 3.6,
+    "check": "5*0.72",
+    "explain": "The 5% coupon is the embedded cost; the bond trades at a discount, so today's yield is higher."
+   },
+   {
+    "id": "apr-for-ear",
+    "label": "Taxed the APR (2 × I/Y)",
+    "value": 4.1257,
+    "check": "2*0.028650906812480392*72",
+    "explain": "Doubling the 6-month yield gives the APR; the professor compounds it to an EAR first."
+   },
+   {
+    "id": "forgot-tax",
+    "label": "Stopped at the pre-tax cost",
+    "value": 5.8123,
+    "check": "((1+0.028650906812480392)**2-1)*100",
+    "explain": "The question asks for the after-tax cost."
+   },
+   {
+    "id": "times-t",
+    "label": "Multiplied by T",
+    "value": 1.6274,
+    "check": "((1+0.028650906812480392)**2-1)*28",
+    "explain": "k_D × T is only the tax saving."
+   }
+  ],
+  "explanation": "Solve today's 6-month yield from the price, compound it to an EAR, then multiply by (1 − T). The coupon only supplies the payment.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 6; SM 14-7 professor's comment"
+ },
+ {
+  "id": "q14-1019",
+  "concept": "c14-after-tax-cost-of-debt",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "A firm's before-tax cost of debt is 7.0% and the yield on its preferred shares is 6.0% (D/P0). Its tax rate rises from 30% to 40%. What happens?",
+  "options": [
+   "After-tax cost of debt rises from 2.10% to 2.80%; the cost of preferred is unchanged",
+   "After-tax cost of debt falls from 4.90% to 4.20%; the cost of preferred falls in proportion",
+   "After-tax cost of debt falls from 4.90% to 4.20%; the cost of preferred is unchanged",
+   "After-tax cost of debt falls from 4.90% to 4.20%; the cost of preferred rises with it"
+  ],
+  "answer": 2,
+  "explanation": "Interest is deductible, so k_D(1 − T) = 7.0% × 0.70 = 4.90% falls to 7.0% × 0.60 = 4.20%. Preferred dividends are paid out of after-tax profit, so a higher tax rate leaves k_P = D/P0 = 6.0% unchanged. The 2.10% and 2.80% figures are k_D × T, the tax saving rather than the cost.",
+  "source": "generated",
+  "ref": "L08 s11-12"
+ },
+ {
+  "id": "q14-1020",
+  "concept": "c14-cost-of-preferred",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "An analyst divides the fixed annual dividend on a firm's preferred shares by the shares' current market price. What does she estimate?",
+  "options": [
+   "The cost of preferred shares",
+   "The cost of ordinary shares by the growth model",
+   "The after-tax cost of debt",
+   "The firm's WACC",
+   "The firm's dividend payout ratio"
+  ],
+  "answer": 0,
+  "explanation": "A preferred share with a fixed dividend treated as continuing forever is a perpetuity, so D/P0 is its required return, the cost of preferred shares. The growth model needs a growth rate, the after-tax cost of debt starts from a yield and (1 − T), and the WACC averages all the sources.",
+  "source": "generated",
+  "ref": "L08 s22-23"
+ },
+ {
+  "id": "q14-1021",
+  "concept": "c14-cost-of-preferred",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Cobourg Steel has preferred shares with a $100 par value and a fixed dividend of 7.5% of par. They trade today at $94.20. The tax rate is 30%. What is the cost of preferred shares? Answer in % per annum to 4 decimals.",
+  "answer": 7.9618,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "7.5/94.20*100",
+  "steps": [
+   {
+    "label": "Annual dividend D = 7.5% × $100",
+    "value": 7.5,
+    "check": "7.5",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "k_P = D/P0",
+    "value": 7.9618,
+    "check": "7.5/94.20*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "D = 7.5% × 100 = $7.50 a year.",
+   "k_P = D/P0 = 7.50/94.20 = 7.9618% p.a. (no (1 − T): dividends are paid from after-tax profit)."
+  ],
+  "keystrokes": [
+   "7.5 ÷ 94.2 = 0.079618 → 7.9618%"
+  ],
+  "errors": [
+   {
+    "id": "par-for-price",
+    "label": "Divided by par (used the stated rate)",
+    "value": 7.5,
+    "check": "7.5",
+    "explain": "The stated 7.5% is D/par; the cost is D over today's price."
+   },
+   {
+    "id": "taxed-preferred",
+    "label": "Applied (1 − T)",
+    "value": 5.5732,
+    "check": "7.5/94.20*70",
+    "explain": "Preferred dividends are not tax-deductible, so there is no (1 − T)."
+   },
+   {
+    "id": "inverted",
+    "label": "Divided price by dividend",
+    "value": 12.56,
+    "check": "94.20/7.5",
+    "explain": "That is the price-to-dividend multiple (12.56), not a rate."
+   }
+  ],
+  "explanation": "k_P = D/P0 = $7.50/$94.20 = 7.9618%. Par is irrelevant to the cost and no tax adjustment applies.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 5; PRAC q13(a)"
+ },
+ {
+  "id": "q14-1022",
+  "concept": "c14-cost-of-preferred",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Trent Valley Power issued preferred shares two years ago at $45 each. They have a $50 par value, pay a fixed 4.8% of par, and now trade at $39.60. The tax rate is 30%. What is the cost of preferred shares?",
+  "options": [
+   "4.8000%",
+   "6.0606%",
+   "4.2424%",
+   "5.3333%",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "D = 4.8% × $50 = $2.40, and k_P = D/P0 = 2.40/39.60 = 6.0606%. The 4.8000% is D over par, 5.3333% divides by the original issue price, and 4.2424% wrongly applies (1 − T) to a dividend that is already after tax.",
+  "source": "generated",
+  "ref": "L08 s23; PRAC q13(a)"
+ },
+ {
+  "id": "q14-1023",
+  "concept": "c14-cost-of-preferred",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does the professor compute the cost of preferred shares from today's market price rather than from par or the original issue price?",
+  "options": [
+   "Dividends are taxed at the rate that applied on the issue date of the shares",
+   "A preferred share's dividend changes with its market price from day to day",
+   "Par value always exceeds the market price, so using par would overstate the cost",
+   "Today's price shows what investors require now; par and issue price are history"
+  ],
+  "answer": 3,
+  "explanation": "The cost of capital is what investors require today for the risk of the money. A preferred share's fixed dividend divided by what it costs to buy now (P0) is that required return; par and the issue price are historical. Practice final 13(a) is 25/242, not 25/250. The tax date, par exceeding price and a price-linked dividend are all irrelevant or false.",
+  "source": "generated",
+  "ref": "L08 s23; PRAC q13(a)"
+ },
+ {
+  "id": "q14-1024",
+  "concept": "c14-cost-of-preferred",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Lumsden Utilities' preferred shares pay a fixed dividend of $3.30 a year. Rising interest rates push their market price from $52.00 to $44.00. By how many percentage points does the cost of preferred shares rise? Answer in percentage points to 4 decimals.",
+  "answer": 1.1538,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "3.30/44*100-3.30/52*100",
+  "steps": [
+   {
+    "label": "k_P before = 3.30/52",
+    "value": 6.3462,
+    "check": "3.30/52*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "k_P after = 3.30/44",
+    "value": 7.5,
+    "check": "3.30/44*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Rise in k_P",
+    "value": 1.1538,
+    "check": "3.30/44*100-3.30/52*100",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "Before: k_P = 3.30/52.00 = 6.3462%.",
+   "After: k_P = 3.30/44.00 = 7.5000%.",
+   "Rise = 7.5000% − 6.3462% = 1.1538 percentage points."
+  ],
+  "keystrokes": [
+   "3.3 ÷ 52 = 0.063462; 3.3 ÷ 44 = 0.075; difference × 100 = 1.1538"
+  ],
+  "errors": [
+   {
+    "id": "percent-change",
+    "label": "Used the % change in price",
+    "value": 15.3846,
+    "check": "(52-44)/52*100",
+    "explain": "That is how far the price fell (15.38%), not the change in the required return."
+   },
+   {
+    "id": "one-sided",
+    "label": "Gave only the new cost",
+    "value": 7.5,
+    "check": "3.30/44*100",
+    "explain": "The question asks for the change; subtract the old cost."
+   },
+   {
+    "id": "dollar-change",
+    "label": "Used the price change in dollars",
+    "value": 8,
+    "check": "52-44",
+    "explain": "Cost of capital is a percentage, not a dollar amount."
+   }
+  ],
+  "explanation": "k_P = D/P0 moves inversely with the price: from 6.3462% to 7.5000%, a rise of 1.1538 percentage points. The dividend is fixed, so a lower price means a higher required return.",
+  "source": "generated",
+  "ref": "L08 s23; TB 14.3"
+ },
+ {
+  "id": "q14-1025",
+  "concept": "c14-cost-of-preferred",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following is NOT true of the cost of a firm's preferred shares in the professor's treatment?",
+  "options": [
+   "It is found by dividing the dividend by today's price, as for a perpetuity",
+   "A fixed dividend that lasts only for a set period is treated as lasting forever",
+   "It is multiplied by (1 − T) because preferred dividends are tax-deductible",
+   "It is already an after-tax cost when it enters the WACC"
+  ],
+  "answer": 2,
+  "explanation": "Preferred dividends are paid out of after-tax profit, so there is no (1 − T): the statement that it is multiplied by (1 − T) is the false one. (The exception is a preferred issue set up to pay interest.) The other three statements are the professor's method: D/P0 at today's price, as though the fixed rate continued for ever, and no further tax adjustment.",
+  "source": "generated",
+  "ref": "L08 s22-23"
+ },
+ {
+  "id": "q14-1026",
+  "concept": "c14-cost-of-preferred",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "Between two dates the price of Nepean Telecom's preferred shares rose from $48.00 to $55.00 while the fixed dividend stayed at $3.60 a year. What does this tell us?",
+  "options": [
+   "The cost of preferred shares fell from 7.50% to about 6.55%: investors now require less",
+   "The cost of preferred shares is unchanged at 7.50%, because the dividend did not change",
+   "The cost of preferred shares fell from 7.50% to 3.60%, the dividend per share",
+   "The cost of preferred shares rose from 6.55% to 7.50% as the share became more valuable",
+   "The cost cannot be found without knowing the original issue price"
+  ],
+  "answer": 0,
+  "explanation": "k_P = D/P0: 3.60/48 = 7.50% before and 3.60/55 = 6.5455% after. A higher price for the same fixed dividend means a lower required return. The cost is not frozen by the dividend, a higher price cannot raise the cost, and 3.60% is the dollar dividend, not a rate.",
+  "source": "generated",
+  "ref": "L08 s23; TB 14.3"
+ },
+ {
+  "id": "q14-1027",
+  "concept": "c14-cost-of-equity-capm",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A treasurer estimates the cost of her firm's ordinary shares from the firm's beta, the yield on T-bills and the expected return on the market index. Which method is she using?",
+  "options": [
+   "The dividend growth model",
+   "Yield to maturity on the firm's bonds",
+   "The weighted average cost of capital",
+   "The capital asset pricing model",
+   "The adjusted present value method"
+  ],
+  "answer": 3,
+  "explanation": "Risk-free rate plus beta times the market risk premium is the CAPM (the security market line read from the firm's side). The dividend growth model would need a dividend and a growth rate, the WACC is a weighted average of all the sources, and a bond yield is a cost of debt.",
+  "source": "generated",
+  "ref": "L08 s26"
+ },
+ {
+  "id": "q14-1028",
+  "concept": "c14-cost-of-equity-capm",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Gaspe Fisheries' ordinary shares have a beta of 0.72. T-bills yield 2.4% and the market risk premium is 5.8%. What is the cost of ordinary shares? Answer in % per annum to 3 decimals.",
+  "answer": 6.576,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "2.4+0.72*5.8",
+  "steps": [
+   {
+    "label": "Beta times the market risk premium",
+    "value": 4.176,
+    "check": "0.72*5.8",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "k_E = R_F + β × premium",
+    "value": 6.576,
+    "check": "2.4+0.72*5.8",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "The market risk premium E[R_M] − R_F = 5.8% is given directly, so do not subtract R_F again.",
+   "k_E = 2.4% + 0.72 × 5.8% = 2.4% + 4.176% = 6.576%."
+  ],
+  "keystrokes": [
+   "0.72 × 5.8 = 4.176; + 2.4 = 6.576"
+  ],
+  "errors": [
+   {
+    "id": "forgot-rf-term",
+    "label": "Left out R_F",
+    "value": 4.176,
+    "check": "0.72*5.8",
+    "explain": "The risk-free rate is added back to the risk premium."
+   },
+   {
+    "id": "premium-as-market",
+    "label": "Treated the premium as E[R_M]",
+    "value": 4.848,
+    "check": "2.4+0.72*(5.8-2.4)",
+    "explain": "5.8% is already the premium; subtracting R_F again understates the premium."
+   },
+   {
+    "id": "no-beta",
+    "label": "Left out beta",
+    "value": 8.2,
+    "check": "2.4+5.8",
+    "explain": "Beta scales the premium for the firm's own systematic risk."
+   }
+  ],
+  "explanation": "When the premium is given, k_E = R_F + β × premium = 2.4 + 0.72 × 5.8 = 6.576%.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 2 variant"
+ },
+ {
+  "id": "q14-1029",
+  "concept": "c14-cost-of-equity-capm",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Wolfville Software's ordinary shares have a beta of 1.45. The risk-free rate is 3.5% and the expected return on the market is 11.5%. The tax rate is 25%. What is the cost of ordinary shares? Answer in % per annum to 3 decimals.",
+  "answer": 15.1,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "3.5+1.45*(11.5-3.5)",
+  "steps": [
+   {
+    "label": "Market risk premium E[R_M] − R_F",
+    "value": 8.0,
+    "check": "11.5-3.5",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "k_E = R_F + β × premium",
+    "value": 15.1,
+    "check": "3.5+1.45*(11.5-3.5)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "Market risk premium = 11.5% − 3.5% = 8.0%.",
+   "k_E = 3.5% + 1.45 × 8.0% = 3.5% + 11.6% = 15.1%.",
+   "No (1 − T): the cost of shares is already after tax."
+  ],
+  "keystrokes": [
+   "11.5 − 3.5 = 8; × 1.45 = 11.6; + 3.5 = 15.1"
+  ],
+  "errors": [
+   {
+    "id": "beta-times-market",
+    "label": "Multiplied β by E[R_M]",
+    "value": 20.175,
+    "check": "3.5+1.45*11.5",
+    "explain": "Beta multiplies the premium, not the market return."
+   },
+   {
+    "id": "taxed-equity",
+    "label": "Applied (1 − T)",
+    "value": 11.325,
+    "check": "(3.5+1.45*(11.5-3.5))*0.75",
+    "explain": "Share costs are not tax-deductible; no (1 − T)."
+   },
+   {
+    "id": "no-beta",
+    "label": "Left out beta",
+    "value": 11.5,
+    "check": "11.5",
+    "explain": "That is just the market return; beta scales the premium."
+   }
+  ],
+  "explanation": "CAPM: 3.5% + 1.45 × (11.5% − 3.5%) = 15.1%, with no tax adjustment.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 2; PRAC q13(b) style"
+ },
+ {
+  "id": "q14-1030",
+  "concept": "c14-cost-of-equity-capm",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "An ordinary share has a beta of 0.60. The risk-free rate is 4.5% and the expected market return is 10.5%. What is its cost of equity by the CAPM?",
+  "options": [
+   "6.30%",
+   "8.10%",
+   "3.60%",
+   "10.80%",
+   "6.00%"
+  ],
+  "answer": 1,
+  "explanation": "Market risk premium = 10.5% − 4.5% = 6.0%, so k_E = 4.5% + 0.60 × 6.0% = 8.10%. 6.30% multiplies beta by the market return, 10.80% adds R_F to that, 3.60% forgets to add the risk-free rate, and 6.00% is the market risk premium alone.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 2 variant"
+ },
+ {
+  "id": "q14-1031",
+  "concept": "c14-cost-of-equity-capm",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Stratford Foods has an equity beta of 1.3. T-bills yield 2.5% and the market risk premium is 7.0%. What is the cost of its ordinary shares?",
+  "options": [
+   "10.80%",
+   "9.50%",
+   "8.35%",
+   "9.10%",
+   "11.60%"
+  ],
+  "answer": 4,
+  "explanation": "k_E = 2.5% + 1.3 × 7.0% = 11.60%. 10.80% adds beta instead of multiplying, 8.35% treats the premium as if it were the market return and subtracts R_F again, 9.10% leaves out R_F, and 9.50% adds the premium without scaling it by beta.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 2 variant"
+ },
+ {
+  "id": "q14-1032",
+  "concept": "c14-cost-of-equity-capm",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does the CAPM approach to cost of equity use beta rather than the standard deviation of the share's return?",
+  "options": [
+   "Beta is easier to compute from a long price history than a standard deviation is",
+   "Standard deviation is measured in dollars, while beta is a percentage rate",
+   "Only systematic risk is rewarded, as diversifiable risk disappears in a portfolio",
+   "Beta includes the firm's own unique risks, while standard deviation leaves them out"
+  ],
+  "answer": 2,
+  "explanation": "Investors who hold diversified portfolios eliminate the unsystematic part of a share's risk, so the market pays a premium only for systematic risk, measured by beta. The standard deviation includes the diversifiable part that earns no premium. It is not a matter of ease, units or including unique risks.",
+  "source": "generated",
+  "ref": "L08 s26; TB 14.3"
+ },
+ {
+  "id": "q14-1033",
+  "concept": "c14-cost-of-equity-capm",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following is NOT an input to the CAPM estimate of a firm's cost of ordinary shares?",
+  "options": [
+   "The last dividend and its growth rate",
+   "The risk-free rate, such as a T-bill yield",
+   "The firm's equity beta from past prices",
+   "The market risk premium, E[R_M] − R_F"
+  ],
+  "answer": 0,
+  "explanation": "The CAPM needs R_F, the market risk premium (E[R_M] − R_F) and beta. The last dividend and its growth rate are inputs to the dividend growth model, which prices risk only implicitly through the share price.",
+  "source": "generated",
+  "ref": "L08 s26; TB 14.3"
+ },
+ {
+  "id": "q14-1034",
+  "concept": "c14-cost-of-equity-capm",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A firm's equity beta is 1.4 and the risk-free rate is unchanged. If the market risk premium rises by 1 percentage point, by how much does the CAPM cost of equity change?",
+  "options": [
+   "Rises by 1.0 percentage point",
+   "Rises by 1.4 percentage points",
+   "Rises by 2.4 percentage points",
+   "Rises by 0.4 percentage point",
+   "Rises by 0.7 percentage point"
+  ],
+  "answer": 1,
+  "explanation": "k_E = R_F + β × premium, so with R_F fixed each point of premium adds β points: 1.4 × 1 = 1.4 percentage points. The 1.0 ignores beta, 2.4 adds beta to the change instead of multiplying, and 0.4 uses β − 1.",
+  "source": "generated",
+  "ref": "L08 s26; TB 14.3"
+ },
+ {
+  "id": "q14-1035",
+  "concept": "c14-cost-of-equity-capm",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "The CAPM cost of ordinary shares for Lunenburg Marine is 12.2%. The risk-free rate is 3.0% and the expected return on the market is 9.5%. What beta is implied? Answer to 3 decimals.",
+  "answer": 1.415,
+  "unit": "x",
+  "tolerance": {
+   "abs": 0.005
+  },
+  "check": "(12.2-3.0)/(9.5-3.0)",
+  "steps": [
+   {
+    "label": "Market risk premium",
+    "value": 6.5,
+    "check": "9.5-3.0",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Excess return k_E − R_F",
+    "value": 9.2,
+    "check": "12.2-3.0",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "β = (k_E − R_F)/premium",
+    "value": 1.415,
+    "check": "(12.2-3.0)/(9.5-3.0)",
+    "unit": "x",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "k_E = R_F + β (E[R_M] − R_F), so β = (k_E − R_F)/(E[R_M] − R_F).",
+   "β = (12.2 − 3.0)/(9.5 − 3.0) = 9.2/6.5 = 1.415."
+  ],
+  "keystrokes": [
+   "12.2 − 3 = 9.2; 9.5 − 3 = 6.5; 9.2 ÷ 6.5 = 1.415"
+  ],
+  "errors": [
+   {
+    "id": "forgot-minus-rf",
+    "label": "Divided by E[R_M] instead of the premium",
+    "value": 0.968,
+    "check": "(12.2-3.0)/9.5",
+    "explain": "The denominator is the market risk premium, E[R_M] − R_F."
+   },
+   {
+    "id": "forgot-rf-term",
+    "label": "Did not subtract R_F from k_E",
+    "value": 1.877,
+    "check": "12.2/(9.5-3.0)",
+    "explain": "Remove the risk-free part first: k_E − R_F."
+   },
+   {
+    "id": "ratio-of-returns",
+    "label": "Divided k_E by E[R_M]",
+    "value": 1.284,
+    "check": "12.2/9.5",
+    "explain": "Beta is the ratio of the excess returns, not of the raw returns."
+   }
+  ],
+  "explanation": "Rearrange the CAPM: β = (12.2 − 3.0)/(9.5 − 3.0) = 1.415, a share riskier than the market.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 2 (reverse)"
+ },
+ {
+  "id": "q14-1036",
+  "concept": "c14-cost-of-equity-dgm",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "An analyst adds a share's dividend yield D1/P0 to the expected growth rate of its dividends to estimate the return investors require. Which approach is this?",
+  "options": [
+   "The capital asset pricing model",
+   "The after-tax cost of debt",
+   "The cost of preferred shares formula",
+   "The dividend growth model",
+   "The weighted average cost of capital"
+  ],
+  "answer": 3,
+  "explanation": "k_E = D1/P0 + g is the constant-growth dividend model solved for the rate. CAPM uses beta and the market risk premium, and preferred shares have no growth (D/P0 only). Debt costs come from yields and (1 − T).",
+  "source": "generated",
+  "ref": "L08 s24-25"
+ },
+ {
+  "id": "q14-1037",
+  "concept": "c14-cost-of-equity-dgm",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Muskoka Ferries just paid a dividend of $2.40 per share. Dividends are expected to grow at 5% per year indefinitely and the shares trade at $48.00. What is the cost of ordinary shares by the dividend growth model? Answer in % per annum to 3 decimals.",
+  "answer": 10.25,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "2.40*1.05/48*100+5",
+  "steps": [
+   {
+    "label": "Next dividend D1 = D0 (1 + g)",
+    "value": 2.52,
+    "check": "2.40*1.05",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Dividend yield D1/P0",
+    "value": 5.25,
+    "check": "2.40*1.05/48*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "k_E = D1/P0 + g",
+    "value": 10.25,
+    "check": "2.40*1.05/48*100+5",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "D1 = 2.40 × 1.05 = $2.52.",
+   "D1/P0 = 2.52/48.00 = 5.25%.",
+   "k_E = 5.25% + 5% = 10.25%."
+  ],
+  "keystrokes": [
+   "2.4 × 1.05 = 2.52; ÷ 48 = 0.0525; + 0.05 = 0.1025"
+  ],
+  "errors": [
+   {
+    "id": "d0-for-d1",
+    "label": "Used D0 instead of D1",
+    "value": 10.0,
+    "check": "2.40/48*100+5",
+    "explain": "The dividend was just paid; next year's is D0(1 + g)."
+   },
+   {
+    "id": "omitted-growth",
+    "label": "Left out g",
+    "value": 5.25,
+    "check": "2.40*1.05/48*100",
+    "explain": "D1/P0 is only the dividend yield; add the growth rate."
+   },
+   {
+    "id": "grew-twice",
+    "label": "Grew the dividend twice",
+    "value": 10.513,
+    "check": "2.40*1.05*1.05/48*100+5",
+    "explain": "D1 is one step of growth from D0."
+   }
+  ],
+  "explanation": "Grow the dividend once to get D1 = $2.52, divide by the price (5.25%) and add g: 10.25%.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 1 variant"
+ },
+ {
+  "id": "q14-1038",
+  "concept": "c14-cost-of-equity-dgm",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Humber Valley Dairy expects to pay a dividend of $1.30 per share next year. Dividends are forecast to grow 6% a year after that, and the shares sell for $26.00. What is the cost of ordinary shares by the dividend growth model? Answer in % per annum to 2 decimals.",
+  "answer": 11.0,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "1.30/26*100+6",
+  "steps": [
+   {
+    "label": "Dividend yield D1/P0 (D1 = $1.30 already)",
+    "value": 5.0,
+    "check": "1.30/26*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "k_E = D1/P0 + g",
+    "value": 11.0,
+    "check": "1.30/26*100+6",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "The $1.30 is next year's dividend, so it is already D1: do not grow it.",
+   "k_E = 1.30/26.00 + 0.06 = 5% + 6% = 11.00%."
+  ],
+  "keystrokes": [
+   "1.3 ÷ 26 = 0.05; + 0.06 = 0.11"
+  ],
+  "errors": [
+   {
+    "id": "grew-twice",
+    "label": "Grew the next dividend again",
+    "value": 11.3,
+    "check": "1.30*1.06/26*100+6",
+    "explain": "'Expected next year' is D1 already; multiplying by (1 + g) overstates it."
+   },
+   {
+    "id": "omitted-growth",
+    "label": "Left out g",
+    "value": 5.0,
+    "check": "1.30/26*100",
+    "explain": "That is the dividend yield only."
+   },
+   {
+    "id": "g-as-r",
+    "label": "Used g alone",
+    "value": 6,
+    "check": "6",
+    "explain": "g is only the capital-gains part of the return."
+   }
+  ],
+  "explanation": "With D1 given, k_E = D1/P0 + g = 5.00% + 6.00% = 11.00%.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 1 variant"
+ },
+ {
+  "id": "q14-1039",
+  "concept": "c14-cost-of-equity-dgm",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Wawa Dairy just paid a dividend of $1.60 per share. Dividends grow 4% a year and the shares trade at $32.00. What is its cost of ordinary shares by the dividend growth model?",
+  "options": [
+   "9.00%",
+   "5.20%",
+   "9.20%",
+   "1.20%",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "D1 = 1.60 × 1.04 = $1.664, so k_E = 1.664/32 + 0.04 = 9.20%. 9.00% uses D0 instead of D1, 5.20% forgets to add g, and 1.20% subtracts g instead of adding it.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 1 variant"
+ },
+ {
+  "id": "q14-1040",
+  "concept": "c14-cost-of-equity-dgm",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How does the dividend yield D1/P0 differ from the cost of ordinary shares by the dividend growth model?",
+  "options": [
+   "The cost adds the capital-gains yield g, so the dividend yield alone understates it",
+   "They are the same number, since dividends are the only return investors earn on shares",
+   "The cost is the dividend yield minus g, since growth lowers the return investors need",
+   "The dividend yield is after tax while the cost of equity is before tax in the model"
+  ],
+  "answer": 0,
+  "explanation": "Investors earn dividends and capital gains. In the constant-growth model the capital-gains yield equals g, so k_E = D1/P0 + g. Only when g = 0 (for example a 100% payout) do the two coincide. Growth adds to the return rather than subtracting, and neither figure carries a tax adjustment.",
+  "source": "generated",
+  "ref": "L08 s24-25; TB 14.3"
+ }
+]

@@ -1,0 +1,1436 @@
+[
+ {
+  "id": "q16-2001",
+  "concept": "c16-mm2-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Norwest Rail knows its current cost of equity, its D/E ratio, its pre-tax cost of debt and the tax rate, and wants the cost of equity it would have with no debt. Which relationship does it use?",
+  "options": [
+   "k_U = w_D k_D (1 − T_C) + w_E k_E, using market weights",
+   "k_U = k_E (1 − T_C × D/V), the WACC shortcut",
+   "k_U = (k_E + k_D x)/(1 + x), x = (D/E)(1 − T_C)",
+   "k_U = k_D + (D/E)(1 − T_C)(k_E − k_D), a mirror image",
+   "k_U = k_E / (1 + D/E), as for equity betas"
+  ],
+  "answer": 2,
+  "explanation": "The formula-sheet expression unlevers the cost of equity: it is MM Proposition II with tax solved for k_U. The weighted-average expression gives the WACC, not k_U, and with taxes the WACC lies below k_U whenever the firm has debt.",
+  "source": "generated",
+  "ref": "L09 s28; sheet p2"
+ },
+ {
+  "id": "q16-2002",
+  "concept": "c16-mm2-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How does Proposition II with corporate tax and a constant dollar amount of debt differ from Proposition II with no tax?",
+  "options": [
+   "The cost of equity no longer depends on D/E",
+   "The cost of equity rises faster as D/E rises",
+   "The cost of debt is replaced by the WACC",
+   "The unlevered cost of capital becomes the cost of debt",
+   "The premium for financial risk is multiplied by (1 − T_C)"
+  ],
+  "answer": 4,
+  "explanation": "With tax the premium (k_U − k_D) × D/E is scaled by (1 − T_C), so k_E climbs more slowly: the government shares part of the financial risk through the tax shield. With no tax the factor is absent and the slope is steeper. It still depends on D/E in both worlds.",
+  "source": "generated",
+  "ref": "L09 s22-31"
+ },
+ {
+  "id": "q16-2003",
+  "concept": "c16-mm2-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "After a recapitalisation a firm's cost of equity rises from 11% to 11.6%, while its unlevered cost of capital stays at 9.7%. What does this tell us?",
+  "options": [
+   "Business risk has risen, so projects are now riskier",
+   "Equity bears more financial risk and wants more return",
+   "The firm has become worth less to its shareholders",
+   "The cost of debt must have fallen below the risk-free rate",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "k_U measures business risk only and has not moved, so the higher k_E is compensation for the extra financial risk from the additional debt. A higher k_E does not mean shareholders are worse off: with tax the firm value (and equity value) can still rise.",
+  "source": "generated",
+  "ref": "L09 s37-38"
+ },
+ {
+  "id": "q16-2004",
+  "concept": "c16-mm2-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Prairie Gate Mills has debt equal to half the market value of its equity (D/E = 0.5). Its cost of debt is 6% before tax, its cost of equity is 13.5% and its tax rate is 25%. What is its unlevered cost of capital? Answer in % per annum.",
+  "answer": 11.4545,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(13.5+6*0.5*0.75)/(1+0.5*0.75)",
+  "steps": [
+   {
+    "label": "(D/E)(1 − T)",
+    "value": 0.375,
+    "check": "0.5*0.75",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Numerator k_E + k_D (D/E)(1 − T)",
+    "value": 15.75,
+    "check": "13.5+6*0.5*0.75",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "k_U",
+    "value": 11.4545,
+    "check": "(13.5+6*0.5*0.75)/(1+0.5*0.75)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "(D/E)(1 − T) = 0.5 × 0.75 = 0.375",
+   "Numerator = 13.5% + 6% × 0.375 = 15.75%",
+   "k_U = 15.75% / 1.375 = 11.4545%"
+  ],
+  "keystrokes": [
+   "0.5 × 0.75 = 0.375",
+   "6 × 0.375 + 13.5 = 15.75",
+   "15.75 ÷ 1.375 = 11.4545"
+  ],
+  "errors": [
+   {
+    "id": "no-tax-mm2",
+    "label": "Dropped (1 − T) in the formula",
+    "value": 11.0,
+    "check": "(13.5+6*0.5)/(1+0.5)",
+    "explain": "With corporate tax the factor (1 − T) belongs in both the numerator and the denominator."
+   },
+   {
+    "id": "de-vs-dv",
+    "label": "Used 0.5 as if it were D/V (so D/E = 1)",
+    "value": 10.2857,
+    "check": "(13.5+6*1*0.75)/(1+1*0.75)",
+    "explain": "A D/E of 0.5 is already the ratio the formula needs; do not convert it again."
+   },
+   {
+    "id": "wacc-as-ku",
+    "label": "Reported the current WACC",
+    "value": 10.5,
+    "check": "(0.5/1.5)*6*0.75+(1/1.5)*13.5",
+    "explain": "The WACC blends the after-tax cost of debt with k_E; it is not the unlevered cost of capital."
+   }
+  ],
+  "explanation": "Unlever with the sheet formula: k_U = 15.75/1.375 = 11.4545%, below the 13.5% cost of equity because k_E contains compensation for financial risk.",
+  "source": "generated",
+  "ref": "L09 s28; TB 16 Q&P 12"
+ },
+ {
+  "id": "q16-2005",
+  "concept": "c16-wacc-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "On a graph with D/E on the horizontal axis, one curve starts at k_U and slopes downward towards k_D (1 − T_C). Which curve is it, in the world with corporate taxes only?",
+  "options": [
+   "The cost of equity",
+   "The pre-tax cost of debt",
+   "The unlevered cost of capital",
+   "The WACC",
+   "The firm value"
+  ],
+  "answer": 3,
+  "explanation": "With corporate taxes and safe debt the WACC starts at k_U for an all-equity firm and falls as cheap after-tax debt replaces equity. The cost of equity rises with D/E, and k_U is a flat line at the top.",
+  "source": "generated",
+  "ref": "L09 s31"
+ },
+ {
+  "id": "q16-2006",
+  "concept": "c16-wacc-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "In the MM world with corporate taxes and risk-free debt, which statement about increasing D/E is NOT correct?",
+  "options": [
+   "The WACC rises because k_E increases",
+   "The cost of equity rises",
+   "The WACC falls towards the after-tax cost of debt",
+   "The value of the firm rises with debt",
+   "The interest tax shield is the source of the gain"
+  ],
+  "answer": 0,
+  "explanation": "The higher k_E is more than offset by the extra weight on cheap after-tax debt, so the WACC falls, not rises. Treating a higher k_E as a higher WACC is the classic error. The other statements are all true in this world.",
+  "source": "generated",
+  "ref": "L09 s22-31"
+ },
+ {
+  "id": "q16-2007",
+  "concept": "c16-wacc-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "With corporate tax a firm's WACC is 7.5% at 40% debt and 7.0% at 50% debt, while its cost of equity is higher at 50% debt. How should this be read?",
+  "options": [
+   "Debt holders have accepted a lower rate of return",
+   "The firm's business risk has fallen as it took on more debt",
+   "The firm's value has fallen because k_E rose",
+   "Cheap after-tax debt gains weight faster than k_E rises",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "The weights shift towards after-tax debt, which costs less than equity, and this outweighs the higher k_E, so the WACC falls and firm value rises. k_U is business risk and does not move with the financing mix.",
+  "source": "generated",
+  "ref": "L09 s31, s37"
+ },
+ {
+  "id": "q16-2008",
+  "concept": "c16-wacc-leverage",
+  "also": [
+   "c16-mm1-tax"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "An unlevered cost of capital is 9% per annum and the tax rate is 30%. Using the shortcut WACC = k_U (1 − T_C × D/V), what is the WACC when debt is 40% of firm value? Answer in % per annum.",
+  "answer": 7.92,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "9*(1-0.30*0.40)",
+  "steps": [
+   {
+    "label": "T_C × D/V",
+    "value": 0.12,
+    "check": "0.30*0.40",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "WACC",
+    "value": 7.92,
+    "check": "9*(1-0.30*0.40)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "T_C × D/V = 0.30 × 0.40 = 0.12",
+   "WACC = 9% × (1 − 0.12) = 7.92%"
+  ],
+  "keystrokes": [
+   "0.3 × 0.4 = 0.12",
+   "1 − 0.12 = 0.88",
+   "9 × 0.88 = 7.92"
+  ],
+  "errors": [
+   {
+    "id": "de-vs-dv",
+    "label": "Used D/E = 0.6667 in place of D/V",
+    "value": 7.2,
+    "check": "9*(1-0.30*0.4/0.6)",
+    "explain": "The shortcut uses the debt weight D/V = 0.40, not D/E."
+   },
+   {
+    "id": "forgot-tax",
+    "label": "Ignored the tax rate",
+    "value": 5.4,
+    "check": "9*(1-0.40)",
+    "explain": "The shield works through T_C × D/V; leaving out T_C overstates the fall."
+   },
+   {
+    "id": "forgot-its",
+    "label": "Left the WACC at k_U",
+    "value": 9,
+    "check": "9",
+    "explain": "With tax and debt the WACC is below k_U."
+   }
+  ],
+  "explanation": "The WACC with tax is k_U × (1 − T_C × D/V) = 9% × 0.88 = 7.92%.",
+  "source": "generated",
+  "ref": "L09 s35; TB 16 Q&P 19"
+ },
+ {
+  "id": "q16-2009",
+  "concept": "c16-recapitalisation",
+  "also": [
+   "c16-mm1-tax"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Maple Ridge Foods has $20 million of debt and $80 million of equity at market values, and the tax rate is 40%. It issues $10 million of new permanent debt and uses the proceeds to buy back $10 million of its own shares. What is the market value of its equity afterwards? Answer in $ million.",
+  "answer": 74.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "80-10+10*0.40",
+  "steps": [
+   {
+    "label": "Interest tax shield gained ΔD × T",
+    "value": 4.0,
+    "check": "10*0.40",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Equity afterwards = 80 − 10 + ΔD T",
+    "value": 74.0,
+    "check": "80-10+10*0.40",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Before: V = 20 + 80 = $100M",
+   "Gain from new debt: ΔD × T = 10 × 40% = $4M, so V = $104M",
+   "Debt is now $30M, so equity = 104 − 30 = $74M (= 80 − 10 + 4)"
+  ],
+  "keystrokes": [
+   "10 × 0.40 = 4",
+   "80 − 10 + 4 = 74"
+  ],
+  "errors": [
+   {
+    "id": "forgot-its",
+    "label": "Ignored the tax shield",
+    "value": 70,
+    "check": "80-10",
+    "explain": "The shield ΔD × T is new value and the equity holds it, since the debt is fixed."
+   },
+   {
+    "id": "reported-firm-value",
+    "label": "Gave V after the recapitalisation",
+    "value": 104.0,
+    "check": "80+20+10*0.40",
+    "explain": "The firm is worth $104M; the equity is V less the $30M of debt."
+   },
+   {
+    "id": "subtracted-its",
+    "label": "Subtracted the shield",
+    "value": 66.0,
+    "check": "80-10-10*0.40",
+    "explain": "The shield adds to value; it is not a cost."
+   },
+   {
+    "id": "its-on-total-debt",
+    "label": "Took the shield on all $30M of debt",
+    "value": 82.0,
+    "check": "80-10+30*0.40",
+    "explain": "Only the new $10M of debt adds shield; the old shield is already in the $100M."
+   }
+  ],
+  "explanation": "Firm value rises by ΔD × T = $4M to $104M. With debt fixed at $30M, equity is $74M.",
+  "source": "generated",
+  "ref": "L09 s37-38; PRAC q14(b)"
+ },
+ {
+  "id": "q16-2010",
+  "concept": "c16-recapitalisation",
+  "also": [
+   "c16-mm2-tax"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Spruce Hollow Timber has no debt and earns EBIT of $8 million per year, pays 25% tax and pays out all earnings. Its equity is worth $40 million. It borrows $12 million at 5% and uses it to buy back shares. What is the return on equity afterwards (net profit after tax divided by the new market value of equity)? Answer in % per annum.",
+  "answer": 17.9032,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(8-0.05*12)*0.75/(40-12+12*0.25)*100",
+  "steps": [
+   {
+    "label": "Interest ($ million)",
+    "value": 0.6,
+    "check": "0.05*12",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Net profit after tax ($ million)",
+    "value": 5.55,
+    "check": "(8-0.05*12)*0.75",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Equity afterwards ($ million)",
+    "value": 31.0,
+    "check": "40-12+12*0.25",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Return on equity",
+    "value": 17.9032,
+    "check": "(8-0.05*12)*0.75/(40-12+12*0.25)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Interest = 5% × $12M = $0.6M; EBT = $7.4M; tax $1.85M; NPAT = $5.55M",
+   "ΔITS = 12 × 25% = $3M; equity = 40 − 12 + 3 = $31M",
+   "ROE = 5.55/31 = 17.9032%",
+   "Check by MM II: k_U = 6/40 = 15%; k_E = 15% + (12/31)(0.75)(15% − 5%) = 17.9032%"
+  ],
+  "keystrokes": [
+   "8 − 0.6 = 7.4",
+   "7.4 × 0.75 = 5.55",
+   "40 − 12 + 3 = 31",
+   "5.55 ÷ 31 = 0.179032"
+  ],
+  "errors": [
+   {
+    "id": "old-equity-base",
+    "label": "Divided by the old $40M",
+    "value": 13.875,
+    "check": "(8-0.05*12)*0.75/40*100",
+    "explain": "After the buyback the equity is worth $31M."
+   },
+   {
+    "id": "forgot-its",
+    "label": "Used $28M of equity",
+    "value": 19.8214,
+    "check": "(8-0.05*12)*0.75/(40-12)*100",
+    "explain": "The $3M tax shield belongs to the equity."
+   },
+   {
+    "id": "forgot-tax",
+    "label": "Left out the 25% tax",
+    "value": 23.871,
+    "check": "(8-0.05*12)/31*100",
+    "explain": "Shareholders receive earnings after interest and after tax."
+   },
+   {
+    "id": "forgot-interest",
+    "label": "Left out the interest",
+    "value": 19.3548,
+    "check": "8*0.75/31*100",
+    "explain": "Interest is paid before tax is computed."
+   }
+  ],
+  "explanation": "Same method as the practice final: NPAT after interest and tax over the new equity value gives 17.9032%, which equals the MM II cost of equity.",
+  "source": "generated",
+  "ref": "PRAC q14(c) look-alike; TB 16 Q&P 3"
+ },
+ {
+  "id": "q16-2011",
+  "concept": "c16-recapitalisation",
+  "also": [
+   "c16-mm2-tax"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Hartley Dairy has $40 million of debt and $60 million of equity at market value. Its cost of debt is 6% before tax, its cost of equity is 13% and the tax rate is 30%. It issues $20 million of new permanent debt to repurchase $20 million of equity. The cost of debt and the unlevered cost of capital are unchanged. What is its cost of equity afterwards? Answer in % per annum.",
+  "answer": 15.1304,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(13+6*(40/60)*0.7)/(1+(40/60)*0.7)+(60/46)*0.7*((13+6*(40/60)*0.7)/(1+(40/60)*0.7)-6)",
+  "steps": [
+   {
+    "label": "k_U",
+    "value": 10.7727,
+    "check": "(13+6*(40/60)*0.7)/(1+(40/60)*0.7)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "ΔD × T ($ million)",
+    "value": 6.0,
+    "check": "20*0.3",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New equity ($ million)",
+    "value": 46.0,
+    "check": "60-20+20*0.3",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New D/E = 60/46",
+    "value": 1.3043,
+    "check": "60/46",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New k_E",
+    "value": 15.1304,
+    "check": "(13+6*(40/60)*0.7)/(1+(40/60)*0.7)+(60/46)*0.7*((13+6*(40/60)*0.7)/(1+(40/60)*0.7)-6)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Unlever: k_U = [13 + 6 × (40/60)(0.7)]/[1 + (40/60)(0.7)] = 15.8/1.466667 = 10.7727%",
+   "ΔD × T = 20 × 0.3 = $6M, so V = $106M, D = $60M, E = $46M",
+   "New k_E = 10.7727% + (60/46)(0.7)(10.7727% − 6%) = 15.1304%"
+  ],
+  "keystrokes": [
+   "40 ÷ 60 × 0.7 = 0.466667; 6 × 0.466667 = 2.8; (13 + 2.8) ÷ 1.466667 = 10.7727",
+   "60 ÷ 46 × 0.7 = 0.913043",
+   "(10.7727 − 6) × 0.913043 + 10.7727 = 15.1304"
+  ],
+  "errors": [
+   {
+    "id": "forgot-its",
+    "label": "Used E = $40M (no tax shield)",
+    "value": 15.7841,
+    "check": "(13+6*(40/60)*0.7)/(1+(40/60)*0.7)+(60/40)*0.7*((13+6*(40/60)*0.7)/(1+(40/60)*0.7)-6)",
+    "explain": "The shield of $6M goes to the equity, so E = $46M."
+   },
+   {
+    "id": "ke-as-ku",
+    "label": "Relevered the old 13% directly",
+    "value": 19.3913,
+    "check": "13+(60/46)*0.7*(13-6)",
+    "explain": "13% is already a levered cost of equity; unlever it first."
+   },
+   {
+    "id": "no-tax-mm2",
+    "label": "Dropped (1 − T) when relevering",
+    "value": 16.998,
+    "check": "(13+6*(40/60)*0.7)/(1+(40/60)*0.7)+(60/46)*((13+6*(40/60)*0.7)/(1+(40/60)*0.7)-6)",
+    "explain": "With tax the premium is multiplied by (1 − T)."
+   }
+  ],
+  "explanation": "Unlever, add the $6M shield to equity, relever at D/E = 60/46: the equity return rises from 13% to 15.1304%.",
+  "source": "generated",
+  "ref": "L09 s37-38; TB 16 Q&P 15"
+ },
+ {
+  "id": "q16-2012",
+  "concept": "c16-recapitalisation",
+  "also": [
+   "c16-wacc-leverage"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Eastgate Hardware has $50 million of debt and $50 million of equity at market value. The cost of debt is 6% before tax, the cost of equity is 14% and the tax rate is 30%. It issues $10 million more permanent debt and repurchases $10 million of equity; the unlevered cost of capital and the cost of debt do not change. What is its WACC afterwards? Answer in % per annum.",
+  "answer": 8.835,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(60/103)*6*0.7+(43/103)*((14+6*1*0.7)/(1+1*0.7)+(60/43)*0.7*((14+6*1*0.7)/(1+1*0.7)-6))",
+  "steps": [
+   {
+    "label": "k_U",
+    "value": 10.7059,
+    "check": "(14+6*1*0.7)/(1+1*0.7)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New firm value ($ million)",
+    "value": 103.0,
+    "check": "100+10*0.3",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "w_D = 60/103",
+    "value": 0.5825,
+    "check": "60/103",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New k_E",
+    "value": 15.3023,
+    "check": "(14+6*1*0.7)/(1+1*0.7)+(60/43)*0.7*((14+6*1*0.7)/(1+1*0.7)-6)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New WACC",
+    "value": 8.835,
+    "check": "(60/103)*6*0.7+(43/103)*((14+6*1*0.7)/(1+1*0.7)+(60/43)*0.7*((14+6*1*0.7)/(1+1*0.7)-6))",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "k_U = [14 + 6 × 1 × 0.7]/[1 + 0.7] = 18.2/1.7 = 10.7059%",
+   "V = 100 + 10 × 0.3 = $103M; D = $60M; E = $43M; w_D = 0.582524, w_E = 0.417476",
+   "New k_E = 10.7059% + (60/43)(0.7)(10.7059% − 6%) = 15.3023%",
+   "WACC = 0.582524 × 6% × 0.7 + 0.417476 × 15.3023% = 8.8350%",
+   "Check: k_U (1 − T × D/V) = 10.7059% × (1 − 0.3 × 60/103) = 8.8350%"
+  ],
+  "keystrokes": [
+   "14 + 6 × 0.7 = 18.2; ÷ 1.7 = 10.7059",
+   "60 ÷ 43 × 0.7 = 0.976744",
+   "0.976744 × 4.7059 + 10.7059",
+   "0.582524 × 4.2 + 0.417476 × new k_E"
+  ],
+  "errors": [
+   {
+    "id": "old-ke",
+    "label": "Used the old 14% cost of equity with new weights",
+    "value": 8.2913,
+    "check": "(60/103)*6*0.7+(43/103)*14",
+    "explain": "The cost of equity rises with the new D/E; the old 14% no longer applies."
+   },
+   {
+    "id": "old-weights",
+    "label": "Used old 50/50 weights with the new k_E",
+    "value": 9.7512,
+    "check": "0.5*6*0.7+0.5*((14+6*1*0.7)/(1+1*0.7)+(60/43)*0.7*((14+6*1*0.7)/(1+1*0.7)-6))",
+    "explain": "The weights use the new market values, with V = $103M."
+   },
+   {
+    "id": "pre-tax-kd",
+    "label": "Used the pre-tax cost of debt",
+    "value": 9.8835,
+    "check": "(60/103)*6+(43/103)*((14+6*1*0.7)/(1+1*0.7)+(60/43)*0.7*((14+6*1*0.7)/(1+1*0.7)-6))",
+    "explain": "The WACC uses the after-tax cost of debt, k_D (1 − T)."
+   }
+  ],
+  "explanation": "Unlever, add the $3M shield, relever, then reweight on V = $103M: the WACC falls from 9.1% to 8.8350%.",
+  "source": "generated",
+  "ref": "L09 s37-38; REV s31"
+ },
+ {
+  "id": "q16-2013",
+  "concept": "c16-recapitalisation",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Cobble Creek Creamery has $25M of debt and $75M of equity, a 5% pre-tax cost of debt, a 12% cost of equity and a 28% tax rate. It issues $15M of new permanent debt and buys back $15M of equity. What is the cost of equity afterwards, assuming k_U and k_D do not change?",
+  "options": [
+   "13.35%",
+   "15.14%",
+   "14.16%",
+   "12.00%",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "Unlever first: k_U = (12 + 5 × (25/75)(0.72))/(1 + (25/75)(0.72)) = 13.2/1.24 = 10.6452%. The $15M of new debt adds a tax shield of 15 × 0.28 = $4.2M, so D = $40M and E = 75 − 15 + 4.2 = $64.2M, and k_E = 10.6452% + (40/64.2)(0.72)(5.6452%) = 13.18%, which is not listed. Forgetting the shield (E = $60M) gives 13.35%, relevering the old 12% directly gives 15.14%, dropping (1 − T) gives 14.16%, and 12.00% is the old cost of equity.",
+  "source": "generated",
+  "ref": "L09 s37-38"
+ },
+ {
+  "id": "q16-2014",
+  "concept": "c16-recapitalisation",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Cascade Print has $20M of debt and $80M of equity, a 4% pre-tax cost of debt, a 9% cost of equity and a 30% tax rate. It issues $10M of debt and buys back $10M of equity (k_U and k_D unchanged). What is its WACC afterwards?",
+  "options": [
+   "7.53%",
+   "7.76%",
+   "8.26%",
+   "8.14%",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Unlevering gives k_U = 9.7/1.175 = 8.2553%. The shield adds $3M, so V = $103M and D = $30M, which gives WACC = 8.2553% × (1 − 0.3 × 30/103) = 7.53%. The old WACC of 7.76% is the pre-recapitalisation figure, 8.26% is just k_U with no tax effect, and 8.14% keeps the old 20/80 weights with the new k_E of 9.48%.",
+  "source": "generated",
+  "ref": "L09 s37-38"
+ },
+ {
+  "id": "q16-2015",
+  "concept": "c16-recapitalisation",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A firm issues permanent bonds and uses all of the money to repurchase its own shares, leaving its assets unchanged. What is this transaction called?",
+  "options": [
+   "A rights issue",
+   "A leveraged buyout of the whole firm",
+   "A recapitalisation",
+   "A stock split",
+   "An asset sale"
+  ],
+  "answer": 2,
+  "explanation": "Changing the mix of debt and equity without changing the assets is a recapitalisation. A rights issue raises new equity, and a stock split changes only the number of shares.",
+  "source": "generated",
+  "ref": "L09 s3"
+ },
+ {
+  "id": "q16-2016",
+  "concept": "c16-recapitalisation",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "A firm borrows to repurchase shares. What is the difference between the cases with no tax (MM I) and with corporate tax for the total value of the firm?",
+  "options": [
+   "Unchanged with no tax; up by ΔD × T_C with tax",
+   "Unchanged with no tax; lower with tax as risk rises",
+   "Up by the amount borrowed in both cases",
+   "Up with no tax; unchanged once tax is introduced",
+   "Down in both cases because of the extra risk"
+  ],
+  "answer": 0,
+  "explanation": "Without tax, financing does not matter, so V stays the same and only k_E changes. With tax the new interest creates a shield worth ΔD × T_C, which raises V by that amount. The shield is the only source of the gain.",
+  "source": "generated",
+  "ref": "L09 s11-31"
+ },
+ {
+  "id": "q16-2017",
+  "concept": "c16-recapitalisation",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "A firm with taxes issues $10M of permanent debt and buys back $10M of shares. Which of the following is NOT true afterwards?",
+  "options": [
+   "The cost of equity rises",
+   "The weight of debt in the firm's financing rises",
+   "The unlevered cost of capital k_U rises",
+   "The WACC falls because of the interest tax shield",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "k_U measures business risk and does not change when only the financing mix changes. The other three statements are the professor's common-sense checks (D↑ E↓ w_D↑ w_E↓ WACC↓ k_E↑), and the WACC falls because the interest tax shield raises V by ΔD × T.",
+  "source": "generated",
+  "ref": "L09 s37-38"
+ },
+ {
+  "id": "q16-2018",
+  "concept": "c16-recapitalisation",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "In the professor's recapitalisation example the $3.5M tax shield is added to the equity, not shared with the bondholders. Why?",
+  "options": [
+   "Bondholders waive their share to keep the rating",
+   "The shield is paid out as a dividend at once",
+   "Shares are always bought back at book value",
+   "The tax shield reduces the interest owed to bondholders",
+   "Debt is fixed, so equity gets the residual gain"
+  ],
+  "answer": 4,
+  "explanation": "Bondholders are owed a fixed amount (D is held constant), so any increase in firm value accrues to the shareholders as the residual claimants. That is why E_after = E_before − buyback + ΔD T and not E_before − buyback.",
+  "source": "generated",
+  "ref": "L09 s26, s37-38"
+ },
+ {
+  "id": "q16-2019",
+  "concept": "c16-recapitalisation",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "After a debt-financed buyback in a taxed world, the cost of equity has risen and the WACC has fallen. Are the remaining shareholders worse off?",
+  "options": [
+   "Yes, because a higher k_E always lowers share value",
+   "No, higher k_E pays for risk and firm value rises",
+   "Yes, because the WACC fell, so earnings fell",
+   "No, because k_E rises only if business risk falls",
+   "It cannot be determined without the share price"
+  ],
+  "answer": 1,
+  "explanation": "The higher k_E is the return required for taking on financial risk; it does not mean lower value. The WACC falls because cheaper after-tax debt gets more weight, and the tax shield raises firm value and so the value of the equity.",
+  "source": "generated",
+  "ref": "L09 s37-38"
+ },
+ {
+  "id": "q16-2020",
+  "concept": "c16-recapitalisation",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A firm issues debt to buy back shares. After working out the WACC before the change, in which order does the professor do the remaining steps?",
+  "options": [
+   "Add ΔD T to value, reweight, then find k_U",
+   "Find k_U, relever k_E, then add ΔD T and reweight",
+   "Relever k_E, then find k_U, then reweight",
+   "k_U, add ΔD T, reweight, relever k_E, then WACC",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "The professor unlevers the old k_E to k_U first (k_U does not change), adds the tax shield ΔD × T to get the new V, sets the new D and E and their weights, relevers k_E with MM II at the new D/E, and finally computes the new WACC. Relevering before unlevering, or before the new D and E are known, uses the wrong rate or the wrong D/E.",
+  "source": "generated",
+  "ref": "L09 s37-38"
+ },
+ {
+  "id": "q16-2021",
+  "concept": "c16-bankruptcy-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which pair correctly separates direct from indirect costs of financial distress?",
+  "options": [
+   "Legal fees (direct); lost customers (indirect)",
+   "Interest on debt (direct); legal fees (indirect)",
+   "Lost sales (direct); administrators' fees (indirect)",
+   "Tax paid (direct); tax saved (indirect)",
+   "Dividends cut (direct); share price fall (indirect)"
+  ],
+  "answer": 0,
+  "explanation": "Direct costs are paid in the bankruptcy process, such as lawyers and administrators. Indirect costs are the business lost while the firm is in trouble, such as customers, suppliers and staff lost. Ordinary interest is not a distress cost.",
+  "source": "generated",
+  "ref": "L09 s32-34"
+ },
+ {
+  "id": "q16-2022",
+  "concept": "c16-bankruptcy-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Which description fits the costs of financial distress best?",
+  "options": [
+   "Costs of paying interest on debt each year",
+   "Costs of issuing new shares to the public",
+   "Costs of managers' perks when debt is too low",
+   "Costs of bankruptcy or of trying to avoid it",
+   "The tax lost when interest is deductible"
+  ],
+  "answer": 3,
+  "explanation": "Financial distress costs include the direct costs of a bankruptcy and the indirect costs of operating near it. Perks are an agency cost of too little debt, and interest is just the price of borrowing.",
+  "source": "generated",
+  "ref": "L09 s32-34"
+ },
+ {
+  "id": "q16-2023",
+  "concept": "c16-bankruptcy-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A firm's bonds yield 5% at 20% debt, 7% at 50% debt and 12% at 70% debt, with the same risk-free rate. What does the steep rise at high leverage reflect?",
+  "options": [
+   "Taxes on interest income have risen sharply",
+   "Lenders charge for the growing chance of bankruptcy",
+   "The tax shield has become worth less per dollar",
+   "Shareholders have started to demand a higher return",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "As debt becomes risky, lenders expect to lose money if the firm fails and demand a higher k_D. The tax rate per dollar of interest is unchanged, and business risk is a property of the assets, not the financing.",
+  "source": "generated",
+  "ref": "L09 s32-34"
+ },
+ {
+  "id": "q16-2024",
+  "concept": "c16-bankruptcy-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Which firm is most likely to suffer large indirect costs of financial distress, other things equal?",
+  "options": [
+   "A water utility with regulated, stable demand",
+   "A landlord whose buildings keep their resale value",
+   "A grain elevator with simple, standard contracts",
+   "A pipeline with long-term take-or-pay contracts",
+   "A software firm whose users need ongoing support"
+  ],
+  "answer": 4,
+  "explanation": "Customers who depend on the firm's future service (support, warranties, upgrades) leave when they doubt its survival, so indirect costs are large. Firms with tangible assets, stable demand and standardised products lose much less.",
+  "source": "generated",
+  "ref": "L09 s49-53; TB 16 CTQ 4"
+ },
+ {
+  "id": "q16-2025",
+  "concept": "c16-bankruptcy-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "A manufacturer has not filed for bankruptcy, but rumours of trouble make suppliers demand cash on delivery and two key engineers resign. What are these losses?",
+  "options": [
+   "Direct costs of bankruptcy",
+   "Agency costs of holding too little debt",
+   "Indirect costs of financial distress",
+   "Interest tax shield costs",
+   "Costs of a pecking-order signal"
+  ],
+  "answer": 2,
+  "explanation": "Costs that arise from operating in the shadow of bankruptcy, with no filing, are indirect costs. Direct costs only appear when the process actually takes place.",
+  "source": "generated",
+  "ref": "L09 s32-34"
+ },
+ {
+  "id": "q16-2026",
+  "concept": "c16-bankruptcy-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about bankruptcy costs is NOT correct?",
+  "options": [
+   "Indirect costs arise only after the firm files",
+   "Direct costs include lawyers and administrators",
+   "Expected costs grow as leverage rises",
+   "They are ignored in the MM model",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Indirect costs occur even without a filing, as customers and suppliers react to the threat. The other statements are true: MM assume no such costs, which is why tax-only MM points to 100% debt.",
+  "source": "generated",
+  "ref": "L09 s32-34"
+ },
+ {
+  "id": "q16-2027",
+  "concept": "c16-bankruptcy-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "Why does MM's tax-only model push a firm towards 100% debt, and what removes that result?",
+  "options": [
+   "No tax on interest; agency costs offset the saving",
+   "Equity is risk-free; a higher k_E offsets the saving",
+   "No distress costs; expected bankruptcy costs offset it",
+   "No cost of equity; a higher WACC offsets the saving",
+   "No interest payments; the pecking order offsets the saving"
+  ],
+  "answer": 2,
+  "explanation": "With taxes only, every dollar of debt adds T_C of value and nothing counts against it, so more debt is always better. Expected costs of financial distress, which rise with leverage, give an interior optimum.",
+  "source": "generated",
+  "ref": "L09 s32-34, s49-53"
+ },
+ {
+  "id": "q16-2028",
+  "concept": "c16-bankruptcy-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "At what point in the build-up of debt do the expected costs of financial distress start to slow the fall in the WACC?",
+  "options": [
+   "At the first dollar of debt",
+   "Only after the firm has filed for bankruptcy protection",
+   "Only when D/E exceeds 1",
+   "Never, since interest is deductible",
+   "When debt turns risky and k_D starts rising"
+  ],
+  "answer": 4,
+  "explanation": "The lecture's graphs show debt as safe, safe, safe, then risky, very risky: once bankruptcy becomes a real possibility k_D rises and the tax advantage starts to be offset. There is no fixed D/E that applies to every firm.",
+  "source": "generated",
+  "ref": "L09 s32-34"
+ },
+ {
+  "id": "q16-2029",
+  "concept": "c16-bankruptcy-costs",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "If Slate Mining files for bankruptcy it will pay $4 million in direct costs, and the chance of filing is 6%. In addition it already loses $2 million of value in indirect costs (lost customers and suppliers), whether or not it ever files. What are its total expected costs of financial distress? Answer in $ million.",
+  "answer": 2.24,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "0.06*4+2",
+  "steps": [
+   {
+    "label": "Expected direct costs",
+    "value": 0.24,
+    "check": "0.06*4",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Plus indirect costs (certain)",
+    "value": 2.24,
+    "check": "0.06*4+2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Expected direct costs = 6% × $4M = $0.24M",
+   "Indirect costs are incurred whether or not the firm files: $2M",
+   "Total = $2.24M"
+  ],
+  "keystrokes": [
+   "0.06 × 4 = 0.24",
+   "0.24 + 2 = 2.24"
+  ],
+  "errors": [
+   {
+    "id": "indirect-times-prob",
+    "label": "Multiplied the indirect cost by the probability too",
+    "value": 0.36,
+    "check": "0.06*(4+2)",
+    "explain": "Indirect costs arise from the threat of bankruptcy and are borne with no filing."
+   },
+   {
+    "id": "expected-direct-only",
+    "label": "Counted only the expected direct costs",
+    "value": 0.24,
+    "check": "0.06*4",
+    "explain": "The indirect costs are a real loss as well."
+   },
+   {
+    "id": "ignored-probability",
+    "label": "Ignored the probability of filing",
+    "value": 6,
+    "check": "4+2",
+    "explain": "Direct costs are paid only if the firm files, so they are weighted by 6%."
+   }
+  ],
+  "explanation": "Expected distress costs = probability × direct costs + indirect costs borne anyway = $2.24M.",
+  "source": "generated",
+  "ref": "L09 s32-34; TB 16.5"
+ },
+ {
+  "id": "q16-2030",
+  "concept": "c16-bankruptcy-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "A student says: 'Bankruptcy costs are paid only by bondholders, so shareholders do not care.' What is the best response?",
+  "options": [
+   "Correct, shareholders lose nothing in bankruptcy",
+   "Lenders price expected costs into k_D, so owners bear them",
+   "Correct, because debt is senior to equity",
+   "Shareholders bear them only if the firm actually files for it",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Bondholders anticipate the expected losses and lower the amount they will lend or raise the rate, which reduces the value left for the shareholders. So the owners bear the expected cost even before any filing.",
+  "source": "generated",
+  "ref": "L09 s32-34"
+ },
+ {
+  "id": "q16-2031",
+  "concept": "c16-agency-costs",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Bow River Freight owes $50 million, due next year. Its assets are worth $36 million, including $12 million of cash. Management bets the $12 million on a project that pays $48 million with probability 0.2 and nothing otherwise (the other $24 million of assets are unchanged). Ignoring discounting, what is the expected value of the shareholders' claim after the bet? Answer in $ million.",
+  "answer": 4.4,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "0.2*(24+48-50)+0.8*0",
+  "steps": [
+   {
+    "label": "Equity if the bet wins ($ million)",
+    "value": 22,
+    "check": "24+48-50",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Expected equity value",
+    "value": 4.4,
+    "check": "0.2*(24+48-50)+0.8*0",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Win (20%): assets = 24 + 48 = $72M, equity = 72 − 50 = $22M",
+   "Lose (80%): assets = $24M < $50M, equity = $0",
+   "Expected equity = 0.2 × 22 = $4.4M (versus $0 without the bet)"
+  ],
+  "keystrokes": [
+   "24 + 48 − 50 = 22",
+   "0.2 × 22 = 4.4"
+  ],
+  "errors": [
+   {
+    "id": "gamble-payoff",
+    "label": "Used the project's expected payoff 0.2 × 48",
+    "value": 9.6,
+    "check": "0.2*48",
+    "explain": "That is the project's expected payoff; the equity claim is what is left after paying the $50M debt."
+   },
+   {
+    "id": "forgot-debt",
+    "label": "Ignored the debt",
+    "value": 14.4,
+    "check": "0.2*(24+48)",
+    "explain": "The bondholders are paid first, so the debt comes off in the winning case."
+   },
+   {
+    "id": "negative-equity",
+    "label": "Let equity go negative in the losing case",
+    "value": -16.4,
+    "check": "0.2*22+0.8*(24-50)",
+    "explain": "With limited liability the shareholders receive 0, not a negative amount."
+   }
+  ],
+  "explanation": "Without the bet assets of $36M cannot cover the $50M debt, so equity gets nothing; with it equity has an expected $4.4M. The shareholders gain from the gamble even though it destroys value.",
+  "source": "generated",
+  "ref": "L09 s42-45 (ex 1 variant)"
+ },
+ {
+  "id": "q16-2032",
+  "concept": "c16-agency-costs",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Bow River Freight owes $50 million, due next year. Its assets are worth $36 million, including $12 million of cash. Management bets the $12 million on a project that pays $48 million with probability 0.2 and nothing otherwise (the other $24 million of assets are unchanged). Ignoring discounting, what is the bondholders' expected recovery after the bet? Answer in $ million.",
+  "answer": 29.2,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "0.2*50+0.8*24",
+  "steps": [
+   {
+    "label": "If the bet wins",
+    "value": 50,
+    "check": "50",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "If the bet loses",
+    "value": 24,
+    "check": "24",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Expected recovery",
+    "value": 29.2,
+    "check": "0.2*50+0.8*24",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Win (20%): assets $72M, bondholders paid in full: $50M",
+   "Lose (80%): assets $24M, bondholders receive $24M",
+   "Expected = 0.2 × 50 + 0.8 × 24 = $29.2M, down from $36M with no bet"
+  ],
+  "keystrokes": [
+   "0.2 × 50 = 10",
+   "0.8 × 24 = 19.2",
+   "10 + 19.2 = 29.2"
+  ],
+  "errors": [
+   {
+    "id": "unchanged",
+    "label": "Gave the recovery before the bet",
+    "value": 36,
+    "check": "36",
+    "explain": "Before the bet bondholders receive all $36M of assets; the bet cuts the expected recovery."
+   },
+   {
+    "id": "lose-case-36",
+    "label": "Used $36M in the losing case",
+    "value": 38.8,
+    "check": "0.2*50+0.8*36",
+    "explain": "The $12M of cash has been spent, so only $24M is left in the losing case."
+   },
+   {
+    "id": "won-only",
+    "label": "Gave the winning case only",
+    "value": 50,
+    "check": "50",
+    "explain": "The bet loses with probability 0.8."
+   }
+  ],
+  "explanation": "The bondholders' expected recovery falls from $36M to $29.2M, a loss of $6.8M. The shareholders gain only $4.4M (from $0 to an expected $4.4M): the other $2.4M is value destroyed by the negative-NPV bet, which costs $12M and is expected to pay 0.2 × $48M = $9.6M.",
+  "source": "generated",
+  "ref": "L09 s42-45"
+ },
+ {
+  "id": "q16-2033",
+  "concept": "c16-agency-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Which description fits the underinvestment problem?",
+  "options": [
+   "A firm takes high-risk projects after borrowing",
+   "A firm pays its cash out as dividends",
+   "A firm issues equity when its stock is overvalued",
+   "A distressed firm rejects a positive-NPV project",
+   "A firm holds too little debt and wastes cash"
+  ],
+  "answer": 3,
+  "explanation": "Underinvestment is passing up positive-NPV projects whose benefits would go mostly to bondholders. Taking high-risk projects after borrowing is bait and switch, paying the cash out as dividends is a cash-out, issuing equity when the stock is overvalued is the pecking-order signal, and wasting cash with little debt is an agency cost of too little leverage.",
+  "source": "generated",
+  "ref": "L09 s39-45"
+ },
+ {
+  "id": "q16-2034",
+  "concept": "c16-agency-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How do the agency costs of too much debt differ from the agency costs of too little debt?",
+  "options": [
+   "Too much: shareholders vs bondholders; too little: managers vs shareholders",
+   "Too much: managers vs shareholders; too little: shareholders vs bondholders",
+   "Both are conflicts between bondholders and the government",
+   "Both disappear in the MM world with taxes",
+   "Too much: waste of cash; too little: gambling"
+  ],
+  "answer": 0,
+  "explanation": "With heavy debt, the conflict is between shareholders (and their managers) and bondholders, producing risk shifting and underinvestment. With little debt, managers who face no interest payments waste cash on perks and empire building.",
+  "source": "generated",
+  "ref": "L09 s39-53"
+ },
+ {
+  "id": "q16-2035",
+  "concept": "c16-agency-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following is NOT an agency cost of debt in financial distress?",
+  "options": [
+   "A gamble on a very high-risk project",
+   "Underinvestment in good projects",
+   "Cash paid out to shareholders",
+   "Debt makes managers spend carefully",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Disciplined use of cash is a benefit of debt, not a cost: interest must be paid before anything goes to shareholders. The other three move value from bondholders to shareholders in distress.",
+  "source": "generated",
+  "ref": "L09 s39-48"
+ },
+ {
+  "id": "q16-2036",
+  "concept": "c16-agency-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "A firm that owes its bank $40M next year has assets worth $30M, including $20M of cash. Management pays the $20M out as a dividend. Which agency problem is this?",
+  "options": [
+   "Underinvestment",
+   "Cash out (milking the firm)",
+   "Bait and switch",
+   "An equity issue in distress",
+   "Free cash flow waste by managers"
+  ],
+  "answer": 1,
+  "explanation": "Paying the cash to shareholders just before the loan is due moves value from bondholders to shareholders. Underinvestment would be a rejected project; bait and switch changes project risk.",
+  "source": "generated",
+  "ref": "L09 s42-45 (ex 3)"
+ },
+ {
+  "id": "q16-2037",
+  "concept": "c16-agency-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "A firm in distress sells new shares and uses the proceeds to improve the business. What happens to the value of its existing bonds and to existing shareholders?",
+  "options": [
+   "Bonds lose; existing shareholders gain",
+   "Both bonds and shares gain by the same amount",
+   "Bonds are unchanged; shareholders gain",
+   "Both lose because the firm has issued shares",
+   "Bonds gain; existing shareholders are diluted"
+  ],
+  "answer": 4,
+  "explanation": "New equity adds cash to the firm's assets while the creditors are still paid first, so bonds become safer. Existing shareholders have to share the upside, so they are diluted.",
+  "source": "generated",
+  "ref": "L09 s42-45 (ex 4)"
+ },
+ {
+  "id": "q16-2038",
+  "concept": "c16-agency-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A mature firm with strong cash flows has almost no debt, and managers are building lavish new offices and buying luxury aircraft. What does the agency view suggest?",
+  "options": [
+   "Less debt would reduce wasteful spending",
+   "The firm should issue more shares",
+   "More debt would discipline spending",
+   "The tax shield is already used",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Interest payments must be met before shareholders receive anything, which limits free cash for perks and empire building. With little debt that discipline is missing.",
+  "source": "generated",
+  "ref": "L09 s48"
+ },
+ {
+  "id": "q16-2039",
+  "concept": "c16-agency-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why can a firm near bankruptcy prefer a risky project even with a negative NPV?",
+  "options": [
+   "Equity keeps the upside; bondholders bear the loss",
+   "The project is certain to succeed",
+   "Limited liability always makes the project NPV positive",
+   "The project reduces the interest owed",
+   "Bondholders pay for the project"
+  ],
+  "answer": 0,
+  "explanation": "With limited liability equity loses at most what it already has, so it holds a call-like claim: a wide spread of outcomes helps it and hurts the bondholders. A negative NPV project can still raise the expected value of the equity.",
+  "source": "generated",
+  "ref": "L09 s42-45 (ex 1)"
+ },
+ {
+  "id": "q16-2040",
+  "concept": "c16-tradeoff-optimal",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "An unlevered firm is worth $800 million and the tax rate is 30%. The present value of its financial distress and agency costs is $25 million at D = $200 million, $70 million at D = $400 million and $150 million at D = $600 million. What is the firm's highest possible value across these three levels of debt? Answer in $ million.",
+  "answer": 850.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "800+0.3*400-70",
+  "steps": [
+   {
+    "label": "V at D = 200",
+    "value": 835.0,
+    "check": "800+0.3*200-25",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "V at D = 400",
+    "value": 850.0,
+    "check": "800+0.3*400-70",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "V at D = 600",
+    "value": 830.0,
+    "check": "800+0.3*600-150",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "V_L = V_U + D T_C − PV(costs)",
+   "D = 200: 800 + 60 − 25 = $835M",
+   "D = 400: 800 + 120 − 70 = $850M",
+   "D = 600: 800 + 180 − 150 = $830M; the best is D = $400M with V = $850M"
+  ],
+  "keystrokes": [
+   "0.3 × 400 = 120",
+   "800 + 120 − 70 = 850"
+  ],
+  "errors": [
+   {
+    "id": "chose-max-debt",
+    "label": "Chose the highest debt level",
+    "value": 830.0,
+    "check": "800+0.3*600-150",
+    "explain": "The extra $200M of debt adds $60M of shield but $80M of costs."
+   },
+   {
+    "id": "forgot-distress",
+    "label": "Ignored distress and agency costs",
+    "value": 980.0,
+    "check": "800+0.3*600",
+    "explain": "Costs rise with leverage and must be subtracted."
+   },
+   {
+    "id": "lowest-cost",
+    "label": "Chose the lowest-cost level",
+    "value": 835.0,
+    "check": "800+0.3*200-25",
+    "explain": "Going from $200M to $400M adds $60M of shield and only $45M of costs, a net gain of $15M."
+   }
+  ],
+  "explanation": "Compare V_U + D T_C − PV(costs) across levels: the $400M level gives $850M, the maximum.",
+  "source": "generated",
+  "ref": "L09 s49-53; S9 case 3"
+ }
+]

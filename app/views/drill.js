@@ -4,6 +4,7 @@ import { icon } from '../icons.js';
 import { masteryLevel, dueCount } from '../engine.js';
 import { chapterPicker } from './common.js';
 import { createRunner, resultCard, missesList } from './runner.js';
+import { bankQuestions } from './parts.js';
 import { warBriefing } from '../cutscene.js';
 
 export function render(app, params) {
@@ -14,6 +15,11 @@ export function render(app, params) {
     const ids = (arg || '').split(',').filter(Boolean);
     return start(app, { concepts: new Set(ids), limit: Math.max(12, ids.length * 4), title: 'Retake the lost ground', weak: false, pursuitFirst: true });
   }
+  if (sub === 'part') {   // one part of a weighted paper (pack.parts)
+    const part = (app.pack.parts || []).find(x => x.key === arg); if (!part) return config(app, {});
+    return start(app, { chapters: new Set(part.chapters), limit: 30, title: part.title });
+  }
+  if (sub === 'bank') return bank(app, arg === 'textbook' ? 'textbook' : 'official', params[2]);
   if (sub === 'go') return start(app, loadCfg(app) || {}, true);
   return config(app, {});
 }
@@ -80,6 +86,9 @@ function config(app, { weak }) {
     saveCfg(app, { chapterList: [...selected], topicList: [...topics], limit: goal || null, mode, concepts });
     app.navigate('#/drill/go');
   } }, 'March out');
+  const picker = chapterPicker(app, selected, () => { drawTopics(); drawCount(); });
+  // a paper weighted by part: one tap selects a part's chapters
+  const presets = app.pack.parts ? h('div', { class: 'field' }, h('label', null, 'Part of the paper'), h('div', { class: 'row wrap' }, app.pack.parts.map(part => h('button', { class: 'chip', type: 'button', onClick: () => { selected.clear(); part.chapters.forEach(n => { if (app.index.chapter.get(n)) selected.add(n); }); topics.clear(); picker.redraw(); drawTopics(); drawCount(); } }, `${part.title} · ${Math.round(part.share * 100)}%`)))) : null;
   drawTopics(); drawCount();
   // "Show the concept card before new concepts": off by default in every mode, remembered with this course.
   const s = app.state.settings;
@@ -90,7 +99,8 @@ function config(app, { weak }) {
     h('div', { class: 'page-head' }, h('div', null, h('h1', null, weak ? 'Weak Spot Hunter' : 'Smart Drill'), h('p', null, 'The engine picks the ground: open pursuits first, then concepts due for review, then weak and fresh ones, interleaved across the chapters. Lose one and it is contested three more times from different angles.'))),
     h('div', { class: 'card stack' },
       countEl,
-      h('div', { class: 'field' }, h('label', null, 'Chapters'), chapterPicker(app, selected, () => { drawTopics(); drawCount(); })),
+      presets,
+      h('div', { class: 'field' }, h('label', null, 'Chapters'), picker),
       h('div', { class: 'field' }, h('label', null, 'Topics (none selected = all)'), topicBox),
       h('div', { class: 'row wrap' }, h('div', { class: 'field' }, h('label', null, 'Which concepts'), modeSeg), h('div', { class: 'field' }, h('label', null, 'Session goal'), goalSeg)),
       introRow,
@@ -127,4 +137,55 @@ function start(app, cfg, fromSession) {
       sum.log.some(l => !l.correct) ? h('div', { class: 'mt' }, h('h3', { class: 'mb' }, `Ground lost (${sum.log.filter(l => !l.correct).length})`), missesList(app, sum.log)) : null);
     },
   }); }
+}
+
+/** The question banks: every official practice question, or every question modelled on a textbook problem, in the
+ *  paper's own order. Fixed list, immediate feedback, each answer graded through the same engine as any drill.
+ *  #/drill/bank/official, #/drill/bank/textbook, optionally /<chapter> or /new (only the ones never answered). */
+const rightLast = rec => !!(rec && rec.lastCorrect && rec.lastCorrect >= rec.last);   // the most recent answer was right
+function bank(app, kind, arg) {
+  const all = bankQuestions(app, kind);
+  const chapterOf = q => app.conceptOf(q.concept).chapter.chapter;
+  const refKey = q => String(q.ref || '').replace(/\d+/g, d => d.padStart(4, '0'));
+  if (arg === undefined) {
+    const label = kind === 'official' ? 'Official practice questions' : 'Textbook problems';
+    const seen = qs => qs.filter(q => app.state.questions[q.id]).length;
+    const right = qs => qs.filter(q => rightLast(app.state.questions[q.id])).length;
+    const rows = app.content.chapters.map(ch => ({ ch, qs: all.filter(q => chapterOf(q) === ch.chapter) })).filter(r => r.qs.length);
+    const order = app.pack.order || rows.map(r => r.ch.chapter); rows.sort((a, b) => order.indexOf(a.ch.chapter) - order.indexOf(b.ch.chapter));
+    const fresh = all.filter(q => !app.state.questions[q.id]).length;
+    return h('div', { class: 'runner' },
+      h('div', { class: 'page-head' }, h('div', null, h('h1', null, label), h('p', null, kind === 'official'
+        ? 'The questions from the professor’s practice papers, with the official answers. The closest thing to the real paper: do every one, then redo the ones you missed.'
+        : 'Problems modelled on the end-of-chapter questions the course outline recommends: same skill and layout, fresh wording and numbers, full worked solutions.'))),
+      h('div', { class: 'card stack' },
+        h('div', { class: 'row wrap' }, h('span', { class: 'chip' }, `${all.length} questions`), h('span', { class: 'chip' }, `${seen(all)} answered`), h('span', { class: 'chip good' }, `${right(all)} right last time`)),
+        h('div', { class: 'row wrap' },
+          h('a', { class: 'btn primary', href: `#/drill/bank/${kind}/all` }, 'Start from the top'),
+          fresh ? h('a', { class: 'btn', href: `#/drill/bank/${kind}/new` }, `Only the ${fresh} not yet answered`) : null,
+          seen(all) - right(all) > 0 ? h('a', { class: 'btn', href: `#/drill/bank/${kind}/missed` }, `Redo the ${seen(all) - right(all)} missed`) : null),
+        h('div', { class: 'list' }, rows.map(r => h('div', { class: 'li' },
+          h('span', { class: 'ico' }, icon(app.chapterIcon(r.ch.chapter), { size: 22, tone: 'gold' })),
+          h('div', { class: 'grow' }, h('div', { class: 't' }, `Chapter ${r.ch.chapter} · ${r.ch.title}`), h('div', { class: 's' }, `${r.qs.length} questions · ${seen(r.qs)} answered · ${right(r.qs)} right last time`)),
+          h('a', { class: 'btn sm', href: `#/drill/bank/${kind}/${r.ch.chapter}`, 'aria-label': `Open the Chapter ${r.ch.chapter} questions` }, 'Open'))))),
+      h('p', { class: 'tiny muted' }, h('a', { href: '#/home' }, 'Back to the camp')));
+  }
+  let qs = all;
+  if (arg === 'new') qs = all.filter(q => !app.state.questions[q.id]);
+  else if (arg === 'missed') qs = all.filter(q => app.state.questions[q.id] && !rightLast(app.state.questions[q.id]));
+  else if (arg !== 'all') { const n = parseInt(arg, 10); qs = all.filter(q => chapterOf(q) === n); }
+  const order = app.pack.order || [];
+  qs = qs.slice().sort((a, b) => (order.indexOf(chapterOf(a)) - order.indexOf(chapterOf(b))) || refKey(a).localeCompare(refKey(b)) || a.id.localeCompare(b.id));
+  if (!qs.length) return h('div', { class: 'runner' }, h('div', { class: 'card stack center' }, h('h2', null, 'Nothing left in this list'), h('a', { class: 'btn primary', href: `#/drill/bank/${kind}` }, 'Back to the bank')));
+  const host = h('div'); let runner = null;
+  const title = kind === 'official' ? 'Official practice questions' : 'Textbook problems';
+  runner = createRunner(app, { title, subtitle: `${qs.length} questions in the paper’s order`, mode: 'drill', questions: qs, feedback: 'immediate', limit: qs.length,
+    onFinish: (sum) => {
+      host.innerHTML = '';
+      host.append(resultCard(app, `${title}: done`, sum, h('div', { class: 'row wrap mt', style: { justifyContent: 'center' } }, h('a', { class: 'btn primary', href: `#/drill/bank/${kind}` }, 'Back to the bank'), h('a', { class: 'btn ghost', href: '#/home' }, 'Home'))),
+        sum.log.some(l => !l.correct) ? h('div', { class: 'mt' }, h('h3', { class: 'mb' }, `Ground lost (${sum.log.filter(l => !l.correct).length})`), missesList(app, sum.log)) : null);
+    } });
+  host.appendChild(runner);
+  host.cleanup = () => { runner && runner.cleanup && runner.cleanup(); };
+  return host;
 }

@@ -1,0 +1,820 @@
+[
+ {
+  "concept": "c15-seo-reaction",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of these is NOT one of the lecture's explanations for the fall in price when an SEO is announced?",
+  "options": [
+   "Issuing shares signals that the company needs money",
+   "Managers may not be acting in the interests of existing shareholders",
+   "Adverse selection: sellers know more than buyers, as with used cars",
+   "The drop can be argued to be a partial correction of an overvalued price",
+   "Issuing shares signals that the managers think the stock is undervalued"
+  ],
+  "answer": 4,
+  "explanation": "The explanations all point toward overvaluation or bad news. The lecture says the opposite of 'undervalued': managers who issue equity are signalling that the market overvalues the firm (the lemons problem), which is why the price is marked down.",
+  "source": "generated",
+  "ref": "L10 s36-38",
+  "id": "q15-2041"
+ },
+ {
+  "concept": "c15-seo-reaction",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "After Wolfpack Energy announces an SEO, its shares fall 2.5% on the day. What is the best interpretation?",
+  "options": [
+   "Well above the typical range, so the market has judged the project to be negative-NPV",
+   "Below the typical range, so the market regards the issue as good news",
+   "Random noise, because efficient markets cannot react to news on the day",
+   "Evidence that the issue was under-priced, as with an IPO",
+   "Typical (1% to 4%): investors read the issue as a sign of overvaluation"
+  ],
+  "answer": 4,
+  "explanation": "A 2.5% decline sits inside the lecture's 1% to 4% range, which is explained by adverse selection and information asymmetry rather than a verdict on the specific project. It is not evidence of underpricing, and efficiency does not mean prices cannot move on news.",
+  "source": "generated",
+  "ref": "L10 s36",
+  "id": "q15-2042"
+ },
+ {
+  "concept": "c15-seo-reaction",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Maya, a CFO, says: 'Our shares fell 3% when we announced the SEO, so the market clearly misjudged our new plant.' Which reply best uses the lecture?",
+  "options": [
+   "A fall of 3% shows that the plant has a negative NPV, so you should cancel it",
+   "A fall of 3% is a direct fee, because the market charges you for the underwriters",
+   "A 1% to 4% fall is typical for any SEO, since issuing signals overvaluation",
+   "A fall of 3% is impossible in an efficient market, so the quote must be a mistake"
+  ],
+  "answer": 2,
+  "explanation": "Declines of 1% to 4% are the norm at SEO announcements, and the lecture attributes them to information asymmetry and adverse selection: managers may sell when the market overvalues the stock. The drop reflects the signal of the decision, not the quality of one project, and it is an indirect cost rather than a fee.",
+  "source": "generated",
+  "ref": "L10 s36-38",
+  "id": "q15-2043"
+ },
+ {
+  "concept": "c15-seo-reaction",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Maple Run Holdings has 25 million shares trading at $32. It announces a seasoned equity offering to raise $150 million, and its share price falls 2.5% on the announcement day. Answer in $ million: how much value does this fall cost the existing shareholders?",
+  "answer": 20.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "25*32*0.025",
+  "steps": [
+   {
+    "label": "Market value = 25M × $32 ($ million)",
+    "value": 800,
+    "check": "25*32",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Value lost = 2.5% × market value",
+    "value": 20.0,
+    "check": "25*32*0.025",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Market value before = 25 million × $32 = $800 million",
+   "Loss = 0.025 × 800 = $20 million"
+  ],
+  "keystrokes": [
+   "25 × 32 = 800",
+   "× 0.025 = 20"
+  ],
+  "errors": [
+   {
+    "id": "drop-on-proceeds",
+    "label": "Applied the drop to the $150M raised",
+    "value": 3.75,
+    "check": "150*0.025",
+    "explain": "The drop applies to the whole market value before the announcement."
+   },
+   {
+    "id": "per-share-loss",
+    "label": "Reported the loss per share",
+    "value": 0.8,
+    "check": "32*0.025",
+    "explain": "$0.80 is the loss per share; all 25 million shares lose it."
+   }
+  ],
+  "explanation": "The drop applies to everything the holders own: 2.5% × $800M = $20M, on top of the direct issue costs.",
+  "source": "generated",
+  "ref": "L10 s36; f15-seo-drop",
+  "id": "q15-2044"
+ },
+ {
+  "concept": "c15-seo-reaction",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Birchbank Corp. has a market value of equity of $900 million. It announces an SEO to raise $45 million; the share price falls 2.5% on the announcement, and the underwriter's spread is 6.5% of the $45 million raised. What is the total of these two costs as a percentage of the money raised ($45 million)?",
+  "answer": 56.5,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "(900*0.025+45*0.065)/45*100",
+  "steps": [
+   {
+    "label": "Announcement loss = 2.5% × $900M ($ million)",
+    "value": 22.5,
+    "check": "900*0.025",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Spread = 6.5% × $45M ($ million)",
+    "value": 2.925,
+    "check": "45*0.065",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Total ÷ $45M",
+    "value": 56.5,
+    "check": "(900*0.025+45*0.065)/45*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "Announcement loss = 0.025 × 900 = $22.5 million",
+   "Spread = 0.065 × 45 = $2.925 million",
+   "Total = 25.425 million; ÷ 45 million = 56.5%"
+  ],
+  "keystrokes": [
+   "900 × 0.025 = 22.5",
+   "45 × 0.065 = 2.925",
+   "(22.5 + 2.925) ÷ 45 = 0.565"
+  ],
+  "errors": [
+   {
+    "id": "spread-only",
+    "label": "Counted only the spread",
+    "value": 6.5,
+    "check": "6.5",
+    "explain": "The announcement drop is an indirect cost that must be added."
+   },
+   {
+    "id": "drop-on-proceeds",
+    "label": "Applied the drop to the money raised",
+    "value": 9.0,
+    "check": "(45*0.025+45*0.065)/45*100",
+    "explain": "The drop is 2.5% of the whole market value, not of the proceeds."
+   },
+   {
+    "id": "wrong-base",
+    "label": "Divided by the market value of equity",
+    "value": 2.825,
+    "check": "(900*0.025+45*0.065)/900*100",
+    "explain": "The question asks for a percentage of the money raised."
+   }
+  ],
+  "explanation": "A small percentage drop on a large market value dwarfs the issue's size: $22.5M + $2.925M = $25.425M, or 56.5% of the $45M raised.",
+  "source": "generated",
+  "ref": "L10 s30, s36",
+  "id": "q15-2045"
+ },
+ {
+  "concept": "c15-seo-reaction",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Torrington Steel has 30 million shares trading at $40. It announces a plan to sell 4 million new shares, and on the announcement day the price closes at $38.60. Answer in $ million: how much value did the announcement cost the existing shareholders (the price fall on all 30 million shares)?",
+  "answer": 42.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(40-38.6)*30",
+  "steps": [
+   {
+    "label": "Price fall = $40 − $38.60",
+    "value": 1.4,
+    "check": "40-38.6",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Decline % = fall ÷ $40",
+    "value": 3.5,
+    "check": "(40-38.6)/40*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Value lost = $1.40 × 30M ($ million)",
+    "value": 42.0,
+    "check": "(40-38.6)*30",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Price fall = 40.00 − 38.60 = $1.40, a decline of 3.5% (inside the 1% to 4% range)",
+   "Value lost = 1.40 × 30 million = $42 million"
+  ],
+  "keystrokes": [
+   "40 − 38.6 = 1.40; 1.40 ÷ 40 = 3.5%",
+   "1.40 × 30 = 42"
+  ],
+  "errors": [
+   {
+    "id": "new-shares-only",
+    "label": "Multiplied the fall by the 4 million new shares",
+    "value": 5.6,
+    "check": "1.4*4",
+    "explain": "The old shares all fall in price; the new shares have not been issued yet."
+   },
+   {
+    "id": "per-share",
+    "label": "Reported the fall per share",
+    "value": 1.4,
+    "check": "1.4",
+    "explain": "That is the loss per share, not the total across 30 million shares."
+   }
+  ],
+  "explanation": "A decline of $1.40 on 30M shares is $42M, a 3.5% fall, which is a typical SEO reaction.",
+  "source": "generated",
+  "ref": "L10 s36; f15-seo-drop",
+  "id": "q15-2046"
+ },
+ {
+  "concept": "c15-seo-reaction",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Granite Falls Ltd. has 18 million shares at $55. It announces an SEO to raise $165 million, and the price falls 2% on the announcement. What value, in $ million, do the existing shareholders lose from the fall?",
+  "options": [
+   "$3.3 million",
+   "$19.8 million",
+   "$1.1 million",
+   "$1,980 million",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Market value before = 18M × $55 = $990M, so a 2% fall costs 0.02 × 990 = $19.8M. Applying 2% to the $165M raised gives $3.3M, the per-share loss is $1.10, and using 2 instead of 0.02 gives $1,980M.",
+  "source": "generated",
+  "ref": "L10 s36; f15-seo-drop",
+  "id": "q15-2047"
+ },
+ {
+  "concept": "c15-seo-reaction",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Two listed firms announce SEOs. Firm X has a market value of $500 million and its price falls 4%; Firm Y has a market value of $2,000 million and its price falls 1.2%. What is the total value lost by the two firms' shareholders, in $ million?",
+  "options": [
+   "$130 million",
+   "$100 million",
+   "$44 million",
+   "$20 million"
+  ],
+  "answer": 2,
+  "explanation": "X loses 4% × 500 = $20M and Y loses 1.2% × 2,000 = $24M, a total of $44M. Adding the percentages and applying the sum to the combined value gives $130M, applying the larger percentage to both gives $100M, and $20M leaves Firm Y out. The larger percentage drop is not the larger dollar loss.",
+  "source": "generated",
+  "ref": "L10 s36; f15-seo-drop",
+  "id": "q15-2048"
+ },
+ {
+  "concept": "c15-seo-reaction",
+  "also": [],
+  "type": "tf",
+  "angle": "why",
+  "difficulty": 1,
+  "stem": "The lecture explains the price fall at an SEO announcement mainly by the efficient markets hypothesis.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "False. The lecture's explanation is adverse selection and information asymmetry: managers know more than outside investors, and issuing equity signals overvaluation. Efficiency only says how quickly prices react to news, not why this news is bad.",
+  "source": "generated",
+  "ref": "L10 s37; PRAC q8",
+  "id": "q15-2049"
+ },
+ {
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Kestrel Pharma sold its IPO shares at $22.00, and they closed the first day at $27.50. What was the first-day return, in per cent?",
+  "answer": 25.0,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(27.5-22)/22*100",
+  "steps": [
+   {
+    "label": "Gain = $27.50 − $22.00",
+    "value": 5.5,
+    "check": "27.5-22",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Return = gain ÷ offer price",
+    "value": 25.0,
+    "check": "(27.5-22)/22*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "First-day return = (close − offer) ÷ offer",
+   "= (27.50 − 22.00) ÷ 22.00 = 0.25 = 25%"
+  ],
+  "keystrokes": [
+   "27.5 − 22 = 5.5",
+   "÷ 22 = 0.25"
+  ],
+  "errors": [
+   {
+    "id": "close-as-base",
+    "label": "Divided by the closing price",
+    "value": 20.0,
+    "check": "(27.5-22)/27.5*100",
+    "explain": "The return is measured on the offer price paid by the IPO buyers."
+   },
+   {
+    "id": "ratio",
+    "label": "Reported close ÷ offer",
+    "value": 125.0,
+    "check": "27.5/22*100",
+    "explain": "That is the value as a percentage of the offer; the return is the part above 100%."
+   }
+  ],
+  "explanation": "Buyers paid $22 and held shares worth $27.50 at the close: (27.50 − 22) ÷ 22 = 25%.",
+  "source": "generated",
+  "ref": "L10 s19-24; f15-first-day",
+  "id": "q15-2050"
+ },
+ {
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Seven million shares were sold in Summit Ridge Brewing's IPO at $26.00, and they closed the first day at $31.20. Answer in $ million: how much money was left on the table?",
+  "answer": 36.4,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(31.2-26)*7",
+  "steps": [
+   {
+    "label": "Gain per share = $31.20 − $26.00",
+    "value": 5.2,
+    "check": "31.2-26",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "× 7 million shares",
+    "value": 36.4,
+    "check": "(31.2-26)*7",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Money left on the table = (first close − offer) × shares sold",
+   "= 5.20 × 7 million = $36.4 million"
+  ],
+  "keystrokes": [
+   "31.2 − 26 = 5.2",
+   "5.2 × 7 = 36.4"
+  ],
+  "errors": [
+   {
+    "id": "per-share",
+    "label": "Reported the gain per share",
+    "value": 5.2,
+    "check": "31.2-26",
+    "explain": "Multiply by the 7 million shares sold."
+   },
+   {
+    "id": "close-times-shares",
+    "label": "Valued the shares at the closing price",
+    "value": 218.4,
+    "check": "31.2*7",
+    "explain": "That is the value of the shares at the close; only the gain over the offer price was left on the table."
+   }
+  ],
+  "explanation": "The issuer sold 7M shares $5.20 too cheaply: $36.4M of extra proceeds it could have raised.",
+  "source": "generated",
+  "ref": "L10 s19-28; f15-first-day",
+  "id": "q15-2051"
+ },
+ {
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Two IPOs are each offered at $30. The first is under-priced by $8, but you receive only 50% of any order you place; the second is over-priced by $3 and you receive all of any order. You order 1,000 shares of each. What is your expected total profit ($)?",
+  "answer": 1000.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "0.5*1000*8-1000*3",
+  "steps": [
+   {
+    "label": "Profit on the good issue = 500 × $8",
+    "value": 4000.0,
+    "check": "0.5*1000*8",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Loss on the bad issue = 1,000 × $3",
+    "value": 3000,
+    "check": "1000*3",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Total",
+    "value": 1000.0,
+    "check": "0.5*1000*8-1000*3",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Good issue: you receive 500 shares and gain 500 × 8 = $4,000",
+   "Bad issue: you receive all 1,000 shares and lose 1,000 × 3 = $3,000",
+   "Total = 4,000 − 3,000 = $1,000"
+  ],
+  "keystrokes": [
+   "500 × 8 = 4,000",
+   "1,000 × 3 = 3,000",
+   "4,000 − 3,000 = 1,000"
+  ],
+  "errors": [
+   {
+    "id": "no-rationing",
+    "label": "Assumed a full allocation of the good issue",
+    "value": 5000,
+    "check": "1000*8-1000*3",
+    "explain": "The good issue is oversubscribed, so only half the order is filled."
+   },
+   {
+    "id": "good-only",
+    "label": "Ignored the over-priced issue",
+    "value": 4000.0,
+    "check": "0.5*1000*8",
+    "explain": "You get every share of the bad issue, so its loss counts in full."
+   }
+  ],
+  "explanation": "Rationing gives you little of the good IPO and all of the bad one (the winner's curse), cutting $5,000 to $1,000.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 4; L10 s28",
+  "id": "q15-2052"
+ },
+ {
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Tilden Biologics sold its IPO shares at $18.50. The stock opened the first day at $23.00 and closed at $22.20. What was the first-day return used to measure underpricing (offer price to first close)?",
+  "options": [
+   "24.3%",
+   "20.0%",
+   "16.7%",
+   "120.0%",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Return = (22.20 − 18.50) ÷ 18.50 = 20.0%. Measuring to the opening price gives 24.3%, dividing by the closing price gives 16.7% (the base is what IPO buyers paid, the offer price), and 120.0% is the ratio of close to offer, not the return.",
+  "source": "generated",
+  "ref": "L10 s19-24; f15-first-day",
+  "id": "q15-2053"
+ },
+ {
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Brightwater Foods sold 9 million shares in its IPO at $12.00, and they closed the first day at $15.60. How much money was left on the table?",
+  "options": [
+   "$3.6 million",
+   "$140.4 million",
+   "$32.4 million",
+   "$108.0 million"
+  ],
+  "answer": 2,
+  "explanation": "(15.60 − 12.00) × 9M = $32.4M. $3.6M is only the gain per share; $140.4M is the shares valued at the close, and $108.0M is the shares valued at the offer price, which the issuer did receive.",
+  "source": "generated",
+  "ref": "L10 s19-28; f15-first-day",
+  "id": "q15-2054"
+ },
+ {
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "A firm sells shares to the public at $50 and the stock closes the first day at $62. What do economists call the extra $12 a share that the firm's original owners did not receive?",
+  "options": [
+   "Money left on the table",
+   "The underwriter's gross spread",
+   "A direct flotation fee",
+   "The green shoe over-allotment option",
+   "The winner's curse for IPO buyers"
+  ],
+  "answer": 0,
+  "explanation": "The gap between the first-day price and the offer price, times the shares sold, is money left on the table: an indirect cost of the IPO. The gross spread and flotation fees are cash costs paid to the underwriter, and the green shoe and winner's curse are other IPO terms.",
+  "source": "generated",
+  "ref": "L10 s19-28",
+  "id": "q15-2055"
+ },
+ {
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of these is NOT one of the lecture's reasons why underwriters aim to under-price an IPO?",
+  "options": [
+   "To reduce the risk that the whole issue is not sold",
+   "To soften the rationing effect, so investors are rewarded when they get a partial allotment",
+   "To maximise the cash that the issuing firm receives on the offer date",
+   "Because the traded price reflects the marginal trader, above most IPO buyers"
+  ],
+  "answer": 2,
+  "explanation": "The lecture gives three reasons: under-pricing reduces the risk of not selling the whole issue, it softens the rationing effect (good IPOs are oversubscribed while bad ones are filled in full), and the traded price reflects the marginal trader, who values the shares above most IPO buyers. Under-pricing reduces what the firm receives, so maximising its proceeds is not a reason. (The seminar adds the risk of being sued for overpricing.)",
+  "source": "generated",
+  "ref": "L10 s28",
+  "id": "q15-2056"
+ },
+ {
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "tf",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "An IPO is said to be under-priced when its offer price is below the price at which its shares trade once the market opens.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explanation": "True. Under-pricing means the shares trade above the offer price, and the gap is the first-day gain that goes to the buyers rather than to the firm.",
+  "source": "generated",
+  "ref": "L10 s19-28",
+  "id": "q15-2057"
+ },
+ {
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why do underwriters not set the offer price at the highest level that the market would just barely accept?",
+  "options": [
+   "A cushion makes it likelier the whole issue sells, especially a weak IPO",
+   "The offer price would then rise on the first day, which the firm itself prefers",
+   "A fully priced issue pays the underwriter a smaller spread, which it avoids",
+   "Investors would stop paying any fees to the underwriter for the issue"
+  ],
+  "answer": 0,
+  "explanation": "Pricing at the limit risks unsold shares, which is a particular worry for a weak IPO, so underwriters leave a cushion; this is one of the lecture's reasons for under-pricing. The spread is a percentage of the offer price, so a higher price would not shrink it.",
+  "source": "generated",
+  "ref": "L10 s28",
+  "id": "q15-2058"
+ },
+ {
+  "concept": "c15-issue-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Ridgeback Optics must net $60 million from a new share issue. The offer price is $25 and the underwriters' spread is 7% of the offer price. How many shares must it sell?",
+  "options": [
+   "2,568,000 shares",
+   "2,400,000 shares",
+   "2,232,000 shares",
+   "2,580,645 shares",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "The firm keeps 93 cents of each dollar, so gross = 60M ÷ 0.93 = $64,516,129 and shares = gross ÷ $25 = 2,580,645. Multiplying by 1.07 instead gives 2,568,000, ignoring the spread gives 2,400,000, and multiplying by 0.93 gives 2,232,000.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 5",
+  "id": "q15-2059"
+ },
+ {
+  "concept": "c15-issue-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Agate Foods sells $50 million (face value) of bonds at an original issue discount of 3%, and pays underwriting fees of 2.5% of the face value. What are the net proceeds, in $ million?",
+  "options": [
+   "$47.25 million",
+   "$48.50 million",
+   "$48.75 million",
+   "$49.75 million"
+  ],
+  "answer": 0,
+  "explanation": "Net = 50 × 0.97 − 0.025 × 50 = 48.50 − 1.25 = $47.25M. $48.50M ignores the fee, $48.75M ignores the discount, and adding the fee instead of deducting it gives $49.75M.",
+  "source": "generated",
+  "ref": "S10 Ex2; f15-bond-proceeds",
+  "id": "q15-2060"
+ },
+ {
+  "concept": "c15-issue-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "The shares in an IPO close the first day 14% above the offer price. Which kind of issue cost does the gap between those two prices represent?",
+  "options": [
+   "A direct cost, paid to the underwriter as part of its spread",
+   "An indirect cost, borne by the original owners",
+   "A direct cost, paid to the lawyers as a legal fee",
+   "No cost, because the firm has already been paid its cash"
+  ],
+  "answer": 1,
+  "explanation": "The firm sold the shares for the offer price, so the first-day gain went to the buyers: money left on the table, an indirect cost. It is not invoiced like the spread or legal fees, and it is a real cost even though the firm has received its cash.",
+  "source": "generated",
+  "ref": "L10 s30",
+  "id": "q15-2061"
+ },
+ {
+  "concept": "c15-issue-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which of these pairs correctly classifies two costs of a new equity issue?",
+  "options": [
+   "Under-pricing is a direct cost; the underwriter's spread is an indirect cost",
+   "The spread is a direct cost; first-day under-pricing is an indirect cost",
+   "Legal fees are indirect costs; management time is a direct cost",
+   "Both the spread and under-pricing are direct costs, paid in cash",
+   "Both legal fees and the spread are indirect costs, as they are paid after the issue"
+  ],
+  "answer": 1,
+  "explanation": "Direct costs are the cash paid for the issue (spread, legal, regulatory and underwriter expenses, about 7% for an IPO). Indirect costs are not paid in cash: under-pricing (3% to 7%), management time, and for SEOs the announcement drop.",
+  "source": "generated",
+  "ref": "L10 s30",
+  "id": "q15-2062"
+ },
+ {
+  "concept": "c15-issue-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of these is NOT a direct cost of a new equity issue?",
+  "options": [
+   "The underwriter's gross spread on the shares sold",
+   "Legal fees for preparing the prospectus",
+   "Money left on the table by under-pricing",
+   "Securities commission filing fees paid",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The spread, legal fees and filing fees are cash costs of the issue. Under-pricing is paid in foregone proceeds, not in cash, so it is an indirect cost.",
+  "source": "generated",
+  "ref": "L10 s30",
+  "id": "q15-2063"
+ },
+ {
+  "concept": "c15-issue-costs",
+  "also": [],
+  "type": "fill",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "The lecture says the direct costs of an IPO are typically about _____ of the money raised, with under-pricing adding 3% to 7%.",
+  "options": [
+   "1%",
+   "7%",
+   "14%",
+   "25%"
+  ],
+  "answer": 1,
+  "explanation": "Direct costs (the spread plus legal, regulatory and underwriter expenses) are about 7%, so with under-pricing of 3% to 7% the overall cost is 10% to 14% and can be higher.",
+  "source": "generated",
+  "ref": "L10 s30",
+  "id": "q15-2064"
+ },
+ {
+  "concept": "c15-issue-costs",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Fraser Valley Tech's underwriter bought an issue from the firm at $27.90 a share and offered it to the public at $30.00. What is the gross spread as a percentage of the offer price?",
+  "answer": 7.0,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(30-27.9)/30*100",
+  "steps": [
+   {
+    "label": "Spread = $30.00 − $27.90",
+    "value": 2.1,
+    "check": "30-27.9",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Spread % = spread ÷ $30",
+    "value": 7.0,
+    "check": "(30-27.9)/30*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Spread = offer price − price paid to the issuer = 30.00 − 27.90 = $2.10",
+   "Spread % = 2.10 ÷ 30.00 = 7%"
+  ],
+  "keystrokes": [
+   "30 − 27.9 = 2.1",
+   "2.1 ÷ 30 = 0.07"
+  ],
+  "errors": [
+   {
+    "id": "net-base",
+    "label": "Divided by the price the issuer receives",
+    "value": 7.5269,
+    "check": "(30-27.9)/27.9*100",
+    "explain": "The spread is measured against the offer price."
+   },
+   {
+    "id": "share-kept",
+    "label": "Reported the share the issuer keeps",
+    "value": 93.0,
+    "check": "27.9/30*100",
+    "explain": "The issuer keeps 93%; the spread is the remaining 7%."
+   }
+  ],
+  "explanation": "The spread is $2.10 on a $30 offer price: 7%, the typical direct cost of an IPO.",
+  "source": "generated",
+  "ref": "L10 s30; f15-spread",
+  "id": "q15-2065"
+ }
+]

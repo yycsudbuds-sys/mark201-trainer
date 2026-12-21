@@ -1,0 +1,630 @@
+[
+ {
+  "id": "q24-2022",
+  "concept": "c24-hedge-contracts-outcome",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Reel Optics must buy 20,000 troy ounces of silver in three months. It buys silver futures at $31.20 per ounce, enough to cover the whole amount; each contract covers 5,000 ounces. Silver is $28.90 per ounce at delivery. What is its total net cost, counting the futures result?",
+  "options": [
+   "$578,000",
+   "$532,000",
+   "$624,000",
+   "$46,000",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Spot cost is 28.90 × 20,000 = $578,000. The long futures lose (31.20 − 28.90) × 20,000 = $46,000, which adds to the cost: $578,000 + $46,000 = $624,000 = 31.20 × 20,000. Using the spot cost alone leaves the loss out, subtracting the loss reverses its sign ($532,000), and $46,000 is only the futures leg.",
+  "source": "generated",
+  "ref": "TB 24 Q&P 4"
+ },
+ {
+  "id": "q24-2023",
+  "concept": "c24-hedge-contracts-outcome",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "A short hedger sells futures at F0 against a sale at spot at maturity and the hedge is perfect. Which statement is NOT true?",
+  "options": [
+   "The net amount received is the same whatever the spot price turns out to be",
+   "A loss on the futures is offset by a higher price when selling at spot",
+   "The hedger gives up the gain from a favourable price move",
+   "No premium is paid to enter the futures position",
+   "The net amount received rises when the spot price at maturity rises"
+  ],
+  "answer": 4,
+  "explanation": "With a perfect short hedge the net is F0 × Q, so it does not move with the spot price. A futures loss from a higher spot price is matched by the better spot sale, and the hedger gives up favourable moves in return for certainty. A futures position has no premium, only margin.",
+  "source": "generated",
+  "ref": "TB US23 self-test 23.1"
+ },
+ {
+  "id": "q24-2024",
+  "concept": "c24-basis-imperfect-hedge",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "In hedging with futures, basis is defined as:",
+  "options": [
+   "the spot price of the asset being hedged minus the futures price of the contract used",
+   "the futures price of the contract used minus the spot price of the asset being hedged",
+   "the difference between the highest and lowest futures prices recorded during one trading day",
+   "the margin required on a contract divided by the contract's value at today's futures price"
+  ],
+  "answer": 0,
+  "explanation": "Basis b = S − F, spot minus futures. A short hedger who lifts the hedge at time 1 realises S1 + (F0 − F1) = F0 + b1, so the basis at that moment decides the result. Futures minus spot reverses the sign, and daily range and margin ratios are unrelated ideas.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 4; TB US23"
+ },
+ {
+  "id": "q24-2025",
+  "concept": "c24-basis-imperfect-hedge",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "A Montreal airline hedges its jet fuel costs by buying heating oil futures, because jet fuel futures are not traded in a large enough market. This is an example of:",
+  "options": [
+   "a perfect hedge, which removes all risk",
+   "an arbitrage, which earns a riskless profit",
+   "a speculation, since heating oil is not the airline's asset",
+   "a cross-hedge, which leaves basis risk",
+   "a swap, since fuel types are exchanged"
+  ],
+  "answer": 3,
+  "explanation": "Hedging with a related asset rather than the one actually bought is cross-hedging. Jet fuel and heating oil prices usually move together but not exactly, so basis risk remains. It is not perfect, it earns no riskless profit, and the airline still has a genuine need to hedge, so it is not speculating.",
+  "source": "generated",
+  "ref": "L07 s72; TB US23"
+ },
+ {
+  "id": "q24-2026",
+  "concept": "c24-basis-imperfect-hedge",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly contrasts price risk with basis risk in a futures hedge?",
+  "options": [
+   "A hedge removes basis risk but leaves price risk, because futures prices never move with spot prices at all",
+   "Price risk comes from the daily margin calls, while basis risk comes from the initial margin that was posted",
+   "A hedge removes most price risk but leaves basis risk, the chance that spot minus futures shifts",
+   "Price risk affects only buyers and basis risk affects only sellers of futures contracts",
+   "Basis risk exists only when the hedger and the clearing house disagree about the settlement price"
+  ],
+  "answer": 2,
+  "explanation": "Futures tied to the hedger's asset take away most of the exposure to the general price level, but the realised price is F0 plus the basis when the hedge is lifted, and the basis can change. Margin calls and the side of the trade do not define either risk.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 4"
+ },
+ {
+  "id": "q24-2027",
+  "concept": "c24-basis-imperfect-hedge",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does lifting a hedge before the contract's delivery month leave the hedger with some risk?",
+  "options": [
+   "Futures positions must be paid for in full at the moment they are closed out early by the hedger",
+   "The basis at closing is unknown today, so the realised price can differ from the locked one",
+   "The clearing house charges a penalty for early closing, and that penalty cannot be predicted",
+   "Early closing converts the futures position into an option with a premium nobody knows in advance",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "If the hedge runs to delivery the spot and futures prices converge, so the basis goes to zero. Closing early means the realised price is F0 + b1 with b1 unknown today. There is no payment in full, penalty or conversion to an option when a futures position is closed.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 4; TB US23"
+ },
+ {
+  "id": "q24-2028",
+  "concept": "c24-basis-imperfect-hedge",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "An Alberta producer sells heavy crude locally and hedges by selling WTI futures. At the start, local spot is $66.80 and the futures price is $78.50 per barrel. When it lifts the hedge, local spot is $60.35 and the futures price is $74.20. Counting the futures gain, how much per barrel has it received compared with the price implied if the basis had stayed at its starting level? Enter a shortfall as a negative number ($ per barrel).",
+  "answer": -2.15,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(60.35+(78.50-74.20))-(78.50+(66.80-78.50))",
+  "steps": [
+   {
+    "label": "Starting basis = 66.80 − 78.50",
+    "value": -11.7,
+    "check": "66.80-78.50",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Basis at close = 60.35 − 74.20",
+    "value": -13.85,
+    "check": "60.35-74.20",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Realised price = S1 + (F0 − F1)",
+    "value": 64.65,
+    "check": "60.35+(78.50-74.20)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Price with unchanged basis = F0 + starting basis",
+    "value": 66.8,
+    "check": "78.50+(66.80-78.50)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Realised − expected",
+    "value": -2.15,
+    "check": "(60.35+(78.50-74.20))-(78.50+(66.80-78.50))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Starting basis b0 = 66.80 − 78.50 = −11.70",
+   "Basis at close b1 = 60.35 − 74.20 = −13.85",
+   "Realised price = 60.35 + (78.50 − 74.20) = 64.65 = F0 + b1",
+   "Price with unchanged basis = 78.50 − 11.70 = 66.80",
+   "Difference = 64.65 − 66.80 = −2.15 per barrel"
+  ],
+  "keystrokes": [
+   "60.35 + 78.50 − 74.20 = 64.65",
+   "64.65 − 66.80 = −2.15"
+  ],
+  "errors": [
+   {
+    "id": "sign-reversed",
+    "label": "Reported the shortfall as a gain",
+    "value": 2.15,
+    "check": "66.80-64.65",
+    "explain": "Realised is below expected, so the difference is negative."
+   },
+   {
+    "id": "futures-move-only",
+    "label": "Reported only the futures price change",
+    "value": 4.3,
+    "check": "78.50-74.20",
+    "explain": "That is the futures gain; the question compares realised with expected price, which depends on the basis change."
+   },
+   {
+    "id": "basis-level",
+    "label": "Reported the closing basis",
+    "value": -13.85,
+    "check": "60.35-74.20",
+    "explain": "The closing basis is −13.85; the shortfall is the change in basis, −13.85 − (−11.70)."
+   }
+  ],
+  "explanation": "Realised price = F0 + b1 = 78.50 − 13.85 = $64.65. With an unchanged basis it would have been F0 + b0 = 78.50 − 11.70 = $66.80. The basis fell by $2.15 (from −11.70 to −13.85), which is the basis risk the hedge could not remove.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 4; TB US23"
+ },
+ {
+  "id": "q24-2029",
+  "concept": "c24-basis-imperfect-hedge",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "An airline buys heating oil futures at $2.38 per gallon as a cross-hedge for jet fuel. When it lifts the hedge, heating oil futures are $2.61 and it buys jet fuel at spot for $2.90 per gallon. Counting the futures result, what is its effective cost per gallon?",
+  "options": [
+   "$2.38",
+   "$2.61",
+   "$2.67",
+   "$2.90",
+   "$3.13"
+  ],
+  "answer": 2,
+  "explanation": "A long hedger's cost is spot minus the futures gain: 2.90 − (2.61 − 2.38) = $2.67, which equals F0 plus the closing basis, 2.38 + (2.90 − 2.61). Using $2.38 assumes a perfect lock, $2.61 is just the closing futures price, $2.90 ignores the futures gain, and $3.13 adds the gain when it should be subtracted.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 4; TB US23"
+ },
+ {
+  "id": "q24-2030",
+  "concept": "c24-basis-imperfect-hedge",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A Saskatchewan wheat grower sells wheat futures at $6.10 per bushel as a hedge. When it lifts the hedge, futures are at $5.70 and the local cash price is $5.35 per bushel. Counting the futures gain, what price per bushel has it effectively received?",
+  "options": [
+   "$6.10",
+   "$5.75",
+   "$5.35",
+   "$4.95"
+  ],
+  "answer": 1,
+  "explanation": "A short hedger receives spot plus the futures gain: 5.35 + (6.10 − 5.70) = $5.75, which equals F0 plus the closing basis, 6.10 + (5.35 − 5.70). The locked $6.10 would need a zero basis, $5.35 leaves out the futures gain, and $4.95 subtracts it.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 4"
+ },
+ {
+  "id": "q24-2031",
+  "concept": "c24-basis-imperfect-hedge",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A producer expects to sell 36,000 barrels and sells 36 WTI futures contracts (1,000 barrels each) at $82.10. When it lifts the hedge, futures are $79.40 and its own crude sells at spot for $65.15 per barrel. What is the total it receives, counting the futures result ($)?",
+  "answer": 2442600.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "36000*65.15+(82.10-79.40)*36000",
+  "steps": [
+   {
+    "label": "Futures gain = (82.10 − 79.40) × 36,000",
+    "value": 97200.0,
+    "check": "(82.10-79.40)*36000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Spot sale = 65.15 × 36,000",
+    "value": 2345400.0,
+    "check": "65.15*36000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Total received",
+    "value": 2442600.0,
+    "check": "36000*65.15+(82.10-79.40)*36000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "Futures gain = (82.10 − 79.40) × 36,000 = $97,200",
+   "Spot sale = 65.15 × 36,000 = $2,345,400",
+   "Total = 2,345,400 + 97,200 = $2,442,600 (67.85 per barrel)"
+  ],
+  "keystrokes": [
+   "82.10 − 79.40 = 2.70; × 36,000 = 97,200",
+   "65.15 × 36,000 = 2,345,400; + 97,200 = 2,442,600"
+  ],
+  "errors": [
+   {
+    "id": "futures-ignored",
+    "label": "Left out the futures gain",
+    "value": 2345400.0,
+    "check": "36000*65.15",
+    "explain": "The short futures gained 2.70 per barrel, which adds to the spot sale."
+   },
+   {
+    "id": "assumed-perfect-hedge",
+    "label": "Assumed the hedge locked in the futures price",
+    "value": 2955600.0,
+    "check": "36000*82.10",
+    "explain": "The producer's crude is a different grade and place, so the basis (−14.25) is part of the price."
+   },
+   {
+    "id": "futures-sign",
+    "label": "Subtracted the futures gain",
+    "value": 2248200.0,
+    "check": "36000*65.15-(82.10-79.40)*36000",
+    "explain": "A short gains when the futures price falls, so the gain is added."
+   }
+  ],
+  "explanation": "Total received = spot sale plus futures gain = 2,345,400 + 97,200 = $2,442,600. This equals 36,000 × (F0 + closing basis) = 36,000 × (82.10 − 14.25), so the hedge locked the futures price less the basis rather than the futures price alone.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 4; TB US23"
+ },
+ {
+  "id": "q24-2032",
+  "concept": "c24-basis-imperfect-hedge",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "A short hedger's basis (spot minus futures) was −$11.00 when the hedge was placed and is −$9.00 when the hedge is lifted. Compared with the price implied by the starting basis, what has happened?",
+  "options": [
+   "The realised price is $2.00 per unit higher, because the basis moved in the hedger's favour",
+   "The realised price is $2.00 per unit lower, because the basis moved against the hedger",
+   "The realised price is the same, because a futures hedge removes all basis changes",
+   "The realised price is $9.00 per unit higher, because the closing basis is added to spot",
+   "The realised price is $11.00 per unit lower, because the starting basis is the hedge's cost"
+  ],
+  "answer": 0,
+  "explanation": "A short hedger realises F0 + b1. With b1 = −9 instead of the −11 the starting basis implied, the price is 2 higher. A rise in the basis (here from −11 to −9) helps a short hedger and a fall hurts it. The hedge cannot remove basis changes, and neither basis level is added or subtracted in full.",
+  "source": "generated",
+  "ref": "TB US23; TB 24 CTQ 4"
+ },
+ {
+  "id": "q24-2033",
+  "concept": "c24-basis-imperfect-hedge",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "A firm promises to deliver fuel at fixed prices over ten years and hedges by buying one-month futures, rolling them over every month. When prices fall, the futures lose cash each month well before the delivery contracts gain. Which hedging problem does this illustrate?",
+  "options": [
+   "Cross-hedging a different grade of fuel with a related contract",
+   "Uncertainty about the quantity that will actually be delivered",
+   "Counterparty default by the clearing house on the futures",
+   "A maturity mismatch: long-dated exposure, short-dated contracts",
+   "A hedge that was placed on the wrong side of the market"
+  ],
+  "answer": 3,
+  "explanation": "Hedging a ten-year exposure with contracts that mature in a month means rolling the hedge over and over, and marking to market drains cash when prices fall while the offsetting gain arrives only later. This is the Metallgesellschaft lesson. The contracts are on the right side, the clearing house does not default, and the grade is not the issue.",
+  "source": "generated",
+  "ref": "TB US23; TB 24 CTQ 4"
+ },
+ {
+  "id": "q24-2034",
+  "concept": "c24-basis-imperfect-hedge",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "A grower expects 80,000 bushels and sells 16 wheat futures contracts (5,000 bushels each) at $6.20. A drought leaves a crop of only 55,000 bushels, and wheat prices then rise sharply. What describes the grower's position?",
+  "options": [
+   "It is hedged perfectly, because the contracts were sized to the expected crop",
+   "It is over-hedged by 25,000 bushels, and those short futures lose with no crop to offset them",
+   "It is under-hedged by 25,000 bushels, so it gains whenever wheat prices rise in the market",
+   "It is over-hedged by 25,000 bushels, so those short futures gain when prices rise sharply",
+   "It is hedged on 55,000 bushels and the remaining contracts are cancelled automatically by the exchange"
+  ],
+  "answer": 1,
+  "explanation": "16 contracts cover 80,000 bushels, but only 55,000 bushels exist. The 25,000-bushel excess is a speculative short position that loses when the price rises. Uncertain quantity is one reason a hedge is imperfect. Contracts are not cancelled automatically.",
+  "source": "generated",
+  "ref": "TB US23; TB 24 CTQ 4"
+ },
+ {
+  "id": "q24-2035",
+  "concept": "c24-fx-hedging",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A Calgary watch retailer must pay a Swiss supplier CHF 480,000 in three months. Its bank offers a three-month forward at CAD 1.5120 per Swiss franc, and the retailer buys the francs forward. How many Canadian dollars will it pay ($)?",
+  "answer": 725760.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "480000*1.5120",
+  "steps": [
+   {
+    "label": "CAD cost = CHF amount × forward rate (CAD per CHF)",
+    "value": 725760.0,
+    "check": "480000*1.5120",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "The quote is CAD per CHF, so multiply: 480,000 × 1.5120 = CAD 725,760"
+  ],
+  "keystrokes": [
+   "480,000 × 1.5120 = 725,760"
+  ],
+  "errors": [
+   {
+    "id": "divided-by-rate",
+    "label": "Divided by the CAD-per-CHF rate",
+    "value": 317460.31746,
+    "check": "480000/1.5120",
+    "explain": "A quote in CAD per franc converts francs to dollars by multiplying."
+   },
+   {
+    "id": "units",
+    "label": "Dropped three zeros",
+    "value": 725.76,
+    "check": "480*1.5120",
+    "explain": "The payment is CHF 480,000, not 480."
+   }
+  ],
+  "explanation": "An importer owing a foreign currency buys it forward and locks in the Canadian dollar cost: foreign amount × forward rate in CAD per unit of foreign currency = 480,000 × 1.5120 = $725,760.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 13h; REV s6"
+ },
+ {
+  "id": "q24-2036",
+  "concept": "c24-fx-hedging",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A Vernon machinery maker will receive US$600,000 in four months. Its bank quotes the four-month forward as US$0.7380 per Canadian dollar. The maker sells the US dollars forward. How many Canadian dollars will it receive ($)?",
+  "answer": 813008.13,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "600000/0.7380",
+  "steps": [
+   {
+    "label": "CAD per USD = 1 ÷ 0.7380",
+    "value": 1.355014,
+    "check": "1/0.7380",
+    "unit": "",
+    "tolerance": {
+     "abs": 1e-05
+    }
+   },
+   {
+    "label": "CAD received = 600,000 × CAD per USD",
+    "value": 813008.130081,
+    "check": "600000/0.7380",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "The quote is USD per CAD, so CAD per USD = 1 ÷ 0.7380 = 1.355014",
+   "CAD received = 600,000 ÷ 0.7380 = $813,008.13"
+  ],
+  "keystrokes": [
+   "1 ÷ 0.7380 = 1.355014",
+   "× 600,000 = 813,008.13"
+  ],
+  "errors": [
+   {
+    "id": "multiplied-by-rate",
+    "label": "Multiplied by a USD-per-CAD rate",
+    "value": 442800.0,
+    "check": "600000*0.7380",
+    "explain": "With a quote in USD per CAD you divide the USD amount by the rate to get dollars."
+   },
+   {
+    "id": "not-converted",
+    "label": "Left the amount in US dollars",
+    "value": 600000.0,
+    "check": "600000",
+    "explain": "The forward converts the US dollars into Canadian dollars at 1 ÷ 0.7380 = 1.355014 CAD per USD."
+   }
+  ],
+  "explanation": "The quote is foreign per home. Divide the foreign amount by it: 600,000 ÷ 0.7380 = CAD 813,008.13. Multiplying would give a figure smaller than the US dollar amount, which cannot be right when one Canadian dollar buys fewer than one US dollar.",
+  "source": "generated",
+  "ref": "TB 24 Q&P 7; REV s6"
+ },
+ {
+  "id": "q24-2037",
+  "concept": "c24-fx-hedging",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A Toronto firm will receive €900,000 and pay €650,000 in three months. The three-month forward rate is CAD 1.4850 per euro. Which hedge covers its net exposure, and what does it lock in?",
+  "options": [
+   "Buy €250,000 forward, paying CAD 371,250",
+   "Sell €900,000 forward, locking in CAD 1,336,500",
+   "Sell €250,000 forward, locking in CAD 371,250",
+   "Sell €650,000 forward, locking in CAD 965,250",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The firm is net long €250,000 (900,000 − 650,000), so a net seller of euros: 250,000 × 1.4850 = CAD 371,250. Buying takes the wrong side, hedging only the receipts over-hedges because the payment already offsets part of them, and hedging only the payment sells euros the firm must pay out.",
+  "source": "generated",
+  "ref": "TB 24 Q&P 7"
+ },
+ {
+  "id": "q24-2038",
+  "concept": "c24-fx-hedging",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A Hamilton machine builder has agreed to sell US$250,000 forward at CAD 1.3580 per US dollar. At maturity the spot rate is CAD 1.3920 per US dollar. What is the result on the forward contract alone?",
+  "options": [
+   "A gain of CAD 8,500",
+   "A loss of CAD 8,500",
+   "A receipt of CAD 348,000",
+   "A receipt of CAD 339,500"
+  ],
+  "answer": 1,
+  "explanation": "The forward obliges it to sell dollars at 1.3580 when the market pays 1.3920, so it loses (1.3580 − 1.3920) × 250,000 = −CAD 8,500. The spot sale brings 348,000, and 348,000 − 8,500 = 339,500 = 250,000 × 1.3580 is the locked-in amount. The loss is the price of certainty, not a failed hedge.",
+  "source": "generated",
+  "ref": "TB 24 Q&P 7; REV s6"
+ },
+ {
+  "id": "q24-2039",
+  "concept": "c24-fx-hedging",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Which Canadian firm is hurt when the Canadian dollar strengthens against the US dollar (fewer CAD per USD)?",
+  "options": [
+   "A Saskatoon machinery maker that sells to US buyers and is paid in US dollars",
+   "A Calgary importer that pays US suppliers in US dollars next month",
+   "A firm whose US-dollar receipts exactly equal its US-dollar payments each month",
+   "A Quebec bakery that buys and sells only in Canadian dollars",
+   "A Canadian investor who sold all foreign assets and holds only cash in Canada"
+  ],
+  "answer": 0,
+  "explanation": "Each US dollar buys fewer Canadian dollars, so a firm receiving USD collects less in CAD. An importer paying USD benefits, a firm with matching USD flows has no net exposure, and a firm dealing only in CAD has no direct currency exposure.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 12"
+ },
+ {
+  "id": "q24-2040",
+  "concept": "c24-fx-hedging",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "A Canadian firm receives €400,000 and pays €300,000 in the same month. Which of these is NOT a sound way to think about hedging it?",
+  "options": [
+   "Sell €100,000 forward to cover the net receipt",
+   "Recognise that the euro payment already offsets part of the euro receipt each month",
+   "Sell €700,000 forward, as both flows should be hedged by selling euros",
+   "Hedge the net exposure because the currency flows partly offset",
+   "Note that hedging only the net amount avoids buying unneeded cover"
+  ],
+  "answer": 2,
+  "explanation": "Only the net €100,000 is exposed. Selling €700,000 would over-hedge: the €300,000 payment is a euro outflow, so selling those euros forward creates a new exposure instead of removing one. The other statements describe net hedging.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 13i; REV s6"
+ },
+ {
+  "id": "q24-2041",
+  "concept": "c24-fx-hedging",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How do the forward hedges of an exporter paid in euros and an importer paying in Swiss francs compare?",
+  "options": [
+   "The exporter buys euros forward, while the importer sells francs forward",
+   "Both sell their foreign currency forward, since each deals with a foreign firm",
+   "Both buy their foreign currency forward, since each needs it eventually",
+   "The exporter sells euros forward, while the importer buys francs forward",
+   "Neither can use a forward, since forwards are available only for commodities"
+  ],
+  "answer": 3,
+  "explanation": "A firm receiving foreign currency is hurt if it weakens, so it sells it forward. A firm that must pay foreign currency is hurt if it strengthens, so it buys it forward. Forwards exist for currencies, and the rule is about which direction hurts you, not about being foreign.",
+  "source": "generated",
+  "ref": "L07 s17; TB 24 CTQ 13h, 13i"
+ },
+ {
+  "id": "q24-2042",
+  "concept": "c24-options-vs-futures-hedge",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A feed company buys call options on corn futures to cover its purchases, with a strike of $4.50 per bushel and a premium of $0.18 per bushel. Corn is $5.20 per bushel when it buys. What is its net cost per bushel, counting both the option payoff and the premium?",
+  "options": [
+   "$4.32",
+   "$4.50",
+   "$4.68",
+   "$5.20",
+   "$5.38"
+  ],
+  "answer": 2,
+  "explanation": "The call pays 5.20 − 4.50 = $0.70, so the cost of corn after the option is 5.20 − 0.70 = $4.50. The premium of $0.18 is paid on top: 4.50 + 0.18 = $4.68. Ignoring the premium gives $4.50, subtracting it gives $4.32, spot alone gives $5.20, and spot plus premium without the option payoff gives $5.38.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 6; TB US23"
+ }
+]

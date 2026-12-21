@@ -1,0 +1,666 @@
+[
+ {
+  "id": "q24-2001",
+  "concept": "c24-futures-prices",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A trader wants the no-arbitrage forward price of an asset that has no storage cost and pays no income. With R_f an effective annual rate and T in years, which relationship gives it?",
+  "options": [
+   "F0 = S0 × (1 + R_f × T)",
+   "F0 = S0 ÷ (1 + R_f)^T",
+   "F0 = S0 × (1 + R_f)^T",
+   "F0 = S0 × (1 + R_f) ÷ T"
+  ],
+  "answer": 2,
+  "explanation": "The forward price is the spot price carried forward at the risk-free rate with compounding, which is FV = PV(1 + R)^N applied to the spot price. The simple-interest version ignores compounding, dividing by the growth factor discounts instead of carrying forward, and dividing by T has no meaning.",
+  "source": "generated",
+  "ref": "L07 s47; REV s22"
+ },
+ {
+  "id": "q24-2002",
+  "concept": "c24-futures-prices",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Cocoa costs $2,350 per tonne today. Storing it until delivery costs $38 per tonne, paid at delivery, and the risk-free rate is 5% per annum EAR. Cocoa pays no income. What is the no-arbitrage futures price for delivery in 8 months ($ per tonne)?",
+  "answer": 2465.69,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "2350*1.05**(8/12)+38",
+  "steps": [
+   {
+    "label": "T in years = 8/12",
+    "value": 0.666667,
+    "check": "8/12",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Spot carried forward = 2,350 × 1.05^T",
+    "value": 2427.694652,
+    "check": "2350*1.05**(8/12)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   },
+   {
+    "label": "Add storage paid at delivery",
+    "value": 2465.694652,
+    "check": "2350*1.05**(8/12)+38",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "T = 8/12 = 0.666667 years",
+   "Carried spot = 2,350 × 1.05^0.666667 = $2,427.69",
+   "F0 = carried spot + storage = 2,427.69 + 38 = $2,465.69"
+  ],
+  "keystrokes": [
+   "1.05 y^x 0.666667 = 1.033062",
+   "× 2350 = 2,427.69, then + 38 = 2,465.69"
+  ],
+  "errors": [
+   {
+    "id": "storage-omitted",
+    "label": "Left out the storage cost",
+    "value": 2427.694652,
+    "check": "2350*1.05**(8/12)",
+    "explain": "Storage is a cost of holding the asset, so it raises the futures price."
+   },
+   {
+    "id": "storage-subtracted",
+    "label": "Subtracted the storage cost",
+    "value": 2389.694652,
+    "check": "2350*1.05**(8/12)-38",
+    "explain": "Only income received from the asset lowers the price; storage costs raise it."
+   },
+   {
+    "id": "simple-interest",
+    "label": "Used simple interest",
+    "value": 2466.333333,
+    "check": "2350*(1+0.05*8/12)+38",
+    "explain": "An EAR is compounded: use 1.05^(8/12), not 1 + 0.05 × 8/12."
+   },
+   {
+    "id": "full-year",
+    "label": "Used a full year of carry",
+    "value": 2505.5,
+    "check": "2350*1.05+38",
+    "explain": "Delivery is in 8 months, so T = 8/12 years."
+   }
+  ],
+  "explanation": "Cost of carry plus storage: F0 = S0(1 + R_f)^T + storage = 2,350 × 1.05^(8/12) + 38. Buying cocoa now means paying interest and the storage bill, so the forward price must cover both.",
+  "source": "generated",
+  "ref": "L07 s47; TB US23"
+ },
+ {
+  "id": "q24-2003",
+  "concept": "c24-futures-prices",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Silver trades at $28.40 per ounce. It costs nothing to store and pays no income, and the risk-free rate is 6% per annum EAR. What futures price for delivery in 30 months is consistent with no arbitrage?",
+  "options": [
+   "$32.66",
+   "$30.10",
+   "$24.55",
+   "$32.85",
+   "$38.01"
+  ],
+  "answer": 3,
+  "explanation": "F0 = 28.40 × 1.06^2.5 = $32.85. The simple-interest shortcut gives $32.66 because it ignores compounding. Using one year of carry gives $30.10, discounting instead of carrying forward gives $24.55, and treating 30 months as five annual periods gives $38.01.",
+  "source": "generated",
+  "ref": "L07 s47; REV s22"
+ },
+ {
+  "id": "q24-2004",
+  "concept": "c24-futures-prices",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "In the review lecture's CME WTI table (12 April 2018), the January 2019 contract shows a last price of 63.00 and a prior settle of 63.21. A trader long one 1,000-barrel contract compares the last price with the prior settle. By how much has the contract's value changed?",
+  "options": [
+   "−$210",
+   "−$0.21",
+   "+$210",
+   "$63,000",
+   "−$63,210"
+  ],
+  "answer": 0,
+  "explanation": "The change is last − prior settle = 63.00 − 63.21 = −0.21 per barrel, and one contract is 1,000 barrels, so the long position is down 0.21 × 1,000 = $210. Forgetting the contract size leaves −$0.21, and the sign is negative because the price is below yesterday's settlement. The other values are the contract's level, not the change.",
+  "source": "generated",
+  "ref": "REV s24"
+ },
+ {
+  "id": "q24-2005",
+  "concept": "c24-futures-prices",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of these statements about futures prices is NOT correct?",
+  "options": [
+   "Storage costs push the futures price above the spot price carried forward at the risk-free rate",
+   "The futures price is the market's best forecast of the spot price at delivery",
+   "Income earned by the holder of the asset pushes the futures price below the carried spot price",
+   "Buying the asset now and holding it must cost the same as buying it through the futures contract",
+   "The gap between the futures price and the expected spot price is what pays a speculator"
+  ],
+  "answer": 1,
+  "explanation": "The futures price is pinned by carry and arbitrage, not by a forecast. If it were the forecast, a speculator would expect no profit on average, and the lecture says speculators take the other side because they expect to earn something. Storage raises the price, income lowers it, and buying spot and carrying it is the benchmark that arbitrage enforces.",
+  "source": "generated",
+  "ref": "L07 s17, s47"
+ },
+ {
+  "id": "q24-2006",
+  "concept": "c24-futures-prices",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How does contango differ from backwardation in a table of futures prices for different delivery months?",
+  "options": [
+   "In contango prices fall with maturity because holding the asset now is valued above interest and storage",
+   "In contango the nearest contract trades most heavily, while in backwardation the farthest contract trades most heavily",
+   "In contango futures prices are fixed by the exchange, while in backwardation they are set by arbitrage",
+   "In contango prices rise with maturity because interest and storage outweigh the value of having the asset now",
+   "In contango the futures price is below spot at every date, and in backwardation it is above spot at every date"
+  ],
+  "answer": 3,
+  "explanation": "Contango means futures prices rise as the delivery date moves out, which is what pure carry (interest plus storage) predicts. Backwardation means they fall, as in the lecture's WTI table, because holders value having the asset on hand now by more than interest and storage cost. Trading volume and exchange rules do not define either term.",
+  "source": "generated",
+  "ref": "REV s24"
+ },
+ {
+  "id": "q24-2007",
+  "concept": "c24-futures-prices",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why must the forward price of an asset with no storage cost or income exceed its spot price when interest rates are positive?",
+  "options": [
+   "Buying spot with a loan and holding it must cost the same as the forward, and the loan accrues interest",
+   "Sellers of forwards must be paid extra for the risk that the spot price falls before the delivery date",
+   "The forward price is the expected future spot price, and that expectation always rises with the interest rate",
+   "Exchanges add a fee to each contract, and the fee grows with the time left until the delivery date",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Law of one price: owning the asset at T by buying it now (financed by a loan that grows at the risk-free rate) must cost the same as agreeing a forward price today. If the forward were lower or higher, an arbitrageur could earn a riskless profit. The forward price is not a forecast and carries no exchange fee, and a hedger's risk compensation is not what sets it.",
+  "source": "generated",
+  "ref": "L07 s47; REV s22"
+ },
+ {
+  "id": "q24-2008",
+  "concept": "c24-futures-prices",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Platinum trades at $1,050 per ounce today, the risk-free rate is 3% per annum EAR, and platinum has no storage cost or income. A nine-month futures contract for 50 ounces is quoted at $1,092 per ounce. An arbitrageur buys platinum with borrowed money and sells one futures contract. What is the riskless profit at delivery on the 50 ounces ($)?",
+  "answer": 923.13,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(1092-1050*1.03**0.75)*50",
+  "steps": [
+   {
+    "label": "Carried spot = 1,050 × 1.03^0.75",
+    "value": 1073.537495,
+    "check": "1050*1.03**0.75",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   },
+   {
+    "label": "Mispricing per ounce = 1,092 − carried spot",
+    "value": 18.462505,
+    "check": "1092-1050*1.03**0.75",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   },
+   {
+    "label": "Profit on 50 ounces",
+    "value": 923.125233,
+    "check": "(1092-1050*1.03**0.75)*50",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "Fair futures price = 1,050 × 1.03^0.75 = 1,050 × 1.022417 = $1,073.5375",
+   "Profit per ounce = 1,092 − 1,073.5375 = $18.4625",
+   "Profit on 50 ounces = 18.4625 × 50 = $923.13 (rounding the fair price to the cent first gives $923.00, within tolerance)"
+  ],
+  "keystrokes": [
+   "1.03 y^x 0.75 = 1.022417",
+   "× 1050 = 1,073.5375; 1092 − 1073.5375 = 18.4625; × 50 = 923.13"
+  ],
+  "errors": [
+   {
+    "id": "forgot-contract-size",
+    "label": "Gave the profit per ounce only",
+    "value": 18.462505,
+    "check": "1092-1050*1.03**0.75",
+    "explain": "The contract covers 50 ounces, so multiply the per-ounce profit by 50."
+   },
+   {
+    "id": "spot-as-fair",
+    "label": "Compared the futures price with spot, not with carried spot",
+    "value": 2100,
+    "check": "(1092-1050)*50",
+    "explain": "The loan costs interest, so fair value is carried spot, 1,073.54, not 1,050."
+   },
+   {
+    "id": "simple-interest",
+    "label": "Used simple interest for the carry",
+    "value": 918.75,
+    "check": "(1092-1050*(1+0.03*0.75))*50",
+    "explain": "The rate is an EAR, so carry with 1.03^0.75."
+   },
+   {
+    "id": "sign-reversed",
+    "label": "Reversed the sign of the profit",
+    "value": -923.125233,
+    "check": "(1050*1.03**0.75-1092)*50",
+    "explain": "The futures price is above fair value, so selling it earns a profit rather than a loss."
+   }
+  ],
+  "explanation": "The futures price exceeds the carried spot price, so buy platinum with a loan and sell the futures. At delivery the metal covers the futures delivery and the loan is repaid with interest, leaving 1,092 − 1,073.54 = $18.46 per ounce, or $923.13 on 50 ounces.",
+  "source": "generated",
+  "ref": "L07 s47; REV s22"
+ },
+ {
+  "id": "q24-2009",
+  "concept": "c24-futures-prices",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "In a futures price table such as the review lecture's WTI screen, what does the prior settle column show?",
+  "options": [
+   "The price of the first trade of today's session before the exchange opened for general trading",
+   "The highest price at which the contract has ever traded since it was first listed on the exchange",
+   "The number of contracts that were settled by physical delivery during the previous trading day",
+   "Yesterday's settlement price, the base for today's change and for marking to market"
+  ],
+  "answer": 3,
+  "explanation": "The settlement price is the official closing price the exchange uses each day. The prior settle is yesterday's value, so Change = last − prior settle, daily limits are set around it, and marking to market uses it. It is not an opening trade, a record high or a delivery count.",
+  "source": "generated",
+  "ref": "REV s22, s24"
+ },
+ {
+  "id": "q24-2010",
+  "concept": "c24-futures-prices",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A security trades at $1,000 and will pay a $30 coupon in exactly 6 months. It has no storage cost. The risk-free rate is 4% per annum EAR. What one-year futures price on the security is consistent with no arbitrage?",
+  "options": [
+   "$1,010.00",
+   "$1,040.00",
+   "$1,009.41",
+   "$1,070.59",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Carry the spot price for a year: 1,000 × 1.04 = 1,040. Income lowers the futures price, but the coupon arrives at month 6, so its value at delivery is 30 × 1.04^0.5 = $30.59. F0 = 1,040 − 30.59 = $1,009.41. Subtracting the coupon without compounding gives $1,010.00, ignoring it gives $1,040.00, and adding it gives $1,070.59.",
+  "source": "generated",
+  "ref": "L07 s47; TB US23"
+ },
+ {
+  "id": "q24-2011",
+  "concept": "c24-exposure-hedge-direction",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "A cattle rancher sells animals each fall, while a feedlot buys feeder cattle each spring. Which statement about their futures hedges is correct?",
+  "options": [
+   "Both should buy futures, since both firms are exposed to the price of cattle in the market",
+   "Both should sell futures, since both firms hold cattle at some point in the course of the year",
+   "The rancher sells futures and the feedlot buys futures, as opposite moves hurt them",
+   "The rancher buys futures and the feedlot sells futures, so as to profit from their own prices"
+  ],
+  "answer": 2,
+  "explanation": "A seller is hurt when the price falls, so it goes short (sells) futures. A buyer is hurt when the price rises, so it goes long (buys) futures. Taking the same side as your natural exposure doubles the risk instead of offsetting it, and swapping the sides does the same.",
+  "source": "generated",
+  "ref": "L07 s17, s72"
+ },
+ {
+  "id": "q24-2012",
+  "concept": "c24-exposure-hedge-direction",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "What does a firm's risk profile show?",
+  "options": [
+   "How the firm's share price has moved relative to the stock market over the past five years",
+   "How much margin the firm must post to hold a futures position at each possible price level",
+   "How much the firm would pay in premiums to buy options on its main commodity this year",
+   "How firm value moves with a market price, such as a commodity price or a rate"
+  ],
+  "answer": 3,
+  "explanation": "A risk profile plots the firm's value against the price it is exposed to. A producer's slopes up and a user's slopes down. Hedging means adding a derivative whose payoff profile slopes the other way so the combined profile is flatter. Margin, premiums and share-price history are different things.",
+  "source": "generated",
+  "ref": "TB US23; L07 s15"
+ },
+ {
+  "id": "q24-2013",
+  "concept": "c24-exposure-hedge-direction",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "Why can a futures hedge not protect a firm fully against a permanent, long-lasting fall in the price of the product it sells?",
+  "options": [
+   "Hedging smooths near-term cash flows, but a permanent shift changes the economics",
+   "Futures contracts trade only a few days ahead, so none can be sold at a permanent price",
+   "The clearing house refuses to take the other side of a firm that sells its own output",
+   "A permanent price fall is always paid for by a gain on the futures position",
+   "Futures hedges only work for commodities and never for manufactured products"
+  ],
+  "answer": 0,
+  "explanation": "Hedging manages transaction exposure (known flows in the near term) and gives the firm time to adapt. A permanent price shift is economic exposure: once the hedge expires, the firm faces the lower price and must change costs, products or markets. Futures can be rolled, the clearing house is not an obstacle, and there is no automatic offsetting gain beyond the hedged period.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 11; L07 s15"
+ },
+ {
+  "id": "q24-2014",
+  "concept": "c24-exposure-hedge-direction",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A grain group's farm division will harvest 60,000 bushels of wheat in the fall, and its milling division will buy 95,000 bushels in the same month. A wheat futures contract covers 5,000 bushels. Which position hedges the group's net exposure?",
+  "options": [
+   "Sell 7 wheat futures contracts",
+   "Buy 35 wheat futures contracts",
+   "Buy 19 wheat futures contracts",
+   "Buy 7 wheat futures contracts",
+   "Sell 12 wheat futures contracts"
+  ],
+  "answer": 3,
+  "explanation": "The group is short 95,000 and long 60,000, a net need to buy 35,000 bushels. 35,000 ÷ 5,000 = 7 contracts, and a net buyer goes long. Selling takes the wrong side, 35 forgets the contract size, 19 hedges only the mill, and 12 hedges only the farm.",
+  "source": "generated",
+  "ref": "TB US23; L07 s72"
+ },
+ {
+  "id": "q24-2015",
+  "concept": "c24-exposure-hedge-direction",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A pension fund holds a large portfolio of long-term Government of Canada bonds and fears that interest rates will rise sharply next month. Which of these actions would hedge that risk?",
+  "options": [
+   "Buy Government of Canada bond futures",
+   "Buy call options on Government of Canada bonds",
+   "Sell TSX index futures",
+   "Buy a forward contract on Government of Canada bonds",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "When rates rise, bond prices fall, so the fund is hurt by a price fall and needs a position that gains then: selling bond futures or buying put options on bonds. Every listed action either adds to the bond exposure or hedges something else, so none of them fits.",
+  "source": "generated",
+  "ref": "L07 s72; TB 24 CTQ 8"
+ },
+ {
+  "id": "q24-2016",
+  "concept": "c24-hedge-contracts-outcome",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A producer sells futures at F0 to hedge Q units and delivers into the spot market at S_T. Her spot sale plus the futures result equals which amount?",
+  "options": [
+   "S_T × Q",
+   "F0 × Q",
+   "(F0 − S_T) × Q",
+   "(S_T − F0) × Q"
+  ],
+  "answer": 1,
+  "explanation": "Spot sale S_T × Q plus the short futures gain (F0 − S_T) × Q equals F0 × Q, whatever S_T turns out to be. That is what locking in the futures price means. The other expressions are the spot sale alone or one leg of the futures result.",
+  "source": "generated",
+  "ref": "TB US23 self-test 23.1"
+ },
+ {
+  "id": "q24-2017",
+  "concept": "c24-hedge-contracts-outcome",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How does a hedger's view of a futures loss differ from a speculator's?",
+  "options": [
+   "The hedger treats the loss as a cost of the hedge, while the speculator is repaid it by the clearing house at once",
+   "The hedger ignores futures gains and losses, while the speculator counts only the balance in the margin account",
+   "The hedger must close the position at once after a loss, while the speculator may hold on until delivery",
+   "The hedger judges the futures leg with the spot position, while the speculator's result is the futures leg alone"
+  ],
+  "answer": 3,
+  "explanation": "A hedger has an underlying position, so a futures loss is matched by a gain (or a cheaper purchase) on the spot side. The speculator has no underlying, so the futures result is the whole result. The clearing house does not repay losses, and neither party is forced to close.",
+  "source": "generated",
+  "ref": "L07 s16; TB 24 Q&P 4"
+ },
+ {
+  "id": "q24-2018",
+  "concept": "c24-hedge-contracts-outcome",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why can a hedger ignore the daily marking to market when finding the net price that a futures hedge locks in?",
+  "options": [
+   "Margin accounts are refunded in full at the end, so no gain or loss on the futures ever really counts",
+   "Futures prices are fixed after the first trading day, so all later daily changes are exactly zero",
+   "Daily settlements change when gains and losses are paid, but they total the final futures result",
+   "The clearing house absorbs every daily loss and passes none of it on to the hedger",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Each day's settlement is the change in the settlement price, and the daily changes add up to final futures price minus the price at which the position was opened. Marking to market affects the timing of cash, not the total. Futures prices do move daily, and the clearing house does not absorb losses.",
+  "source": "generated",
+  "ref": "L07 s6; HW 1020"
+ },
+ {
+  "id": "q24-2019",
+  "concept": "c24-hedge-contracts-outcome",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A soybean exporter will deliver 62,000 bushels in the fall and hedges by selling soybean futures; each contract covers 5,000 bushels. It uses the whole number of contracts nearest to the exact number needed. What does it do?",
+  "options": [
+   "Sell 13 contracts",
+   "Sell 12 contracts",
+   "Buy 12 contracts",
+   "Sell 62 contracts",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "62,000 ÷ 5,000 = 12.4, which rounds to 12 contracts. Seller means short. Rounding up to 13 would over-hedge by 3,000 bushels, buying takes the wrong side, and 62 divides by 1,000 instead of 5,000.",
+  "source": "generated",
+  "ref": "TB US23 self-test 23.1; TB 24 Q&P 4"
+ },
+ {
+  "id": "q24-2020",
+  "concept": "c24-hedge-contracts-outcome",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A power utility will buy 2,400,000 MMBtu of natural gas next winter and hedges fully with long natural gas futures. Each contract covers 10,000 MMBtu and the winter futures price is $3.85 per MMBtu. Assuming a perfect hedge, what total cost has the utility locked in ($)?",
+  "answer": 9240000.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "2400000/10000*10000*3.85",
+  "steps": [
+   {
+    "label": "Number of contracts = 2,400,000 ÷ 10,000",
+    "value": 240.0,
+    "check": "2400000/10000",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Locked cost = F0 × quantity",
+    "value": 9240000.0,
+    "check": "2400000/10000*10000*3.85",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "N = 2,400,000 ÷ 10,000 = 240 contracts",
+   "Locked cost = 3.85 × 2,400,000 = $9,240,000"
+  ],
+  "keystrokes": [
+   "2,400,000 ÷ 10,000 = 240",
+   "× 10,000 × 3.85 = 9,240,000"
+  ],
+  "errors": [
+   {
+    "id": "forgot-contract-size",
+    "label": "Multiplied the price by the number of contracts only",
+    "value": 924.0,
+    "check": "240*3.85",
+    "explain": "Each contract covers 10,000 MMBtu, so cost = price × 10,000 × 240."
+   },
+   {
+    "id": "one-contract",
+    "label": "Priced one contract only",
+    "value": 38500.0,
+    "check": "10000*3.85",
+    "explain": "The utility needs 240 contracts, not one."
+   },
+   {
+    "id": "units",
+    "label": "Priced in thousands of MMBtu",
+    "value": 9240.0,
+    "check": "2400*3.85",
+    "explain": "The quantity is 2,400,000 MMBtu, not 2,400."
+   }
+  ],
+  "explanation": "A perfect long hedge locks the futures price on the whole quantity: 240 contracts × 10,000 MMBtu = 2,400,000 MMBtu at $3.85 = $9,240,000.",
+  "source": "generated",
+  "ref": "TB US23 self-test 23.1"
+ },
+ {
+  "id": "q24-2021",
+  "concept": "c24-hedge-contracts-outcome",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A Saskatchewan oil producer expects to sell 45,000 barrels in six months and hedges by selling WTI futures at $72.40 per barrel; each contract covers 1,000 barrels. Ignoring marking to market, what is the total net amount it receives (spot sale plus futures result) if spot is $78.15 per barrel at the end ($)?",
+  "answer": 3258000.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "78.15*45000+(72.40-78.15)*45*1000",
+  "steps": [
+   {
+    "label": "Contracts = 45,000 ÷ 1,000",
+    "value": 45.0,
+    "check": "45000/1000",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Futures result = (72.40 − 78.15) × 45,000",
+    "value": -258750.0,
+    "check": "(72.40-78.15)*45*1000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Spot sale = 78.15 × 45,000",
+    "value": 3516750.0,
+    "check": "78.15*45000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Net amount received",
+    "value": 3258000.0,
+    "check": "78.15*45000+(72.40-78.15)*45*1000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "N = 45,000 ÷ 1,000 = 45 contracts",
+   "Futures result = (72.40 − 78.15) × 45,000 = −$258,750 (a loss, since the price rose)",
+   "Spot sale = 78.15 × 45,000 = $3,516,750",
+   "Net = 3,516,750 − 258,750 = $3,258,000 = 72.40 × 45,000"
+  ],
+  "keystrokes": [
+   "72.40 − 78.15 = −5.75; × 45,000 = −258,750",
+   "78.15 × 45,000 = 3,516,750; − 258,750 = 3,258,000"
+  ],
+  "errors": [
+   {
+    "id": "futures-ignored",
+    "label": "Ignored the futures loss",
+    "value": 3516750.0,
+    "check": "78.15*45000",
+    "explain": "The short futures lose when the price rises, and that loss reduces the proceeds."
+   },
+   {
+    "id": "sign-reversed",
+    "label": "Added the futures loss as a gain",
+    "value": 3775500.0,
+    "check": "78.15*45000+(78.15-72.40)*45*1000",
+    "explain": "A short futures position loses when the price rises: subtract 258,750."
+   },
+   {
+    "id": "forgot-contract-size",
+    "label": "Multiplied the futures price by the number of contracts",
+    "value": 3258.0,
+    "check": "72.40*45",
+    "explain": "Each contract is 1,000 barrels; multiply by 45,000 barrels, not 45 contracts."
+   }
+  ],
+  "explanation": "The short hedge locks in the futures price: spot proceeds of $3,516,750 minus a futures loss of $258,750 give $3,258,000, which equals 72.40 × 45,000. The loss on the futures is not a failed hedge, because the producer sold at a higher spot price.",
+  "source": "generated",
+  "ref": "TB US23 23.1; TB 24 Q&P 4"
+ }
+]

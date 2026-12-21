@@ -106,3 +106,11 @@ python tools/contrast_audit.py --only <state>   # if the pack adds its own scree
 Open the Forum: the new card should show 0% ready, the days to its exam, and "Begin". Answer a few questions, reload,
 and confirm the XP is still there and the other courses did not move. A new course needs no database change: the
 first save creates its `course_progress` row.
+
+## A cumulative course
+
+`fin201f` is the worked example (see ARCHITECTURE.md §10.8). Reuse an earlier course's chapter files by bundling them
+again under the new prefix, give the pack `parts` (the paper's weighting by part), `fronts` (one chapter per part open
+from the start) and, if students already hold records in the earlier course, `carry`. More than twelve provinces is
+fine: the map switches to dense labels by itself. Keep `exam.format.weights` summing to 1 and to each part's share;
+`tools/exam_format_test.mjs` checks both.

@@ -1,0 +1,1113 @@
+[
+ {
+  "id": "q24-1001",
+  "concept": "c24-derivative-basics",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A Calgary bakery signs a contract with a flour mill to buy 40 tonnes of flour in three months at a price fixed today. The contract's value moves with the market price of flour. In the professor's terms, the contract is:",
+  "options": [
+   "a share in the mill's future profits",
+   "a loan from the bakery to the mill",
+   "a derivative on the price of flour",
+   "a spot purchase made at today's price"
+  ],
+  "answer": 2,
+  "explanation": "A derivative is an instrument whose value is derived from an underlying asset; here the underlying is flour, and the contract gains or loses as the flour price moves. It is not an equity claim on the mill's profits or a loan, and it is not a spot purchase because delivery and payment happen in three months at a price agreed now.",
+  "source": "generated",
+  "ref": "L07 s3"
+ },
+ {
+  "id": "q24-1002",
+  "concept": "c24-derivative-basics",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Which statement best matches the professor's definition of a derivative?",
+  "options": [
+   "A claim on the residual cash flows of a corporation",
+   "Any contract that is bought or sold on an exchange",
+   "An instrument whose value comes from an underlying asset",
+   "A debt security whose interest rate floats with the market",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The lecture defines a derivative as a financial instrument whose value is derived from (related to) some other underlying asset. Residual cash flow claims are ordinary shares, exchange trading is a venue and not a definition (forwards and swaps trade over the counter), and a floating-rate note is ordinary debt.",
+  "source": "generated",
+  "ref": "L07 s3"
+ },
+ {
+  "id": "q24-1003",
+  "concept": "c24-derivative-basics",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following is NOT one of the four major types of derivative named in the lecture?",
+  "options": [
+   "Forward contract",
+   "Futures contract",
+   "Option contract",
+   "Swap contract",
+   "Preferred share"
+  ],
+  "answer": 4,
+  "explanation": "The lecture names forwards, futures, options and swaps. A preferred share is a security issued by a firm with its own claim on the firm's cash flows; its value is not derived from another underlying asset.",
+  "source": "generated",
+  "ref": "L07 s5"
+ },
+ {
+  "id": "q24-1004",
+  "concept": "c24-derivative-basics",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "In this chapter on risk management, which statement correctly contrasts business risk with financial risk?",
+  "options": [
+   "Business risk is the extra risk created by debt; financial risk is operating risk",
+   "Business risk is operating risk; financial risk is price and rate exposure",
+   "Business risk comes from market prices and rates; financial risk comes from operations",
+   "Business risk can be hedged with derivatives; financial risk cannot be hedged at all",
+   "Business risk is borne by shareholders; financial risk is borne by lenders"
+  ],
+  "answer": 1,
+  "explanation": "Here business risk is the risk of the firm's own operations, which it is in business to carry, and financial risk is exposure to market prices and rates (commodities, currencies, interest rates) that derivatives can transfer. Do not mix this with chapter 16, where financial risk means the extra equity risk created by debt.",
+  "source": "generated",
+  "ref": "L07 s15"
+ },
+ {
+  "id": "q24-1005",
+  "concept": "c24-derivative-basics",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "A trader refers to 'gold futures options'. Reading the term backwards, what is the underlying asset of the options?",
+  "options": [
+   "Physical gold bullion",
+   "Gold mining company shares",
+   "Gold futures contracts",
+   "Gold-linked interest rate swaps"
+  ],
+  "answer": 2,
+  "explanation": "Read the name backwards: 'gold futures options' are options on gold futures, so the underlying is the futures contract (which is itself a derivative on gold). Bullion is the underlying of the futures, not of the options.",
+  "source": "generated",
+  "ref": "L07 s31"
+ },
+ {
+  "id": "q24-1006",
+  "concept": "c24-derivative-basics",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Warren Buffett called derivatives 'financial weapons of mass destruction'. Culp replied that blaming derivatives for losses is like blaming cars for drunk-driving deaths. What point does Culp's reply make?",
+  "options": [
+   "The tool is neutral; the user decides how it is used",
+   "Derivatives are safe enough whenever they are traded on an exchange",
+   "Losses on derivatives are always caused by hedgers and never by traders",
+   "Derivatives should be restricted in the same way as unsafe vehicles"
+  ],
+  "answer": 0,
+  "explanation": "Culp's point is that a derivative is a tool: the same forward can reduce risk for a hedger or add it for a speculator, and losses come from how it is used. Exchange trading does not make misuse impossible, and nothing in the comparison singles out hedgers or calls for restrictions.",
+  "source": "generated",
+  "ref": "L07 s4"
+ },
+ {
+  "id": "q24-1007",
+  "concept": "c24-derivative-basics",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "In March a Manitoba canola grower sells 300 tonnes forward for September delivery at $640 per tonne. In September canola is $700 per tonne, so the forward shows a loss of $18,000. An investor says the derivative was a mistake. What is the best interpretation?",
+  "options": [
+   "The forward lost money, so the hedge clearly failed to do its job",
+   "The $18,000 is the grower's true economic loss on the whole year",
+   "The exchange will repay the $18,000 to the grower out of its margin",
+   "The loss is offset by the crop's higher value, so the hedge worked",
+   "The grower should have sold at the September spot price instead"
+  ],
+  "answer": 3,
+  "explanation": "The grower is long canola in the field and short canola through the forward. The forward lost (700 - 640) x 300 = $18,000, but the crop sells for $18,000 more than it would at $640, so the net price is the locked-in $640. The forward is a private over-the-counter contract, so no exchange repays anything, and the loss is not the true loss because it is offset.",
+  "source": "generated",
+  "ref": "L07 s17"
+ },
+ {
+  "id": "q24-1008",
+  "concept": "c24-derivative-basics",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A contract gives its holder the right, but not the obligation, to buy 1,000 barrels of oil at $40 per barrel at any time up to September, in exchange for a fee paid now. This contract is:",
+  "options": [
+   "A forward",
+   "An option",
+   "A futures contract",
+   "A swap"
+  ],
+  "answer": 1,
+  "explanation": "A right without an obligation, bought for an up-front fee, is an option. Forwards and futures bind both sides and cost nothing to enter, and a swap exchanges cash flows on several dates.",
+  "source": "generated",
+  "ref": "L07 s3"
+ },
+ {
+  "id": "q24-1009",
+  "concept": "c24-derivative-basics",
+  "also": [],
+  "type": "tf",
+  "angle": "contrast",
+  "difficulty": 1,
+  "stem": "A forward or futures contract normally requires the buyer to pay the seller a premium when the contract is made.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "Forwards and futures have no cost of entry. A futures trader posts margin, which is the trader's own collateral and not a premium. A premium is paid only for an option, which gives the buyer a right.",
+  "source": "generated",
+  "ref": "L07 s8"
+ },
+ {
+  "id": "q24-1010",
+  "concept": "c24-derivative-basics",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "A Nova Scotia fish plant sells next year's output forward at today's price. Meanwhile a rival's new technology has permanently lowered the market price of fish. Why does the forward not solve the plant's problem?",
+  "options": [
+   "It protects against price rises only and gives no cover against falls",
+   "It moves the rival's technology risk to the counterparty for good",
+   "It covers a period; the permanent shift in economics remains",
+   "It has to be marked to market every single day, which is costly"
+  ],
+  "answer": 2,
+  "explanation": "Hedging smooths transaction exposure, the near-term cash flows, and buys time to adapt. A permanent shift in the plant's economics (economic exposure) returns once the contract ends. A forward protects against falls as well as rises (it fixes the price), it does not transfer the rival's technology risk permanently, and forwards are not marked to market daily (futures are).",
+  "source": "generated",
+  "ref": "TB US23 CTQ 11; L07 s15"
+ },
+ {
+  "id": "q24-1011",
+  "concept": "c24-hedge-speculate-arbitrage",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A trader with no use for natural gas buys 6 natural gas futures contracts at $3.12 per MMBtu; each contract covers 10,000 MMBtu. She expects the spot price at delivery to be $3.47 per MMBtu. What is her expected profit? Answer in $.",
+  "answer": 21000.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(3.47-3.12)*6*10000",
+  "steps": [
+   {
+    "label": "Quantity covered (MMBtu)",
+    "value": 60000,
+    "check": "6*10000",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Expected profit per MMBtu",
+    "value": 0.35,
+    "check": "3.47-3.12",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Expected profit",
+    "value": 21000.0,
+    "check": "(3.47-3.12)*6*10000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Long speculator: expected profit = (E[S_T] - F0) x Q",
+   "Q = 6 x 10,000 = 60,000 MMBtu",
+   "Profit = (3.47 - 3.12) x 60,000 = 0.35 x 60,000 = $21,000"
+  ],
+  "keystrokes": [
+   "3.47 - 3.12 = 0.35",
+   "0.35 x 60000 = 21,000"
+  ],
+  "errors": [
+   {
+    "id": "forgot-n",
+    "label": "Forgot the number of contracts",
+    "value": 3500.0,
+    "check": "(3.47-3.12)*10000",
+    "explain": "The position is six contracts, so quantity is 6 x 10,000, not 10,000."
+   },
+   {
+    "id": "sign-reversed",
+    "label": "Reversed the sign (short view)",
+    "value": -21000.0,
+    "check": "(3.12-3.47)*6*10000",
+    "explain": "She is long, so she gains when the spot price at delivery exceeds the futures price."
+   },
+   {
+    "id": "value-not-profit",
+    "label": "Multiplied the expected spot price by the quantity",
+    "value": 208200.0,
+    "check": "3.47*6*10000",
+    "explain": "That is the value of the gas, not the profit; profit is the gap between the expected spot and the futures price."
+   }
+  ],
+  "explanation": "A long speculator profits when the spot price at delivery exceeds the futures price she locked in. Her expected profit is the expected gap per unit times the total quantity.",
+  "source": "generated",
+  "ref": "L07 s17; TB US23 Q&P 2"
+ },
+ {
+  "id": "q24-1012",
+  "concept": "c24-hedge-speculate-arbitrage",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A Saskatchewan soybean grower sells 14 soybean futures contracts (5,000 bushels each) at $13.20 per bushel to a speculator, who expects the spot price at delivery to be $13.55. By how much, in total, does the grower expect to be worse off than if he had waited and sold at the expected spot price? This is the price of certainty. Answer in $.",
+  "answer": 24500.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(13.55-13.20)*14*5000",
+  "steps": [
+   {
+    "label": "Bushels hedged",
+    "value": 70000,
+    "check": "14*5000",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Revenue locked in",
+    "value": 924000.0,
+    "check": "13.20*14*5000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Revenue at the expected spot price",
+    "value": 948500.0,
+    "check": "13.55*14*5000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Expected cost of certainty",
+    "value": 24500.0,
+    "check": "(13.55-13.20)*14*5000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Bushels = 14 x 5,000 = 70,000",
+   "Locked-in revenue = 13.20 x 70,000 = $924,000",
+   "Expected revenue unhedged = 13.55 x 70,000 = $948,500",
+   "Cost of certainty = 948,500 - 924,000 = $24,500 (the speculator's expected profit)"
+  ],
+  "keystrokes": [
+   "14 x 5000 = 70,000",
+   "(13.55 - 13.20) x 70000 = 24,500"
+  ],
+  "errors": [
+   {
+    "id": "forgot-n",
+    "label": "Used one contract only",
+    "value": 1750.0,
+    "check": "(13.55-13.20)*5000",
+    "explain": "The grower sold 14 contracts, so the quantity is 70,000 bushels."
+   },
+   {
+    "id": "sign-reversed",
+    "label": "Reported a negative number",
+    "value": -24500.0,
+    "check": "(13.20-13.55)*14*5000",
+    "explain": "The question asks how much worse off the grower expects to be, so the cost is positive; the negative number is the grower's expected gain/loss on the futures leg."
+   },
+   {
+    "id": "revenue-not-cost",
+    "label": "Gave the locked-in revenue",
+    "value": 924000.0,
+    "check": "13.20*14*5000",
+    "explain": "That is the revenue the grower locks in, not the cost of certainty."
+   }
+  ],
+  "explanation": "The speculator's expected profit is the grower's expected cost: the grower gives up the expected gap between spot and futures on 70,000 bushels in return for certainty. A hedger does not expect to make money on the derivative; he pays a little for certainty.",
+  "source": "generated",
+  "ref": "L07 s17"
+ },
+ {
+  "id": "q24-1013",
+  "concept": "c24-hedge-speculate-arbitrage",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A speculator with no interest in silver sells 3 silver futures contracts (5,000 troy ounces each) at $30.40 per ounce because she expects the spot price at delivery to be $29.15. What is her expected profit? Answer in $.",
+  "answer": 18750.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(30.40-29.15)*3*5000",
+  "steps": [
+   {
+    "label": "Expected gain per ounce (short)",
+    "value": 1.25,
+    "check": "30.40-29.15",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Expected profit",
+    "value": 18750.0,
+    "check": "(30.40-29.15)*3*5000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Short speculator: expected profit = (F0 - E[S_T]) x Q",
+   "Q = 3 x 5,000 = 15,000 oz",
+   "Profit = (30.40 - 29.15) x 15,000 = 1.25 x 15,000 = $18,750"
+  ],
+  "keystrokes": [
+   "30.40 - 29.15 = 1.25",
+   "1.25 x 15000 = 18,750"
+  ],
+  "errors": [
+   {
+    "id": "sign-reversed",
+    "label": "Used the long formula",
+    "value": -18750.0,
+    "check": "(29.15-30.40)*3*5000",
+    "explain": "She is short, so she gains when the spot price at delivery ends below the futures price."
+   },
+   {
+    "id": "forgot-n",
+    "label": "Used one contract only",
+    "value": 6250.0,
+    "check": "(30.40-29.15)*5000",
+    "explain": "She sold three contracts, so Q = 15,000 ounces."
+   },
+   {
+    "id": "per-ounce",
+    "label": "Stopped at the per-ounce gain",
+    "value": 1.25,
+    "check": "30.40-29.15",
+    "explain": "The per-ounce gain still has to be multiplied by the quantity."
+   }
+  ],
+  "explanation": "A short speculator sells at the futures price and expects to buy back (or deliver) at the lower expected spot price, so her expected profit is (F0 - E[S_T]) x Q.",
+  "source": "generated",
+  "ref": "L07 s17"
+ },
+ {
+  "id": "q24-1014",
+  "concept": "c24-hedge-speculate-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A fund with no business in oil buys 7 Brent crude futures contracts at $78.20 per barrel; each contract is 1,000 barrels. Its analyst expects the spot price at delivery to be $81.05. What is the fund's expected result?",
+  "options": [
+   "An expected loss of $19,950",
+   "An expected profit of $2,850",
+   "An expected loss of $2,850",
+   "An expected profit of $567,350",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "The long speculator expects (81.05 - 78.20) x 7 x 1,000 = 2.85 x 7,000 = a profit of $19,950, which is not listed. A loss of $19,950 reverses the sign (that is the short side). $2,850 uses one contract instead of seven, and a loss of $2,850 makes both errors. $567,350 is the expected value of the oil, not the profit.",
+  "source": "generated",
+  "ref": "L07 s17"
+ },
+ {
+  "id": "q24-1015",
+  "concept": "c24-hedge-speculate-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A trader with no use for platinum sells 5 platinum futures contracts at $1,020 per troy ounce; each contract is 50 ounces. She expects the spot price at delivery to be $985. What is her expected result?",
+  "options": [
+   "An expected loss of $8,750",
+   "An expected profit of $1,750",
+   "An expected profit of $175",
+   "An expected profit of $8,750",
+   "An expected loss of $1,750"
+  ],
+  "answer": 3,
+  "explanation": "The short speculator expects (1,020 - 985) x 5 x 50 = 35 x 250 = a profit of $8,750. A loss of $8,750 takes the long side. A profit of $1,750 forgets that she sold five contracts, and a loss of $1,750 makes that error and also takes the long side. $175 forgets that each contract covers 50 ounces.",
+  "source": "generated",
+  "ref": "L07 s17"
+ },
+ {
+  "id": "q24-1016",
+  "concept": "c24-hedge-speculate-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "A dealer notices that the one-year futures price of a metal is well above the spot price plus the cost of carrying the metal. She borrows to buy the metal, sells the futures and plans to deliver the metal at maturity. She has no other business in the metal. Her role is that of:",
+  "options": [
+   "A hedger who owns the metal",
+   "A speculator with a price view",
+   "An arbitrageur",
+   "A producer selling its output",
+   "A market maker quoting prices"
+  ],
+  "answer": 2,
+  "explanation": "Buying spot with borrowed money and selling futures priced above spot plus carry locks in the gap at delivery with no price risk and no view on where prices are heading: that is arbitrage. A hedger offsets an exposure it already has, and a speculator takes on exposure hoping to profit from a view; she does neither, since she bought the metal only to exploit the mispricing.",
+  "source": "generated",
+  "ref": "L07 s36; REV s23"
+ },
+ {
+  "id": "q24-1017",
+  "concept": "c24-hedge-speculate-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement best separates arbitrage from speculation?",
+  "options": [
+   "Arbitrage locks in a riskless gain; speculation bets on a view",
+   "Arbitrage reduces an existing exposure; speculation increases it",
+   "Arbitrage needs a genuine hedging need; speculation never does",
+   "Arbitrage is done with futures; speculation uses options alone"
+  ],
+  "answer": 0,
+  "explanation": "An arbitrageur exploits a mispricing and carries no price risk, whereas a speculator takes on exposure expecting to be paid for bearing it. Reducing an existing exposure describes hedging, not arbitrage, and neither activity is tied to one instrument.",
+  "source": "generated",
+  "ref": "L07 s36; REV s23"
+ },
+ {
+  "id": "q24-1018",
+  "concept": "c24-hedge-speculate-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "A speculator is willing to go long at a futures price below the spot price she expects at delivery. Why does the futures price sit below that expectation?",
+  "options": [
+   "The exchange sets futures prices below expected prices by rule",
+   "A lower price guarantees that the speculator never loses money",
+   "Hedgers must be paid less in order to cover their margin costs",
+   "The gap pays her for taking on risk the hedger wants to shed"
+  ],
+  "answer": 3,
+  "explanation": "The hedger gives up some expected value for certainty, and the speculator who accepts the risk is compensated by an expected profit equal to the gap between her expected spot price and the futures price. The gap is an expectation, not a guarantee, and it is not a rule or a margin charge.",
+  "source": "generated",
+  "ref": "L07 s17"
+ },
+ {
+  "id": "q24-1019",
+  "concept": "c24-hedge-speculate-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A wheat farmer sold futures at $6.20 per bushel to lock in his revenue. At delivery the spot price is $6.45 and the speculator on the other side makes a profit. How should the farmer view that profit?",
+  "options": [
+   "As proof the hedge was a mistake that he should reverse",
+   "As the price he accepted in advance for certainty",
+   "As an arbitrage gain taken at his expense",
+   "As profit the exchange should have shared with him"
+  ],
+  "answer": 1,
+  "explanation": "In a hedge, the farmer gives up possible upside to remove the risk of a fall, and the speculator's expected profit is the compensation for that service. A futures loss paired with a more valuable crop is the hedge working. It is not arbitrage (the speculator bore risk), and the exchange owes the farmer nothing.",
+  "source": "generated",
+  "ref": "L07 s17"
+ },
+ {
+  "id": "q24-1020",
+  "concept": "c24-hedge-speculate-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about hedgers is NOT correct?",
+  "options": [
+   "A hedger has a genuine interest in the underlying asset",
+   "A hedger is willing to pay something to reduce risk",
+   "A hedger's derivative loss can be offset by a gain on the underlying",
+   "A hedger uses a derivative to reduce an existing exposure",
+   "A hedger expects to profit from the derivative on average"
+  ],
+  "answer": 4,
+  "explanation": "A hedger accepts that, on average, it pays a little for certainty; the speculator is the one who expects to earn something from carrying the risk. The other statements all describe hedging correctly.",
+  "source": "generated",
+  "ref": "L07 s16"
+ },
+ {
+  "id": "q24-1021",
+  "concept": "c24-hedge-speculate-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 1,
+  "stem": "The professor says exchanges set up futures contracts only where a need for hedging exists. What is the reason?",
+  "options": [
+   "Trading without a hedging need would be mere gambling",
+   "Speculators are barred from all exchange trading by law",
+   "Hedgers pay the exchange a fee for each new listing",
+   "The clearing house can guard only against hedgers"
+  ],
+  "answer": 0,
+  "explanation": "Hedgers give the market its economic purpose, and speculators supply liquidity and price discovery around that purpose. A contract with no genuine hedging interest in the underlying would just be a bet. Speculators are welcome, and there is no listing fee or clearing rule behind the point.",
+  "source": "generated",
+  "ref": "L07 s16"
+ },
+ {
+  "id": "q24-1022",
+  "concept": "c24-forward-contract",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Lakehead Refining agrees to buy 20,000 barrels of crude oil from a trader under a forward contract at $74.10 per barrel, settled in cash at maturity. At maturity the spot price is $77.35 per barrel. What is the payoff to Lakehead? Answer in $.",
+  "answer": 65000.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(77.35-74.10)*20000",
+  "steps": [
+   {
+    "label": "Gain per barrel",
+    "value": 3.25,
+    "check": "77.35-74.10",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Payoff to the long",
+    "value": 65000.0,
+    "check": "(77.35-74.10)*20000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Long payoff = (S_T - F0) x Q = (77.35 - 74.10) x 20,000",
+   "= 3.25 x 20,000 = $65,000"
+  ],
+  "keystrokes": [
+   "77.35 - 74.10 = 3.25",
+   "3.25 x 20000 = 65,000"
+  ],
+  "errors": [
+   {
+    "id": "sign-reversed",
+    "label": "Used the short formula",
+    "value": -65000.0,
+    "check": "(74.10-77.35)*20000",
+    "explain": "Lakehead is the buyer (long) and gains when spot ends above the forward price."
+   },
+   {
+    "id": "per-barrel",
+    "label": "Stopped at the per-barrel gain",
+    "value": 3.25,
+    "check": "77.35-74.10",
+    "explain": "The per-barrel gain must be multiplied by 20,000 barrels."
+   },
+   {
+    "id": "spot-value",
+    "label": "Multiplied spot by the quantity",
+    "value": 1547000.0,
+    "check": "77.35*20000",
+    "explain": "That is the market value of the oil, not the gain on the contract."
+   }
+  ],
+  "explanation": "The long forward gains the difference between spot at maturity and the agreed price on every unit. With no premium the payoff is the profit.",
+  "source": "generated",
+  "ref": "TB 24 Q&P 1"
+ },
+ {
+  "id": "q24-1023",
+  "concept": "c24-forward-contract",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A Saskatchewan grain elevator sells 6,000 tonnes of durum wheat forward at $410 per tonne for delivery in four months. At delivery the spot price is $432.50 per tonne. What is the elevator's payoff on the forward? Enter a loss as a negative number. Answer in $.",
+  "answer": -135000.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(410-432.50)*6000",
+  "steps": [
+   {
+    "label": "Payoff per tonne (short)",
+    "value": -22.5,
+    "check": "410-432.50",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Total payoff",
+    "value": -135000.0,
+    "check": "(410-432.50)*6000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Short payoff = (F0 - S_T) x Q = (410 - 432.50) x 6,000",
+   "= -22.50 x 6,000 = -$135,000"
+  ],
+  "keystrokes": [
+   "410 - 432.50 = -22.50",
+   "-22.50 x 6000 = -135,000"
+  ],
+  "errors": [
+   {
+    "id": "sign-reversed",
+    "label": "Used the long formula",
+    "value": 135000.0,
+    "check": "(432.50-410)*6000",
+    "explain": "The elevator delivers at 410, so a higher spot price is a loss for the short."
+   },
+   {
+    "id": "per-tonne",
+    "label": "Stopped at the per-tonne figure",
+    "value": -22.5,
+    "check": "410-432.50",
+    "explain": "Multiply the per-tonne result by 6,000 tonnes."
+   },
+   {
+    "id": "spot-revenue",
+    "label": "Reported spot revenue",
+    "value": 2595000.0,
+    "check": "432.50*6000",
+    "explain": "That is the market value of the wheat, not the forward's payoff."
+   }
+  ],
+  "explanation": "The seller is short and gains when spot ends below the forward price. Here spot ended $22.50 above it, so the short loses $22.50 on each of 6,000 tonnes; the wheat it holds is worth that much more, which is what the hedge was designed to offset.",
+  "source": "generated",
+  "ref": "L07 s6; TB 24 Q&P 1"
+ },
+ {
+  "id": "q24-1024",
+  "concept": "c24-forward-contract",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A copper trader and a manufacturer sign a forward for 12,000 tonnes of copper at $9,140 per tonne. The trader is long. At maturity spot is $8,865 per tonne. Find the long's payoff per tonne, the long's total payoff, and the short's total payoff. Enter the long's total payoff in $ (a loss is negative).",
+  "answer": -3300000,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(8865-9140)*12000",
+  "steps": [
+   {
+    "label": "Long payoff per tonne",
+    "value": -275,
+    "check": "8865-9140",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Long total payoff",
+    "value": -3300000,
+    "check": "(8865-9140)*12000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Short total payoff",
+    "value": 3300000,
+    "check": "(9140-8865)*12000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Long payoff = (S_T - F0) x Q = (8,865 - 9,140) x 12,000 = -275 x 12,000 = -$3,300,000",
+   "Short payoff = +$3,300,000: the contract is zero-sum, so the two payoffs add to zero"
+  ],
+  "keystrokes": [
+   "8865 - 9140 = -275",
+   "-275 x 12000 = -3,300,000"
+  ],
+  "errors": [
+   {
+    "id": "sign-reversed",
+    "label": "Gave the short's payoff",
+    "value": 3300000,
+    "check": "(9140-8865)*12000",
+    "explain": "That is what the short receives; the long pays it."
+   },
+   {
+    "id": "per-tonne",
+    "label": "Stopped at the per-tonne figure",
+    "value": -275,
+    "check": "8865-9140",
+    "explain": "Multiply by 12,000 tonnes."
+   },
+   {
+    "id": "spot-value",
+    "label": "Multiplied spot by the quantity",
+    "value": 106380000,
+    "check": "8865*12000",
+    "explain": "That is the market value of the copper, not the gain or loss."
+   }
+  ],
+  "explanation": "Forward payoffs are zero-sum: the long pays $275 per tonne on 12,000 tonnes because spot fell below the agreed price, and the short receives the same amount.",
+  "source": "generated",
+  "ref": "L07 s6"
+ },
+ {
+  "id": "q24-1025",
+  "concept": "c24-forward-contract",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A utility is long a forward contract for 25,000 MMBtu of natural gas at $3.40 per MMBtu, settled in cash. At maturity spot is $2.95 per MMBtu. The utility's payoff on the forward is:",
+  "options": [
+   "A loss of $11,250",
+   "A gain of $11,250",
+   "A loss of $0.45 per MMBtu",
+   "A loss of $85,000",
+   "A gain of $73,750"
+  ],
+  "answer": 0,
+  "explanation": "The long's payoff is (2.95 - 3.40) x 25,000 = -$11,250, a loss. A gain of $11,250 reverses the sign. $0.45 per MMBtu forgets the quantity. $85,000 is 3.40 x 25,000, the notional at the forward price, and $73,750 is 2.95 x 25,000, the notional at spot: neither is the difference.",
+  "source": "generated",
+  "ref": "L07 s6; TB 24 Q&P 1"
+ },
+ {
+  "id": "q24-1026",
+  "concept": "c24-forward-contract",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A Yukon gold miner is short a forward contract for 4,000 troy ounces at $2,380 per ounce, settled in cash. At maturity spot is $2,455 per ounce. The miner's payoff on the forward is:",
+  "options": [
+   "A gain of $300,000",
+   "A loss of $75 per ounce",
+   "A loss of $300,000",
+   "A payoff of $9,820,000",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The short's payoff is (2,380 - 2,455) x 4,000 = -$300,000, a loss, because the miner is obliged to deliver below the market. A gain of $300,000 reverses the sign. $75 per ounce forgets the quantity, and $9,820,000 is the value of the gold at spot, not the forward's payoff.",
+  "source": "generated",
+  "ref": "L07 s6"
+ },
+ {
+  "id": "q24-1027",
+  "concept": "c24-forward-contract",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "A Winnipeg bakery agrees with one named flour mill to buy 80 tonnes of flour in five months at a fixed price, with the delivery date chosen to fit its production schedule. The bakery has entered:",
+  "options": [
+   "A short forward position",
+   "A long forward position",
+   "A long futures position",
+   "A short futures position"
+  ],
+  "answer": 1,
+  "explanation": "A private, negotiated agreement with a named counterparty is a forward, and the party who will take delivery and pay the fixed price is long. Futures are standardised exchange contracts, and the short side is the party that delivers.",
+  "source": "generated",
+  "ref": "L07 s6; PRACF q1"
+ },
+ {
+  "id": "q24-1028",
+  "concept": "c24-forward-contract",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How does a forward contract differ from an option?",
+  "options": [
+   "A forward gives its buyer a right to walk away; an option binds both sides",
+   "A forward costs a premium, while an option costs nothing to enter",
+   "A forward is settled daily, while an option is settled only at expiry",
+   "A forward binds both sides for free; an option gives a right for a premium"
+  ],
+  "answer": 3,
+  "explanation": "A forward is an obligation for both parties and has no cost of entry; an option gives its holder a choice and is bought for a premium. The other statements swap these features or confuse a forward with a futures contract (daily settlement).",
+  "source": "generated",
+  "ref": "L07 s8"
+ },
+ {
+  "id": "q24-1029",
+  "concept": "c24-forward-contract",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about a forward contract at the moment it is made is NOT correct?",
+  "options": [
+   "No money changes hands when the contract is made",
+   "The price of the future transaction is fixed today",
+   "It is a private agreement, usually made over the counter",
+   "Everything is settled only at termination of the contract",
+   "The buyer pays the seller a premium up front"
+  ],
+  "answer": 4,
+  "explanation": "No premium is paid on a forward: both sides are obliged, so the contract costs nothing to enter. The agreed price, the private over-the-counter form and the settlement at termination are all features of a forward.",
+  "source": "generated",
+  "ref": "L07 s6"
+ },
+ {
+  "id": "q24-1030",
+  "concept": "c24-forward-contract",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why can the payoff of a long forward be negative, while the holder of an option can never lose more than the premium?",
+  "options": [
+   "A forward carries a premium that is paid only at expiry",
+   "Both sides must trade at F0, whatever the spot price is",
+   "The seller of a forward may refuse to deliver if spot is higher",
+   "The exchange sets forward prices only after the trade is made"
+  ],
+  "answer": 1,
+  "explanation": "Both parties to a forward are bound: the long must pay F0 and take the asset whatever the spot price, so the payoff (S_T - F0) x Q can be negative. An option holder can walk away. A forward has no premium, the short cannot refuse, and forwards are not set by an exchange.",
+  "source": "generated",
+  "ref": "L07 s8"
+ },
+ {
+  "id": "q24-1031",
+  "concept": "c24-forward-contract",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "A forward on 2,000 barrels of oil is settled in cash at maturity. No premium was paid, and the long's payoff is +$9,000. What can be concluded?",
+  "options": [
+   "Spot was $4.50 below the forward price, and the short lost $9,000",
+   "Spot was $4.50 above the forward price, and the short gained $9,000",
+   "Spot was $4.50 above the forward price, and the short lost $9,000",
+   "Spot was $4.50 below the forward price, and the short gained $9,000",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The long's payoff is (S_T - F0) x 2,000 = 9,000, so S_T - F0 = +$4.50 per barrel: spot ended above the forward price. A forward is zero-sum, so the short's payoff is -$9,000. A spot price below F0 would give the long a loss and the short a gain, and the short cannot gain when the long gains.",
+  "source": "generated",
+  "ref": "L07 s6"
+ },
+ {
+  "id": "q24-1032",
+  "concept": "c24-forward-contract",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "In a forward contract, the party that is short is the one that:",
+  "options": [
+   "Delivers the asset and receives the forward price",
+   "Takes delivery of the asset and pays the forward price",
+   "Pays a premium for the right to deliver the asset",
+   "Settles its gains and losses with an exchange every day"
+  ],
+  "answer": 0,
+  "explanation": "The short is the seller: it delivers the asset and receives F0. The party that takes delivery and pays F0 is the long. There is no premium on a forward, and daily settlement with an exchange describes futures.",
+  "source": "generated",
+  "ref": "L07 s19; PRACF q1"
+ },
+ {
+  "id": "q24-1033",
+  "concept": "c24-forward-contract",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "An Alberta oil producer expects to sell 30,000 barrels in four months and fears the price will fall. Which forward position hedges this exposure?",
+  "options": [
+   "A long forward on 30,000 barrels",
+   "A long forward on 15,000 barrels",
+   "No position, since a producer is already short oil",
+   "A short forward on 30,000 barrels"
+  ],
+  "answer": 3,
+  "explanation": "The producer is naturally long oil, so it hedges by agreeing to sell: a short forward on the full 30,000 barrels fixes its selling price. A long forward doubles the exposure, a half-sized forward leaves half unhedged, and a producer is long, not short, the commodity.",
+  "source": "generated",
+  "ref": "L07 s17, s19"
+ },
+ {
+  "id": "q24-1034",
+  "concept": "c24-forwards-vs-futures",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A contract on 20 tonnes of canola is traded on an exchange, has a standard delivery month, and is settled every day through a margin account. It is:",
+  "options": [
+   "A forward contract",
+   "A futures contract",
+   "A swap contract",
+   "A call option contract"
+  ],
+  "answer": 1,
+  "explanation": "Exchange trading, standardised terms and daily settlement through margin are the marks of a futures contract. A forward is a private, customised contract settled at termination, a swap exchanges cash flows on several dates, and an option carries a premium and gives a right.",
+  "source": "generated",
+  "ref": "L07 s6"
+ },
+ {
+  "id": "q24-1035",
+  "concept": "c24-forwards-vs-futures",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Who bears counterparty risk in a forward and in a futures contract?",
+  "options": [
+   "Forward: the clearing house; futures: the two parties",
+   "Forward: the exchange; futures: the broker only",
+   "Forward: the two parties; futures: the clearing house",
+   "Forward: nobody; futures: the margin account holder",
+   "Both: the broker, who guarantees every trade"
+  ],
+  "answer": 2,
+  "explanation": "In a forward each party carries the risk that the other will not perform; in futures the clearing house stands between the traders and bears that risk, backed by margin and daily settlement. The other pairings reverse this or invent a holder of the risk.",
+  "source": "generated",
+  "ref": "L07 s6"
+ },
+ {
+  "id": "q24-1036",
+  "concept": "c24-forwards-vs-futures",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which feature is NOT characteristic of a futures contract compared with a forward?",
+  "options": [
+   "Delivery terms customised to one client",
+   "Standardised contract terms",
+   "Daily settlement through margin",
+   "Easy to offset before delivery",
+   "Counterparty risk borne by the clearing house"
+  ],
+  "answer": 0,
+  "explanation": "Futures are standardised (though they may allow a range of grades, locations and dates); customising to one client's needs is the forward's advantage. The other four are futures features from the professor's table.",
+  "source": "generated",
+  "ref": "L07 s6"
+ },
+ {
+  "id": "q24-1037",
+  "concept": "c24-forwards-vs-futures",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why do most futures positions end with an offsetting trade rather than with delivery?",
+  "options": [
+   "Exchanges forbid the delivery of physical goods in any case",
+   "Closing out is easy, and many holders are speculators",
+   "Clearing houses charge fees on deliveries but not on offsets",
+   "Delivery is possible only under forward contracts, not futures"
+  ],
+  "answer": 1,
+  "explanation": "Many futures holders are speculators with no wish to take or make delivery, and standardisation makes it easy to close a position by taking the opposite side. Delivery is permitted on futures, and nothing in the lecture ties offsetting to fees or exclusivity.",
+  "source": "generated",
+  "ref": "L07 s6"
+ },
+ {
+  "id": "q24-1038",
+  "concept": "c24-forwards-vs-futures",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "Why does daily settlement reduce the chance that one side of a futures contract defaults?",
+  "options": [
+   "Each loss is paid daily, so none builds up unpaid",
+   "Prices are not allowed to move on more than one day",
+   "The loser is replaced by the clearing house every day",
+   "Margin is a fee that the exchange keeps in any case",
+   "The exchange guarantees each trade out of its own capital"
+  ],
+  "answer": 0,
+  "explanation": "Marking to market moves each day's loss out of the loser's margin account, so the amount owed never grows large before it is paid. That is what lets the clearing house guarantee performance: its guarantee rests on daily settlement and margin, not on its own capital. Prices are free to move, the loser is not replaced daily, and margin is returnable collateral, not a fee.",
+  "source": "generated",
+  "ref": "L07 s6; REV s22"
+ },
+ {
+  "id": "q24-1039",
+  "concept": "c24-forwards-vs-futures",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A speculator wants exposure to canola prices for about two weeks and then plans to exit. Which instrument suits her better, and why?",
+  "options": [
+   "A forward, because it can be customised to two weeks",
+   "A forward, because it is settled every single day",
+   "Futures, because they usually end in physical delivery",
+   "Futures, since the position is easy to offset"
+  ],
+  "answer": 3,
+  "explanation": "The easy exit is the point: a futures position can be closed with an offsetting trade, whereas a forward has no easy exit and would need a new contract to offset it. Daily settlement is a futures feature, and most futures end in offset, not delivery.",
+  "source": "generated",
+  "ref": "L07 s6"
+ },
+ {
+  "id": "q24-1040",
+  "concept": "c24-forwards-vs-futures",
+  "also": [],
+  "type": "tf",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Futures gains and losses are settled every day, whereas a forward is settled at termination.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explanation": "Futures are marked to market daily through the margin account, and a forward's price is settled at termination by delivery or a cash settlement.",
+  "source": "generated",
+  "ref": "L07 s6"
+ }
+]

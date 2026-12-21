@@ -1,0 +1,22 @@
+[
+ {
+  "id": "q05-1041",
+  "concept": "c05-fv-single",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A $12,500 investment earns 4.5% per annum compounded annually. What is it worth after 9 years?",
+  "options": [
+   "$18,576.19",
+   "$8,411.31",
+   "$17,776.26",
+   "$17,562.50",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "FV = PV(1 + R)^N = 12,500 × 1.045^9 = $18,576.19. Simple interest, 12,500(1 + 0.045 × 9), gives $17,562.50; dividing by 1.045^9 finds a present value instead ($8,411.31); using eight periods miscounts N ($17,776.26).",
+  "source": "generated",
+  "ref": "L02A s17-18"
+ }
+]

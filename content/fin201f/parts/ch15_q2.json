@@ -1,0 +1,1755 @@
+[
+ {
+  "id": "q15-041",
+  "concept": "c15-financing-sources",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Across the whole market, firms raise far more money through debt offerings than through new equity offerings, and debt issues are usually much larger. Which explanation fits best?",
+  "options": [
+   "Debt is always cheaper than equity, so profitable firms never need to issue shares",
+   "Regulators cap the size of equity offerings but put no cap on debt offerings",
+   "Retained earnings supply most equity, and big firms borrow in large public issues",
+   "Investors are reluctant to buy new shares from firms already listed on an exchange",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "A profitable firm's internally generated cash (retained earnings) is equity, so it may never need outside equity. Large firms have the best access to public debt markets and borrow in big amounts, while equity issuers are often small firms going public with small issues. Debt is not always cheaper in every respect, and no regulator caps equity issues.",
+  "source": "generated",
+  "ref": "TB 15 CTQ 1"
+ },
+ {
+  "id": "q15-042",
+  "concept": "c15-issue-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why are the costs of selling a new equity issue so much larger, as a percentage of the money raised, than the costs of selling a debt issue?",
+  "options": [
+   "Equity must be sold by best efforts, which carries a higher fee than firm commitment",
+   "Debt is sold in big blocks to a few institutions and is far easier to price",
+   "Bond investors pay the underwriter's fees themselves, so issuers pay less",
+   "Regulators charge equity issuers a fixed levy of about 7% of the proceeds"
+  ],
+  "answer": 1,
+  "explanation": "Economies of scale plus selling risk: very large amounts of debt can be placed with a small number of institutional buyers (pension funds, insurers), and a bond's price can be read from the yields on comparable bonds. Equity is harder to value and to sell, so the bank charges more. Equity is usually sold by firm commitment, not best efforts.",
+  "source": "generated",
+  "ref": "TB 15 CTQ 2"
+ },
+ {
+  "id": "q15-043",
+  "concept": "c15-credit-quality",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why do non-investment-grade (junk) bond issues have much higher direct issue costs than investment-grade bond issues?",
+  "options": [
+   "They are riskier and harder to sell, so banks charge more",
+   "Junk bonds must be sold through a Dutch auction, which has higher fees",
+   "Rating agencies charge junk issuers a penalty on every bond sold",
+   "Junk bonds are always secured, and registering the collateral is expensive",
+   "Junk bonds pay interest monthly, which raises the trustee's costs"
+  ],
+  "answer": 0,
+  "explanation": "From the investment bank's point of view junk bonds are riskier and harder to place, so the spread and other costs are higher. They need not be secured (most are not), and no penalty fee, auction requirement or special payment schedule applies.",
+  "source": "generated",
+  "ref": "TB 15 CTQ 3"
+ },
+ {
+  "id": "q15-044",
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Underpricing is a major cost of equity IPOs but is not a great concern in bond offerings. Why?",
+  "options": [
+   "Comparable bond yields are observable, so pricing is easy",
+   "Bonds are always sold by Dutch auction, which removes underpricing",
+   "Bond buyers may not resell in the first month, so prices cannot jump",
+   "Bond issues are too small for underpricing to matter to the issuer"
+  ],
+  "answer": 0,
+  "explanation": "A new bond can be priced off the yields of similar outstanding bonds, so there is little uncertainty about its value and little need to under-price it. An IPO has no market price yet, which is what makes underpricing large for equity. Bond issues are typically larger, not smaller.",
+  "source": "generated",
+  "ref": "TB 15 CTQ 4"
+ },
+ {
+  "id": "q15-045",
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Lakeshore Mobility sold 8 million shares in its IPO at $16, and they closed the first day at $25. Should the company be unhappy with its underwriter?",
+  "options": [
+   "No: a big first-day rise shows the IPO succeeded for the company's owners",
+   "No: the first-day rise is extra money the underwriter pays to the company",
+   "Yes: the underwriter keeps the first-day gain as part of its spread",
+   "Yes: it sold the shares too cheaply, losing about $72 million",
+   "Yes: the rise proves the underwriter overpriced the issue"
+  ],
+  "answer": 3,
+  "explanation": "Money left on the table = ($25 − $16) × 8M = $72M that the company could have raised. The first-day gain goes to the investors who were allotted shares, not to the company or the underwriter, so a big jump is a cost to the issuer's owners, not a success for them.",
+  "source": "generated",
+  "ref": "TB 15 CTQ 5"
+ },
+ {
+  "id": "q15-046",
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A ten-year-old car-sharing firm with modest revenue, no profits ever and an unproven business model goes public, and its shares jump 50% on the first day. How should you judge the underwriter's pricing?",
+  "options": [
+   "More harshly: a firm with no profits is easy to value fairly",
+   "Less harshly: such a young firm is very hard to price",
+   "As proof that the underwriter deliberately overpriced it",
+   "No differently: underpricing is the same for every firm"
+  ],
+  "answer": 1,
+  "explanation": "Pricing an IPO is hardest for young, risky firms with no earnings history, which is also where underpricing is largest on average. The jump is still a cost to the owners, but it is not clear evidence of a careless underwriter. A first-day rise shows the issue was under-priced, not overpriced.",
+  "source": "generated",
+  "ref": "TB 15 CTQ 6"
+ },
+ {
+  "id": "q15-047",
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "A firm sold 9 million new shares in its IPO at $18 and they closed at $27. Venture funds and insiders hold another 30 million shares, none of which were sold in the IPO. How large is the underpricing cost to the owners?",
+  "options": [
+   "All 39 million shares were under-priced by $9, a cost of $351 million",
+   "There is no cost, since the insiders kept all 30 million of their shares",
+   "$81 million on the 9 million shares sold, about 7.7% of value",
+   "It equals 50% of the firm's value, the same as the first-day return"
+  ],
+  "answer": 2,
+  "explanation": "Only the shares actually sold at $18 transfer value to new investors: 9M × ($27 − $18) = $81M. The 30M retained shares are simply valued at the market price, so the cost is a small fraction of a firm worth 39M × $27 = $1,053M (about 7.7%), much less than the 50% first-day return suggests.",
+  "source": "generated",
+  "ref": "TB 15 CTQ 7"
+ },
+ {
+  "id": "q15-048",
+  "concept": "c15-rights-terms",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Maple Creek Foods, already listed, wants to raise a large amount of new equity at the lowest possible selling cost. It is choosing between an underwritten general cash offer and a rights offering to current shareholders with no underwriter. What do you recommend?",
+  "options": [
+   "The cash offer: underwriting fees are lower than the costs of a rights issue",
+   "The cash offer: a rights offering would dilute current shareholders' ownership",
+   "Either one: selling costs are the same for every method of issuing equity",
+   "The rights offering: it is usually much cheaper, although rarely used",
+   "The cash offer: rights offers must be priced at the market price"
+  ],
+  "answer": 3,
+  "explanation": "The evidence suggests a non-underwritten rights offering is substantially cheaper than an underwritten cash offer, although such offers are rare and may carry hidden costs. A rights offering protects, rather than dilutes, the proportionate ownership of shareholders who take up their rights.",
+  "source": "generated",
+  "ref": "TB 15 CTQ 8"
+ },
+ {
+  "id": "q15-049",
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "An investor ordered about $1,000 of every firm-commitment IPO in a hot sector. Those IPOs rose 80% on average within a month, but he earned only 20%: he got no shares in many offerings and fewer than he asked for in others. Was it bad luck?",
+  "options": [
+   "Yes: allocation is random, so on average he should have earned close to 80%",
+   "No: he got few shares of the winners and all he asked for of the losers",
+   "No: firm-commitment IPOs are always overpriced",
+   "Yes: commissions on IPO shares absorbed most of the 80% average return"
+  ],
+  "answer": 1,
+  "explanation": "This is the winner's curse. Oversubscribed (under-priced) issues are rationed, so he received few shares of the winners, while undersubscribed issues, probably overpriced, filled his whole order. His average allocation was tilted towards the losers, so he should have expected to do worse than the average IPO.",
+  "source": "generated",
+  "ref": "TB 15 CTQ 9"
+ },
+ {
+  "id": "q15-050",
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "Knowing only what is in its prospectus, what is your best prediction for the first trading day of a small firm-commitment IPO priced at $11?",
+  "options": [
+   "It will probably close below $11, as underwriters overprice small issues",
+   "It will close at exactly $11, because the underwriter fixes the price",
+   "It will probably close above $11, as IPOs are on average under-priced",
+   "It cannot be predicted, because first-day returns average zero",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "IPOs are under-priced on average, so the best guess is a first-day close above the offer price. The underwriter may support the price if it falls below the offer, but it does not fix the price, and average first-day returns are positive, not zero.",
+  "source": "generated",
+  "ref": "TB 15 CTQ 10"
+ },
+ {
+  "id": "q15-051",
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Your broker, who has not called you in weeks, leaves a message that she can get you several hundred shares of tomorrow's IPO at the offer price. You are an ordinary retail client. What should you conclude?",
+  "options": [
+   "Buy all you can: IPOs are under-priced on average, so this is free money",
+   "Be wary: easy-to-get shares are often in issues the informed avoid",
+   "Accept: brokers are not allowed to offer shares in overpriced issues",
+   "It does not matter, since every investor in an IPO gets the same allocation"
+  ],
+  "answer": 1,
+  "explanation": "Winner's curse: hot, under-priced issues are oversubscribed and go to the bank's important clients, so plenty of shares being offered to a small client suggests the informed money expects the issue to be overpriced. Allocations are not equal across investors.",
+  "source": "generated",
+  "ref": "TB 15 CTQ 10"
+ },
+ {
+  "id": "q15-052",
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Kestrel Ridge Ltd. is proposing a rights offering. It has 480,000 shares outstanding at $54 each and will offer 60,000 new shares at $46. Find the new market value of the company, the number of rights needed per new share, the ex-rights price and the value of a right ($).",
+  "answer": 0.89,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "54-(480000*54+60000*46)/(480000+60000)",
+  "steps": [
+   {
+    "label": "New market value",
+    "value": 28680000,
+    "check": "480000*54+60000*46",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Rights per new share N = 480,000 ÷ 60,000",
+    "value": 8.0,
+    "check": "480000/60000",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Ex-rights price = $28.68M ÷ 540,000",
+    "value": 53.11,
+    "check": "(480000*54+60000*46)/(480000+60000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Value of a right = $54 − P_ex",
+    "value": 0.89,
+    "check": "54-(480000*54+60000*46)/(480000+60000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "New market value = 480,000 × $54 + 60,000 × $46 = $25,920,000 + $2,760,000 = $28,680,000",
+   "N = 480,000 ÷ 60,000 = 8",
+   "Ex-rights price = $28,680,000 ÷ 540,000 = $53.11",
+   "Value of a right = $54 − $53.11 = $0.89 (check: (53.11 − 46)/8 = $0.89)"
+  ],
+  "keystrokes": [
+   "480,000 × 54 = 25,920,000; 60,000 × 46 = 2,760,000; sum 28,680,000",
+   "÷ 540,000 = 53.1111",
+   "54 − 53.1111 = 0.8889"
+  ],
+  "errors": [
+   {
+    "id": "cum-over-n",
+    "label": "Used (P_cum − S) ÷ N",
+    "value": 1.0,
+    "check": "(54-46)/8",
+    "explain": "Divide (P_cum − S) by N + 1, or (P_ex − S) by N."
+   },
+   {
+    "id": "no-new-cash",
+    "label": "Left the new cash out of the market value",
+    "value": 6.0,
+    "check": "54-480000*54/540000",
+    "explain": "The firm also receives 60,000 × $46."
+   },
+   {
+    "id": "ex-over-n-plus-1",
+    "label": "Divided (P_ex − S) by N + 1",
+    "value": 0.79,
+    "check": "((480000*54+60000*46)/540000-46)/9",
+    "explain": "N + 1 goes with the cum-rights price."
+   }
+  ],
+  "explanation": "New value $28.68M on 540,000 shares gives $53.11 ex-rights; the right is worth the $0.89 drop, the same as (53.11 − 46)/8.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 1"
+ },
+ {
+  "id": "q15-053",
+  "concept": "c15-rights-terms",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 1,
+  "stem": "Why might a listed company choose a rights offering rather than a general cash offer?",
+  "options": [
+   "It lets the company sell its new shares above the current market price",
+   "It avoids any fall in the share price on the ex-rights date",
+   "It is the only way a listed company may sell new shares",
+   "It guarantees the issue is fully sold without any underwriter",
+   "It is usually cheaper and protects holders' proportionate stake"
+  ],
+  "answer": 4,
+  "explanation": "Rights offerings are usually cheaper to run than underwritten cash offers and give existing holders the first chance to buy, protecting their proportionate ownership (and protecting against selling too cheaply to outsiders). The subscription price is below market, the share price does fall ex-rights, and without a standby underwriter nothing guarantees full take-up.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 1"
+ },
+ {
+  "id": "q15-054",
+  "concept": "c15-rights-terms",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Aurora Pines Publishing has 2.6 million shares trading at $48 and plans a rights offer, one right per share, to raise $24 million. What are the maximum and minimum possible subscription prices?",
+  "options": [
+   "Maximum $48; minimum $24, half the market price",
+   "Maximum $9.23 ($24M ÷ 2.6M); minimum $0",
+   "No maximum; minimum $48, the market price",
+   "Maximum $46.50, the ex-rights price; minimum $24",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "The right range is not listed: the maximum is $48, the current market price, because above it nobody would subscribe, and the minimum is anything above $0. A lower price just means more new shares, fewer rights per share and a lower ex-rights price, with no harm to holders who exercise or sell.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 2"
+ },
+ {
+  "id": "q15-055",
+  "concept": "c15-rights-terms",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Aurora Pines Publishing has 2.6 million shares trading at $48 and plans a rights offer, one right per share, to raise $24 million. The subscription price is set at $40. How many rights are needed to buy one new share?",
+  "answer": 4.33,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "2600000/(24000000/40)",
+  "steps": [
+   {
+    "label": "New shares = $24M ÷ $40",
+    "value": 600000,
+    "check": "24000000/40",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "N = 2.6M ÷ 600,000",
+    "value": 4.33,
+    "check": "2600000/(24000000/40)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "New shares = $24,000,000 ÷ $40 = 600,000",
+   "N = 2,600,000 ÷ 600,000 = 4.33 (13 rights buy 3 new shares)"
+  ],
+  "keystrokes": [
+   "24,000,000 ÷ 40 = 600,000",
+   "2,600,000 ÷ 600,000 = 4.33"
+  ],
+  "errors": [
+   {
+    "id": "market-price",
+    "label": "Used the $48 market price",
+    "value": 5.2,
+    "check": "2600000/(24000000/48)",
+    "explain": "New shares are sold at the $40 subscription price."
+   },
+   {
+    "id": "inverted",
+    "label": "Divided new shares by old",
+    "value": 0.23,
+    "check": "(24000000/40)/2600000",
+    "explain": "N = existing ÷ new."
+   },
+   {
+    "id": "n-plus-one",
+    "label": "Added one",
+    "value": 5.33,
+    "check": "2600000/(24000000/40)+1",
+    "explain": "N + 1 is the number of shares a holder of N shares ends up with after exercising."
+   }
+  ],
+  "explanation": "600,000 new shares against 2.6M existing: N = 4.33 rights per new share.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 2"
+ },
+ {
+  "id": "q15-056",
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Aurora Pines Publishing has 2.6 million shares trading at $48 and plans a rights offer, one right per share, to raise $24 million. The subscription price is $40. What is the ex-rights price, and what is the value of one right ($)?",
+  "answer": 1.5,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "48-(2600000*48+24000000)/(2600000+24000000/40)",
+  "steps": [
+   {
+    "label": "New shares",
+    "value": 600000,
+    "check": "24000000/40",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Ex-rights price = ($124.8M + $24M) ÷ 3.2M",
+    "value": 46.5,
+    "check": "(2600000*48+24000000)/(2600000+24000000/40)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Value of a right = $48 − P_ex",
+    "value": 1.5,
+    "check": "48-(2600000*48+24000000)/(2600000+24000000/40)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "New shares = 600,000; N = 4.33",
+   "Ex-rights price = (2.6M × $48 + $24M) ÷ 3.2M = $148.8M ÷ 3.2M = $46.50",
+   "Value of a right = $48 − $46.50 = $1.50 (check: (46.50 − 40) ÷ 4.33 = $1.50)"
+  ],
+  "keystrokes": [
+   "2,600,000 × 48 = 124,800,000; + 24,000,000 = 148,800,000",
+   "÷ 3,200,000 = 46.50",
+   "48 − 46.50 = 1.50"
+  ],
+  "errors": [
+   {
+    "id": "cum-over-n",
+    "label": "Used (48 − 40) ÷ N",
+    "value": 1.85,
+    "check": "(48-40)/(2600000/600000)",
+    "explain": "With the cum price divide by N + 1, not N."
+   },
+   {
+    "id": "ex-over-n-plus-1",
+    "label": "Used (46.50 − 40) ÷ (N + 1)",
+    "value": 1.22,
+    "check": "(46.5-40)/(2600000/600000+1)",
+    "explain": "With the ex-rights price divide by N."
+   },
+   {
+    "id": "forgot-new-cash",
+    "label": "Left the $24M out",
+    "value": 9.0,
+    "check": "48-124800000/3200000",
+    "explain": "The firm's value rises by the cash raised."
+   }
+  ],
+  "explanation": "Ex-rights price $46.50; the right is worth the $1.50 drop, which is also (46.50 − 40)/4.33.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 2"
+ },
+ {
+  "id": "q15-057",
+  "concept": "c15-rights-wealth",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Aurora Pines Publishing has 2.6 million shares trading at $48 and plans a rights offer, one right per share, to raise $24 million. The subscription price is $40. A shareholder with 1,000 shares has no money to buy more, so she sells her 1,000 rights at their theoretical value. What is her total wealth afterwards, shares plus cash ($)?",
+  "answer": 48000,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "1000*(2600000*48+24000000)/3200000+1000*(48-(2600000*48+24000000)/3200000)",
+  "steps": [
+   {
+    "label": "Ex-rights price",
+    "value": 46.5,
+    "check": "(2600000*48+24000000)/3200000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Value of one right",
+    "value": 1.5,
+    "check": "48-(2600000*48+24000000)/3200000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Shares: 1,000 × P_ex",
+    "value": 46500.0,
+    "check": "1000*(2600000*48+24000000)/3200000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Total = shares + cash from rights",
+    "value": 48000.0,
+    "check": "1000*(2600000*48+24000000)/3200000+1000*(48-(2600000*48+24000000)/3200000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Ex-rights price = $148.8M ÷ 3.2M = $46.50; right = $1.50",
+   "Shares: 1,000 × $46.50 = $46,500; rights sold: 1,000 × $1.50 = $1,500",
+   "Total = $48,000, exactly her 1,000 × $48 before the offer: she is not harmed"
+  ],
+  "keystrokes": [
+   "148.8 ÷ 3.2 = 46.50",
+   "1,000 × 46.50 + 1,000 × 1.50 = 48,000"
+  ],
+  "errors": [
+   {
+    "id": "let-lapse",
+    "label": "Let the rights lapse",
+    "value": 46500,
+    "check": "1000*46.5",
+    "explain": "Selling the rights brings in $1,500; letting them lapse loses it."
+   },
+   {
+    "id": "old-price-plus-rights",
+    "label": "Kept the old $48 price and added the rights",
+    "value": 49500,
+    "check": "1000*48+1000*1.5",
+    "explain": "The share price falls to $46.50 ex-rights."
+   }
+  ],
+  "explanation": "Selling the rights exactly offsets the price drop: $46,500 + $1,500 = $48,000.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 2"
+ },
+ {
+  "id": "q15-058",
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Bow Valley Outfitters will raise $12 million through a rights offering at a subscription price of $40. Its shares sell for $60 rights-on and are expected to sell for $58 ex-rights. Assuming the market value of equity rises by exactly the money raised, how many shares are outstanding before the offering?",
+  "answer": 2700000,
+  "unit": "shares",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "(58-40)/(60-58)*12000000/40",
+  "steps": [
+   {
+    "label": "Value of a right = $60 − $58",
+    "value": 2.0,
+    "check": "60-58",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "N = (P_ex − S) ÷ right",
+    "value": 9.0,
+    "check": "(58-40)/(60-58)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New shares = $12M ÷ $40",
+    "value": 300000,
+    "check": "12000000/40",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Existing shares = N × new shares",
+    "value": 2700000,
+    "check": "(58-40)/(60-58)*12000000/40",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "Right = P_cum − P_ex = $2; since right = (P_ex − S)/N, N = (58 − 40)/2 = 9",
+   "New shares = $12M ÷ $40 = 300,000",
+   "Existing shares = 9 × 300,000 = 2,700,000 (check: (2.7M × 60 + 12M) ÷ 3.0M = $58)"
+  ],
+  "keystrokes": [
+   "60 − 58 = 2; (58 − 40) ÷ 2 = 9",
+   "12,000,000 ÷ 40 = 300,000; × 9 = 2,700,000"
+  ],
+  "errors": [
+   {
+    "id": "n-plus-one",
+    "label": "Gave the shares after the offer",
+    "value": 3000000,
+    "check": "((58-40)/(60-58)+1)*12000000/40",
+    "explain": "N + 1 counts the new shares too; the question asks for the shares before."
+   },
+   {
+    "id": "new-only",
+    "label": "Gave only the new shares",
+    "value": 300000,
+    "check": "12000000/40",
+    "explain": "300,000 is the new issue."
+   },
+   {
+    "id": "s-over-right",
+    "label": "Divided the subscription price by the right",
+    "value": 6000000,
+    "check": "40/(60-58)*12000000/40",
+    "explain": "N = (P_ex − S)/right, not S/right."
+   }
+  ],
+  "explanation": "Back out N from right = (P_ex − S)/N: N = 9, so the existing shares are 9 × 300,000 = 2.7M.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 3"
+ },
+ {
+  "id": "q15-059",
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Two IPOs, Cedar Lane Health and Ridgeback Mining, are both offered at $25. One is under-priced by $6 and the other over-priced by $2.50, but you cannot tell which. You order 1,000 shares of each. An under-priced issue is rationed and only half your order is filled. What profit do you expect ($)?",
+  "answer": 500,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "500*6-1000*2.5",
+  "steps": [
+   {
+    "label": "Profit if both orders were filled",
+    "value": 3500.0,
+    "check": "1000*6-1000*2.5",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Expected profit with rationing",
+    "value": 500.0,
+    "check": "500*6-1000*2.5",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "If both filled: 1,000 × $6 − 1,000 × $2.50 = $3,500",
+   "Actually: the good issue is rationed, so 500 × $6 − 1,000 × $2.50 = $500",
+   "Winner's curse: you get more of the issue you would rather not have"
+  ],
+  "keystrokes": [
+   "1,000 × 6 − 1,000 × 2.5 = 3,500",
+   "500 × 6 − 1,000 × 2.5 = 500"
+  ],
+  "errors": [
+   {
+    "id": "no-rationing",
+    "label": "Ignored rationing",
+    "value": 3500.0,
+    "check": "1000*6-1000*2.5",
+    "explain": "The under-priced issue is oversubscribed: you get only 500 shares."
+   },
+   {
+    "id": "rationed-both",
+    "label": "Rationed the over-priced issue too",
+    "value": 1750.0,
+    "check": "500*6-500*2.5",
+    "explain": "Over-priced issues are not oversubscribed, so that order is filled in full."
+   },
+   {
+    "id": "good-only",
+    "label": "Counted only the good issue",
+    "value": 3000.0,
+    "check": "500*6",
+    "explain": "You also receive 1,000 shares of the over-priced issue."
+   }
+  ],
+  "explanation": "Rationing cuts your share of the winner but not of the loser: expected profit $500, not $3,500.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 4"
+ },
+ {
+  "id": "q15-060",
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "An investor who orders every IPO gets half of her order in issues that turn out under-priced and all of it in issues that turn out over-priced. What principle does this illustrate?",
+  "options": [
+   "The partial adjustment phenomenon",
+   "The efficient markets hypothesis",
+   "The lemons problem in SEO announcements",
+   "The green shoe provision",
+   "The winner's curse"
+  ],
+  "answer": 4,
+  "explanation": "The winner's curse: when you 'win' a full allocation it is often because informed investors stayed away. Underwriters counter it by under-pricing on average so the uninformed investor still profits. The lemons problem in the lecture explains SEO price drops, the green shoe is an over-allotment option, and market efficiency says nothing about allocations.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 4"
+ },
+ {
+  "id": "q15-061",
+  "concept": "c15-issue-costs",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Glenmore Robotics needs to raise $45 million, after the underwriters' spread, through a general cash offer of new shares. The offer price is $18 per share and the spread is 7%. How many shares must be sold?",
+  "answer": 2688172,
+  "unit": "shares",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "45000000/(1-0.07)/18",
+  "steps": [
+   {
+    "label": "Gross amount = $45M ÷ 0.93",
+    "value": 48387096.77,
+    "check": "45000000/(1-0.07)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Shares = gross ÷ $18",
+    "value": 2688172,
+    "check": "45000000/(1-0.07)/18",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "The firm keeps 93% of the gross: gross × 0.93 = $45M, so gross = $48,387,096.77",
+   "Shares = $48,387,096.77 ÷ $18 = 2,688,172.04, so about 2,688,172 shares (2,688,173 if you round up to be sure of netting the full $45M)"
+  ],
+  "keystrokes": [
+   "45,000,000 ÷ 0.93 = 48,387,096.77",
+   "÷ 18 = 2,688,172.04"
+  ],
+  "errors": [
+   {
+    "id": "times-one-plus",
+    "label": "Multiplied by 1.07",
+    "value": 2675000,
+    "check": "45000000*1.07/18",
+    "explain": "Divide by (1 − 0.07); adding 7% of the net is not enough."
+   },
+   {
+    "id": "no-spread",
+    "label": "Ignored the spread",
+    "value": 2500000,
+    "check": "45000000/18",
+    "explain": "The firm receives only 93% of the offer price."
+   },
+   {
+    "id": "price-marked-up",
+    "label": "Marked the price up by 7%",
+    "value": 2336449,
+    "check": "45000000/(18*1.07)",
+    "explain": "The spread lowers what the firm gets per share."
+   }
+  ],
+  "explanation": "Gross up by dividing by what the firm keeps: $45M/0.93 = $48.39M, or about 2,688,172 shares at $18.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 5"
+ },
+ {
+  "id": "q15-062",
+  "concept": "c15-issue-costs",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Glenmore Robotics must net $45 million from a cash offer at $18 per share. The underwriters' spread is 7%, and filing and administrative expenses add $750,000. How many shares must be sold?",
+  "answer": 2732975,
+  "unit": "shares",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "(45000000+750000)/(1-0.07)/18",
+  "steps": [
+   {
+    "label": "Amount the firm must keep = $45M + $0.75M",
+    "value": 45750000,
+    "check": "45000000+750000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Gross = $45.75M ÷ 0.93",
+    "value": 49193548.39,
+    "check": "(45000000+750000)/(1-0.07)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Shares = gross ÷ $18",
+    "value": 2732975,
+    "check": "(45000000+750000)/(1-0.07)/18",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "The firm must keep $45M + $0.75M = $45.75M after the spread",
+   "Gross = $45.75M ÷ 0.93 = $49,193,548.39",
+   "Shares = $49,193,548.39 ÷ $18 = 2,732,974.91, so about 2,732,975"
+  ],
+  "keystrokes": [
+   "45,750,000 ÷ 0.93 = 49,193,548.39",
+   "÷ 18 = 2,732,974.91"
+  ],
+  "errors": [
+   {
+    "id": "ignored-expenses",
+    "label": "Ignored the $750,000",
+    "value": 2688172,
+    "check": "45000000/0.93/18",
+    "explain": "The expenses must also be paid out of the proceeds."
+   },
+   {
+    "id": "added-after",
+    "label": "Added the expenses after grossing up",
+    "value": 2729839,
+    "check": "(45000000/0.93+750000)/18",
+    "explain": "The expenses come out of what the firm keeps, so add them before dividing by 0.93."
+   },
+   {
+    "id": "times-one-plus",
+    "label": "Multiplied by 1.07",
+    "value": 2719583,
+    "check": "45750000*1.07/18",
+    "explain": "Divide by (1 − 0.07)."
+   }
+  ],
+  "explanation": "Add fixed costs to the target first, then gross up: $45.75M/0.93/$18 ≈ 2,732,975 shares.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 6"
+ },
+ {
+  "id": "q15-063",
+  "concept": "c15-issue-costs",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Thornbury Analytics has just gone public under a firm commitment. It received $15.81 for each of the 12 million shares sold; the offer price was $17.00 and the shares rose to $20.60 in the first minutes of trading. It paid $820,000 in legal and other direct costs and $260,000 in indirect costs. What was the flotation cost as a percentage of the net funds raised (%)?",
+  "answer": 31.04,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "((17-15.81)*12000000+820000+(20.60-17)*12000000+260000)/(15.81*12000000-820000-260000)*100",
+  "steps": [
+   {
+    "label": "Net amount raised",
+    "value": 188640000,
+    "check": "15.81*12000000-820000-260000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Direct costs = spread + $820,000",
+    "value": 15100000,
+    "check": "(17-15.81)*12000000+820000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Indirect costs = first-day rise + $260,000",
+    "value": 43460000,
+    "check": "(20.60-17)*12000000+260000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Total costs",
+    "value": 58560000,
+    "check": "(17-15.81)*12000000+820000+(20.60-17)*12000000+260000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Flotation cost %",
+    "value": 31.04,
+    "check": "((17-15.81)*12000000+820000+(20.60-17)*12000000+260000)/(15.81*12000000-820000-260000)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.02
+    }
+   }
+  ],
+  "solution": [
+   "Net raised = 12M × $15.81 − $820,000 − $260,000 = $188,640,000",
+   "Direct = ($17 − $15.81) × 12M + $820,000 = $15,100,000 (a 7% spread)",
+   "Indirect = ($20.60 − $17) × 12M + $260,000 = $43,460,000",
+   "Total = $58,560,000; ÷ $188,640,000 = 31.04%"
+  ],
+  "keystrokes": [
+   "12,000,000 × 15.81 = 189,720,000; − 1,080,000 = 188,640,000",
+   "1.19 × 12,000,000 + 820,000 = 15,100,000",
+   "3.60 × 12,000,000 + 260,000 = 43,460,000",
+   "58,560,000 ÷ 188,640,000 = 31.04%"
+  ],
+  "errors": [
+   {
+    "id": "gross-denominator",
+    "label": "Divided by the gross at the offer price",
+    "value": 28.71,
+    "check": "58560000/(17*12000000)*100",
+    "explain": "The question asks for a percentage of the net funds raised."
+   },
+   {
+    "id": "direct-only",
+    "label": "Counted only direct costs",
+    "value": 8.0,
+    "check": "15100000/188640000*100",
+    "explain": "Underpricing is an indirect cost of the issue."
+   },
+   {
+    "id": "no-underpricing",
+    "label": "Left out the first-day rise",
+    "value": 8.14,
+    "check": "(15100000+260000)/188640000*100",
+    "explain": "The $3.60 jump on 12M shares is money left on the table."
+   }
+  ],
+  "explanation": "Spread and fees are direct; the first-day rise and the $260,000 are indirect. $58.56M of costs on $188.64M raised is 31.04%.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 7"
+ },
+ {
+  "id": "q15-064",
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Harbourfront Textiles has 240,000 shares outstanding worth $64 each. It issues 40,000 new shares at $52 each. Assuming the market value of equity rises by exactly the cash raised, what will the price per share be after the issue ($)?",
+  "answer": 62.29,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(240000*64+40000*52)/(240000+40000)",
+  "steps": [
+   {
+    "label": "Market value before",
+    "value": 15360000,
+    "check": "240000*64",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Cash raised",
+    "value": 2080000,
+    "check": "40000*52",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Price after = total value ÷ 280,000",
+    "value": 62.29,
+    "check": "(240000*64+40000*52)/(240000+40000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Value before = 240,000 × $64 = $15,360,000; cash raised = 40,000 × $52 = $2,080,000",
+   "Price after = $17,440,000 ÷ 280,000 = $62.29, a drop of $1.71",
+   "Same as (N × P + S)/(N + 1) with N = 6: (6 × 64 + 52)/7 = $62.29"
+  ],
+  "keystrokes": [
+   "240,000 × 64 = 15,360,000; 40,000 × 52 = 2,080,000",
+   "17,440,000 ÷ 280,000 = 62.2857"
+  ],
+  "errors": [
+   {
+    "id": "no-new-cash",
+    "label": "Left the new cash out",
+    "value": 54.86,
+    "check": "240000*64/280000",
+    "explain": "The firm receives $2.08M for the new shares."
+   },
+   {
+    "id": "simple-average",
+    "label": "Averaged $64 and $52",
+    "value": 58.0,
+    "check": "(64+52)/2",
+    "explain": "Weight the prices by the number of shares: 240,000 old and 40,000 new."
+   },
+   {
+    "id": "no-new-shares",
+    "label": "Left the new shares out of the count",
+    "value": 72.67,
+    "check": "(240000*64+40000*52)/240000",
+    "explain": "Divide by all 280,000 shares."
+   }
+  ],
+  "explanation": "Selling below market dilutes the price: $17.44M ÷ 280,000 = $62.29.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 8"
+ },
+ {
+  "id": "q15-065",
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Harbourfront Textiles (240,000 shares at $64) could sell 40,000 new shares at the market price of $64 instead of a discount price. Why would its share price then stay at $64?",
+  "options": [
+   "New shares sold at market are not counted until the next financial year",
+   "The underwriter absorbs any dilution when shares are sold at market",
+   "The market price is frozen while a seasoned offering is under way",
+   "Each new share brings in exactly the value per share it represents",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Price after = (240,000 × $64 + 40,000 × $64) ÷ 280,000 = $64: the cash each new share brings in equals the value per share, so there is no price dilution. Only a price below market spreads the shortfall across all shares ($52 gives $62.29).",
+  "source": "generated",
+  "ref": "TB 15 Q&P 8"
+ },
+ {
+  "id": "q15-066",
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Sundance Mills is considering a rights offer to raise $40 million. It has 18 million shares at $62 and has worked out that the ex-rights price would be $57.80. Assuming the market value rises by exactly the money raised, what subscription price is it planning ($)?",
+  "answer": 20.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "40000000/((18000000*62+40000000)/57.80-18000000)",
+  "steps": [
+   {
+    "label": "Market value after = 18M × $62 + $40M",
+    "value": 1156000000,
+    "check": "18000000*62+40000000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Shares after = value ÷ $57.80",
+    "value": 20000000,
+    "check": "(18000000*62+40000000)/57.80",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "New shares = shares after − 18M",
+    "value": 2000000,
+    "check": "(18000000*62+40000000)/57.80-18000000",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Subscription price = $40M ÷ new shares",
+    "value": 20.0,
+    "check": "40000000/((18000000*62+40000000)/57.80-18000000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Value after = $1,116M + $40M = $1,156M",
+   "Shares after = $1,156M ÷ $57.80 = 20,000,000, so 2,000,000 new shares",
+   "Subscription price = $40M ÷ 2M = $20 (N = 9; right = $4.20 = (57.80 − 20)/9)"
+  ],
+  "keystrokes": [
+   "18,000,000 × 62 = 1,116,000,000; + 40,000,000 = 1,156,000,000",
+   "÷ 57.80 = 20,000,000; − 18,000,000 = 2,000,000",
+   "40,000,000 ÷ 2,000,000 = 20"
+  ],
+  "errors": [
+   {
+    "id": "ex-price-as-s",
+    "label": "Took the ex-rights price as the subscription price",
+    "value": 57.8,
+    "check": "57.80",
+    "explain": "Shareholders subscribe below the ex-rights price."
+   },
+   {
+    "id": "no-new-cash",
+    "label": "Left the $40M out of the value after",
+    "value": 30.58,
+    "check": "40000000/((18000000*62)/57.80-18000000)",
+    "explain": "The value after includes the new money."
+   },
+   {
+    "id": "funds-per-share",
+    "label": "Divided the funds by the existing shares",
+    "value": 2.22,
+    "check": "40000000/18000000",
+    "explain": "That is new money per existing share, not the price of a new share."
+   }
+  ],
+  "explanation": "Work backwards with the professor's ex-rights formula: $1,156M ÷ $57.80 = 20M shares, so 2M new shares at $40M ÷ 2M = $20.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 12"
+ },
+ {
+  "id": "q15-067",
+  "concept": "c15-rights-wealth",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Pembina Crest wants to net $3.42 million through a rights offering. It has 450,000 shares at $40. The subscription price is $24 and the underwriter keeps a 5% spread on that price. You own 3,000 shares and will sell your rights. Assuming the ex-rights price reflects the full $24 paid per new share, how much will you receive ($)?",
+  "answer": 12000,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "3000*(40-(450000/(3420000/(24*0.95))*40+24)/(450000/(3420000/(24*0.95))+1))",
+  "steps": [
+   {
+    "label": "Net per new share = $24 × 0.95",
+    "value": 22.8,
+    "check": "24*0.95",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New shares = $3.42M ÷ $22.80",
+    "value": 150000,
+    "check": "3420000/(24*0.95)",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "N = 450,000 ÷ new shares",
+    "value": 3.0,
+    "check": "450000/(3420000/(24*0.95))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Ex-rights price = (N × 40 + 24) ÷ (N + 1)",
+    "value": 36.0,
+    "check": "(3*40+24)/4",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Value of a right = $40 − P_ex",
+    "value": 4.0,
+    "check": "40-(3*40+24)/4",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Proceeds = 3,000 rights × right",
+    "value": 12000.0,
+    "check": "3000*(40-(450000/(3420000/(24*0.95))*40+24)/(450000/(3420000/(24*0.95))+1))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "The firm keeps $24 × 0.95 = $22.80 per new share, so new shares = $3.42M ÷ $22.80 = 150,000",
+   "N = 450,000 ÷ 150,000 = 3",
+   "Ex-rights price = (3 × $40 + $24) ÷ 4 = $36; right = $40 − $36 = $4",
+   "Proceeds = 3,000 × $4 = $12,000"
+  ],
+  "keystrokes": [
+   "24 × 0.95 = 22.80; 3,420,000 ÷ 22.80 = 150,000",
+   "450,000 ÷ 150,000 = 3",
+   "(3 × 40 + 24) ÷ 4 = 36; 40 − 36 = 4; × 3,000 = 12,000"
+  ],
+  "errors": [
+   {
+    "id": "gross-price-for-shares",
+    "label": "Used $24 to count the new shares",
+    "value": 11544,
+    "check": "3000*(40-(450000/142500*40+24)/(450000/142500+1))",
+    "explain": "The firm needs $3.42M after the spread, so divide by the $22.80 it keeps."
+   },
+   {
+    "id": "cum-over-n",
+    "label": "Used (P_cum − S) ÷ N",
+    "value": 16000,
+    "check": "3000*(40-24)/3",
+    "explain": "With the cum price divide by N + 1."
+   },
+   {
+    "id": "net-price-in-px",
+    "label": "Used $22.80 in the ex-rights price",
+    "value": 12900,
+    "check": "3000*(40-(3*40+22.8)/4)",
+    "explain": "The stem says the ex-rights price reflects the full $24 paid per new share."
+   }
+  ],
+  "explanation": "The spread only changes how many shares are needed (150,000, so N = 3); then P_ex = $36, each right is worth $4, and 3,000 rights bring $12,000.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 13"
+ },
+ {
+  "id": "q15-068",
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Okotoks Instruments has announced a rights offer: five rights buy one new share at a subscription price of $30. The day before the ex-rights date the stock closes at $48. On the ex-rights morning the stock trades at $44.50 and the rights at $2.40. Find the theoretical ex-rights price and right value, then the profit per new share from buying rights, subscribing and selling the share ($).",
+  "answer": 2.5,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "44.50-(5*2.40+30)",
+  "steps": [
+   {
+    "label": "Theoretical ex-rights price = (5 × 48 + 30) ÷ 6",
+    "value": 45.0,
+    "check": "(5*48+30)/6",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Theoretical right = $48 − $45",
+    "value": 3.0,
+    "check": "48-(5*48+30)/6",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Cost of one share via rights = 5 × $2.40 + $30",
+    "value": 42.0,
+    "check": "5*2.40+30",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Profit = $44.50 − $42",
+    "value": 2.5,
+    "check": "44.50-(5*2.40+30)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "P_ex = (5 × $48 + $30) ÷ 6 = $45; right = $48 − $45 = $3, so at $2.40 the rights are cheap (and the stock at $44.50 is a little cheap too)",
+   "Buy 5 rights for $12, subscribe for $30: one share costs $42",
+   "Sell the share at $44.50: profit $2.50 per share, repeat as desired"
+  ],
+  "keystrokes": [
+   "5 × 48 + 30 = 270; ÷ 6 = 45",
+   "5 × 2.40 + 30 = 42",
+   "44.50 − 42 = 2.50"
+  ],
+  "errors": [
+   {
+    "id": "theoretical-sale",
+    "label": "Sold at the theoretical $45",
+    "value": 3.0,
+    "check": "(5*48+30)/6-(5*2.40+30)",
+    "explain": "You can only sell at the market price of $44.50."
+   },
+   {
+    "id": "forgot-subscription",
+    "label": "Forgot to pay the $30 subscription price",
+    "value": 32.5,
+    "check": "44.50-5*2.40",
+    "explain": "The rights only give you the chance to buy at $30."
+   },
+   {
+    "id": "one-right",
+    "label": "Bought only one right",
+    "value": 12.1,
+    "check": "44.50-(2.40+30)",
+    "explain": "Five rights are needed for each new share."
+   }
+  ],
+  "explanation": "Five rights at $2.40 plus $30 cost $42 for a share that sells for $44.50: an arbitrage profit of $2.50 per share.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 14"
+ },
+ {
+  "id": "q15-069",
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Wapta Ridge Mining's rights offer lets six rights plus $25 buy a new share. The stock closed at $42 the day before the ex-rights date. On the ex-rights day the stock trades at $39 and the rights at $1.50. What should an arbitrageur do?",
+  "options": [
+   "Short the shares and buy them back after the rights expire",
+   "Buy six rights, subscribe for $25, sell the share at $39",
+   "Do nothing: the rights are fairly priced at their theoretical value",
+   "Buy shares at $39 and sell them at the $42 cum-rights price",
+   "Sell six rights for $9 and buy the share in the market at $39"
+  ],
+  "answer": 1,
+  "explanation": "Theory: P_ex = (6 × 42 + 25) ÷ 7 = $39.57 and a right is worth $42 − $39.57 = $2.43, so rights at $1.50 are underpriced. Buying six rights ($9) plus $25 gets a share for $34 that sells for $39, a $5 profit. Selling the cheap rights is the wrong way round, and the $42 cum price is gone once the stock trades ex-rights.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 14"
+ },
+ {
+  "id": "q15-070",
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "mc",
+  "angle": "formula",
+  "difficulty": 2,
+  "stem": "Let P_RO be the rights-on price, P_X the ex-rights price, P_S the subscription price and N the rights needed per new share. Which expression for the value of one right is correct?",
+  "options": [
+   "P_RO − P_X = (P_RO − P_S)/N",
+   "P_X − P_S = (P_RO − P_S)/(N + 1)",
+   "P_RO − P_X = (P_RO − P_S)/(N + 1)",
+   "P_RO − P_S = (P_RO − P_X)/(N + 1)",
+   "P_RO − P_X = (P_X − P_S)/(N + 1)"
+  ],
+  "answer": 2,
+  "explanation": "A holder of N rights-on shares who pays P_S ends with N + 1 ex-rights shares: N P_RO + P_S = (N + 1) P_X, so P_RO − P_X = (P_RO − P_S)/(N + 1). The professor writes the same value as (P_X − P_S)/N. Dividing (P_RO − P_S) by N mixes the two forms and overstates the right.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 13 (US 12e)"
+ },
+ {
+  "id": "q15-071",
+  "concept": "c15-issue-costs",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Coulee Space Systems needs $22 million of new equity after costs. Direct costs are estimated at 6% of the amount raised. How large must the issue be? Answer in $ million.",
+  "answer": 23.4,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "22/(1-0.06)",
+  "steps": [
+   {
+    "label": "Issue size = $22M ÷ 0.94 ($ million)",
+    "value": 23.4,
+    "check": "22/(1-0.06)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Amount raised × (1 − 0.06) = $22M",
+   "Amount raised = $22M ÷ 0.94 = $23.40M; flotation cost = $1.40M"
+  ],
+  "keystrokes": [
+   "22 ÷ 0.94 = 23.40"
+  ],
+  "errors": [
+   {
+    "id": "times-one-plus",
+    "label": "Multiplied by 1.06",
+    "value": 23.32,
+    "check": "22*1.06",
+    "explain": "6% of the gross is more than 6% of the net; divide by 0.94."
+   },
+   {
+    "id": "cost-only",
+    "label": "Gave the flotation cost",
+    "value": 1.4,
+    "check": "22/0.94-22",
+    "explain": "$1.40M is the cost; the issue must be $23.40M."
+   }
+  ],
+  "explanation": "Gross up: $22M ÷ 0.94 = $23.40M, of which $1.40M goes on direct costs.",
+  "source": "generated",
+  "ref": "TB 15 ST 1"
+ },
+ {
+  "id": "q15-072",
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Hadley Optics has 4 million shares at $36. To raise $18 million it is considering a rights offering at $24 per share. What is the value of a right ($)?",
+  "answer": 1.89,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "36-(4000000*36+18000000)/(4000000+18000000/24)",
+  "steps": [
+   {
+    "label": "New shares = $18M ÷ $24",
+    "value": 750000,
+    "check": "18000000/24",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Ex-rights price = $162M ÷ 4.75M",
+    "value": 34.11,
+    "check": "(4000000*36+18000000)/(4000000+18000000/24)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Value of a right = $36 − P_ex",
+    "value": 1.89,
+    "check": "36-(4000000*36+18000000)/(4000000+18000000/24)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "New shares = $18M ÷ $24 = 750,000; N = 4M ÷ 750,000 = 5.33",
+   "Ex-rights price = ($144M + $18M) ÷ 4.75M = $34.11",
+   "Value of a right = $36 − $34.11 = $1.89"
+  ],
+  "keystrokes": [
+   "18,000,000 ÷ 24 = 750,000",
+   "162,000,000 ÷ 4,750,000 = 34.1053",
+   "36 − 34.1053 = 1.8947"
+  ],
+  "errors": [
+   {
+    "id": "cum-over-n",
+    "label": "Used (36 − 24) ÷ N",
+    "value": 2.25,
+    "check": "(36-24)/(4000000/750000)",
+    "explain": "With the cum price divide by N + 1."
+   },
+   {
+    "id": "ex-over-n-plus-1",
+    "label": "Used (P_ex − 24) ÷ (N + 1)",
+    "value": 1.6,
+    "check": "((4000000*36+18000000)/4750000-24)/(4000000/750000+1)",
+    "explain": "With the ex-rights price divide by N."
+   },
+   {
+    "id": "no-new-cash",
+    "label": "Left the $18M out",
+    "value": 5.68,
+    "check": "36-4000000*36/4750000",
+    "explain": "The firm is worth $162M after the issue."
+   }
+  ],
+  "explanation": "Ex-rights price $162M ÷ 4.75M = $34.11; the right is worth the $1.89 drop.",
+  "source": "generated",
+  "ref": "TB 15 ST 2"
+ },
+ {
+  "id": "q15-073",
+  "concept": "c15-issue-costs",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Chinook Aerial plans a $60 million firm-commitment IPO with a 7% spread. Other costs: legal and accounting $1,600,000; filing fees $25,000; exchange listing $90,000; transfer agent $6,000; printing $380,000; other $95,000. The three years of audited statements required are already produced for a bond covenant at $250,000 a year. Ignoring underpricing, what is the total cost as a percentage of the net amount the company keeps (%)?",
+  "answer": 11.93,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "(0.07*60000000+1600000+14000+11000+90000+6000+380000+95000)/(60000000-(0.07*60000000+1600000+14000+11000+90000+6000+380000+95000))*100",
+  "steps": [
+   {
+    "label": "Spread = 7% × $60M",
+    "value": 4200000,
+    "check": "0.07*60000000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Other direct costs (audit excluded)",
+    "value": 2196000,
+    "check": "1600000+14000+11000+90000+6000+380000+95000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Total cost",
+    "value": 6396000,
+    "check": "0.07*60000000+1600000+14000+11000+90000+6000+380000+95000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Net amount kept",
+    "value": 53604000,
+    "check": "60000000-(0.07*60000000+1600000+14000+11000+90000+6000+380000+95000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Cost as % of net",
+    "value": 11.93,
+    "check": "(0.07*60000000+1600000+14000+11000+90000+6000+380000+95000)/(60000000-(0.07*60000000+1600000+14000+11000+90000+6000+380000+95000))*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.02
+    }
+   }
+  ],
+  "solution": [
+   "Spread = $4,200,000; other costs = $1,600,000 + $25,000 + $90,000 + $6,000 + $380,000 + $95,000 = $2,196,000",
+   "The audits are paid for anyway, so they are not an IPO cost",
+   "Total = $6,396,000; net kept = $53,604,000; cost = 11.93% of the net"
+  ],
+  "keystrokes": [
+   "0.07 × 60,000,000 = 4,200,000",
+   "4,200,000 + 2,196,000 = 6,396,000",
+   "6,396,000 ÷ 53,604,000 = 11.93%"
+  ],
+  "errors": [
+   {
+    "id": "counted-audit",
+    "label": "Counted three years of audits",
+    "value": 13.52,
+    "check": "7146000/52854000*100",
+    "explain": "The firm already pays for these audits each year; they are not incremental."
+   },
+   {
+    "id": "gross-denominator",
+    "label": "Divided by the $60M gross",
+    "value": 10.66,
+    "check": "6396000/60000000*100",
+    "explain": "The question asks for a percentage of the net amount kept."
+   },
+   {
+    "id": "spread-only",
+    "label": "Counted only the spread",
+    "value": 7.53,
+    "check": "4200000/55800000*100",
+    "explain": "Legal, filing, listing and printing costs are direct costs too."
+   }
+  ],
+  "explanation": "Only incremental costs count: $6.396M of costs on $53.604M kept is 11.93% (underpricing would add more).",
+  "source": "generated",
+  "ref": "TB 15 Minicase Q3"
+ },
+ {
+  "id": "q15-074",
+  "concept": "c15-dutch-auction",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "A growing Calgary firm is choosing between a traditional book-built IPO with a firm-commitment underwriter and a Dutch auction IPO. Compared with the traditional IPO, how do the Dutch auction's costs differ?",
+  "options": [
+   "No issue costs at all, because no investment bank takes part",
+   "The traditional IPO is cheaper, as the underwriter pays the legal and listing fees",
+   "Lower underwriting fees and less deliberate underpricing; other costs similar",
+   "Identical costs: the method only changes who sets the price",
+   "Higher costs, as an auction needs two investment banks to run it"
+  ],
+  "answer": 2,
+  "explanation": "An auction still needs a bank to run it and still pays legal, audit and listing costs, but the fee is usually lower and the price comes from investors' bids rather than an underwriter aiming to under-price (Google's auction cut fees and the brokers' clout). In a firm commitment the issuer, not the underwriter, pays its own legal and listing costs.",
+  "source": "generated",
+  "ref": "TB 15 Minicase Q1"
+ },
+ {
+  "id": "q15-075",
+  "concept": "c15-financing-sources",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why do venture capitalists usually provide financing in stages rather than all at once?",
+  "options": [
+   "Each stage funds only the next milestone, which limits their risk",
+   "Securities law limits how much may be invested in a private firm each year",
+   "Founders refuse to give up control until the firm goes public",
+   "It defers the tax on their gains until the firm's IPO",
+   "Staging lets them avoid taking seats on the firm's board"
+  ],
+  "answer": 0,
+  "explanation": "Most ventures fail, so venture capitalists invest just enough to reach the next milestone (a prototype, then manufacturing, and so on) and decide on the next stage from the results. Staging also motivates the founders, whose stake grows in value at each stage. It is a risk-control choice, not a legal or tax rule.",
+  "source": "generated",
+  "ref": "TB 15.1b"
+ },
+ {
+  "id": "q15-076",
+  "concept": "c15-seo-reaction",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "The managers of Kananaskis Resources know they have a strongly positive-NPV project. Why might they prefer to finance it with debt rather than a new share issue?",
+  "options": [
+   "Debt has no issue costs, while equity always costs 10% to 14%",
+   "Borrowing raises the share price by the full NPV, which equity cannot",
+   "New shares share the gain and signal overvaluation",
+   "Lenders must charge lower interest rates on positive-NPV projects"
+  ],
+  "answer": 2,
+  "explanation": "Selling new shares lets new shareholders in on the project's value, and under adverse selection an equity issue signals that managers think the shares are overvalued, so the price falls on the announcement. Debt announcements barely move the price, so the existing owners keep the gain. Debt still has issue costs, just lower ones.",
+  "source": "generated",
+  "ref": "TB 15.6b"
+ },
+ {
+  "id": "q15-077",
+  "concept": "c15-debt-sources",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "A private placement of bonds usually carries a slightly higher interest rate than an equivalent public issue. Why would a firm accept that?",
+  "options": [
+   "It saves issue costs and is easier to renegotiate",
+   "Private placements have no covenants, unlike public bonds",
+   "Private buyers accept more default risk in exchange for voting rights",
+   "The private coupon is tax-deductible but a public bond's coupon is not"
+  ],
+  "answer": 0,
+  "explanation": "A private placement avoids registration and public distribution costs, and with only a few lenders it is far easier to renegotiate if the firm gets into difficulty. Private debt usually has more restrictive covenants, not none, and interest is deductible on both.",
+  "source": "generated",
+  "ref": "TB 15.10b"
+ },
+ {
+  "id": "q15-078",
+  "concept": "c15-underwriting",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "What is the green shoe provision in an underwriting contract?",
+  "options": [
+   "A rule that insiders may not sell their shares for about 180 days after the IPO",
+   "An option for underwriters to buy about 15% more shares at the offer price",
+   "A fee paid to the underwriter if the issue is not fully sold",
+   "A promise that the underwriter will buy back any shares that fall below the offer",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "The green shoe (over-allotment option) lets the underwriters buy up to about 15% more shares from the issuer at the offer price, usually within 30 days, to cover excess demand. The 180-day restriction on insiders is the lock-up agreement.",
+  "source": "generated",
+  "ref": "TB 15.4b"
+ }
+]

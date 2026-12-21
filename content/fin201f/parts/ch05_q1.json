@@ -1,0 +1,2049 @@
+[
+ {
+  "id": "q05-001",
+  "concept": "c05-fv-single",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "If you invest $1000 for three years at 5% per annum, how much will your investment be worth at the end? Answer in $.",
+  "answer": 1157.63,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "1000*1.05**3",
+  "steps": [
+   {
+    "label": "Growth factor (1 + R)^N = 1.05^3",
+    "value": 1.157625,
+    "check": "1.05**3",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "FV = PV(1 + R)^N",
+    "value": 1157.63,
+    "check": "1000*1.05**3",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "FV = PV(1 + R)^N (write the equation)",
+   "= $1000 × (1 + 5%)^3 = $1000 × 1.157625 (substitute)",
+   "= $1157.625 → $1157.63 (calculate; round only the final answer)"
+  ],
+  "keystrokes": [
+   "N = 3, I/Y = 5, PV = −1000, PMT = 0, CPT FV → 1157.63",
+   "or 1.05 y^x 3 = 1.157625, × 1000 = 1157.625"
+  ],
+  "errors": [
+   {
+    "id": "simple-interest",
+    "label": "Used simple interest",
+    "value": 1150.0,
+    "check": "1000*(1+0.05*3)",
+    "explain": "Simple interest pays 5% on the original $1000 only; time value of money compounds, so interest earns interest."
+   },
+   {
+    "id": "discounted-not-compounded",
+    "label": "Divided by the growth factor",
+    "value": 863.84,
+    "check": "1000/1.05**3",
+    "explain": "Going forward in time multiplies by (1 + R)^N; dividing moves money backwards."
+   },
+   {
+    "id": "horizon-off-by-one",
+    "label": "Compounded for two years",
+    "value": 1102.5,
+    "check": "1000*1.05**2",
+    "explain": "Three years at an annual rate means N = 3."
+   }
+  ],
+  "explanation": "A single cash flow moved forward: FV = PV(1 + R)^N = 1000 × 1.05^3 = $1157.63. Simple interest gives $1150 and misses the $7.63 of interest on interest.",
+  "source": "official",
+  "ref": "L02A s17-18"
+ },
+ {
+  "id": "q05-002",
+  "concept": "c05-fv-single",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "If you invest $1000 for 5 years at 3% per annum, how much will you have at the end? Answer in $.",
+  "answer": 1159.27,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "1000*1.03**5",
+  "steps": [
+   {
+    "label": "Growth factor 1.03^5",
+    "value": 1.159274,
+    "check": "1.03**5",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "FV = PV(1 + R)^N",
+    "value": 1159.27,
+    "check": "1000*1.03**5",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "FV = PV(1 + R)^N",
+   "= $1000 × 1.03^5 = $1000 × 1.159274",
+   "= $1,159.27"
+  ],
+  "keystrokes": [
+   "N = 5, I/Y = 3, PV = −1000, PMT = 0, CPT FV → 1159.27"
+  ],
+  "errors": [
+   {
+    "id": "simple-interest",
+    "label": "Used simple interest",
+    "value": 1150.0,
+    "check": "1000*(1+0.03*5)",
+    "explain": "3% of $1000 each year with no interest on interest gives only $1150."
+   },
+   {
+    "id": "discounted-not-compounded",
+    "label": "Discounted instead of compounding",
+    "value": 862.61,
+    "check": "1000/1.03**5",
+    "explain": "The question asks what the money grows to, so multiply by (1 + R)^N."
+   },
+   {
+    "id": "horizon-off-by-one",
+    "label": "Used N = 4",
+    "value": 1125.51,
+    "check": "1000*1.03**4",
+    "explain": "Five years at an annual rate is N = 5."
+   }
+  ],
+  "explanation": "FV = 1000 × 1.03^5 = $1,159.27: the first of the review lecture's part 1 calculations, the basic TVM equation.",
+  "source": "official",
+  "ref": "L12 s30"
+ },
+ {
+  "id": "q05-003",
+  "concept": "c05-fv-single",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Westbrook Credit Union pays 8% per annum simple interest on savings balances, while Lakehead Trust pays 8% per annum compounded annually. You deposit $6,200 in each for nine years and withdraw nothing. How much more will you have at Lakehead Trust than at Westbrook at the end of the nine years? Answer in $.",
+  "answer": 1729.83,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "6200*1.08**9-6200*(1+0.08*9)",
+  "steps": [
+   {
+    "label": "Westbrook balance with simple interest",
+    "value": 10664.0,
+    "check": "6200*(1+0.08*9)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Lakehead balance with compound interest",
+    "value": 12393.83,
+    "check": "6200*1.08**9",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Difference",
+    "value": 1729.83,
+    "check": "6200*1.08**9-6200*(1+0.08*9)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "Simple: FV = PV(1 + R × N) = 6200 × (1 + 0.08 × 9) = 6200 × 1.72 = $10,664.00",
+   "Compound: FV = PV(1 + R)^N = 6200 × 1.08^9 = 6200 × 1.999005 = $12,393.83",
+   "Difference = $12,393.83 − $10,664.00 = $1,729.83 (all of it is interest on interest)"
+  ],
+  "keystrokes": [
+   "6200 × 1.72 = 10664.00",
+   "1.08 y^x 9 × 6200 = 12393.83",
+   "12393.83 − 10664.00 = 1729.83"
+  ],
+  "errors": [
+   {
+    "id": "answered-balance",
+    "label": "Gave the compound balance, not the difference",
+    "value": 12393.83,
+    "check": "6200*1.08**9",
+    "explain": "The question asks how much more, so subtract the simple-interest balance."
+   },
+   {
+    "id": "interest-not-difference",
+    "label": "Gave the total compound interest",
+    "value": 6193.83,
+    "check": "6200*1.08**9-6200",
+    "explain": "Total interest earned is not the gap between the two banks; subtract the simple-interest balance."
+   },
+   {
+    "id": "horizon-off-by-one",
+    "label": "Used eight years",
+    "value": 1307.77,
+    "check": "6200*1.08**8-6200*(1+0.08*8)",
+    "explain": "Nine years means N = 9 in both formulas."
+   }
+  ],
+  "explanation": "Simple interest pays 8% on the original $6,200 only; compound interest also pays 8% on the accumulated interest. Over nine years the gap is the interest on interest.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 1"
+ },
+ {
+  "id": "q05-004",
+  "concept": "c05-fv-single",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Compute the future value of $4,375 invested for 11 years at 7.4% per annum compounded annually. Answer in $.",
+  "answer": 9594.56,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "4375*1.074**11",
+  "steps": [
+   {
+    "label": "Growth factor 1.074^11",
+    "value": 2.193043,
+    "check": "1.074**11",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "FV",
+    "value": 9594.56,
+    "check": "4375*1.074**11",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "FV = 4375 × 1.074^11 = 4375 × 2.193043 = $9,594.56"
+  ],
+  "keystrokes": [
+   "N = 11, I/Y = 7.4, PV = −4375, PMT = 0, CPT FV"
+  ],
+  "errors": [
+   {
+    "id": "simple-interest",
+    "label": "Used simple interest",
+    "value": 7936.25,
+    "check": "4375*(1+0.074*11)",
+    "explain": "Interest must compound each year."
+   },
+   {
+    "id": "discounted-not-compounded",
+    "label": "Divided instead of multiplied",
+    "value": 1994.95,
+    "check": "4375/1.074**11",
+    "explain": "Future value moves forward in time: multiply."
+   },
+   {
+    "id": "horizon-off-by-one",
+    "label": "Used N = 10",
+    "value": 8933.48,
+    "check": "4375*1.074**10",
+    "explain": "The money is invested for 11 years."
+   }
+  ],
+  "explanation": "FV = PV(1 + R)^N with R = 0.074 and N = 11.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 2"
+ },
+ {
+  "id": "q05-005",
+  "concept": "c05-fv-single",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "What is the future value of $86,200 invested for 17 years at 12.5% per annum compounded annually?",
+  "options": [
+   "$269,375.00",
+   "$567,476.16",
+   "$638,410.69",
+   "$11,638.97",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "FV = 86,200 × 1.125^17 = $638,410.69. Simple interest (86,200 × (1 + 0.125 × 17)) gives only $269,375.00; compounding for 16 years gives $567,476.16; dividing by the factor gives a present value, $11,638.97.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 2"
+ },
+ {
+  "id": "q05-006",
+  "concept": "c05-fv-single",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Your family owns 40 Canadian silver dollars that were bought at their $1 face value each in 1958. If they appreciate at 4.1% per annum, what will the whole collection be worth in 2061, when you plan to retire? Answer in $.",
+  "answer": 2508.91,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "40*1.041**103",
+  "steps": [
+   {
+    "label": "Number of years N = 2061 − 1958",
+    "value": 103.0,
+    "check": "2061-1958",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Value of one coin 1.041^103",
+    "value": 62.72,
+    "check": "1.041**103",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Value of 40 coins",
+    "value": 2508.91,
+    "check": "40*1.041**103",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "N = 2061 − 1958 = 103 years; PV = 40 × $1 = $40",
+   "FV = 40 × 1.041^103 = 40 × 62.7228 = $2,508.91"
+  ],
+  "keystrokes": [
+   "N = 103, I/Y = 4.1, PV = −40, PMT = 0, CPT FV"
+  ],
+  "errors": [
+   {
+    "id": "simple-interest",
+    "label": "Used simple interest",
+    "value": 208.92,
+    "check": "40*(1+0.041*103)",
+    "explain": "4.1% a year compounds over 103 years."
+   },
+   {
+    "id": "one-coin",
+    "label": "Valued only one coin",
+    "value": 62.72,
+    "check": "1.041**103",
+    "explain": "There are 40 coins, so PV = $40."
+   },
+   {
+    "id": "horizon-off-by-one",
+    "label": "Used 102 years",
+    "value": 2410.1,
+    "check": "40*1.041**102",
+    "explain": "From 1958 to 2061 is 103 years."
+   }
+  ],
+  "explanation": "Count the years carefully (2061 − 1958 = 103), then FV = PV(1 + R)^N with PV = $40.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 12"
+ },
+ {
+  "id": "q05-007",
+  "concept": "c05-fv-single",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You have just contributed $6,000 to a TFSA that will earn 9% per annum, and you will add nothing more before retiring in 42 years. Your twin will make the same single $6,000 contribution 10 years from now and retire on the same date. How much less will your twin have at retirement? Answer in $.",
+  "answer": 129325.22,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "6000*1.09**42-6000*1.09**32",
+  "steps": [
+   {
+    "label": "Your balance: 6000 × 1.09^42",
+    "value": 223905.19,
+    "check": "6000*1.09**42",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Twin's balance: 6000 × 1.09^32",
+    "value": 94579.97,
+    "check": "6000*1.09**32",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Difference",
+    "value": 129325.22,
+    "check": "6000*1.09**42-6000*1.09**32",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "You: FV = 6000 × 1.09^42 = $223,905.19",
+   "Twin (32 years of growth): FV = 6000 × 1.09^32 = $94,579.97",
+   "Difference = $129,325.22: starting early is worth more than the money itself"
+  ],
+  "keystrokes": [
+   "N = 42, I/Y = 9, PV = −6000, PMT = 0, CPT FV",
+   "N = 32, CPT FV",
+   "subtract"
+  ],
+  "errors": [
+   {
+    "id": "answered-balance",
+    "label": "Gave your own balance",
+    "value": 223905.19,
+    "check": "6000*1.09**42",
+    "explain": "The question asks how much less the twin has: subtract the two balances."
+   },
+   {
+    "id": "simple-interest",
+    "label": "Counted only 10 years of simple interest",
+    "value": 5400.0,
+    "check": "6000*0.09*10",
+    "explain": "Waiting loses 10 years of compounding on the whole future balance, not 10 years of simple interest."
+   },
+   {
+    "id": "horizon-off-by-one",
+    "label": "Gave the twin 31 years of growth",
+    "value": 137134.57,
+    "check": "6000*1.09**42-6000*1.09**31",
+    "explain": "From 10 years out to year 42 is 32 years."
+   }
+  ],
+  "explanation": "Same deposit, ten fewer years of compounding: the twin ends with 1/1.09^10 of your balance.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 18"
+ },
+ {
+  "id": "q05-008",
+  "concept": "c05-fv-single",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "You will receive $18,000 two years from now and will immediately invest it for six more years at 6.4% per annum. How much will you have eight years from now? Answer in $.",
+  "answer": 26116.94,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "18000*1.064**6",
+  "steps": [
+   {
+    "label": "Years invested N = 8 − 2",
+    "value": 6.0,
+    "check": "8-2",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "FV at year 8",
+    "value": 26116.94,
+    "check": "18000*1.064**6",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "The money only starts growing at year 2, so N = 8 − 2 = 6",
+   "FV_8 = 18,000 × 1.064^6 = $26,116.94"
+  ],
+  "keystrokes": [
+   "N = 6, I/Y = 6.4, PV = −18000, PMT = 0, CPT FV"
+  ],
+  "errors": [
+   {
+    "id": "horizon-off-by-one",
+    "label": "Compounded for 8 years",
+    "value": 29566.88,
+    "check": "18000*1.064**8",
+    "explain": "Nothing is invested until year 2; V_B = V_A(1 + R)^(B − A) with B − A = 6."
+   },
+   {
+    "id": "simple-interest",
+    "label": "Used simple interest",
+    "value": 24912.0,
+    "check": "18000*(1+0.064*6)",
+    "explain": "Interest compounds annually."
+   },
+   {
+    "id": "discounted-not-compounded",
+    "label": "Discounted to today",
+    "value": 15899.71,
+    "check": "18000/1.064**2",
+    "explain": "The question asks for a value at year 8, not today."
+   }
+  ],
+  "explanation": "V_B = V_A(1 + R)^(B − A): from time 2 to time 8 is six periods.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 19"
+ },
+ {
+  "id": "q05-009",
+  "concept": "c05-fv-single",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 1,
+  "stem": "Which statement correctly contrasts compounding with discounting?",
+  "options": [
+   "Compounding adds interest on the original amount only, while discounting removes a fixed percentage of the amount",
+   "Compounding is used for single sums, while discounting is used only for streams of several cash flows",
+   "Compounding uses the interest rate, while discounting uses a different and normally lower rate called the discount rate",
+   "Compounding applies to savings accounts, while discounting applies only to the prices that stores charge",
+   "Compounding moves a value forward by multiplying by (1 + R)^N, while discounting moves it back by dividing by (1 + R)^N"
+  ],
+  "answer": 4,
+  "explanation": "Both use the same rate; they just go in opposite directions in time (FV = PV(1 + R)^N and PV = FV/(1 + R)^N). Interest on the original amount only is simple interest, and removing a percentage is a store's subtractive discount, not time value of money.",
+  "source": "generated",
+  "ref": "TB 5 CTQ 2; L02A s11"
+ },
+ {
+  "id": "q05-010",
+  "concept": "c05-fv-single",
+  "also": [],
+  "type": "mc",
+  "angle": "formula",
+  "difficulty": 1,
+  "stem": "Hold the rate R fixed and positive. As the number of periods N increases, what happens to the future value of an amount invested today, and to the present value of an amount received at time N?",
+  "options": [
+   "FV rises and PV falls",
+   "Both rise",
+   "FV falls and PV rises",
+   "Both fall",
+   "FV rises and PV stays the same"
+  ],
+  "answer": 0,
+  "explanation": "(1 + R)^N grows with N, so FV = PV(1 + R)^N rises and PV = FV/(1 + R)^N falls: money further away is worth less today.",
+  "source": "generated",
+  "ref": "TB 5 CTQ 3"
+ },
+ {
+  "id": "q05-011",
+  "concept": "c05-fv-single",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A savings account pays an effective 1.5% per month. You deposit $2,000 today and want the balance after 3 years. Which inputs to FV = PV(1 + R)^N are consistent?",
+  "options": [
+   "R = 1.5% and N = 3",
+   "R = 1.5% and N = 36",
+   "R = 18% and N = 36",
+   "R = 1.5% and N = 12",
+   "R = 19.56% and N = 36"
+  ],
+  "answer": 1,
+  "explanation": "R and N must be defined for the same period: a rate per month needs N in months, so N = 3 × 12 = 36 with R = 1.5%. Pairing a monthly rate with N = 3 counts only three months; 18% is not even the effective annual rate, and the effective annual rate 1.015^12 − 1 = 19.56% would need N = 3 years, not 36.",
+  "source": "generated",
+  "ref": "L02A s8"
+ },
+ {
+  "id": "q05-012",
+  "concept": "c05-fv-single",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "You invest $100 at 10% per annum. After one year you have $110 and after two years $121. The last $1 of the $121 is best described as:",
+  "options": [
+   "simple interest earned on the original principal",
+   "a partial return of the original principal",
+   "interest on interest, the effect of compounding",
+   "a discount on the second year's interest",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "$100 + $10 + $10 is principal plus two years of simple interest. The extra $1 is 10% earned in year 2 on year 1's $10 of interest: interest on interest, which is what compounding adds.",
+  "source": "generated",
+  "ref": "TB 5.1; L02A s17"
+ },
+ {
+  "id": "q05-013",
+  "concept": "c05-fv-single",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does $1000 at 5% per annum grow to $1157.63 in three years with compound interest but only to $1150 with simple interest?",
+  "options": [
+   "Compound interest is charged at a higher rate than simple interest",
+   "Simple interest is credited at the start of each year rather than the end",
+   "Compound interest includes a repayment of principal each year",
+   "Simple interest is calculated on the average balance over the period",
+   "Each year's interest is added to the balance and earns 5% in later years"
+  ],
+  "answer": 4,
+  "explanation": "Both use 5%. Compounding adds each year's interest to the balance, so year 2 earns 5% on $1050 and year 3 on $1102.50; simple interest keeps earning on the original $1000 only.",
+  "source": "generated",
+  "ref": "L02A s18; TB 5.1"
+ },
+ {
+  "id": "q05-014",
+  "concept": "c05-pv-discounting",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "If you will receive a music royalty of $1M in two years' time, how much can you borrow against it now if interest rates are 4% pa? Answer in $.",
+  "answer": 924556.21,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "1000000/1.04**2",
+  "steps": [
+   {
+    "label": "Discount factor 1/1.04^2",
+    "value": 0.924556,
+    "check": "1/1.04**2",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "PV = FV/(1 + R)^N",
+    "value": 924556.21,
+    "check": "1000000/1.04**2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "PV = FV/(1 + R)^N (write the equation and rearrange as needed)",
+   "= $1M/(1 + 4%)^2 (substitute)",
+   "= 924,556.213018 → $924,556.21 (calculate; round the final answer and include the units)"
+  ],
+  "keystrokes": [
+   "N = 2, I/Y = 4, FV = −1000000, PMT = 0, CPT PV → 924556.21",
+   "Excel: =PV(4%, 2, 0, −1000000)"
+  ],
+  "errors": [
+   {
+    "id": "subtractive-interest",
+    "label": "Used a store-style discount",
+    "value": 921600.0,
+    "check": "1000000*(1-0.04)**2",
+    "explain": "Multiplying by (1 − R) is subtractive interest; TVM divides by (1 + R)."
+   },
+   {
+    "id": "compounded-not-discounted",
+    "label": "Compounded instead of discounting",
+    "value": 1081600.0,
+    "check": "1000000*1.04**2",
+    "explain": "The $1M arrives later; its value today is smaller, not larger."
+   },
+   {
+    "id": "simple-interest",
+    "label": "Discounted with simple interest",
+    "value": 925925.93,
+    "check": "1000000/(1+0.04*2)",
+    "explain": "Discounting compounds too: divide by 1.04^2, not by 1.08."
+   }
+  ],
+  "explanation": "The most you can borrow today is the amount that grows to $1M in two years at 4%: PV = 1,000,000/1.04^2 = $924,556.21.",
+  "source": "official",
+  "ref": "L02A s19"
+ },
+ {
+  "id": "q05-015",
+  "concept": "c05-pv-discounting",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "If the interest rate is 10% per annum, the present value today of $100 that will be received in a year's time is:",
+  "options": [
+   "$90.00",
+   "$90.91",
+   "$110.00",
+   "$100.00",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Additive interest: PV = 100/(1 + 10%) = $90.91, because $90.91 × 1.10 = $100. $90.00 is the store's subtractive 10% discount, $110.00 compounds instead of discounting, and $100.00 ignores the time value of money.",
+  "source": "generated",
+  "ref": "L02A s12"
+ },
+ {
+  "id": "q05-016",
+  "concept": "c05-pv-discounting",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "If the interest rate (or discount rate) is 4% per annum, what is the discount factor for a cash flow in 3 years, and what is receiving $10,000 in 3 years worth today? Answer the value today in $.",
+  "answer": 8889.96,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "10000/1.04**3",
+  "steps": [
+   {
+    "label": "Discount factor DF_3 = 1/1.04^3",
+    "value": 0.888996,
+    "check": "1/1.04**3",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "PV = $10,000 × DF_3",
+    "value": 8889.96,
+    "check": "10000/1.04**3",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "Discount factor = 1/(1 + R)^N = 1/1.04^3 = 0.888996",
+   "PV = 10,000 × 0.888996 = $8,889.96"
+  ],
+  "keystrokes": [
+   "1.04 y^x 3 = 1.124864, 1/x = 0.888996",
+   "× 10000 = 8889.96"
+  ],
+  "errors": [
+   {
+    "id": "subtractive-interest",
+    "label": "Used (1 − R)^N",
+    "value": 8847.36,
+    "check": "10000*0.96**3",
+    "explain": "Discount factors divide by (1 + R)^N; (1 − 4%)^3 is subtractive interest."
+   },
+   {
+    "id": "wrong-year-df",
+    "label": "Used the year-4 discount factor",
+    "value": 8548.04,
+    "check": "10000/1.04**4",
+    "explain": "The cash flow is at time 3, so use DF_3 = 0.888996, not DF_4 = 0.854804."
+   },
+   {
+    "id": "simple-interest",
+    "label": "Discounted with simple interest",
+    "value": 8928.57,
+    "check": "10000/(1+0.04*3)",
+    "explain": "Use 1/1.04^3, not 1/1.12."
+   }
+  ],
+  "explanation": "Each future date has its own discount factor, the value today of $1 at that date. At 4%, DF_3 = 0.888996, so $10,000 in three years is worth $8,889.96 today.",
+  "source": "official",
+  "ref": "L02A s38-39"
+ },
+ {
+  "id": "q05-017",
+  "concept": "c05-pv-discounting",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "What is the present value of $8,640 to be received in 13 years if the discount rate is 7% per annum? Answer in $.",
+  "answer": 3585.29,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "8640/1.07**13",
+  "steps": [
+   {
+    "label": "Discount factor 1/1.07^13",
+    "value": 0.414964,
+    "check": "1/1.07**13",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "PV",
+    "value": 3585.29,
+    "check": "8640/1.07**13",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "PV = 8640/1.07^13 = 8640 × 0.414964 = $3,585.29"
+  ],
+  "keystrokes": [
+   "N = 13, I/Y = 7, FV = 8640, PMT = 0, CPT PV"
+  ],
+  "errors": [
+   {
+    "id": "compounded-not-discounted",
+    "label": "Compounded instead of discounting",
+    "value": 20821.06,
+    "check": "8640*1.07**13",
+    "explain": "Present value moves money back in time: divide."
+   },
+   {
+    "id": "subtractive-interest",
+    "label": "Used (1 − R)^N",
+    "value": 3363.5,
+    "check": "8640*0.93**13",
+    "explain": "TVM discounting divides by (1 + R)^N."
+   },
+   {
+    "id": "simple-interest",
+    "label": "Discounted with simple interest",
+    "value": 4523.56,
+    "check": "8640/(1+0.07*13)",
+    "explain": "Discount with compound interest."
+   }
+  ],
+  "explanation": "PV = FV/(1 + R)^N with R = 0.07 and N = 13.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 3"
+ },
+ {
+  "id": "q05-018",
+  "concept": "c05-pv-discounting",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A trust will pay $612,500 in 35 years. At a discount rate of 14% per annum, what is the payment worth today?",
+  "options": [
+   "$6,243.62",
+   "$103,813.56",
+   "$3,122.86",
+   "$7,117.72",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "PV = 612,500/1.14^35 = $6,243.62: at 14% a dollar 35 years away is worth about one cent today. Simple-interest discounting (÷ 5.9) gives $103,813.56; the store-style (1 − 0.14)^35 gives $3,122.86; one year too few gives $7,117.72.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 3"
+ },
+ {
+  "id": "q05-019",
+  "concept": "c05-pv-discounting",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Borealis Manufacturing has an unfunded pension liability of $520 million that must be paid in 18 years. Analysts discount it at 4.9% per annum. What is the present value of the liability? Answer in $ million.",
+  "answer": 219.81,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "520/1.049**18",
+  "steps": [
+   {
+    "label": "Discount factor 1/1.049^18",
+    "value": 0.422709,
+    "check": "1/1.049**18",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "PV in $ million",
+    "value": 219.81,
+    "check": "520/1.049**18",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "PV = 520/1.049^18 = 520 × 0.422709 = $219.81 million"
+  ],
+  "keystrokes": [
+   "N = 18, I/Y = 4.9, FV = 520, PMT = 0, CPT PV"
+  ],
+  "errors": [
+   {
+    "id": "simple-interest",
+    "label": "Discounted with simple interest",
+    "value": 276.3,
+    "check": "520/(1+0.049*18)",
+    "explain": "Use 1.049^18, not 1 + 0.049 × 18."
+   },
+   {
+    "id": "subtractive-interest",
+    "label": "Used (1 − R)^N",
+    "value": 210.5,
+    "check": "520*0.951**18",
+    "explain": "TVM discounting divides by (1 + R)^N."
+   },
+   {
+    "id": "horizon-off-by-one",
+    "label": "Discounted 17 years",
+    "value": 230.58,
+    "check": "520/1.049**17",
+    "explain": "The liability is due in 18 years."
+   }
+  ],
+  "explanation": "Working in millions keeps the numbers small: PV = 520/1.049^18.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 10"
+ },
+ {
+  "id": "q05-020",
+  "concept": "c05-pv-discounting",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You have won a $3 million prize that will be paid on your 100th birthday, 78 years from now. If your discount rate is 7.9% per annum, what is the prize worth today? Answer in $.",
+  "answer": 7969.82,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "3000000/1.079**78",
+  "steps": [
+   {
+    "label": "Growth factor 1.079^78",
+    "value": 376.419996,
+    "check": "1.079**78",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "PV",
+    "value": 7969.82,
+    "check": "3000000/1.079**78",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "1.079^78 = 376.4200",
+   "PV = 3,000,000/376.4200 = $7,969.82"
+  ],
+  "keystrokes": [
+   "N = 78, I/Y = 7.9, FV = 3000000, PMT = 0, CPT PV"
+  ],
+  "errors": [
+   {
+    "id": "simple-interest",
+    "label": "Discounted with simple interest",
+    "value": 418877.41,
+    "check": "3000000/(1+0.079*78)",
+    "explain": "Over 78 years compounding matters enormously."
+   },
+   {
+    "id": "subtractive-interest",
+    "label": "Used (1 − R)^N",
+    "value": 4890.72,
+    "check": "3000000*0.921**78",
+    "explain": "Discount by dividing by (1 + R)^N."
+   },
+   {
+    "id": "horizon-off-by-one",
+    "label": "Discounted 77 years",
+    "value": 8599.44,
+    "check": "3000000/1.079**77",
+    "explain": "The prize is paid in 78 years."
+   }
+  ],
+  "explanation": "A very distant amount is worth little today: PV = 3,000,000/1.079^78.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 11"
+ },
+ {
+  "id": "q05-021",
+  "concept": "c05-pv-discounting",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "You want to buy a $189,000 sailboat in 8 years. Your investment fund expects to earn 9.6% per annum. How much must you invest today? Answer in $.",
+  "answer": 90777.32,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "189000/1.096**8",
+  "steps": [
+   {
+    "label": "Discount factor 1/1.096^8",
+    "value": 0.480303,
+    "check": "1/1.096**8",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Amount to invest today",
+    "value": 90777.32,
+    "check": "189000/1.096**8",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "PV = 189,000/1.096^8 = 189,000 × 0.480303 = $90,777.32"
+  ],
+  "keystrokes": [
+   "N = 8, I/Y = 9.6, FV = 189000, PMT = 0, CPT PV"
+  ],
+  "errors": [
+   {
+    "id": "simple-interest",
+    "label": "Discounted with simple interest",
+    "value": 106900.45,
+    "check": "189000/(1+0.096*8)",
+    "explain": "The fund compounds annually."
+   },
+   {
+    "id": "subtractive-interest",
+    "label": "Used (1 − R)^N",
+    "value": 84296.44,
+    "check": "189000*0.904**8",
+    "explain": "Divide by (1 + R)^N."
+   },
+   {
+    "id": "horizon-off-by-one",
+    "label": "Discounted 9 years",
+    "value": 82826.02,
+    "check": "189000/1.096**9",
+    "explain": "The purchase is in 8 years."
+   }
+  ],
+  "explanation": "The amount to invest today is the present value of the target: PV = FV/(1 + R)^N.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 17"
+ },
+ {
+  "id": "q05-022",
+  "concept": "c05-pv-discounting",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "The basic present value equation PV = FV/(1 + R)^N has four parts. Which list names them?",
+  "options": [
+   "Present value, payment, rate per period and number of payments",
+   "Present value, future value, rate per period and number of periods",
+   "Principal, interest, inflation rate and maturity date",
+   "Present value, future value, growth rate and number of periods",
+   "Future value, discount factor, coupon rate, face value and number of years"
+  ],
+  "answer": 1,
+  "explanation": "The single-cash-flow equation links PV, FV, the rate per period R and the number of periods N; knowing any three gives the fourth. PMT belongs to annuities and g to growing streams.",
+  "source": "generated",
+  "ref": "TB 5 CTQ 1"
+ },
+ {
+  "id": "q05-023",
+  "concept": "c05-pv-discounting",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "A Canadian finance company sells a security for $21,800 today that promises a single payment of $100,000 in 30 years and nothing before then. Why is the company able to raise only $21,800 for a promise of $100,000?",
+  "options": [
+   "Investors require about 5.2% a year, and at that rate $100,000 in 30 years is worth $21,800 today",
+   "The company is giving a 78% store-style discount, which investors expect on any long-term security",
+   "The $100,000 is in real terms, so after inflation it will be worth less than $21,800 when it is paid",
+   "Investors expect interest rates to be zero for 30 years, so they value the payment at its face amount",
+   "The law of one price forces every promise of $100,000 to sell for the same price of $21,800"
+  ],
+  "answer": 0,
+  "explanation": "The price is the present value at the rate investors demand: (100,000/21,800)^(1/30) − 1 ≈ 5.2% per annum, so $21,800 today and $100,000 in 30 years are equivalent. A zero rate would make the price $100,000; the 78% gap is not a subtractive store discount.",
+  "source": "generated",
+  "ref": "TB 5 CTQ 6, 8"
+ },
+ {
+  "id": "q05-024",
+  "concept": "c05-pv-discounting",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A finance company sells a security paying a single $100,000 in 30 years for $21,800. If the Government of Canada sold an otherwise identical security at the same time, its price would most likely be:",
+  "options": [
+   "lower, because a government pays investors less than a finance company does",
+   "exactly $21,800, because the payment and its date are the same as the company's",
+   "higher, because lower default risk means investors discount it at a lower rate",
+   "lower, because a lower discount rate reduces the present value of the payment",
+   "higher, because the government adds coupon payments that the company does not"
+  ],
+  "answer": 2,
+  "explanation": "Same cash flow and date, less risk: investors accept a lower required return on government debt, and PV moves inversely to R, so the price is above $21,800. The law of one price needs similar payoffs and similar risk.",
+  "source": "generated",
+  "ref": "TB 5 CTQ 9; L02A s44"
+ },
+ {
+  "id": "q05-025",
+  "concept": "c05-pv-discounting",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "The professor lists four terms that all describe the same rate seen from different perspectives. Which term describes it from the borrower's viewpoint?",
+  "options": [
+   "Interest rate",
+   "Discount rate",
+   "Required rate of return",
+   "Cost of capital",
+   "Coupon rate"
+  ],
+  "answer": 3,
+  "explanation": "Interest rate: going forward in time. Discount rate: going backward in time. Required rate of return: the investor's viewpoint. Cost of capital: the borrower's viewpoint. A coupon rate is a bond feature, not one of the four.",
+  "source": "generated",
+  "ref": "L02A s16"
+ },
+ {
+  "id": "q05-026",
+  "concept": "c05-pv-discounting",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 1,
+  "stem": "A store offers 10% off a $100 pair of shoes, and an investor values $100 due in one year at a 10% discount rate. Which statement is correct?",
+  "options": [
+   "Both values are $90.00, because a 10% discount means the same thing in both cases",
+   "Both values are $90.91, because stores also discount with the time value of money",
+   "The shopper pays $90.91 (additive interest); the investor's value is $90.00 (subtractive interest)",
+   "The shopper pays $90.00 and the investor's value is $110.00, because investors compound",
+   "The shopper pays $90.00 (subtractive interest); the investor's value is $90.91 (additive interest)"
+  ],
+  "answer": 4,
+  "explanation": "A store multiplies by (1 − 10%) = $90.00. TVM discounting divides by (1 + 10%) = $90.91, because $90.91 invested at 10% grows back to exactly $100. The professor calls these subtractive and additive interest.",
+  "source": "generated",
+  "ref": "L02A s11-12"
+ },
+ {
+  "id": "q05-027",
+  "concept": "c05-pv-discounting",
+  "also": [
+   "c05-solve-rate"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Sundre Fabrication has a contract to sell a custom press for $162,000 five years from now. Building it costs $104,500 today. At a discount rate of 10% per annum, find the present value of the sale price and the profit in today's dollars. Then find the discount rate at which the firm just breaks even. Answer the break-even rate in % per annum.",
+  "answer": 9.1641,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((162000/104500)**(1/5)-1)*100",
+  "steps": [
+   {
+    "label": "PV of the sale price at 10%",
+    "value": 100589.25,
+    "check": "162000/1.1**5",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Profit in today's dollars (PV − cost)",
+    "value": -3910.75,
+    "check": "162000/1.1**5-104500",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Break-even rate",
+    "value": 9.1641,
+    "check": "((162000/104500)**(1/5)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "PV = 162,000/1.1^5 = $100,589.25",
+   "Profit today = $100,589.25 − $104,500 = −$3,910.75 (a loss at 10%)",
+   "Break-even: 104,500(1 + R)^5 = 162,000, so R = (162,000/104,500)^(1/5) − 1 = 9.1641% per annum"
+  ],
+  "keystrokes": [
+   "N = 5, I/Y = 10, FV = 162000, PMT = 0, CPT PV → −100589.25",
+   "N = 5, PV = −104500, FV = 162000, PMT = 0, CPT I/Y"
+  ],
+  "errors": [
+   {
+    "id": "simple-interest",
+    "label": "Spread the growth evenly over 5 years",
+    "value": 11.0048,
+    "check": "(162000/104500-1)/5*100",
+    "explain": "Break-even is a compound rate: take the fifth root of the ratio."
+   },
+   {
+    "id": "forgot-root",
+    "label": "Gave the total five-year growth",
+    "value": 55.0239,
+    "check": "(162000/104500-1)*100",
+    "explain": "Convert the 5-year growth into a rate per year with the 1/N power."
+   },
+   {
+    "id": "horizon-off-by-one",
+    "label": "Used N = 4",
+    "value": 11.5834,
+    "check": "((162000/104500)**(1/4)-1)*100",
+    "explain": "The sale is five years away."
+   }
+  ],
+  "explanation": "At 10% the sale is worth less today than the cost, so the deal loses money. The firm breaks even at the rate that makes PV equal the cost, a little over 9%.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 46"
+ },
+ {
+  "id": "q05-028",
+  "concept": "c05-solve-rate",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Data from the Canadian Mortgage and Housing Corporation (CMHC) shows that the average house price in Edmonton grew from $152332 in January 1990 to $649243 in January 2026. If this had grown at a uniform rate each year, how much was that annual rate? Answer in % per annum.",
+  "answer": 4.1093,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((649243/152332)**(1/36)-1)*100",
+  "steps": [
+   {
+    "label": "Number of years N = 2026 − 1990",
+    "value": 36.0,
+    "check": "2026-1990",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Ratio FV/PV",
+    "value": 4.262026,
+    "check": "649243/152332",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "R = (FV/PV)^(1/N) − 1",
+    "value": 4.1093,
+    "check": "((649243/152332)**(1/36)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "2026 − 1990 = 36 years",
+   "FV = PV(1 + R)^N ⇒ R = (FV/PV)^(1/N) − 1",
+   "= (649243/152332)^(1/36) − 1",
+   "= 4.109255% PA → 4.1093% per annum"
+  ],
+  "keystrokes": [
+   "N = 36, PV = −152332, PMT = 0, FV = 649243, CPT I/Y → 4.109255",
+   "or 649243 ÷ 152332 = 4.262026, y^x (36 1/x) = 1.041093, − 1"
+  ],
+  "errors": [
+   {
+    "id": "horizon-off-by-one",
+    "label": "Used N = 37",
+    "value": 3.996,
+    "check": "((649243/152332)**(1/37)-1)*100",
+    "explain": "January 1990 to January 2026 is 36 years, not 37."
+   },
+   {
+    "id": "simple-interest",
+    "label": "Divided total growth by 36",
+    "value": 9.0612,
+    "check": "(649243/152332-1)/36*100",
+    "explain": "A uniform annual rate compounds; dividing total growth by N treats it as simple interest."
+   },
+   {
+    "id": "horizon-off-by-one-short",
+    "label": "Used N = 35",
+    "value": 4.2291,
+    "check": "((649243/152332)**(1/35)-1)*100",
+    "explain": "Count the years as 2026 − 1990 = 36."
+   }
+  ],
+  "explanation": "A uniform annual growth rate is a compound rate: R = (FV/PV)^(1/N) − 1 with N = 36 gives 4.1093% per annum.",
+  "source": "official",
+  "ref": "MT1 PRAC q9"
+ },
+ {
+  "id": "q05-029",
+  "concept": "c05-solve-rate",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "At what annual interest rate would $10,000 now grow to become $15,000 in three years? Answer in % per annum.",
+  "answer": 14.4714,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((15000/10000)**(1/3)-1)*100",
+  "steps": [
+   {
+    "label": "Ratio FV/PV",
+    "value": 1.5,
+    "check": "15000/10000",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "R = (FV/PV)^(1/N) − 1",
+    "value": 14.4714,
+    "check": "((15000/10000)**(1/3)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "FV = PV(1 + R)^N ⇒ (1 + R)^N = FV/PV ⇒ R = (FV/PV)^(1/N) − 1 (turn it around)",
+   "= (15000/10000)^(1/3) − 1 (substitute)",
+   "= 0.144714 → 14.4714% per annum (rounded, with units % pa)"
+  ],
+  "keystrokes": [
+   "N = 3, PV = −10000, FV = 15000, PMT = 0, CPT I/Y → 14.4714",
+   "Excel: =RATE(3, 0, −10000, 15000)"
+  ],
+  "errors": [
+   {
+    "id": "simple-interest",
+    "label": "Divided the 50% growth by 3",
+    "value": 16.6667,
+    "check": "(15000/10000-1)/3*100",
+    "explain": "The rate compounds; take the cube root of 1.5."
+   },
+   {
+    "id": "horizon-off-by-one",
+    "label": "Used N = 2",
+    "value": 22.4745,
+    "check": "((15000/10000)**(1/2)-1)*100",
+    "explain": "Three years means the 1/3 power."
+   },
+   {
+    "id": "inverted-ratio",
+    "label": "Used PV/FV",
+    "value": -12.642,
+    "check": "((10000/15000)**(1/3)-1)*100",
+    "explain": "Growth from $10,000 to $15,000 needs FV/PV = 1.5, giving a positive rate."
+   }
+  ],
+  "explanation": "Turn FV = PV(1 + R)^N around: R = 1.5^(1/3) − 1 = 14.4714% per annum.",
+  "source": "official",
+  "ref": "L02A s20"
+ },
+ {
+  "id": "q05-030",
+  "concept": "c05-solve-rate",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Solve for the unknown annual interest rate: a present value of $265 grows to a future value of $719 in 9 years. Answer in % per annum.",
+  "answer": 11.7287,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((719/265)**(1/9)-1)*100",
+  "steps": [
+   {
+    "label": "Ratio FV/PV",
+    "value": 2.713208,
+    "check": "719/265",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "R",
+    "value": 11.7287,
+    "check": "((719/265)**(1/9)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "R = (719/265)^(1/9) − 1 = 2.713208^(1/9) − 1 = 11.7287%"
+  ],
+  "keystrokes": [
+   "N = 9, PV = −265, FV = 719, PMT = 0, CPT I/Y"
+  ],
+  "errors": [
+   {
+    "id": "simple-interest",
+    "label": "Divided total growth by 9",
+    "value": 19.0356,
+    "check": "(719/265-1)/9*100",
+    "explain": "Use the ninth root, not division."
+   },
+   {
+    "id": "horizon-off-by-one",
+    "label": "Used N = 8",
+    "value": 13.2884,
+    "check": "((719/265)**(1/8)-1)*100",
+    "explain": "Nine years means the 1/9 power."
+   },
+   {
+    "id": "inverted-ratio",
+    "label": "Used PV/FV",
+    "value": -10.4975,
+    "check": "((265/719)**(1/9)-1)*100",
+    "explain": "Money that grows has FV/PV > 1 and a positive rate."
+   }
+  ],
+  "explanation": "Turn FV = PV(1 + R)^N around: R = (FV/PV)^(1/N) − 1, a compound rate per year.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 4"
+ },
+ {
+  "id": "q05-031",
+  "concept": "c05-solve-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "An investment of $38,500 grew to $412,600 over 27 years. What annual compound rate of return did it earn?",
+  "options": [
+   "35.99%",
+   "9.55%",
+   "8.84%",
+   "8.41%",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "R = (412,600/38,500)^(1/27) − 1 = 9.18%, which is not listed. 35.99% divides total growth by 27 (simple interest); 9.55% and 8.84% use 26 or 28 years; 8.41% is the size of the negative rate you get from the inverted ratio PV/FV.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 4"
+ },
+ {
+  "id": "q05-032",
+  "concept": "c05-solve-rate",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Four years of university will cost $298,000 when your newborn enrols in 18 years. You have $64,000 to invest today. What annual rate must you earn to cover the cost exactly? Answer in % per annum.",
+  "answer": 8.9214,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((298000/64000)**(1/18)-1)*100",
+  "steps": [
+   {
+    "label": "Ratio FV/PV",
+    "value": 4.65625,
+    "check": "298000/64000",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Required rate",
+    "value": 8.9214,
+    "check": "((298000/64000)**(1/18)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "R = (298,000/64,000)^(1/18) − 1 = 4.656250^(1/18) − 1 = 8.9214% per annum"
+  ],
+  "keystrokes": [
+   "N = 18, PV = −64000, FV = 298000, PMT = 0, CPT I/Y"
+  ],
+  "errors": [
+   {
+    "id": "simple-interest",
+    "label": "Divided total growth by 18",
+    "value": 20.3125,
+    "check": "(298000/64000-1)/18*100",
+    "explain": "Growth compounds over 18 years."
+   },
+   {
+    "id": "horizon-off-by-one",
+    "label": "Used N = 17",
+    "value": 9.4703,
+    "check": "((298000/64000)**(1/17)-1)*100",
+    "explain": "Eighteen years means the 1/18 power."
+   },
+   {
+    "id": "inverted-ratio",
+    "label": "Used PV/FV",
+    "value": -8.1907,
+    "check": "((64000/298000)**(1/18)-1)*100",
+    "explain": "Growing money needs a positive rate."
+   }
+  ],
+  "explanation": "Solve FV = PV(1 + R)^N for R with FV = $298,000, PV = $64,000, N = 18.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 6"
+ },
+ {
+  "id": "q05-033",
+  "concept": "c05-solve-rate",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Suppose the average house price in a Canadian city was $268,000 in March 2005 and $591,000 in March 2025. If prices grew at a uniform rate each year, what was the annual rate of increase? Answer in % per annum.",
+  "answer": 4.0334,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((591000/268000)**(1/20)-1)*100",
+  "steps": [
+   {
+    "label": "Number of years",
+    "value": 20.0,
+    "check": "2025-2005",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Annual rate",
+    "value": 4.0334,
+    "check": "((591000/268000)**(1/20)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "N = 2025 − 2005 = 20",
+   "R = (591,000/268,000)^(1/20) − 1 = 4.0334% per annum"
+  ],
+  "keystrokes": [
+   "N = 20, PV = −268000, FV = 591000, PMT = 0, CPT I/Y"
+  ],
+  "errors": [
+   {
+    "id": "simple-interest",
+    "label": "Divided total growth by 20",
+    "value": 6.0261,
+    "check": "(591000/268000-1)/20*100",
+    "explain": "A uniform annual rate compounds."
+   },
+   {
+    "id": "horizon-off-by-one",
+    "label": "Used N = 21",
+    "value": 3.8377,
+    "check": "((591000/268000)**(1/21)-1)*100",
+    "explain": "March 2005 to March 2025 is 20 years."
+   },
+   {
+    "id": "horizon-off-by-one-short",
+    "label": "Used N = 19",
+    "value": 4.2501,
+    "check": "((591000/268000)**(1/19)-1)*100",
+    "explain": "Count 2025 − 2005 = 20."
+   }
+  ],
+  "explanation": "Same method as the Edmonton house-price question on the Midterm 1 practice paper.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 8"
+ },
+ {
+  "id": "q05-034",
+  "concept": "c05-solve-rate",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "The winner of a prairie curling bonspiel received $250 in 1931; in 2026 the winner received $150,000. Find the annual rate at which the prize grew. If it keeps growing at that rate, what will the winner receive in 2045? Answer in $.",
+  "answer": 539164.77,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "150000*(150000/250)**(19/95)",
+  "steps": [
+   {
+    "label": "Years from 1931 to 2026",
+    "value": 95.0,
+    "check": "2026-1931",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Annual growth rate",
+    "value": 6.9655,
+    "check": "((150000/250)**(1/95)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Prize in 2045 (19 more years)",
+    "value": 539164.77,
+    "check": "150000*(150000/250)**(19/95)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "N = 2026 − 1931 = 95; R = (150,000/250)^(1/95) − 1 = 6.9655%",
+   "2045 is 19 years after 2026: FV = 150,000 × (1 + R)^19 = 150,000 × 3.594432 = $539,164.77"
+  ],
+  "keystrokes": [
+   "N = 95, PV = −250, FV = 150000, PMT = 0, CPT I/Y → 6.9655",
+   "then N = 19, PV = −150000, PMT = 0, CPT FV"
+  ],
+  "errors": [
+   {
+    "id": "horizon-off-by-one",
+    "label": "Used 96 years for the rate",
+    "value": 532027.03,
+    "check": "150000*(150000/250)**(19/96)",
+    "explain": "1931 to 2026 is 95 years."
+   },
+   {
+    "id": "simple-interest",
+    "label": "Extended the growth in a straight line",
+    "value": 179950.0,
+    "check": "150000+19*(150000-250)/95",
+    "explain": "Prize money is assumed to grow at a compound rate."
+   },
+   {
+    "id": "horizon-off-by-one-forecast",
+    "label": "Grew for 20 years",
+    "value": 576720.26,
+    "check": "150000*(150000/250)**(20/95)",
+    "explain": "2026 to 2045 is 19 years."
+   }
+  ],
+  "explanation": "First solve for the compound growth rate, then apply it forward from the latest value.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 13"
+ },
+ {
+  "id": "q05-035",
+  "concept": "c05-solve-rate",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "An art collector bought a sculpture in 2019 for $8,400,000 and sold it at auction in 2025 for $6,950,000. What annual rate of return did the collector earn? Answer in % per annum (negative for a loss).",
+  "answer": -3.1088,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((6950000/8400000)**(1/6)-1)*100",
+  "steps": [
+   {
+    "label": "Ratio FV/PV",
+    "value": 0.827381,
+    "check": "6950000/8400000",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Annual rate",
+    "value": -3.1088,
+    "check": "((6950000/8400000)**(1/6)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "N = 2025 − 2019 = 6",
+   "R = (6,950,000/8,400,000)^(1/6) − 1 = −3.1088% per annum"
+  ],
+  "keystrokes": [
+   "N = 6, PV = −8400000, FV = 6950000, PMT = 0, CPT I/Y"
+  ],
+  "errors": [
+   {
+    "id": "simple-interest",
+    "label": "Divided the total loss by 6",
+    "value": -2.877,
+    "check": "(6950000/8400000-1)/6*100",
+    "explain": "Use the sixth root of the ratio."
+   },
+   {
+    "id": "forgot-root",
+    "label": "Gave the total six-year return",
+    "value": -17.2619,
+    "check": "(6950000/8400000-1)*100",
+    "explain": "The question asks for a rate per year."
+   },
+   {
+    "id": "inverted-ratio",
+    "label": "Used PV/FV",
+    "value": 3.2086,
+    "check": "((8400000/6950000)**(1/6)-1)*100",
+    "explain": "Selling for less than you paid gives a negative rate."
+   }
+  ],
+  "explanation": "When FV < PV the same formula gives a negative rate: the collector lost a little over 3% a year.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 14"
+ },
+ {
+  "id": "q05-036",
+  "concept": "c05-solve-rate",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A rare Canadian coin with a face value of $10 was struck in 1862. A collector bought it in 1979 for $380,000 and sold it in 2024 for $3,950,000. Find the annual rate of appreciation from striking to 1979 and the annual return earned by the 1979 buyer. Then find the annual rate from striking to the 2024 sale. Answer the last rate in % per annum.",
+  "answer": 8.2797,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((3950000/10)**(1/162)-1)*100",
+  "steps": [
+   {
+    "label": "1862 to 1979 (N = 117)",
+    "value": 9.4318,
+    "check": "((380000/10)**(1/117)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "1979 to 2024 (N = 45)",
+    "value": 5.3406,
+    "check": "((3950000/380000)**(1/45)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "1862 to 2024 (N = 162)",
+    "value": 8.2797,
+    "check": "((3950000/10)**(1/162)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "(a) (380,000/10)^(1/117) − 1 = 9.4318%",
+   "(b) (3,950,000/380,000)^(1/45) − 1 = 5.3406%",
+   "(c) (3,950,000/10)^(1/162) − 1 = 8.2797% per annum"
+  ],
+  "keystrokes": [
+   "N = 117, PV = −10, FV = 380000, CPT I/Y",
+   "N = 45, PV = −380000, FV = 3950000, CPT I/Y",
+   "N = 162, PV = −10, FV = 3950000, CPT I/Y"
+  ],
+  "errors": [
+   {
+    "id": "averaged-rates",
+    "label": "Averaged the two sub-period rates",
+    "value": 7.3862,
+    "check": "(((380000/10)**(1/117)-1)*100+((3950000/380000)**(1/45)-1)*100)/2",
+    "explain": "Rates over periods of different lengths cannot be averaged equally; solve over the whole 162 years."
+   },
+   {
+    "id": "horizon-off-by-one",
+    "label": "Used N = 163",
+    "value": 8.2268,
+    "check": "((3950000/10)**(1/163)-1)*100",
+    "explain": "2024 − 1862 = 162 years."
+   },
+   {
+    "id": "wrong-n",
+    "label": "Used 117 years for the whole period",
+    "value": 11.6437,
+    "check": "((3950000/10)**(1/117)-1)*100",
+    "explain": "Striking to 2024 is 162 years."
+   }
+  ],
+  "explanation": "Each period needs its own N. The whole-period rate is not the simple average of the two sub-period rates.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 15"
+ },
+ {
+  "id": "q05-037",
+  "concept": "c05-solve-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A savings certificate is bought for half its face value and pays nothing until it reaches face value in exactly 18 years. What annual compound rate does it earn?",
+  "options": [
+   "5.56%",
+   "3.93%",
+   "4.16%",
+   "3.78%",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Doubling: FV/PV = 2, so R = 2^(1/18) − 1 = 3.93%. Dividing 100% by 18 gives 5.56% (simple interest); 4.16% uses 17 years; 3.78% is the size of the negative rate from the inverted ratio 0.5.",
+  "source": "generated",
+  "ref": "TB 5 Q&P 16"
+ },
+ {
+  "id": "q05-038",
+  "concept": "c05-solve-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "To find the uniform annual rate at which a price grew from PV to FV over N years, why do we use (FV/PV)^(1/N) − 1 rather than (FV/PV − 1)/N?",
+  "options": [
+   "Dividing by N understates the rate because it leaves out the first year of growth",
+   "Growth compounds, so R must solve FV = PV(1 + R)^N; dividing by N is simple interest",
+   "The root converts a nominal growth rate into a real growth rate after inflation",
+   "Both give the same answer; the root form is only faster on a financial calculator",
+   "The root is needed only when the price falls; for rising prices dividing by N is exact"
+  ],
+  "answer": 1,
+  "explanation": "Each year's increase applies to the previous year's higher price, so the rate that reproduces FV must compound: R = (FV/PV)^(1/N) − 1. Dividing the total growth by N assumes simple interest and overstates the rate (9.06% instead of 4.11% for the Edmonton house prices).",
+  "source": "generated",
+  "ref": "MT1 PRAC q9; L02A s20"
+ },
+ {
+  "id": "q05-039",
+  "concept": "c05-solve-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about solving FV = PV(1 + R)^N for the rate R is NOT correct?",
+  "options": [
+   "R equals the total percentage growth divided by N",
+   "If the value falls from PV to FV, R is negative",
+   "On a financial calculator, PV and FV must be entered with opposite signs",
+   "If the answer box is in %, a result of 0.041093 is written as 4.1093",
+   "R comes out per period of N: per month if N counts months"
+  ],
+  "answer": 0,
+  "explanation": "Total growth divided by N is the simple-interest average and is wrong for a compound rate; R = (FV/PV)^(1/N) − 1. The other statements are true: a fall gives a negative rate, signs must differ on the calculator, boxes in % need ×100, and R matches the period of N.",
+  "source": "generated",
+  "ref": "L02A s20, s22"
+ },
+ {
+  "id": "q05-040",
+  "concept": "c05-solve-periods",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "How long will it take for your credit card debt of $1000 to grow to $2000 if interest rates are 20% per annum and you make no payments? Answer in years.",
+  "answer": 3.802,
+  "unit": "years",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "ln(2000/1000)/ln(1.2)",
+  "steps": [
+   {
+    "label": "log(FV/PV) = ln 2",
+    "value": 0.693147,
+    "check": "ln(2)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "log(1 + R) = ln 1.2",
+    "value": 0.182322,
+    "check": "ln(1.2)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "N = log(FV/PV)/log(1 + R)",
+    "value": 3.802,
+    "check": "ln(2000/1000)/ln(1.2)",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "FV = PV(1 + R)^N ⇒ (1 + R)^N = FV/PV ⇒ N log(1 + R) = log(FV/PV) (turn it around)",
+   "N = log(2000/1000)/log(1 + 20%) (substitute)",
+   "= 3.801784 → 3.802 years (round with units of years)"
+  ],
+  "keystrokes": [
+   "PV = 1000, FV = −2000, I/Y = 20, PMT = 0, CPT N → 3.801784",
+   "Excel: =NPER(20%, 0, 1000, −2000)"
+  ],
+  "errors": [
+   {
+    "id": "simple-interest",
+    "label": "Used simple interest",
+    "value": 5.0,
+    "check": "(2000/1000-1)/0.2",
+    "explain": "With simple interest 20% × 5 = 100%, but the debt compounds, so it doubles sooner."
+   },
+   {
+    "id": "divided-by-r",
+    "label": "Divided by R instead of log(1 + R)",
+    "value": 3.466,
+    "check": "ln(2)/0.2",
+    "explain": "The denominator is log(1 + R) = ln 1.2 = 0.182322."
+   },
+   {
+    "id": "inverted-logs",
+    "label": "Inverted the fraction",
+    "value": 0.263,
+    "check": "ln(1.2)/ln(2)",
+    "explain": "N = log(FV/PV) divided by log(1 + R), not the other way round."
+   }
+  ],
+  "explanation": "Taking logs of FV = PV(1 + R)^N gives N = log 2/log 1.2 = 3.802 years.",
+  "source": "official",
+  "ref": "L02A s21"
+ }
+]

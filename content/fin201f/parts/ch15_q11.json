@@ -1,0 +1,425 @@
+[
+ {
+  "id": "q15-1041",
+  "concept": "c15-underwriting",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why might a small, unproven firm accept the higher cost of a firm commitment underwriting?",
+  "options": [
+   "It removes the need to pay any legal or listing costs",
+   "It guarantees the shares will rise on the first day",
+   "It secures its cash by shifting the selling risk",
+   "It stops insiders from ever selling their shares"
+  ],
+  "answer": 2,
+  "explanation": "The higher spread pays the underwriter to take the selling risk, so the firm is sure of its cash at the agreed price. Legal and listing costs remain, first-day price changes are not guaranteed, and lock-ups are a separate provision.",
+  "source": "generated",
+  "ref": "L10 s14-15"
+ },
+ {
+  "id": "q15-1042",
+  "concept": "c15-underwriting",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "An issuer chose a best efforts underwriting because its spread was lower. Three weeks later only 60% of the shares have sold at the stated price. What is the most likely outcome?",
+  "options": [
+   "The underwriter may cut the price; unsold shares are the issuer's risk",
+   "The underwriter must buy the remaining 40% at the offer price less its spread",
+   "The syndicate pays the issuer for the unsold shares",
+   "The green shoe forces investors to buy the rest"
+  ],
+  "answer": 0,
+  "explanation": "Best efforts leaves the selling risk with the issuer, and the lecture notes that the underwriter may reduce the price if necessary. Only a firm commitment obliges the underwriter to buy the unsold shares.",
+  "source": "generated",
+  "ref": "L10 s14-15"
+ },
+ {
+  "id": "q15-1043",
+  "concept": "c15-underwriting",
+  "also": [],
+  "type": "tf",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "True or false: a syndicate is a group of underwriters, working with a lead underwriter, that jointly sells a large issue.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explanation": "That is the lecture's definition: a syndicate spreads the work and risk of a big offering among several underwriters under a lead underwriter.",
+  "source": "generated",
+  "ref": "L10 s15"
+ },
+ {
+  "id": "q15-1044",
+  "concept": "c15-underwriting",
+  "also": [],
+  "type": "mc",
+  "angle": "formula",
+  "difficulty": 2,
+  "stem": "Which expression gives the underwriter's gross spread as a percentage of the offer price?",
+  "options": [
+   "(offer price - price paid to the issuer) / price paid to the issuer",
+   "price paid to the issuer / offer price",
+   "(offer price + price paid to the issuer) / 2",
+   "(offer price - price paid to the issuer) / offer price",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "The spread is the difference between what the public pays and what the issuer receives, measured against the offer price. Dividing by the issuer's price overstates the percentage, and the other expressions are not spreads at all.",
+  "source": "generated",
+  "ref": "L10 s30"
+ },
+ {
+  "id": "q15-1045",
+  "concept": "c15-underwriting",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Which provision in an underwriting contract prevents insiders from selling their shares for about 180 days after the IPO?",
+  "options": [
+   "a green shoe",
+   "a lock-up agreement",
+   "a best efforts clause",
+   "a firm commitment"
+  ],
+  "answer": 1,
+  "explanation": "A lock-up bars insiders from selling for about 180 days. A green shoe is the underwriters' option to buy about 15% more shares from the issuer at the offer price.",
+  "source": "generated",
+  "ref": "TB 15.4b"
+ },
+ {
+  "id": "q15-1046",
+  "concept": "c15-dutch-auction",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Pine Hill Foods offers 600,000 shares by Dutch auction. Bids: 150,000 at $30; 200,000 at $28; 250,000 at $27; 300,000 at $25; 100,000 at $24. All winners pay the clearing price. What is the clearing price per share?",
+  "options": [
+   "$30.00",
+   "$27.00",
+   "$28.00",
+   "$26.80",
+   "$24.00"
+  ],
+  "answer": 1,
+  "explanation": "Cumulative bids from the top: 150,000 at $30; 350,000 at $28; 600,000 at $27, which covers the 600,000 offered. The highest price that sells the whole offering is $27. $30 is the highest bid, $28 stops too early, $26.80 is the average of the bids and $24 is the lowest bid.",
+  "source": "generated",
+  "ref": "L10 s17-18"
+ },
+ {
+  "id": "q15-1047",
+  "concept": "c15-dutch-auction",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A Dutch auction IPO clears at $18.00 per share. The 3 million shares sold are 25% of the company. What is the post-auction valuation of the company?",
+  "options": [
+   "$54 million",
+   "$72 million",
+   "$162 million",
+   "$216 million",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Total shares = 3M / 0.25 = 12M, so the valuation = $18 x 12M = $216M. $54M values only the shares sold, $72M divides that by the 75% retained, and $162M values only the 9M shares not sold.",
+  "source": "generated",
+  "ref": "L10 s18"
+ },
+ {
+  "id": "q15-1048",
+  "concept": "c15-dutch-auction",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Coldwater Mills offers 750,000 shares by Dutch auction. Bids: 200,000 at $42; 150,000 at $40; 250,000 at $39; 300,000 at $37; 200,000 at $35. How much does the firm raise before costs? Answer in $ million.",
+  "answer": 27.75,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "750000*37/1000000",
+  "steps": [
+   {
+    "label": "Cumulative bids at $39 or more",
+    "value": 600000,
+    "check": "200000+150000+250000",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Cumulative bids at $37 or more",
+    "value": 900000,
+    "check": "200000+150000+250000+300000",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Clearing price (first price where cumulative bids ≥ 750,000)",
+    "value": 37,
+    "check": "37",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Money raised = 750,000 x $37 ($ million)",
+    "value": 27.75,
+    "check": "750000*37/1000000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Cumulative bids: 200,000 at $42; 350,000 at $40; 600,000 at $39 (not enough); 900,000 at $37 (enough), so the clearing price is $37.00",
+   "Every winner pays $37.00 and all 750,000 shares are sold: 750,000 x $37 = $27.75M",
+   "How the bids at $37 are cut back does not change the total raised"
+  ],
+  "keystrokes": [
+   "200,000 + 150,000 + 250,000 = 600,000 < 750,000",
+   "+ 300,000 = 900,000 ≥ 750,000 → $37",
+   "750,000 x 37 = 27,750,000"
+  ],
+  "errors": [
+   {
+    "id": "own-bid",
+    "label": "Charged each winner the price they bid",
+    "value": 29.7,
+    "check": "(200000*42+150000*40+250000*39+150000*37)/1000000",
+    "explain": "In a Dutch auction all winners pay the one clearing price, not their own bids."
+   },
+   {
+    "id": "stopped-short",
+    "label": "Stopped at $39, before the offering was covered",
+    "value": 29.25,
+    "check": "750000*39/1000000",
+    "explain": "At $39 only 600,000 shares are bid, fewer than the 750,000 on offer."
+   },
+   {
+    "id": "highest-bid",
+    "label": "Used the highest bid",
+    "value": 31.5,
+    "check": "750000*42/1000000",
+    "explain": "The offer price is the clearing price, not the highest bid."
+   },
+   {
+    "id": "all-shares-bid",
+    "label": "Multiplied by every share bid at or above the price",
+    "value": 33.3,
+    "check": "900000*37/1000000",
+    "explain": "Only the 750,000 shares offered are sold."
+   }
+  ],
+  "explanation": "All 750,000 shares are sold at the $37.00 clearing price, so the firm raises $27.75M.",
+  "source": "generated",
+  "ref": "L10 s17-18"
+ },
+ {
+  "id": "q15-1049",
+  "concept": "c15-dutch-auction",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Deerfoot Labs offers 560,000 shares by uniform price auction. Bids: Pike 100,000 at $40; Quinn 250,000 at $36; Reid 100,000 at $34; Sato 150,000 at $34; Tam 300,000 at $30. Bids above the clearing price are filled in full; the shares left over are shared pro rata among the bids at the clearing price. How many shares does Reid receive?",
+  "answer": 84000,
+  "unit": "shares",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "(560000-350000)*100000/250000",
+  "steps": [
+   {
+    "label": "Clearing price (cumulative bids reach 600,000 at $34)",
+    "value": 34,
+    "check": "34",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Shares filled above the clearing price (Pike, Quinn)",
+    "value": 350000,
+    "check": "100000+250000",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Shares left for the $34 bids",
+    "value": 210000,
+    "check": "560000-350000",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Reid's share of the $34 bids",
+    "value": 0.4,
+    "check": "100000/250000",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Reid's allocation = 210,000 × 0.4",
+    "value": 84000,
+    "check": "(560000-350000)*100000/250000",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "Cumulative bids: 100,000 at $40; 350,000 at $36; 600,000 at $34 (covers 560,000), so the price is $34",
+   "Pike and Quinn are filled in full: 350,000 shares; 210,000 remain for the 250,000 shares bid at $34",
+   "Reid receives 100,000/250,000 = 40% of 210,000 = 84,000 shares (Sato 126,000; Tam none)"
+  ],
+  "keystrokes": [
+   "560,000 - 350,000 = 210,000",
+   "210,000 x 100,000 / 250,000 = 84,000"
+  ],
+  "errors": [
+   {
+    "id": "full-fill",
+    "label": "Filled Reid's bid in full",
+    "value": 100000,
+    "check": "100000",
+    "explain": "Only 210,000 shares remain for 250,000 shares of bids at the clearing price."
+   },
+   {
+    "id": "scaled-all",
+    "label": "Scaled every winning bid by shares offered / shares bid",
+    "value": 93333.333333,
+    "check": "100000*560000/600000",
+    "explain": "This is the textbook rule; the stem fills higher bids first and prorates only the bids at the clearing price."
+   },
+   {
+    "id": "equal-split",
+    "label": "Split the remaining shares equally between the two bids",
+    "value": 105000.0,
+    "check": "(560000-350000)/2",
+    "explain": "The remaining shares are shared in proportion to the quantities bid."
+   }
+  ],
+  "explanation": "Higher bids are filled first; the 210,000 shares left are divided by quantity bid at $34: Reid gets 84,000.",
+  "source": "generated",
+  "ref": "L10 s18"
+ },
+ {
+  "id": "q15-1050",
+  "concept": "c15-dutch-auction",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "In Google's 2004 IPO investors submitted bids, and every successful bidder paid the same price of $85. This method is:",
+  "options": [
+   "book building with a firm commitment",
+   "a best efforts underwriting",
+   "a Dutch (uniform price) auction",
+   "a rights offering"
+  ],
+  "answer": 2,
+  "explanation": "Letting investors bid and charging all winners one clearing price is the Dutch auction. Book building has the underwriter set the price after the road show, and best efforts and rights offerings are different arrangements.",
+  "source": "generated",
+  "ref": "L10 s12, s17"
+ },
+ {
+  "id": "q15-1051",
+  "concept": "c15-dutch-auction",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 3,
+  "stem": "Which statement about a Dutch auction IPO is FALSE?",
+  "options": [
+   "Bids are ranked from the highest price downward",
+   "The offer price is the highest price at which the whole offering can be sold",
+   "Bids below the clearing price receive no shares",
+   "Winners who bid above the clearing price pay only the clearing price",
+   "The underwriter sets the price afterwards using indications of demand"
+  ],
+  "answer": 4,
+  "explanation": "Setting the price after a road show is book building. In a Dutch auction the bids themselves set the price: they are ranked from the top, the price is the highest at which all shares sell, lower bids lose, and every winner pays the clearing price.",
+  "source": "generated",
+  "ref": "L10 s12, s17-18"
+ },
+ {
+  "id": "q15-1052",
+  "concept": "c15-dutch-auction",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does paying one clearing price, rather than each bidder's own bid, encourage investors to bid honestly?",
+  "options": [
+   "Higher bidders always receive a larger number of shares than lower bidders",
+   "A higher bid does not raise the price paid, only the chance of winning",
+   "The clearing price is fixed in advance by the underwriter, not the bids",
+   "Lowering a bid always guarantees the bidder a cheaper allocation of shares"
+  ],
+  "answer": 1,
+  "explanation": "Because every winner pays the clearing price, bidding your true value costs nothing extra if you win, while shading the bid down risks losing the shares. In a pay-your-bid auction bidders shade down to avoid overpaying.",
+  "source": "generated",
+  "ref": "L10 s12"
+ },
+ {
+  "id": "q15-1053",
+  "concept": "c15-dutch-auction",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "After a Dutch auction clears at $22.00, a bidder who bid $26.00 complains that she overpaid by $4 per share. Which statement is correct?",
+  "options": [
+   "She is wrong: she pays $22.00; her bid only made sure she won",
+   "She is right: every winner pays the price that he or she bid",
+   "She is right: bids above the clearing price pay the average of all bids",
+   "She is wrong: she pays $26.00 but the firm refunds the $4 later"
+  ],
+  "answer": 0,
+  "explanation": "In a uniform price auction every winner pays the clearing price, so her cost is $22.00 per share. Paying your own bid describes a discriminatory (pay-your-bid) auction, which is not a Dutch auction.",
+  "source": "generated",
+  "ref": "L10 s12, PRAC q9"
+ },
+ {
+  "id": "q15-1054",
+  "concept": "c15-dutch-auction",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "What is the main difference between a Dutch auction IPO and a traditional book-built IPO?",
+  "options": [
+   "The auction needs a firm commitment, but book building never does",
+   "Book building has one price for all; the auction charges each bidder's bid",
+   "Investors' bids set the price; in book building the underwriter does",
+   "Auctions are used only for SEOs, book building only for IPOs"
+  ],
+  "answer": 2,
+  "explanation": "In a Dutch auction the investors' bids determine one clearing price. In book building the underwriter gauges demand on a road show and then sets the price itself, usually leaving some underpricing. The other statements invent restrictions or describe a pay-your-bid auction.",
+  "source": "generated",
+  "ref": "L10 s12, s17"
+ }
+]

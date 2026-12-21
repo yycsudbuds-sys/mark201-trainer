@@ -1,0 +1,955 @@
+[
+ {
+  "id": "q26-2001",
+  "concept": "c26-comparing-mortgages",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Noor and Jamal borrow $350,000 on a Canadian mortgage at 5.20% per annum compounded semi-annually, amortized over 20 years with monthly payments. What is the monthly payment? Answer in $.",
+  "answer": 2337.88,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "350000*(1.026**(1/6)-1)/(1-1.026**(-40))",
+  "steps": [
+   {
+    "label": "Six-month rate = APR/2",
+    "value": 2.6,
+    "check": "5.2/2",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Monthly rate r = 1.026^(1/6) − 1",
+    "value": 0.4287,
+    "check": "(1.026**(1/6)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 5e-05
+    }
+   },
+   {
+    "label": "Monthly payment over 240 months",
+    "value": 2337.88,
+    "check": "350000*(1.026**(1/6)-1)/(1-1.026**(-40))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "Six-month rate = 5.20%/2 = 2.6%",
+   "r = 1.026^(1/6) − 1 = 0.00428712 per month",
+   "N = 20 × 12 = 240, so (1 + r)^−240 = 1.026^−40 = 0.358183",
+   "PMT = 350,000 × 0.00428712/(1 − 0.358183) = $2,337.88"
+  ],
+  "keystrokes": [
+   "1.026 y^x (1 ÷ 6) = 1.00428712, − 1 = 0.00428712 (STO)",
+   "N = 240, I/Y = 0.428712, PV = 350000, FV = 0, CPT PMT = −2,337.88"
+  ],
+  "errors": [
+   {
+    "id": "cdn-apr-over-12",
+    "label": "Divided the APR by 12",
+    "value": 2348.69,
+    "check": "350000*(0.052/12)/(1-(1+0.052/12)**(-240))",
+    "explain": "A Canadian quote compounds semi-annually, so the monthly rate is the sixth root of 1.026, not 5.2%/12."
+   },
+   {
+    "id": "ear-over-12",
+    "label": "Divided the EAR by 12",
+    "value": 2361.9,
+    "check": "350000*((1.026**2-1)/12)/(1-(1+(1.026**2-1)/12)**(-240))",
+    "explain": "An EAR divided by 12 is not a monthly effective rate."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Computed a yearly payment (EAR, 20 years)",
+    "value": 28725.66,
+    "check": "350000*(1.026**2-1)/(1-(1.026**2)**(-20))",
+    "explain": "The question asks for the monthly payment, which needs the monthly rate and 240 periods."
+   }
+  ],
+  "explanation": "Take the semi-annual rate 2.6%, convert it to a monthly rate with the sixth root, then use the annuity payment formula over 240 months.",
+  "source": "generated",
+  "ref": "L11 s70; Golnoush mortgage note"
+ },
+ {
+  "id": "q26-2002",
+  "concept": "c26-comparing-mortgages",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A lender quotes a mortgage at 5.80% per annum compounded semi-annually. What is the effective annual rate (EAR)? Answer in %.",
+  "answer": 5.8841,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.005
+  },
+  "check": "(1.029**2-1)*100",
+  "steps": [
+   {
+    "label": "Six-month rate = APR/2",
+    "value": 2.9,
+    "check": "5.8/2",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "EAR = (1 + APR/2)^2 − 1",
+    "value": 5.8841,
+    "check": "(1.029**2-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "Six-month rate = 5.80%/2 = 2.9%",
+   "EAR = 1.029^2 − 1 = 5.8841%"
+  ],
+  "keystrokes": [
+   "1.029 x² = 1.058841, − 1 = 0.058841"
+  ],
+  "errors": [
+   {
+    "id": "apr-as-ear",
+    "label": "Reported the APR as the EAR",
+    "value": 5.8,
+    "check": "5.8",
+    "explain": "The APR is the quoted rate; compounding twice a year makes the EAR higher."
+   },
+   {
+    "id": "monthly-compounding",
+    "label": "Compounded monthly instead of semi-annually",
+    "value": 5.9567,
+    "check": "((1+0.058/12)**12-1)*100",
+    "explain": "The quote compounds semi-annually; monthly compounding would give a higher EAR than this lender charges."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Stopped at the six-month rate",
+    "value": 2.9,
+    "check": "2.9",
+    "explain": "2.9% is the rate for half a year, not for a full year."
+   }
+  ],
+  "explanation": "Halve the APR to get 2.9% per six months, then compound over the two half-years in a year.",
+  "source": "generated",
+  "ref": "L11 s70"
+ },
+ {
+  "id": "q26-2003",
+  "concept": "c26-comparing-mortgages",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Camille borrows $300,000 on a Canadian mortgage at 4.40% per annum compounded semi-annually, amortized over 25 years with monthly payments. Enter her monthly rate, her monthly payment and the mortgage balance owing immediately after her 36th payment. Answer the balance in $.",
+  "answer": 278744.31,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(300000*(1.022**(1/6)-1)/(1-1.022**(-50)))*(1-1.022**(-44))/(1.022**(1/6)-1)",
+  "steps": [
+   {
+    "label": "Monthly rate r = 1.022^(1/6) − 1",
+    "value": 0.3634,
+    "check": "(1.022**(1/6)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 5e-05
+    }
+   },
+   {
+    "label": "Monthly payment over 300 months",
+    "value": 1643.78,
+    "check": "300000*(1.022**(1/6)-1)/(1-1.022**(-50))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   },
+   {
+    "label": "Balance after 36 payments = PV of the remaining 264 payments",
+    "value": 278744.31,
+    "check": "(300000*(1.022**(1/6)-1)/(1-1.022**(-50)))*(1-1.022**(-44))/(1.022**(1/6)-1)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Six-month rate = 4.40%/2 = 2.2%; r = 1.022^(1/6) − 1 = 0.00363350 per month",
+   "PMT = 300,000 × 0.00363350/(1 − 1.022^−50) = 300,000 × 0.00363350/(1 − 0.336864) = $1,643.78",
+   "Remaining payments = 300 − 36 = 264, and (1 + r)^−264 = 1.022^−44 = 0.383849",
+   "Balance = 1,643.78 × (1 − 0.383849)/0.00363350 = $278,744.31"
+  ],
+  "keystrokes": [
+   "1.022 y^x (1 ÷ 6) = 1.00363350, − 1 = 0.00363350 (STO)",
+   "N = 300, I/Y = 0.363350, PV = 300000, FV = 0, CPT PMT = −1,643.78",
+   "N = 264, CPT PV = 278,744.31 (or the amortization worksheet: P1 = 1, P2 = 36, BAL = 278,744.31)"
+  ],
+  "errors": [
+   {
+    "id": "cdn-apr-over-12",
+    "label": "Used APR/12 as the monthly rate",
+    "value": 278855.28,
+    "check": "(300000*(0.044/12)/(1-(1+0.044/12)**(-300)))*(1-(1+0.044/12)**(-264))/(0.044/12)",
+    "explain": "A Canadian quote compounds semi-annually, so the monthly rate is the sixth root of 1.022."
+   },
+   {
+    "id": "payments-as-principal",
+    "label": "Subtracted 36 payments from the loan",
+    "value": 240823.85,
+    "check": "300000-36*(300000*(1.022**(1/6)-1)/(1-1.022**(-50)))",
+    "explain": "Most of the early payments are interest, so the balance falls by much less than the sum of the payments."
+   },
+   {
+    "id": "wrong-n-annuity",
+    "label": "Discounted 36 payments instead of the 264 remaining",
+    "value": 55375.11,
+    "check": "(300000*(1.022**(1/6)-1)/(1-1.022**(-50)))*(1-1.022**(-6))/(1.022**(1/6)-1)",
+    "explain": "The balance is the present value of the payments still to come (264), not of the 36 already made."
+   }
+  ],
+  "explanation": "The balance is the present value of the 264 payments still to be made, discounted at the monthly rate.",
+  "source": "generated",
+  "ref": "L11 s70; Golnoush mortgage note"
+ },
+ {
+  "id": "q26-2004",
+  "concept": "c26-comparing-mortgages",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Dev takes a $250,000 Canadian mortgage at 3.90% per annum compounded semi-annually, amortized over 30 years with monthly payments. What is his monthly payment?",
+  "options": [
+   "$1,179.17",
+   "$1,184.62",
+   "$1,174.69",
+   "$1,301.53",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The monthly rate is 1.0195^(1/6) − 1 = 0.322390%, and the annuity over 360 months gives $1,174.69. Dividing 3.90% by 12 gives $1,179.17 (wrong compounding convention), dividing the EAR by 12 gives $1,184.62, and using only 300 months gives $1,301.53, which is the payment for a 25-year amortization.",
+  "source": "generated",
+  "ref": "L11 s70"
+ },
+ {
+  "id": "q26-2005",
+  "concept": "c26-comparing-mortgages",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Lender A quotes 4.75% per annum compounded semi-annually; Lender B quotes 4.72% per annum compounded monthly. By how many percentage points does the EAR of the more expensive quote exceed the EAR of the cheaper one?",
+  "options": [
+   "0.0171",
+   "0.0300",
+   "0.0864",
+   "0.0735"
+  ],
+  "answer": 0,
+  "explanation": "EAR of A = 1.02375^2 − 1 = 4.8064%; EAR of B = (1 + 0.0472/12)^12 − 1 = 4.8235%. The gap is 0.0171 points and B, with the lower APR, is the more expensive. The APR gap of 0.0300 ignores compounding, and the other values compare an EAR with the other lender's APR.",
+  "source": "generated",
+  "ref": "L11 s70"
+ },
+ {
+  "id": "q26-2006",
+  "concept": "c26-comparing-mortgages",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Sofia's lender lets her prepay only 10% of the original principal each year and charges an early repayment fee if she pays off the whole mortgage before the term ends. What kind of mortgage is this?",
+  "options": [
+   "An open mortgage",
+   "A reverse mortgage",
+   "An insured high-ratio mortgage",
+   "A closed mortgage"
+  ],
+  "answer": 3,
+  "explanation": "Limited prepayments plus a fee for early repayment describe a closed mortgage. An open mortgage lets the borrower repay extra whenever she likes, a reverse mortgage draws down home equity, and a high-ratio mortgage is about a small down payment, not about prepayment rights.",
+  "source": "generated",
+  "ref": "L11 s70"
+ },
+ {
+  "id": "q26-2007",
+  "concept": "c26-comparing-mortgages",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 1,
+  "stem": "Which of these is NOT one of the checks the lecture lists when comparing mortgages?",
+  "options": [
+   "Payment frequency",
+   "The lender's share price beta",
+   "The amortization period",
+   "Early repayment fees",
+   "Whether the rate is fixed or variable"
+  ],
+  "answer": 1,
+  "explanation": "The lecture lists the rate quote and its compounding period, payment frequency, fixed or variable, amortization period, settlement fees, down payment and mortgage insurance, open or closed, and early repayment fees. The lender's share-price beta plays no part in choosing a mortgage.",
+  "source": "generated",
+  "ref": "L11 s70"
+ },
+ {
+  "id": "q26-2008",
+  "concept": "c26-comparing-mortgages",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "A borrower is offered the same rate with a 30-year instead of a 25-year amortization. The monthly payment falls. Why might she still prefer the 25-year amortization?",
+  "options": [
+   "Total interest paid would be higher",
+   "The quoted interest rate rises automatically with the longer term",
+   "Monthly compounding replaces semi-annual compounding for her",
+   "The mortgage becomes open and loses its prepayment limits",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "A longer amortization spreads the same principal over more payments, so each payment is smaller, but the balance stays outstanding longer and more total interest accrues. The rate quote, the compounding convention, the open or closed status and the opening principal do not change because of the amortization period.",
+  "source": "generated",
+  "ref": "L11 s70"
+ },
+ {
+  "id": "q26-2009",
+  "concept": "c26-comparing-mortgages",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Hana can only afford a 5% down payment on a Canadian home. Which extra cost should she expect when comparing her mortgage quotes?",
+  "options": [
+   "Deductible mortgage interest, because the loan is large",
+   "Mortgage insurance, because the down payment is small",
+   "A zero settlement fee, because she is a first-time buyer",
+   "Semi-annual compounding replaced by daily compounding",
+   "An open mortgage with free prepayments"
+  ],
+  "answer": 1,
+  "explanation": "The lecture's checklist ties a small down payment to mortgage insurance, an added cost on top of the rate and fees. Interest on a Canadian home mortgage is not deductible, settlement fees are a separate item, and nothing links a small down payment to the compounding convention or to open terms.",
+  "source": "generated",
+  "ref": "L11 s70"
+ },
+ {
+  "id": "q26-2010",
+  "concept": "c26-smith-manoeuvre",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Dana pays an extra $2,000 into her mortgage each month, then immediately borrows the same amount back from a credit line secured on her house and uses it to buy dividend-paying shares. What is this strategy called?",
+  "options": [
+   "Debt consolidation under the OPD program",
+   "A reverse mortgage",
+   "Zero-based budgeting",
+   "The Smith Manoeuvre",
+   "Mortgage refinancing"
+  ],
+  "answer": 3,
+  "explanation": "Paying down a readvanceable mortgage and re-borrowing the freed room to invest is the Smith Manoeuvre. The OPD program consolidates unsecured debts, a reverse mortgage draws equity out of the home, zero-based budgeting allocates every dollar in a budget, and refinancing replaces the loan with a new one.",
+  "source": "generated",
+  "ref": "L11 s72"
+ },
+ {
+  "id": "q26-2011",
+  "concept": "c26-smith-manoeuvre",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 3,
+  "stem": "Mia and Noah each borrow $40,000 from the same home equity line of credit. Mia buys dividend-paying shares; Noah buys a new boat. Which statement matches the lecture's reasoning on deductibility?",
+  "options": [
+   "Only Mia can deduct: her borrowing was invested",
+   "Both can deduct the interest, because the loan is secured on the house they own",
+   "Neither can deduct the interest, because the loan is secured on the house they own",
+   "Only Noah can deduct the interest, because a boat is a valuable asset",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Interest is generally deductible only when it relates to an income-producing asset, so what matters is the use of the borrowed money, not the collateral or the lender's product. Mia's shares produce income; Noah's boat does not.",
+  "source": "generated",
+  "ref": "L11 s71-72"
+ },
+ {
+  "id": "q26-2012",
+  "concept": "c26-smith-manoeuvre",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "What is a readvanceable mortgage?",
+  "options": [
+   "A mortgage whose interest rate is reset every month by the lender",
+   "A mortgage that pays the owner a monthly income from the home",
+   "Repaid principal becomes credit you can borrow again",
+   "A mortgage that allows only one prepayment in each year",
+   "A mortgage insured because of a small down payment"
+  ],
+  "answer": 2,
+  "explanation": "In a readvanceable mortgage, each time principal is repaid the available credit room on the attached home equity line of credit rises, so it can be borrowed back. A rate reset describes a variable rate, an income from the home is a reverse mortgage, limited prepayments describe a closed mortgage, and insurance relates to a small down payment.",
+  "source": "generated",
+  "ref": "L11 s72"
+ },
+ {
+  "id": "q26-2013",
+  "concept": "c26-smith-manoeuvre",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 3,
+  "stem": "Which of these is NOT a step in the Smith Manoeuvre as described in the lecture?",
+  "options": [
+   "Pay into the mortgage as much as you can",
+   "Borrow back the freed room from the HELOC",
+   "Invest the borrowed money",
+   "Claim a deduction for interest on the investment loan",
+   "Spend the HELOC advances on everyday consumption"
+  ],
+  "answer": 4,
+  "explanation": "The cycle is: repay the mortgage, re-borrow from the HELOC, invest the proceeds and deduct the interest on that investment loan. Spending the advances on consumption would leave nothing income-producing to justify the deduction.",
+  "source": "generated",
+  "ref": "L11 s72"
+ },
+ {
+  "id": "q26-2014",
+  "concept": "c26-smith-manoeuvre",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "After four years of the Smith Manoeuvre, Elias has re-borrowed and invested $72,000, on which he pays 6.5% interest. His marginal tax rate is 32%. If the balance stays the same for the next year, how much tax does the interest deduction save him?",
+  "options": [
+   "$4,680.00",
+   "$3,182.40",
+   "$1,497.60",
+   "$23,040.00",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Interest = 72,000 × 6.5% = $4,680.00; the tax saved is that interest times the marginal rate, $1,497.60. The full interest of $4,680.00 forgets the tax rate, $3,182.40 is the after-tax cost of the interest rather than the saving, and $23,040.00 applies the tax rate to the balance instead of to the interest.",
+  "source": "generated",
+  "ref": "L11 s72"
+ },
+ {
+  "id": "q26-2015",
+  "concept": "c26-smith-manoeuvre",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "In the Smith Manoeuvre, why can only the money that is re-borrowed and invested give rise to deductible interest, rather than the original mortgage?",
+  "options": [
+   "Deductible interest must relate to an income-producing asset",
+   "Interest on any loan secured on a house is deductible in Canada",
+   "The HELOC always charges a lower rate than the mortgage does",
+   "The bank reports HELOC interest to the tax authority for relief",
+   "Dividends are always taxed at a lower rate than interest is"
+  ],
+  "answer": 0,
+  "explanation": "The lecture's general rule is that interest is deductible only when the borrowing relates to an income-producing asset. Home-mortgage interest is not deductible in Canada, while HELOC money invested in shares or similar assets has that income link. The rate gap, the bank's reporting and dividend taxation are not the reason.",
+  "source": "generated",
+  "ref": "L11 s71-72"
+ },
+ {
+  "id": "q26-2016",
+  "concept": "c26-smith-manoeuvre",
+  "also": [],
+  "type": "tf",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Following the Smith Manoeuvre, your total debt falls faster than if you simply made regular mortgage payments.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "False. Every dollar of principal you repay is borrowed again from the HELOC, so total debt does not fall; it changes from non-deductible mortgage debt into deductible investment debt, and you build an investment portfolio alongside it.",
+  "source": "generated",
+  "ref": "L11 s72"
+ },
+ {
+  "id": "q26-2017",
+  "concept": "c26-financial-products",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "What does term life insurance provide?",
+  "options": [
+   "Cover plus a cash accumulation that grows from the insurer's investments",
+   "A pension that pays until you die",
+   "A guaranteed minimum growth rate on your savings",
+   "Basic cover that pays on death if the policy's conditions are met",
+   "A loan you can borrow against with tax advantages"
+  ],
+  "answer": 3,
+  "explanation": "Term life is basic insurance paying on death when the conditions are met, so check pre-existing conditions and exclusions. The cash accumulation, guaranteed growth and borrowing against the policy belong to whole life, and a pension is a different product.",
+  "source": "generated",
+  "ref": "L11 s68"
+ },
+ {
+  "id": "q26-2018",
+  "concept": "c26-financial-products",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Before buying a policy, Wen is told to check the guaranteed minimum growth rate and the upper limit on fees, so that fees cannot eat all the growth. Which product is she buying?",
+  "options": [
+   "Term life insurance",
+   "Whole life insurance",
+   "A defined benefit pension",
+   "A mobile phone plan",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Only whole life has a cash accumulation whose growth and fees need checking. Term life is pure cover with no growth, a defined benefit pension has no fee cap to check in the same way, and a phone plan is unrelated.",
+  "source": "generated",
+  "ref": "L11 s68"
+ },
+ {
+  "id": "q26-2019",
+  "concept": "c26-financial-products",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 3,
+  "stem": "Which statement correctly contrasts a defined benefit pension with a contribution plan?",
+  "options": [
+   "A contribution plan leaves investment risk with the contributor; defined benefit does not",
+   "In a defined benefit plan the member picks the asset classes and bears the investment risk",
+   "In a contribution plan the payout depends on the years of contribution and income at retirement",
+   "Both plans pay out the value of the member's own portfolio at retirement, so they carry equal risk",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "A contribution plan pays the portfolio's value at retirement and the contributor takes the investment risk; a defined benefit plan pays according to the period of contribution and income at retirement. Both are exposed to taxes and pension-law changes, and the lecture lists inflation as a defined benefit risk.",
+  "source": "generated",
+  "ref": "L11 s73"
+ },
+ {
+  "id": "q26-2020",
+  "concept": "c26-financial-products",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Term life cover for Raj costs $28 a month. If whole life typically costs about four times as much, how much more does he pay in a year for whole life?",
+  "options": [
+   "$336",
+   "$1,008",
+   "$1,344",
+   "$84",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Whole life costs about 4 × 28 = $112 a month, so the extra is 112 − 28 = $84 a month, or $84 × 12 = $1,008 a year. $336 is a year of term cover, $1,344 is a year of whole life, and $84 is the extra for a single month.",
+  "source": "generated",
+  "ref": "L11 s68"
+ },
+ {
+  "id": "q26-2021",
+  "concept": "c26-financial-products",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of these is NOT one of the questions the lecture raises about picking stocks yourself?",
+  "options": [
+   "Do you have the skills to analyse them?",
+   "Do you look at the whole universe of securities or only firms you know?",
+   "How do you decide what to buy?",
+   "Which stocks your friends currently hold",
+   "When will you enter and exit?"
+  ],
+  "answer": 3,
+  "explanation": "The lecture asks about skills to analyse, the universe versus familiar firms, how to choose what to buy, and when to enter and exit. Following what friends hold is not one of its questions, and it is closer to herd mentality than to a stock-picking process.",
+  "source": "generated",
+  "ref": "L11 s75"
+ },
+ {
+  "id": "q26-2022",
+  "concept": "c26-financial-products",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "An advert says '$1 buys $100,000 of life insurance'. Why does the lecture use it as a warning?",
+  "options": [
+   "The $1 covers only the first month; age sets later rates",
+   "Life insurance is always much more expensive than the amount advertised",
+   "Cover is paid out only if the buyer is still alive at age 65",
+   "Term policies cannot pay out when the insured person dies",
+   "The $1 buys a cash value of $100,000 on the first day"
+  ],
+  "answer": 0,
+  "explanation": "The fine print shows the $1 pays for only the first month; after that the premium is set by age. The lesson is to read the contract, inclusions and exclusions. The other statements are not what the advert's fine print says.",
+  "source": "generated",
+  "ref": "L11 s69"
+ },
+ {
+  "id": "q26-2023",
+  "concept": "c26-financial-products",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Abby gets a message saying she has won a prize in a draw she never entered and must pay a processing fee to collect it. Which scam type from the lecture does this fit?",
+  "options": [
+   "Payments due to a correct-sounding company",
+   "Dating and romance scam",
+   "Unexpected money or winnings",
+   "Fake job offer",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "A prize from a draw you never entered, with a fee to release it, is the unexpected money or winnings scam. A fake charity asks for donations, a romance scam builds a relationship, a fake job asks for fees to start work, and the correct-sounding company scam sends an invoice.",
+  "source": "generated",
+  "ref": "L11 s74"
+ },
+ {
+  "id": "q26-2024",
+  "concept": "c26-financial-products",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "Lucas will live abroad half the year and is comparing mobile phone plans. Which item among those the lecture says to check bears most directly on what his calls abroad will cost?",
+  "options": [
+   "The length of the contract",
+   "Whether the handset is new",
+   "The colour of the handset",
+   "Whether voicemail is included",
+   "Roaming charges"
+  ],
+  "answer": 4,
+  "explanation": "Roaming charges set the price of using the plan outside the home network, so they matter most for someone abroad. Contract length, handset condition and appearance, and voicemail do not determine the cost of calls abroad.",
+  "source": "generated",
+  "ref": "L11 s67"
+ },
+ {
+  "id": "q26-2025",
+  "concept": "c26-financial-products",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Which pension plan pays out the value of the member's investment portfolio at retirement?",
+  "options": [
+   "A defined benefit plan",
+   "A term life plan",
+   "A contribution plan",
+   "A reverse mortgage"
+  ],
+  "answer": 2,
+  "explanation": "In a contribution plan the payout depends on the portfolio's value at retirement. A defined benefit plan pays according to the period of contribution and the income at retirement.",
+  "source": "generated",
+  "ref": "L11 s73"
+ },
+ {
+  "id": "q26-2026",
+  "concept": "c26-financial-products",
+  "also": [],
+  "type": "tf",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Of term life and whole life insurance, only whole life has a cash value that you may be able to borrow against.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explanation": "True. Term life is pure cover that pays on death if conditions are met, whereas whole life adds a cash accumulation from the insurer's investments, which can be borrowed against with tax advantages.",
+  "source": "generated",
+  "ref": "L11 s68"
+ },
+ {
+  "id": "q26-2027",
+  "concept": "c26-financial-products",
+  "also": [],
+  "type": "fill",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "The lecture says whole life insurance typically costs about _____ times as much as term life.",
+  "options": [
+   "two",
+   "three",
+   "four",
+   "ten"
+  ],
+  "answer": 2,
+  "explanation": "Whole life typically costs about four times as much as term cover because it adds a cash accumulation component.",
+  "source": "generated",
+  "ref": "L11 s68"
+ },
+ {
+  "id": "q26-2028",
+  "concept": "c26-financial-products",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "An employee's pension will pay according to her years of contribution and her income at retirement, and will usually pass to her partner if she dies. Which risk does the lecture list for this plan?",
+  "options": [
+   "Inflation",
+   "The employee choosing poor asset classes",
+   "Poor portfolio returns on her own investments",
+   "The insurer's fees eating all the growth",
+   "A locked handset"
+  ],
+  "answer": 0,
+  "explanation": "That description is a defined benefit plan, whose listed risks are inflation, taxes and pension-law changes. Portfolio returns and the choice of asset classes are the contributor's risks in a contribution plan, and fee erosion belongs to whole life.",
+  "source": "generated",
+  "ref": "L11 s73"
+ },
+ {
+  "id": "q26-2029",
+  "concept": "c26-behavioural-finance",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Under the lecture's grouping of behavioural traits, which trait is a framing effect?",
+  "options": [
+   "Overconfidence",
+   "Herd mentality",
+   "The gambler's fallacy",
+   "Anchoring",
+   "Confirmation bias"
+  ],
+  "answer": 3,
+  "explanation": "The lecture places anchoring with mental accounting and prospect theory under framing effects. Overconfidence, herd mentality and confirmation bias are biases, and the gambler's fallacy is a heuristic effect. The textbook files anchoring under heuristics, but the lecture's grouping decides.",
+  "source": "generated",
+  "ref": "L11 s76"
+ },
+ {
+  "id": "q26-2030",
+  "concept": "c26-behavioural-finance",
+  "also": [],
+  "type": "tf",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Markets can stay reasonably efficient even when many investors are irrational, provided enough rational, well-financed investors trade against the mispricings.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explanation": "True. Efficiency needs only some rational, well-financed investors, though limits to arbitrage such as firm-specific risk, noise trader risk and implementation costs can let mispricings last. It does not require every investor to be rational.",
+  "source": "generated",
+  "ref": "TB 26 s26.5"
+ },
+ {
+  "id": "q26-2031",
+  "concept": "c26-overconfidence",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Hana makes about 40 trades a month in a handful of volatile stocks, convinced she can time every swing. After costs, her returns trail a plain index fund. Which bias best describes her?",
+  "options": [
+   "Herd mentality",
+   "Overconfidence",
+   "Mental accounting",
+   "The gambler's fallacy",
+   "Confirmation bias"
+  ],
+  "answer": 1,
+  "explanation": "Believing she can call random price moves, and trading excessively as a result, is overconfidence. Nothing in the story involves copying others, labelling money by source, expecting a reversal after a streak, or seeking confirming evidence.",
+  "source": "generated",
+  "ref": "L11 s77"
+ },
+ {
+  "id": "q26-2032",
+  "concept": "c26-overconfidence",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Two investors earn 9.0% a year before costs. One trades constantly and pays 3.2% a year in commissions and spreads; the other trades rarely and pays 0.4%. By how many percentage points is the frequent trader's net return lower?",
+  "options": [
+   "2.8",
+   "3.2",
+   "5.8",
+   "8.6",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Net returns are 9.0 − 3.2 = 5.8% and 9.0 − 0.4 = 8.6%, so the gap is 2.8 points. 3.2 is only the frequent trader's cost, and the other values are net returns, not the difference between them.",
+  "source": "generated",
+  "ref": "L11 s77"
+ },
+ {
+  "id": "q26-2033",
+  "concept": "c26-overconfidence",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "In a well-known study men traded considerably more often than women and lost a greater percentage of their money. What is the best reading of this result?",
+  "options": [
+   "Men were more loss averse than women, so they sold their winners early",
+   "Overconfidence: the extra trading cost more than it earned",
+   "Women suffered more from herd mentality in their share choices",
+   "Men earned higher returns because being more active adds value",
+   "Women anchored on the price they paid for each of their stocks"
+  ],
+  "answer": 1,
+  "explanation": "The lecture cites Barber and Odean as evidence of overconfidence: believing you can pick winners leads to excessive trading, and costs and poor calls lower net returns. The study does not show more loss aversion, herding or anchoring, and the extra trading reduced returns rather than raising them.",
+  "source": "generated",
+  "ref": "L11 s77"
+ },
+ {
+  "id": "q26-2034",
+  "concept": "c26-overconfidence",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 3,
+  "stem": "Which behaviour is NOT a symptom of overconfidence?",
+  "options": [
+   "Trading excessively",
+   "Believing you can forecast the future precisely",
+   "Buying and selling stocks expecting to call random moves",
+   "Holding losers too long and selling winners too soon",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Holding losers and selling winners is the disposition effect, which concerns which positions are sold rather than how sure you are of your decisions. The other behaviours all reflect thinking your decisions or forecasts are better than they are.",
+  "source": "generated",
+  "ref": "L11 s77, s86"
+ },
+ {
+  "id": "q26-2035",
+  "concept": "c26-overconfidence",
+  "also": [],
+  "type": "tf",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "An overconfident person can confidently forecast a bad outcome, which is one reason overconfidence differs from optimism bias.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explanation": "True. Overconfidence concerns how good you think your decisions and forecasts are, so you can be sure about a bleak forecast; optimism bias concerns overestimating the chance of a good outcome.",
+  "source": "generated",
+  "ref": "TB 26 s26.2"
+ },
+ {
+  "id": "q26-2036",
+  "concept": "c26-overconfidence",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "According to the textbook, why do the investment accounts with the most trading underperform those with the least?",
+  "options": [
+   "Mainly because of trading costs",
+   "Because active traders always pick lower-risk stocks",
+   "Because they hold losers and sell winners",
+   "Because they trade only when markets are falling",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "The textbook says the most active accounts significantly underperform the least active, mainly because of trading costs. The explanations about lower-risk picks, the disposition effect or falling markets are not what the evidence points to.",
+  "source": "generated",
+  "ref": "TB 26 s26.2"
+ },
+ {
+  "id": "q26-2037",
+  "concept": "c26-self-rating-optimism",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "At a workshop, 92% of the managers describe their leadership skills as being in the top half of managers. Which bias does this pattern illustrate?",
+  "options": [
+   "Herd mentality",
+   "Anchoring",
+   "High self-rating",
+   "Gut instinct",
+   "Confirmation bias"
+  ],
+  "answer": 2,
+  "explanation": "More than half of any group cannot be above the median, so the pattern shows people rating themselves above average: high self-rating (illusory superiority). The other traits are about copying others, reference points, feelings and evidence selection.",
+  "source": "generated",
+  "ref": "L11 s78"
+ },
+ {
+  "id": "q26-2038",
+  "concept": "c26-self-rating-optimism",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "During a euphoric stretch, higher-risk shares trade above what their prospects justify, and in a gloomy stretch the same kinds of shares are priced too low. Which trait does the lecture use this to illustrate?",
+  "options": [
+   "Herd mentality",
+   "The gambler's fallacy",
+   "Mental accounting",
+   "Loss aversion",
+   "Optimism bias"
+  ],
+  "answer": 4,
+  "explanation": "The lecture's example for optimism bias is that higher-risk stocks become overpriced in optimistic sentiment and underpriced in pessimistic sentiment. It is about misjudging likely outcomes, not about copying others, expecting reversals, labelling money or fearing losses.",
+  "source": "generated",
+  "ref": "L11 s80"
+ },
+ {
+  "id": "q26-2039",
+  "concept": "c26-self-rating-optimism",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "In the lecture, what is high self-rating (illusory superiority)?",
+  "options": [
+   "Overestimating the likelihood of a positive outcome",
+   "Using only information that confirms your view",
+   "Thinking you are above average",
+   "Believing your own decisions are always right",
+   "Relying on an initial reference point"
+  ],
+  "answer": 2,
+  "explanation": "High self-rating is the tendency to think you are above average, as with drivers. Overestimating the odds of good outcomes is optimism bias, using only confirming information is confirmation bias, and relying on an initial figure is anchoring.",
+  "source": "generated",
+  "ref": "L11 s78"
+ },
+ {
+  "id": "q26-2040",
+  "concept": "c26-self-rating-optimism",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "In the lecture, what is optimism bias?",
+  "options": [
+   "Overrating the chance of good outcomes and underrating negatives",
+   "Rating yourself above the average person you compare yourself with",
+   "Trading too often because you trust your own forecasts",
+   "Copying what your neighbours do with their savings",
+   "Holding on to losing positions in the hope of recovery"
+  ],
+  "answer": 0,
+  "explanation": "Optimism bias is overestimating the chance of good outcomes and underestimating the bad ones. Rating yourself above average is high self-rating, trading too often is overconfidence, copying others is herd mentality and holding losers is the disposition effect.",
+  "source": "generated",
+  "ref": "L11 s80"
+ }
+]

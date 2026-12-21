@@ -1,0 +1,226 @@
+[
+ {
+  "id": "q14-1041",
+  "concept": "c14-cost-of-equity-dgm",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why must the dividend growth model for the cost of equity use D1 rather than D0 when a company says 'we just paid $1.50 a share'?",
+  "options": [
+   "D0 is before tax while D1 is after tax, so the model needs the after-tax one",
+   "D1 is always larger than D0 and the model needs the larger figure to work",
+   "The model needs D1 so that growth is taken out of the required return",
+   "The first dividend still to come is next year's, D0(1 + g)"
+  ],
+  "answer": 3,
+  "explanation": "The share price is the present value of future dividends, and the first one still to be received is a year away: D1 = D0(1 + g). The dividend just paid has already gone to the previous owner. The tax status of dividends and the size ordering are not the reason, and growth is added to the return, not removed.",
+  "source": "generated",
+  "ref": "L08 s24; TB 14.3"
+ },
+ {
+  "id": "q14-1042",
+  "concept": "c14-cost-of-equity-dgm",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Cranbrook Mills just paid a dividend of $1.00 a share and pays out 40% of earnings. Its return on equity is 12%, and the shares trade at $25.00. Using g = plowback ratio × ROE, what is the cost of ordinary shares by the dividend growth model?",
+  "options": [
+   "11.20%",
+   "8.99%",
+   "4.29%",
+   "9.09%",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "Plowback b = 1 − 0.40 = 0.60, so g = 0.60 × 12% = 7.2%. D1 = 1.00 × 1.072 = $1.072, and k_E = 1.072/25 + 0.072 = 11.49%, which is not listed. 11.20% uses D0, 8.99% uses the payout ratio as if it were the plowback ratio (g = 4.8%), 4.29% forgets to add g, and 9.09% adds the wrong g (the payout-based 4.8%) to the correct yield.",
+  "source": "generated",
+  "ref": "TB 14.3; L08 s25"
+ },
+ {
+  "id": "q14-1043",
+  "concept": "c14-dgm-vs-capm",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Harbour Biotech has never paid a dividend and does not expect to for ten years, but its equity beta is well known. Which estimate of its cost of equity can the treasurer use?",
+  "options": [
+   "The dividend growth model only",
+   "The CAPM only",
+   "Either, with the same result",
+   "Neither; the cost of equity cannot be estimated"
+  ],
+  "answer": 1,
+  "explanation": "The dividend growth model needs dividends to grow from, so it cannot be applied to a firm that pays none. The CAPM only needs R_F, the market risk premium and beta, so it works for non-payers. The two methods rarely give the same result, and a missing dividend does not make the cost of equity inestimable.",
+  "source": "generated",
+  "ref": "TB 14.3; L08 s24-26"
+ },
+ {
+  "id": "q14-1044",
+  "concept": "c14-dgm-vs-capm",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "For Fraser Mining, beta is 1.05, T-bills yield 3.0% and the market risk premium is 6.0%. The firm just paid a dividend of $1.50 a share, dividends grow 3.2% a year, and the price is $30.00. Both estimates look reasonable, so the analyst averages them. What cost of ordinary shares results?",
+  "options": [
+   "9.30%",
+   "8.36%",
+   "8.75%",
+   "7.23%",
+   "8.83%"
+  ],
+  "answer": 4,
+  "explanation": "CAPM = 3.0% + 1.05 × 6.0% = 9.30%. DGM = 1.50 × 1.032/30 + 0.032 = 8.3600%. The average is 8.83%. 9.30% and 8.36% each use only one estimate, 8.75% uses D0 instead of D1 in the growth model, and 7.23% averages the CAPM figure with the dividend yield alone (g left out).",
+  "source": "generated",
+  "ref": "TB 14.3; L08 s26"
+ },
+ {
+  "id": "q14-1045",
+  "concept": "c14-dgm-vs-capm",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Ottawa Valley Retail has a beta of 1.3. The risk-free rate is 3.0% and the expected market return is 9.0%. Next year's dividend is forecast at $1.20, growth is 3.0% and the price is $30.00. The analyst judges both methods reasonable and averages them. What is the cost of ordinary shares?",
+  "options": [
+   "7.40%",
+   "10.80%",
+   "8.90%",
+   "9.35%",
+   "7.00%"
+  ],
+  "answer": 2,
+  "explanation": "CAPM = 3.0% + 1.3 × 6.0% = 10.80%; DGM = 1.20/30 + 3.0% = 7.00% (D1 is given, so it is not grown again). Average = 8.90%. 7.40% forgets to add g in the growth model, 9.35% multiplies beta by the market return, 10.80% uses the CAPM alone, and 7.00% the growth model alone.",
+  "source": "generated",
+  "ref": "TB 14.3; L08 s26"
+ },
+ {
+  "id": "q14-1046",
+  "concept": "c14-dgm-vs-capm",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "A fast-growing software firm pays a token dividend. Its CAPM estimate of cost of equity is 13.5% but the dividend growth model gives 4.8%. Why is the growth model unreliable here?",
+  "options": [
+   "A token dividend yield and an unsteady growth rate make it unreliable",
+   "Dividends are paid from after-tax profit, so the model understates every firm's cost",
+   "The CAPM is exact, whereas the growth model can never be used for any firm at all",
+   "Fast-growing firms have a lower cost of equity than slow-growing firms of the same risk"
+  ],
+  "answer": 0,
+  "explanation": "The growth model builds the cost from a dividend yield plus a constant g. For a firm paying a token dividend the yield is near zero, and its growth cannot be summarised by one steady rate, so the estimate is far too low. The CAPM prices systematic risk directly. The growth model is fine for stable payers, and growth does not lower the required return.",
+  "source": "generated",
+  "ref": "TB 14.3; L08 s26"
+ },
+ {
+  "id": "q14-1047",
+  "concept": "c14-dgm-vs-capm",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which list contains only inputs that are directly observable today, as opposed to estimated, for the two cost-of-equity methods?",
+  "options": [
+   "Beta, the market risk premium and the growth rate g",
+   "The share price, last dividend paid and T-bill yield",
+   "The growth rate g, beta and the T-bill yield, all quoted daily",
+   "The market risk premium, the share price and beta"
+  ],
+  "answer": 1,
+  "explanation": "The price, the dividend just paid and the T-bill yield can be read from the market. Beta, the market risk premium and the growth rate g must be estimated from history or forecasts, which is why the two methods rarely agree.",
+  "source": "generated",
+  "ref": "TB 14.3; L08 s24-26"
+ },
+ {
+  "id": "q14-1048",
+  "concept": "c14-dgm-vs-capm",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "For Cormorant Shipping the CAPM gives 9.6% and the growth model gives 3.1% (a very low dividend yield and a modest g). For Heron Paper they give 9.6% and 9.0%. What should the analyst do?",
+  "options": [
+   "Average the pairs of estimates for both firms",
+   "Use the lower estimate for both firms, as it is the safer figure",
+   "Use the growth model for both firms, since it uses the observable price",
+   "Average Heron's pair; set aside Cormorant's growth-model figure"
+  ],
+  "answer": 3,
+  "explanation": "If both estimates look reasonable, average them (Heron: 9.3%); if one looks unreasonable, set it aside (Cormorant: rely on the CAPM, 9.6%). Averaging in a 3.1% estimate would drag the cost of equity far below any plausible required return for risky ordinary shares, and always taking the lower or the same method ignores the judgement the professor asks for.",
+  "source": "generated",
+  "ref": "TB 14.3; L08 s26"
+ },
+ {
+  "id": "q14-1049",
+  "concept": "c14-dgm-vs-capm",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "The CAPM cost of ordinary shares for Rimouski Marine is 9.0%. The firm just paid a dividend of $1.20 a share and the price is $30.00. What constant dividend growth rate g would make the dividend growth model give the same 9.0%? Answer in % per annum to 4 decimals.",
+  "answer": 4.8077,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(9.0-1.20/30*100)/(1+1.20/30)",
+  "steps": [
+   {
+    "label": "D0/P0",
+    "value": 4.0,
+    "check": "1.20/30*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Solve g from k = D0(1+g)/P0 + g",
+    "value": 4.8077,
+    "check": "(9.0-1.20/30*100)/(1+1.20/30)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "k = D0(1 + g)/P0 + g = D0/P0 + g (D0/P0 + 1), with D0/P0 = 1.20/30 = 4.00%.",
+   "9.0 = 4.0 + g × 1.04, so g = (9.0 − 4.0)/1.04 = 4.8077%.",
+   "Check: 1.20 × 1.048077/30 + 0.048077 = 0.041923 + 0.048077 = 0.09."
+  ],
+  "keystrokes": [
+   "9 − 4 = 5; ÷ 1.04 = 4.8077"
+  ],
+  "errors": [
+   {
+    "id": "d0-for-d1",
+    "label": "Treated D0 as D1",
+    "value": 5.0,
+    "check": "9.0-1.20/30*100",
+    "explain": "This ignores that D1 = D0(1 + g); it gives 5.0% and overshoots the growth rate."
+   },
+   {
+    "id": "r-plus-g",
+    "label": "Added the yield to the CAPM figure",
+    "value": 13.0,
+    "check": "9.0+1.20/30*100",
+    "explain": "g = k − yield, so the yield is subtracted, not added."
+   },
+   {
+    "id": "yield-only",
+    "label": "Gave the dividend yield",
+    "value": 4.0,
+    "check": "1.20/30*100",
+    "explain": "That is D0/P0, not the growth rate."
+   }
+  ],
+  "explanation": "Solve k = D0(1 + g)/P0 + g for g: g = (k − D0/P0)/(1 + D0/P0) = (9.0 − 4.0)/1.04 = 4.8077%. This is the growth rate that would reconcile the two estimates.",
+  "source": "generated",
+  "ref": "TB 14.3 (reverse)"
+ }
+]

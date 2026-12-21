@@ -7,6 +7,13 @@ export const ART = {
   "h": 640,
   "placeholder": true
  },
+ "banner-fin201f": {
+  "file": "banner-fin201f.webp",
+  "v": "26562",
+  "w": 960,
+  "h": 640,
+  "placeholder": true
+ },
  "banner-mark201": {
   "file": "banner-mark201.webp",
   "v": "24878",

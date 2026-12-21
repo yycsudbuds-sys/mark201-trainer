@@ -1,0 +1,1086 @@
+{
+ "chapter": 24,
+ "title": "Forwards, futures and hedging",
+ "topics": [
+  {
+   "id": "t24-1",
+   "order": 1,
+   "title": "Derivatives and risk transfer",
+   "summary": "A derivative is a contract whose value comes from an underlying asset such as oil, wheat, gold, a currency or an interest rate. Firms use derivatives to pass financial risk to someone willing to carry it. The professor sorts the players into hedgers (they have a real interest in the underlying and pay to cut risk), speculators (no interest, they take risk for an expected profit and help price discovery) and arbitrageurs (they profit from mispricing).",
+   "concepts": [
+    "c24-derivative-basics",
+    "c24-hedge-speculate-arbitrage"
+   ]
+  },
+  {
+   "id": "t24-2",
+   "order": 2,
+   "title": "Forward contracts",
+   "summary": "A forward is a private agreement to buy or sell an asset at a future date at a price fixed today. The buyer is long and the seller is short; nothing is paid at the start and everything is settled at the end, by delivery or in cash. The professor's comparison table sets forwards (OTC, customized, counterparty risk) against futures (exchange, standardized, margin, clearing house).",
+   "concepts": [
+    "c24-forward-contract",
+    "c24-forwards-vs-futures"
+   ]
+  },
+  {
+   "id": "t24-3",
+   "order": 3,
+   "title": "Futures markets: margin, open interest and prices",
+   "summary": "Futures trade on an exchange in standard contracts. Every day each position is marked to market and the gain or loss moves through the traders' margin accounts. Open interest counts the contracts outstanding and volume counts the trades. A futures price follows from the spot price and the cost of carry, and the lecture's WTI crude table shows how prices are quoted and settled.",
+   "concepts": [
+    "c24-margin-marking-to-market",
+    "c24-open-interest-volume",
+    "c24-futures-prices"
+   ]
+  },
+  {
+   "id": "t24-4",
+   "order": 4,
+   "title": "Building a hedge",
+   "summary": "To hedge you first find which way a price move hurts you, then take the opposite position: producers go short, users go long. Next you work out how many contracts you need and check the outcome, which with a perfect hedge is a locked-in price. Real hedges are imperfect: contract sizes, dates, grades and basis risk leave some exposure.",
+   "concepts": [
+    "c24-exposure-hedge-direction",
+    "c24-hedge-contracts-outcome",
+    "c24-basis-imperfect-hedge"
+   ]
+  },
+  {
+   "id": "t24-5",
+   "order": 5,
+   "title": "Currency and option hedges",
+   "summary": "Exporters and importers hedge foreign-currency receipts and payments with forwards or currency futures, and the trick is the direction of the exchange-rate quote. A firm can also hedge with options instead of futures. That works like insurance: it pays a premium and keeps the upside, where a futures hedge locks in one price for free.",
+   "concepts": [
+    "c24-fx-hedging",
+    "c24-options-vs-futures-hedge"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "c24-derivative-basics",
+   "topic": "t24-1",
+   "term": "Derivatives and why firms manage financial risk",
+   "definition": "A derivative is a financial instrument whose value is derived from (related to) the value of some other underlying asset, or possibly more than one. The four major types are forwards, futures, options and swaps.",
+   "explain": "The underlying can be a commodity (coffee, wheat, crude oil), a precious metal, a currency, an interest rate, a stock index, or even another derivative. Business risk is the risk of the firm's own operations, which it is in business to carry. Financial risk here means exposure to market prices and rates (commodities, exchange rates, interest rates). Derivatives let a firm transfer that financial risk to someone who is paid to bear it. Hedging steadies near-term cash flows (transaction exposure) and buys time to adapt, but it cannot fix a permanent shift in the economics of the business (economic exposure). A swap, which the lecture only names, exchanges cash flows on several future dates: it is a series of forwards.",
+   "example": "A Saskatchewan farmer agrees today to sell 500 tonnes of canola in October at a fixed price. The contract's value is derived from the canola price. If canola rises $15 per tonne, the contract loses 15 × 500 = $7,500 for the farmer, while the crop in the bin gains $7,500. The derivative has offset the price risk.",
+   "contrast": "Forwards, futures and swaps bind both sides and cost nothing to enter. An option gives its holder a right, not an obligation, and costs a premium. A share or bond is a claim on the firm's cash flows; a derivative is a side contract on a price. Buffett called derivatives 'financial weapons of mass destruction'; Culp replied that blaming derivatives for losses is like blaming cars for drunk-driving deaths. The tool is neutral and the user decides whether it hedges or speculates.",
+   "trap": "Read the name backwards: 'oil futures' are futures on oil and 'gold futures options' are options on gold futures. In risk management, 'financial risk' means exposure to prices and rates. In capital structure (chapter 16) it means the extra equity risk from debt. Economic exposure cannot be hedged away permanently.",
+   "mnemonic": "FFOS: Forwards, Futures, Options, Swaps.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "The four major types of derivative",
+    "head": [
+     "Type",
+     "What it is",
+     "Cost to enter",
+     "Where traded"
+    ],
+    "rows": [
+     [
+      "Forward",
+      "Private obligation to buy/sell at a set price on a future date",
+      "None",
+      "Over the counter"
+     ],
+     [
+      "Futures",
+      "Standardized forward, settled daily through margin",
+      "None (margin is collateral)",
+      "Exchange, clearing house"
+     ],
+     [
+      "Option",
+      "Right, not obligation, to buy (call) or sell (put) at a strike",
+      "Premium",
+      "Exchange or OTC"
+     ],
+     [
+      "Swap",
+      "Exchange of cash flows on several dates (a series of forwards)",
+      "None",
+      "Over the counter, via a swap dealer"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c24-hedge-speculate-arbitrage",
+   "topic": "t24-1",
+   "term": "Hedging, speculating and arbitrage (risk transfer and compensation)",
+   "definition": "A hedger has a genuine interest in the underlying and takes a derivative position to reduce exposure, and is willing to pay something for that. A speculator has no interest in the underlying and takes on exposure aiming to profit. An arbitrageur profits from mispriced instruments by locking in a riskless gain.",
+   "explain": "Speculators help with price discovery and expect to earn something for carrying the risk hedgers shed. The professor notes that exchanges set up contracts only where a hedging need exists, otherwise it would be gambling. Compensation with futures: in a bumper-crop year the farmer goes short, and the speculator goes long at a futures price below what he expects the spot price to be at delivery. The farmer gets certainty and the speculator expects a profit on average. With options, the farmer buys a put and the speculator sells it for a premium he expects to exceed his average losses. Arbitrage opportunities are rare and short-lived because traders close them at once.",
+   "example": "A farmer sells 10 wheat futures (5,000 bushels each) at $6.00, locking in 6.00 × 50,000 = $300,000. The speculator who buys them expects spot wheat of $6.25 at delivery, so his expected profit is (6.25 − 6.00) × 50,000 = $12,500. That $12,500 is the farmer's expected cost of certainty.",
+   "contrast": "The same contract can be a hedge or a speculation: it depends on whether the holder has an offsetting exposure in the underlying. Hedging reduces exposure and speculation increases it. Arbitrage needs no view on prices, only a price that breaks a no-arbitrage relationship (such as a futures price above spot plus cost of carry).",
+   "trap": "The hedger does not expect to make money on the derivative; on average a hedger pays a little for certainty, and a hedge that loses on the futures leg has still done its job. The speculator is not just gambling: he provides liquidity and price discovery and is paid for risk. 'Riskless profit from a price gap' signals arbitrage, not speculation.",
+   "mnemonic": "Hedger: has it. Speculator: wants the swing. Arbitrageur: spots the gap.",
+   "formula": "Expected speculator profit (long) = (E[S_T] − F0) × Q",
+   "given": false,
+   "archetypes": [
+    "SPECPROFIT"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Three reasons to trade a derivative",
+    "head": [
+     "Role",
+     "Interest in the underlying?",
+     "Aim",
+     "Effect on exposure",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Hedger",
+      "Yes (produces or uses it)",
+      "Reduce risk; willing to pay for certainty",
+      "Reduces it",
+      "Farmer sells wheat futures before harvest"
+     ],
+     [
+      "Speculator",
+      "No",
+      "Profit from expected price moves; price discovery",
+      "Increases it",
+      "Trader buys wheat futures expecting a rise"
+     ],
+     [
+      "Arbitrageur",
+      "No",
+      "Riskless profit from a mispricing",
+      "None (offsetting trades)",
+      "Buy gold spot, sell overpriced gold futures"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c24-forward-contract",
+   "topic": "t24-2",
+   "term": "Forward contracts: long and short positions and payoff",
+   "definition": "A forward contract is a private (over-the-counter) agreement to buy or sell a set quantity of an asset on a future date at a price agreed today, the forward price F0. The buyer is long: it must take delivery and pay F0. The seller is short: it must deliver and receive F0.",
+   "explain": "No money changes hands when the contract is made. Everything is settled at termination, either by delivery or by a cash settlement of the difference. The long gains when the price rises, with payoff (S_T − F0) × Q. The short gains when it falls, with payoff (F0 − S_T) × Q. It is zero-sum: one side's gain is the other's loss. There is no premium, so the payoff is the profit, and it can be negative because both sides are obliged. Practice final Q1: a silver miner that agrees with a solar panel maker to deliver silver in two months at a set price has a short forward position.",
+   "example": "Long forward on 1,000 barrels at F0 = $72.00. If S_T = $78.50: long payoff = (78.50 − 72.00) × 1,000 = +$6,500 and the short pays $6,500. If S_T = $69.00: long payoff = (69.00 − 72.00) × 1,000 = −$3,000 and the short gains $3,000.",
+   "contrast": "Forward vs futures: a forward is a private, customized deal settled at the end; a futures contract is exchange-traded, standardized and settled daily. Forward vs option: a forward obliges both sides and costs nothing; an option gives the holder a choice and costs a premium. 'Get it right': long the underlying means you hold the asset; short the underlying means you need to buy it. A miner is naturally long silver, so it hedges with a short forward.",
+   "trap": "The party that agrees to deliver or sell is short, even if it owns the asset. 'Agree with [a named firm]' signals a private contract, so a forward and not a futures contract. Do not subtract a premium: forwards have none. For the short, a price rise is a loss.",
+   "mnemonic": "Deliver = short, take delivery = long.",
+   "formula": "Long payoff = (S_T − F0) × Q;  short payoff = (F0 − S_T) × Q",
+   "given": false,
+   "archetypes": [
+    "FWDPAYOFF"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Forward on 1,000 barrels at F0 = $72.00: payoff at maturity",
+    "head": [
+     "Spot at maturity S_T",
+     "Long payoff",
+     "Short payoff"
+    ],
+    "rows": [
+     [
+      "$66.00",
+      "−$6,000",
+      "+$6,000"
+     ],
+     [
+      "$69.00",
+      "−$3,000",
+      "+$3,000"
+     ],
+     [
+      "$72.00",
+      "$0",
+      "$0"
+     ],
+     [
+      "$75.00",
+      "+$3,000",
+      "−$3,000"
+     ],
+     [
+      "$78.50",
+      "+$6,500",
+      "−$6,500"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c24-forwards-vs-futures",
+   "topic": "t24-2",
+   "term": "Forwards versus futures: the comparison table",
+   "definition": "A futures contract is an exchange-traded, standardized forward-type contract whose gains and losses are settled daily (marked to market) through margin accounts, with the clearing house bearing counterparty risk. A forward is an over-the-counter, customized contract settled at termination, with counterparty risk borne by the two parties.",
+   "explain": "The professor's table compares them row by row. Trading: forwards are OTC private contracts; futures trade via an exchange. Specification: forwards are customized; futures are standardized (perhaps with a range of qualities, locations and dates). Price: forwards are settled at termination; futures daily. Security: forwards need none or agreed collateral; futures need a margin account. Counterparty risk: forwards leave it with the parties; futures pass it to the clearing house. Liquidity: a forward has no easy exit (you must make a new offsetting contract); a futures position is easy to offset. Typical closure: forwards end in delivery or cash settlement (genuine participants); futures are usually offset before delivery (speculators). Futures are more common because standardization brings liquidity and daily settlement limits default.",
+   "example": "A Saskatchewan grower who must sell exactly 1,730 tonnes of canola to one crusher on 17 September uses a forward with that crusher. A trader who wants two weeks of exposure to canola buys futures (20-tonne contracts) and offsets them long before delivery.",
+   "contrast": "Futures/forwards vs options: one futures price vs a choice of strikes; no cost of entry vs a premium; an obligation vs a right. Settled daily (futures) vs settled at termination (forwards). The clearing house carries futures counterparty risk; in a forward each party carries the other's.",
+   "trap": "'Futures have no counterparty risk' is wrong: the clearing house bears it. 'Most futures end in delivery' is wrong: most are offset. A forward is not marked to market. You prefer a forward when your quantity, date or grade does not match a standard contract.",
+   "mnemonic": "Forward = Flexible but Fragile; Futures = Fixed format, Fenced by the clearing house.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Forwards versus futures (lecture 07, slide 6)",
+    "head": [
+     "Feature",
+     "Forwards (OTC)",
+     "Futures (exchange traded)"
+    ],
+    "rows": [
+     [
+      "Method of trading",
+      "Over the counter, private contract",
+      "Traded via an exchange"
+     ],
+     [
+      "Contract specification",
+      "Customized / negotiated",
+      "Standardized (may allow a range of quality, locations, dates)"
+     ],
+     [
+      "Price",
+      "Settled at termination",
+      "Settled daily (marked to market)"
+     ],
+     [
+      "Security",
+      "None, or collateral agreed",
+      "Margin account required"
+     ],
+     [
+      "Counterparty risk",
+      "Borne by counterparties",
+      "Borne by clearing house"
+     ],
+     [
+      "Liquidity risk",
+      "No easy exit: make a new contract to offset",
+      "Easy to offset and close out"
+     ],
+     [
+      "Most typical closure",
+      "Delivery or cash settlement (genuine participants)",
+      "Offset prior to delivery (speculators)"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c24-margin-marking-to-market",
+   "topic": "t24-3",
+   "term": "Margin, daily settlement and marking to market",
+   "definition": "Futures traders post margin, a performance deposit, in a margin account. At the end of each day the exchange sets a settlement price and marks every position to market: the change from yesterday's settlement price × contract size × number of contracts is credited to the long and debited from the short (or the reverse when the price falls).",
+   "explain": "Daily settlement means gains and losses are realized every day rather than at maturity, so no large unpaid loss can build up; that is how the clearing house can bear the counterparty risk. If a balance falls too low, the broker asks for more money (a margin call), and a trader who cannot pay is closed out. Over the life of the position the daily settlements add up to (final price − opening price) × size × contracts: the same total as a forward, but paid as you go. In class, a coffee futures contract opened at 1,000 with $500 margin each side; at 1,100 the long had $600 and the short $400; at 1,300 the long had $800 and the short $200.",
+   "example": "Long 2 WTI contracts (1,000 barrels each) at $70.00 with $12,000 margin. Day 1 settles at $71.20: gain 1.20 × 2,000 = $2,400, balance $14,400. Day 2 settles at $69.90: loss 1.30 × 2,000 = $2,600, balance $11,800. Check: (69.90 − 70.00) × 2,000 = −$200 = 11,800 − 12,000.",
+   "contrast": "Forwards settle only at termination. Margin is collateral that still belongs to the trader; it is not a premium or a fee. Option holders post no margin; only option writers do.",
+   "trap": "The short loses when the price rises. Measure each day's change from yesterday's settlement price, not from the opening price. Multiply by contract size and by the number of contracts. Marking to market does not change the total gain or loss.",
+   "mnemonic": "Settle, multiply, credit the winner, debit the loser, repeat tomorrow.",
+   "formula": "Daily gain (long) = (F_t − F_{t−1}) × contract size × N;  margin_t = margin_{t−1} ± daily gain",
+   "given": false,
+   "archetypes": [
+    "MTM"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "The professor's coffee example (one-unit contract, $500 margin each side)",
+    "head": [
+     "Day",
+     "Settlement price",
+     "Change",
+     "Long margin",
+     "Short margin"
+    ],
+    "rows": [
+     [
+      "Open",
+      "1,000",
+      "–",
+      "$500",
+      "$500"
+     ],
+     [
+      "1",
+      "1,100",
+      "+100",
+      "$600",
+      "$400"
+     ],
+     [
+      "2",
+      "1,300",
+      "+200",
+      "$800",
+      "$200"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c24-open-interest-volume",
+   "topic": "t24-3",
+   "term": "Open interest and trading volume",
+   "definition": "Open interest (OI) is the number of contracts outstanding. Trading volume is the number of contracts traded, where each trade is one buy matched with one sell.",
+   "explain": "A trader can do four things: buy to open (++long), sell to open (++short), sell to close (−−long) and buy to close (−−short). Every trade matches a buy with a sell, giving four kinds of match. Buy-to-open with sell-to-open creates a contract (OI +1). Sell-to-close with buy-to-close closes one (OI −1). Buy-to-open with sell-to-close passes the long side to a new holder (OI unchanged). Sell-to-open with buy-to-close passes the short side (OI unchanged). So the change in OI is the DIFFERENCE between contracts opened and closed. Volume is the SUM of all four kinds, which also equals the number of sides bought or the number of sides sold.",
+   "example": "In one day: 300 trades open new contracts, 120 close contracts, 200 pass on a long side and 80 pass on a short side. Volume = 300 + 120 + 200 + 80 = 700. Change in OI = 300 − 120 = +180, so OI rises from 5,000 to 5,180.",
+   "contrast": "OI is a stock (contracts outstanding at a moment); volume is a flow (contracts traded during the day). OI is counted in contracts, not dollars. The WTI screen in the review lecture shows volume; newspaper futures tables often show open interest.",
+   "trap": "Do not count each side of a trade separately: one buy matched with one sell is one contract of volume. Not every buy raises OI; a buy to close lowers it. A new trader entering does not raise OI if the other side is someone leaving.",
+   "mnemonic": "OI = opened minus closed; volume = everything.",
+   "formula": "ΔOI = contracts opened − contracts closed;  volume = sum of all trades",
+   "given": false,
+   "archetypes": [
+    "OI"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "The four kinds of match (Open Interest and Trading Volume handout)",
+    "head": [
+     "Buyer",
+     "Seller",
+     "What happens",
+     "Open interest",
+     "Volume"
+    ],
+    "rows": [
+     [
+      "Buy to open (++long)",
+      "Sell to open (++short)",
+      "A contract is opened",
+      "+1",
+      "+1"
+     ],
+     [
+      "Buy to close (−−short)",
+      "Sell to close (−−long)",
+      "A contract is closed",
+      "−1",
+      "+1"
+     ],
+     [
+      "Buy to open (++long)",
+      "Sell to close (−−long)",
+      "Long side changes hands",
+      "0",
+      "+1"
+     ],
+     [
+      "Buy to close (−−short)",
+      "Sell to open (++short)",
+      "Short side changes hands",
+      "0",
+      "+1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c24-futures-prices",
+   "topic": "t24-3",
+   "term": "Futures prices: cost of carry and the futures price table",
+   "definition": "With no income and no storage costs, the forward or futures price for delivery in T years is the spot price carried forward at the risk-free rate: F0 = S0 × (1 + R_f)^T with R_f effective per annum (equivalently F0 = S0 × e^{rT} with continuous r). Storage costs raise F0, and income or a convenience yield from holding the asset lowers it.",
+   "explain": "Buying the asset now with borrowed money and holding it to T delivers the same asset as a long forward, so by the law of one price the two must cost the same. If F0 > S0(1 + R_f)^T, buy spot with borrowed money and sell forward for a riskless profit. If F0 < S0(1 + R_f)^T, sell spot (or short it), invest the cash and go long the forward. The review lecture's CME WTI crude (CL) screen for 12 April 2018 has one row per delivery month. Its columns are Last (latest trade), Change (last − prior settle), Prior settle (yesterday's settlement price, used for marking to market), Open, High, Low, Volume and Hi/Low limit (prior settle ± $6.00). One CL contract is 1,000 barrels. On that screen prices fall with maturity, from 66.66 for May 2018 to 60.44 for June 2019. That is backwardation: holding oil now was worth more than interest plus storage. Prices rising with maturity is contango.",
+   "example": "Gold spot is $2,400 per ounce, R_f = 4% per annum EAR, no storage, delivery in 6 months: F0 = 2,400 × 1.04^0.5 = $2,447.53. WTI May 2018: last 66.66, prior settle 66.82, so change = −0.16 and one contract at the last price is worth 66.66 × 1,000 = $66,660.",
+   "contrast": "The futures price is not the market's forecast of the future spot price. Carry and arbitrage pin it, and the gap to the expected spot is what pays speculators. Settlement price vs last trade: marking to market uses the settlement price. Volume vs open interest: trades today vs contracts outstanding.",
+   "trap": "Compound, do not use simple interest: S0(1 + R_f)^T, not S0(1 + R_f × T). Convert months to years. Grain quotes are in cents per bushel (441.25 means $4.4125). Backwardation is not an arbitrage, because you cannot short oil you do not hold, and holders value having it now. The formula is not on the formula sheet: it is FV = PV(1 + R)^N applied to the spot price.",
+   "mnemonic": "Futures = spot carried forward (plus storage, minus income).",
+   "formula": "F0 = S0 × (1 + R_f)^T  (no storage, no income);  + storage paid at T, − future value of income",
+   "given": false,
+   "archetypes": [
+    "CARRY",
+    "QUOTE"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "CME WTI crude futures (CL), 12 April 2018 (excerpt from the review lecture)",
+    "head": [
+     "Month",
+     "Last",
+     "Change",
+     "Prior settle",
+     "Volume",
+     "Hi / Low limit"
+    ],
+    "rows": [
+     [
+      "May 2018",
+      "66.66",
+      "−0.16",
+      "66.82",
+      "196,265",
+      "72.82 / 60.82"
+     ],
+     [
+      "Jun 2018",
+      "66.57",
+      "−0.17",
+      "66.74",
+      "43,865",
+      "72.74 / 60.74"
+     ],
+     [
+      "Dec 2018",
+      "63.60",
+      "−0.12",
+      "63.72",
+      "9,469",
+      "69.72 / 57.72"
+     ],
+     [
+      "Jan 2019",
+      "63.00",
+      "−0.21",
+      "63.21",
+      "812",
+      "69.21 / 57.21"
+     ],
+     [
+      "Jun 2019",
+      "60.44",
+      "−0.21",
+      "60.65",
+      "2,817",
+      "66.65 / 54.65"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c24-exposure-hedge-direction",
+   "topic": "t24-4",
+   "term": "Identifying exposure and choosing long or short to hedge",
+   "definition": "To hedge, first find how the firm's value moves with the price (its risk profile), then take a derivative position whose payoff moves the opposite way. A firm hurt by a price fall (a producer or seller, naturally long) goes short futures or forwards. A firm hurt by a price rise (a buyer or user, naturally short) goes long.",
+   "explain": "A producer's risk profile slopes up (higher price, higher value) and a user's slopes down. A short forward's payoff slopes down and a long forward's slopes up, so adding the right one flattens the profile. Lecture examples: a wheat farmer goes short wheat futures (or long wheat puts). An airline worried about jet fuel goes long crude oil futures (or long calls, or long futures options), or hedges jet fuel or gasoline directly if that market is big enough. Interest rates work in reverse: a firm that will borrow next year and fears higher rates sells bond futures, because bond prices fall when rates rise. Exposure can be indirect: a firm heating with natural gas whose rivals use oil is hurt when oil becomes cheap. Hedge the net exposure of the whole firm, not each division alone.",
+   "example": "A canola grower expects 2,000 tonnes and fears a price drop, so it sells 2,000 ÷ 20 = 100 canola futures. If canola falls $30 per tonne, the crop is worth 30 × 2,000 = $60,000 less and the short futures gain $60,000. A flour mill that must buy wheat does the opposite and buys wheat futures.",
+   "contrast": "Being long the underlying (you own it) is not the same as taking a long hedge. The hedge direction is the opposite of your natural position. 'Selling futures' means going short, 'buying futures' means going long.",
+   "trap": "Taking the same side as your natural exposure doubles the risk. Rate hedges invert: rising rates means short bond futures. Read currency quotes carefully. 'Record harvest' or 'excess supply' means prices will fall, which hurts the seller, so sell futures.",
+   "mnemonic": "Sell what you will sell; buy what you will buy.",
+   "formula": "Risk profile + offsetting payoff profile = flat (hedged) profile",
+   "given": false,
+   "archetypes": [],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Which way to hedge",
+    "head": [
+     "Firm",
+     "Hurt by",
+     "Futures/forward hedge",
+     "Option hedge"
+    ],
+    "rows": [
+     [
+      "Wheat farmer, silver miner, oil producer",
+      "Price fall",
+      "Short (sell) futures or forwards",
+      "Buy puts"
+     ],
+     [
+      "Airline, flour mill, candy maker",
+      "Price rise",
+      "Long (buy) futures or forwards",
+      "Buy calls"
+     ],
+     [
+      "Firm refinancing debt next year",
+      "Interest rates rise",
+      "Short bond futures",
+      "Buy puts on bonds (calls on rates)"
+     ],
+     [
+      "Exporter paid in foreign currency",
+      "Foreign currency weakens",
+      "Sell the currency forward / short FX futures",
+      "Buy puts on the currency"
+     ],
+     [
+      "Importer paying in foreign currency",
+      "Foreign currency strengthens",
+      "Buy the currency forward / long FX futures",
+      "Buy calls on the currency"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c24-hedge-contracts-outcome",
+   "topic": "t24-4",
+   "term": "Sizing a futures hedge and its locked-in outcome",
+   "definition": "Number of contracts = quantity to hedge ÷ contract size, rounded to whole contracts. With a perfect hedge the firm locks in the futures price: the spot transaction plus the futures gain or loss equals F0 × Q, whatever the price at maturity.",
+   "explain": "A short hedger (producer) sells at spot and earns S_T × Q, plus the futures gain (F0 − S_T) × Q, for a total of F0 × Q. A long hedger (user) pays S_T × Q at spot, less its futures gain (S_T − F0) × Q, for a total of F0 × Q. A loss on the futures leg is not a failed hedge, because the spot side gained the same amount. Ignore marking to market when finding the outcome: the daily settlements add up to the same total. The textbook's farm sells 10 contracts of 5,000 bushels at $2 and nets $100,000 whether wheat ends at $1 or at $3.",
+   "example": "A mill needs 120,000 bushels of wheat in July. July futures are $6.10 and a contract is 5,000 bushels, so it buys 120,000 ÷ 5,000 = 24 contracts and locks in 6.10 × 120,000 = $732,000. If July spot is $5.70, the futures lose (5.70 − 6.10) × 120,000 = −$48,000 and the mill pays 5.70 × 120,000 = $684,000 at spot. Total cost = 684,000 + 48,000 = $732,000.",
+   "contrast": "Hedge outcome vs speculative profit: the hedger judges the combined position, not the futures leg alone. A perfect hedge locks F0, while an imperfect hedge locks F0 plus the basis. An option hedge sets a floor or cap, costs a premium and keeps the upside.",
+   "trap": "Divide by the right contract size (5,000 bushels, 100 ounces, 1,000 barrels, 20 tonnes). Convert cents per bushel to dollars. Get the sign of the futures gain right for a short. Do not add the futures loss on top of the locked-in price as an extra cost.",
+   "mnemonic": "Spot side + futures side = F0 × Q.",
+   "formula": "N = Q ÷ contract size;  hedged total = S_T × Q ± futures gain = F0 × Q",
+   "given": false,
+   "archetypes": [
+    "HEDGE"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Wheat farm, 50,000 bushels, short 10 futures at $6.00 (ignore marking to market)",
+    "head": [
+     "Wheat price at harvest",
+     "Crop sold at spot",
+     "Futures gain (loss)",
+     "Net received"
+    ],
+    "rows": [
+     [
+      "$5.40",
+      "$270,000",
+      "+$30,000",
+      "$300,000"
+     ],
+     [
+      "$6.00",
+      "$300,000",
+      "$0",
+      "$300,000"
+     ],
+     [
+      "$6.70",
+      "$335,000",
+      "−$35,000",
+      "$300,000"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c24-basis-imperfect-hedge",
+   "topic": "t24-4",
+   "term": "Basis, cross-hedging and why hedges are imperfect",
+   "definition": "Basis = spot price of the asset being hedged − futures price of the contract used. When a hedge is lifted, the realized price equals the futures price locked in plus the basis at that moment (F0 + b1), so any unexpected change in the basis leaves risk: basis risk.",
+   "explain": "Hedges are rarely perfect. The quantity may be uncertain (crop size) or not a whole number of contracts. The date needed may not match a contract month, so the position is closed early. A long-term exposure may be hedged with rolled short-term contracts, which nearly sank Metallgesellschaft. The grade or location may differ from the contract's (cross-hedging, such as hedging jet fuel with crude oil or heating oil, or Western Canadian Select with WTI). And a futures hedge gives up favourable moves as well as unfavourable ones. The goal is to flatten the risk profile, not always to make it perfectly flat. For a short hedge lifted at time 1: realized price = S1 + (F0 − F1) = F0 + (S1 − F1).",
+   "example": "An Alberta producer sells WCS crude but hedges by selling WTI futures at F0 = $74.00. When the hedge is lifted, WTI futures are at F1 = $70.00 and local WCS spot is S1 = $57.50, so the basis is 57.50 − 70.00 = −$12.50. Realized price = 57.50 + (74.00 − 70.00) = $61.50 = 74.00 − 12.50. If it expected a basis of −$11.00 (a price of $63.00), basis risk cost it $1.50 a barrel.",
+   "contrast": "Price risk (removed by the hedge) vs basis risk (left over). Direct hedge (same asset as the contract) vs cross-hedge (a related asset). Transaction exposure can be hedged; economic exposure from permanent price shifts cannot.",
+   "trap": "Basis is spot minus futures, not the reverse. A hedge reduces risk but does not remove all of it. For a long hedge the effective cost is also F0 + b1, so a rise in the basis (S − F increases, called strengthening) helps a short hedger and hurts a long hedger. Avoid 'widening': for a negative basis it is ambiguous. A futures hedge has no premium: that is never a reason for imperfection.",
+   "mnemonic": "Locked price + basis = what you really get.",
+   "formula": "Basis b = S − F;  realized price = S1 + (F0 − F1) = F0 + b1",
+   "given": false,
+   "archetypes": [
+    "BASIS"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "list",
+    "title": "Why a hedged risk profile is rarely perfectly flat",
+    "items": [
+     "Quantity uncertain (crop or output size) or not a multiple of the contract size",
+     "Hedge date does not match a contract month: the position is closed early at an uncertain basis",
+     "Long-term exposure hedged by rolling short-term contracts (Metallgesellschaft)",
+     "Grade or location differs from the contract: cross-hedging (jet fuel with crude, WCS with WTI)",
+     "A futures hedge also gives up gains from favourable price moves"
+    ]
+   }
+  },
+  {
+   "id": "c24-fx-hedging",
+   "topic": "t24-5",
+   "term": "Hedging foreign-exchange exposure with forwards and futures",
+   "definition": "A firm that will receive foreign currency (an exporter) is hurt if that currency weakens, so it sells the currency forward or goes short currency futures. A firm that must pay foreign currency (an importer) is hurt if it strengthens, so it buys the currency forward or goes long. The forward rate locks in the home-currency amount: CAD = foreign amount × forward rate in CAD per unit of foreign currency.",
+   "explain": "The professor asks 'How can we hedge our exposure to forex?' and points to exchange-traded currency futures (CADUSD, EURUSD, GBPCHF). The quote direction decides the sign. If you receive US dollars and the quote is CAD per USD, a stronger Canadian dollar means fewer CAD per USD, so you lose; you therefore sell US dollars forward. Forwards from a bank are often better for firms with irregular amounts and dates, because they can be tailored. If a firm both receives and pays the same currency, it need only hedge the net amount.",
+   "example": "Okanagan Cider will receive US$400,000 in 3 months. The 3-month forward rate is CAD 1.3650 per USD, so it sells US$400,000 forward and locks in 400,000 × 1.3650 = CAD 546,000. If spot in 3 months is 1.3200, the unhedged receipt would be CAD 528,000, and the forward gains (1.3650 − 1.3200) × 400,000 = CAD 18,000.",
+   "contrast": "Exporter (receives foreign currency, sells it forward) vs importer (pays foreign currency, buys it forward). A quote in CAD per USD vs USD per CAD. Transaction exposure (a known amount soon) vs economic exposure (long-run competitiveness).",
+   "trap": "Multiply by a CAD-per-foreign rate and divide by a foreign-per-CAD rate. 'The Canadian dollar strengthens' hurts the exporter: it should sell the foreign currency, not buy it. Hedge the net exposure rather than both gross flows.",
+   "mnemonic": "Receive it: sell it forward. Owe it: buy it forward.",
+   "formula": "Home amount locked = foreign amount × forward rate (home per foreign)",
+   "given": false,
+   "archetypes": [
+    "FXHEDGE"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Currency hedges for a Canadian firm",
+    "head": [
+     "Firm",
+     "Cash flow",
+     "Hurt if",
+     "Forward hedge",
+     "Futures hedge"
+    ],
+    "rows": [
+     [
+      "Exporter to the US",
+      "Receives USD",
+      "CAD strengthens (fewer CAD per USD)",
+      "Sell USD forward",
+      "Short USD futures"
+     ],
+     [
+      "Importer from Switzerland",
+      "Pays CHF",
+      "CHF strengthens",
+      "Buy CHF forward",
+      "Long CHF futures"
+     ],
+     [
+      "Exporter to Germany",
+      "Receives EUR",
+      "EUR weakens",
+      "Sell EUR forward",
+      "Short EUR futures"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c24-options-vs-futures-hedge",
+   "topic": "t24-5",
+   "term": "Hedging with options versus futures (insurance versus lock-in)",
+   "definition": "A futures or forward hedge locks in one price at no up-front cost but gives up gains from favourable moves. An option hedge (a producer buys puts, a user buys calls) sets a floor or a cap for a premium and keeps the upside, like insurance.",
+   "explain": "In the lecture's practical examples, a wheat farmer can go short wheat futures or buy wheat puts, and an airline can go long crude futures, buy crude calls, or buy crude futures options. With options, the speculator who writes the put is paid a premium he expects to exceed his average losses. Commodity options are usually options on futures: exercising a call delivers a long futures position plus cash of the futures price minus the strike. Building blocks: long call + short put at the same strike = long forward, and long call + short forward = long put. Home insurance is like buying a put on your house. Net outcome of a put hedge: spot proceeds + put payoff − premium, with a floor of (K − premium) × Q.",
+   "example": "A farm holds 60,000 bushels and buys puts on wheat futures with strike $6.00 at a premium of $0.20, costing 0.20 × 60,000 = $12,000. If wheat falls to $5.10, it exercises: 60,000 × 6.00 − 12,000 = $348,000. If wheat rises to $6.80, the puts expire: 60,000 × 6.80 − 12,000 = $396,000. A futures hedge at $6.00 would give $360,000 either way.",
+   "contrast": "Obligation (futures/forward) vs right (option); no cost of entry vs a premium; a lock-in vs a floor or cap. Buying a put (insurance against a fall) vs writing a put (receiving a premium but obliged to buy). Payoff diagrams, moneyness and option pricing belong to chapter 25.",
+   "trap": "A producer buys puts, not calls; a user buys calls. Subtract the premium in the net outcome. An option hedge is not free. Writing (selling) options adds risk rather than hedging it.",
+   "mnemonic": "Futures fix the price; options insure it.",
+   "formula": "Put-hedged producer: net = S_T × Q + max(K − S_T, 0) × Q − premium × Q",
+   "given": false,
+   "archetypes": [
+    "OPTHEDGE"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Futures hedge vs option hedge for a producer",
+    "head": [
+     "",
+     "Short futures / forward",
+     "Buy put options"
+    ],
+    "rows": [
+     [
+      "Up-front cost",
+      "None (margin is collateral)",
+      "Premium"
+     ],
+     [
+      "If the price falls",
+      "Protected: locked at F0",
+      "Protected: floor at the strike minus premium"
+     ],
+     [
+      "If the price rises",
+      "Gives up the gain",
+      "Keeps the gain (less the premium)"
+     ],
+     [
+      "Commitment",
+      "Obligation",
+      "Right, not obligation"
+     ],
+     [
+      "Analogy",
+      "Fixed-price contract",
+      "Insurance policy"
+     ]
+    ]
+   }
+  }
+ ],
+ "activities": [
+  {
+   "id": "a24-01",
+   "type": "sort",
+   "concept": "c24-exposure-hedge-direction",
+   "title": "Long or short to hedge?",
+   "prompt": "Sort each firm by the futures or forward position that hedges its exposure.",
+   "buckets": [
+    "Go long (buy) futures or forwards",
+    "Go short (sell) futures or forwards"
+   ],
+   "items": [
+    {
+     "text": "A public utility worried about rising natural gas costs",
+     "bucket": 0
+    },
+    {
+     "text": "A candy maker worried about rising sugar and cocoa prices",
+     "bucket": 0
+    },
+    {
+     "text": "A solar panel maker worried about rising silver prices",
+     "bucket": 0
+    },
+    {
+     "text": "An airline worried about jet fuel prices rising (crude oil futures)",
+     "bucket": 0
+    },
+    {
+     "text": "A Calgary importer that must pay Swiss francs in six months",
+     "bucket": 0
+    },
+    {
+     "text": "A flour mill that must buy wheat in July",
+     "bucket": 0
+    },
+    {
+     "text": "A corn farmer expecting a record national harvest",
+     "bucket": 1
+    },
+    {
+     "text": "A natural gas producer expecting excess supply this year",
+     "bucket": 1
+    },
+    {
+     "text": "An equity fund fearing a stock-market fall (index futures)",
+     "bucket": 1
+    },
+    {
+     "text": "A Hamilton exporter to be paid in euros in three months",
+     "bucket": 1
+    },
+    {
+     "text": "A silver miner with output to sell in two months",
+     "bucket": 1
+    },
+    {
+     "text": "A firm refinancing bonds next year that fears rising rates (bond futures)",
+     "bucket": 1
+    }
+   ],
+   "explanation": "Firms hurt by a price rise (users, importers paying foreign currency) go long. Firms hurt by a price fall (producers, exporters receiving foreign currency, holders of stocks or bonds) go short. Rising interest rates lower bond prices, so the firm refinancing next year sells bond futures."
+  },
+  {
+   "id": "a24-02",
+   "type": "sort",
+   "concept": "c24-forwards-vs-futures",
+   "title": "Forward or futures?",
+   "prompt": "Sort each feature to the contract it describes (lecture 07, slide 6).",
+   "buckets": [
+    "Forward (OTC)",
+    "Futures (exchange traded)"
+   ],
+   "items": [
+    {
+     "text": "Traded over the counter as a private contract",
+     "bucket": 0
+    },
+    {
+     "text": "Quantity, grade and date negotiated freely",
+     "bucket": 0
+    },
+    {
+     "text": "Gains and losses settled at termination",
+     "bucket": 0
+    },
+    {
+     "text": "Counterparty risk borne by the two parties",
+     "bucket": 0
+    },
+    {
+     "text": "To exit, make a new contract to offset the old one",
+     "bucket": 0
+    },
+    {
+     "text": "Usually ends in delivery or cash settlement",
+     "bucket": 0
+    },
+    {
+     "text": "Traded via an exchange",
+     "bucket": 1
+    },
+    {
+     "text": "Standardized contract size and delivery months",
+     "bucket": 1
+    },
+    {
+     "text": "Settled daily (marked to market)",
+     "bucket": 1
+    },
+    {
+     "text": "Margin account required",
+     "bucket": 1
+    },
+    {
+     "text": "Counterparty risk borne by the clearing house",
+     "bucket": 1
+    },
+    {
+     "text": "Usually offset before delivery",
+     "bucket": 1
+    }
+   ],
+   "explanation": "Forwards are private, customized and settled at the end, so each party carries the other's default risk and exiting means writing a new offsetting contract. Futures are standardized, exchange-traded and marked to market daily through margin accounts, with the clearing house as counterparty, which makes them easy to offset."
+  },
+  {
+   "id": "a24-03",
+   "type": "sort",
+   "concept": "c24-hedge-speculate-arbitrage",
+   "title": "Hedger, speculator or arbitrageur?",
+   "prompt": "Sort each trader by the reason for the trade.",
+   "buckets": [
+    "Hedger",
+    "Speculator",
+    "Arbitrageur"
+   ],
+   "items": [
+    {
+     "text": "A wheat farmer sells wheat futures before a bumper harvest",
+     "bucket": 0
+    },
+    {
+     "text": "An airline buys crude oil futures to cover next year's fuel",
+     "bucket": 0
+    },
+    {
+     "text": "A Canadian exporter sells US dollars forward against a known receipt",
+     "bucket": 0
+    },
+    {
+     "text": "A trader with no grain buys wheat futures expecting prices to rise",
+     "bucket": 1
+    },
+    {
+     "text": "A fund owning no copper sells copper futures expecting a slowdown",
+     "bucket": 1
+    },
+    {
+     "text": "A day trader buys and sells crude futures for short-term gains",
+     "bucket": 1
+    },
+    {
+     "text": "A trader buys gold spot with borrowed money and sells gold futures priced above spot plus carry",
+     "bucket": 2
+    },
+    {
+     "text": "A dealer buys a contract on one exchange and sells the identical contract on another at a higher price",
+     "bucket": 2
+    }
+   ],
+   "explanation": "Hedgers have a genuine interest in the underlying and trade to cut risk. Speculators have no interest in the underlying and take risk for an expected profit. Arbitrageurs lock in a riskless profit from a mispricing."
+  },
+  {
+   "id": "a24-04",
+   "type": "match",
+   "concept": "c24-open-interest-volume",
+   "title": "Trades, open interest and volume",
+   "prompt": "Match each trade or quantity with its effect.",
+   "pairs": [
+    {
+     "left": "Buy to open + sell to open",
+     "right": "A contract is created: OI rises by 1"
+    },
+    {
+     "left": "Sell to close + buy to close",
+     "right": "A contract is closed: OI falls by 1"
+    },
+    {
+     "left": "Buy to open + sell to close",
+     "right": "The long side changes hands: OI unchanged"
+    },
+    {
+     "left": "Sell to open + buy to close",
+     "right": "The short side changes hands: OI unchanged"
+    },
+    {
+     "left": "Any one matched trade",
+     "right": "Trading volume rises by 1"
+    },
+    {
+     "left": "Sum of all trades in a day",
+     "right": "That day's trading volume"
+    },
+    {
+     "left": "Contracts opened minus contracts closed",
+     "right": "That day's change in open interest"
+    }
+   ],
+   "explanation": "Every trade is one buy matched with one sell and adds 1 to volume. Only open-with-open creates a contract and only close-with-close removes one; when one trader closes and another opens on the same side, that side simply changes hands."
+  },
+  {
+   "id": "a24-05",
+   "type": "order",
+   "concept": "c24-margin-marking-to-market",
+   "title": "One day of marking to market",
+   "prompt": "Put the steps of daily settlement on a futures position in order.",
+   "items": [
+    "Each trader posts margin when the futures position is opened",
+    "At the end of the day the exchange sets the settlement price",
+    "The change from the previous settlement price is multiplied by contract size and number of contracts",
+    "That amount is credited to the winning side's margin account and debited from the losing side's",
+    "A trader whose balance has fallen too low must top it up (margin call) or be closed out",
+    "The next day's gain or loss is measured from today's settlement price"
+   ],
+   "explanation": "Margin first; then each day the settlement price is set, the change is converted into dollars, cash moves from losers to winners, low balances are topped up, and the new settlement price becomes the reference for tomorrow."
+  },
+  {
+   "id": "a24-06",
+   "type": "match",
+   "concept": "c24-futures-prices",
+   "title": "Reading the WTI futures screen",
+   "prompt": "Match each column of the CME WTI crude futures screen (review lecture) with its meaning.",
+   "pairs": [
+    {
+     "left": "Month",
+     "right": "Delivery month of the contract"
+    },
+    {
+     "left": "Last",
+     "right": "Price of the most recent trade"
+    },
+    {
+     "left": "Change",
+     "right": "Last price minus prior settlement price"
+    },
+    {
+     "left": "Prior settle",
+     "right": "Yesterday's settlement price, used for marking to market"
+    },
+    {
+     "left": "High / Low",
+     "right": "Highest and lowest trade prices so far today"
+    },
+    {
+     "left": "Volume",
+     "right": "Number of contracts traded today"
+    },
+    {
+     "left": "Hi / Low limit",
+     "right": "Daily price limits: prior settle plus or minus $6.00"
+    },
+    {
+     "left": "Contract size (CL)",
+     "right": "1,000 barrels per contract"
+    }
+   ],
+   "explanation": "On 12 April 2018 the May 2018 contract last traded at 66.66 against a prior settle of 66.82 (change −0.16), with limits of 72.82 and 60.82, that is 66.82 ± 6.00. Volume counts today's trades, not contracts outstanding."
+  }
+ ],
+ "formulas": [
+  {
+   "id": "f24-forward-payoff",
+   "name": "Forward (or futures held to expiry) payoff",
+   "formula": "Long: (S_T − F0) × Q;  short: (F0 − S_T) × Q",
+   "given": false,
+   "concepts": [
+    "c24-forward-contract"
+   ],
+   "when": "Value at maturity of a forward, or the total gain on a futures position held to expiry.",
+   "trap": "No premium to subtract; the short gains when the price falls."
+  },
+  {
+   "id": "f24-daily-settlement",
+   "name": "Daily settlement (marking to market)",
+   "formula": "Daily gain (long) = (F_t − F_{t−1}) × contract size × N;  margin_t = margin_{t−1} ± daily gain",
+   "given": false,
+   "concepts": [
+    "c24-margin-marking-to-market"
+   ],
+   "when": "Each day's cash flow on a futures position and the margin balance it leaves.",
+   "trap": "Measure from yesterday's settlement price, and give the short the opposite sign."
+  },
+  {
+   "id": "f24-oi-volume",
+   "name": "Open interest and volume",
+   "formula": "ΔOI = contracts opened − contracts closed;  volume = sum of all trades",
+   "given": false,
+   "concepts": [
+    "c24-open-interest-volume"
+   ],
+   "when": "Counting how a day's trades change open interest and volume.",
+   "trap": "Trades that pass a side to a new holder add to volume but leave OI unchanged."
+  },
+  {
+   "id": "f24-cost-of-carry",
+   "name": "Forward/futures price from spot (cost of carry)",
+   "formula": "F0 = S0 × (1 + R_f)^T  =  S0 × e^{rT}",
+   "given": false,
+   "concepts": [
+    "c24-futures-prices",
+    "c24-hedge-speculate-arbitrage"
+   ],
+   "when": "Fair futures price for an asset with no storage cost and no income; any other price allows arbitrage.",
+   "trap": "Compound with (1 + R_f)^T, not 1 + R_f × T, and put T in years."
+  },
+  {
+   "id": "f24-carry-storage-income",
+   "name": "Cost of carry with storage and income",
+   "formula": "F0 = S0 × (1 + R_f)^T + storage paid at T − future value of income",
+   "given": false,
+   "concepts": [
+    "c24-futures-prices"
+   ],
+   "when": "Commodities that cost money to store, or assets that pay income while held.",
+   "trap": "Storage raises the futures price and income lowers it; a convenience yield also lowers it (backwardation)."
+  },
+  {
+   "id": "f24-contracts",
+   "name": "Number of contracts for a hedge",
+   "formula": "N = quantity to hedge ÷ contract size",
+   "given": false,
+   "concepts": [
+    "c24-hedge-contracts-outcome"
+   ],
+   "when": "Sizing a futures hedge.",
+   "trap": "Use the right contract size and round to whole contracts (the remainder stays unhedged)."
+  },
+  {
+   "id": "f24-hedged-outcome",
+   "name": "Outcome of a perfect futures hedge",
+   "formula": "Short hedge: S_T × Q + (F0 − S_T) × Q = F0 × Q;  long hedge: S_T × Q − (S_T − F0) × Q = F0 × Q",
+   "given": false,
+   "concepts": [
+    "c24-hedge-contracts-outcome"
+   ],
+   "when": "Net revenue or cost once the spot transaction and the futures position are combined.",
+   "trap": "A futures loss is offset by the spot side; do not count it twice."
+  },
+  {
+   "id": "f24-basis",
+   "name": "Basis and the realized hedged price",
+   "formula": "b = S − F;  realized price = S1 + (F0 − F1) = F0 + b1",
+   "given": false,
+   "concepts": [
+    "c24-basis-imperfect-hedge"
+   ],
+   "when": "A hedge lifted before delivery or on a related (cross-hedged) asset.",
+   "trap": "Basis is spot minus futures; a rise in the basis (S − F increases) helps a short hedger and hurts a long hedger."
+  },
+  {
+   "id": "f24-fx-locked",
+   "name": "Home-currency amount locked by a currency forward",
+   "formula": "CAD locked = foreign amount × forward rate (CAD per unit of foreign currency)",
+   "given": false,
+   "concepts": [
+    "c24-fx-hedging"
+   ],
+   "when": "An exporter or importer hedging a known foreign-currency amount.",
+   "trap": "Divide instead if the rate is quoted as foreign currency per CAD."
+  },
+  {
+   "id": "f24-spec-profit",
+   "name": "Speculator's expected profit",
+   "formula": "Expected profit (long) = (E[S_T] − F0) × Q;  (short) = (F0 − E[S_T]) × Q",
+   "given": false,
+   "concepts": [
+    "c24-hedge-speculate-arbitrage"
+   ],
+   "when": "How a speculator is compensated for taking the hedger's risk.",
+   "trap": "This is an expectation, not a guaranteed profit; the futures price is not the expected spot price."
+  },
+  {
+   "id": "f24-quote",
+   "name": "Reading a futures quote",
+   "formula": "Change = last − prior settle;  contract value = price × contract size;  daily limits = prior settle ± limit",
+   "given": false,
+   "concepts": [
+    "c24-futures-prices"
+   ],
+   "when": "Working with a futures price table such as the WTI screen.",
+   "trap": "Grain quotes are in cents per bushel; marking to market uses the settlement price, not the last trade."
+  }
+ ]
+}

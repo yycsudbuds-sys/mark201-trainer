@@ -1,0 +1,1014 @@
+[
+ {
+  "id": "q07-1001",
+  "concept": "c07-bond-markets",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A dealer quotes a Government of Canada 2.75% bond at bid 96.4150 and ask 96.4820 (clean, per 100 of face). You sell $250,000 of face value to the dealer. How much cash do you receive before accrued interest? Answer in $.",
+  "answer": 241037.5,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1.0
+  },
+  "check": "96.4150/100*250000",
+  "steps": [
+   {
+    "label": "Dealer's bid as a fraction of face",
+    "value": 0.96415,
+    "check": "96.4150/100",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Proceeds = fraction × face",
+    "value": 241037.5,
+    "check": "96.4150/100*250000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "You are selling, so you deal at the dealer's bid, the lower of the two prices.",
+   "Proceeds = 96.4150/100 × 250,000 = $241,037.50 (before accrued interest)."
+  ],
+  "keystrokes": [
+   "96.4150 ÷ 100 × 250000 = 241,037.50"
+  ],
+  "errors": [
+   {
+    "id": "ask-for-bid",
+    "label": "Used the ask price",
+    "value": 241205.0,
+    "check": "96.4820/100*250000",
+    "explain": "Dealers buy at the bid; the higher ask is what you would pay to buy."
+   },
+   {
+    "id": "forgot-percent",
+    "label": "Forgot to divide the quote by 100",
+    "value": 24103750.0,
+    "check": "96.4150*250000",
+    "explain": "A quote is a percentage of face, so 96.4150 means 0.964150 of face."
+   },
+   {
+    "id": "face-only",
+    "label": "Reported the face value",
+    "value": 250000,
+    "check": "250000",
+    "explain": "Face is what is repaid at maturity, not what the dealer pays you today."
+   }
+  ],
+  "explanation": "A seller deals at the bid. The quote is a percentage of face value, so multiply the face by 0.964150. Using the ask would overstate the cash by the dealer's spread.",
+  "source": "generated",
+  "ref": "L03 s42"
+ },
+ {
+  "id": "q07-1002",
+  "concept": "c07-bond-markets",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A dealer quotes a bond at bid 101.2300 and ask 101.3050 per 100 of face. If the dealer buys $40,000 of face value from one client and sells $40,000 of face to another, what is the dealer's gross profit on the round trip?",
+  "options": [
+   "$30.00",
+   "$3,000.00",
+   "$40,522.00",
+   "$40,492.00",
+   "$3.00"
+  ],
+  "answer": 0,
+  "explanation": "The dealer buys at the bid and sells at the ask, so the profit is the spread of 0.0750 points per 100 of face: 0.0750/100 × 40,000 = $30.00. $3,000 forgets that the quote is per 100, and the two large amounts are the dollar prices of one leg, not a profit.",
+  "source": "generated",
+  "ref": "L03 s41-42"
+ },
+ {
+  "id": "q07-1003",
+  "concept": "c07-bond-markets",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You want to buy $60,000 of face value of a bond quoted at bid 98.1950 and ask 98.2640 (clean, per 100 of face). How much do you pay before accrued interest?",
+  "options": [
+   "$58,917.00",
+   "$5,895,840.00",
+   "$60,000.00",
+   "$58,958.40",
+   "$1,041.60"
+  ],
+  "answer": 3,
+  "explanation": "A buyer pays the dealer's ask: 98.2640/100 × 60,000 = $58,958.40. Paying the bid is the seller's side of the market, skipping the ÷100 is a units error, paying face ignores the discount, and $1,041.60 is the discount to par rather than the price.",
+  "source": "generated",
+  "ref": "L03 s41-42"
+ },
+ {
+  "id": "q07-1004",
+  "concept": "c07-bond-markets",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly contrasts money-market instruments with long-term bonds in the lecture's classification?",
+  "options": [
+   "Money-market: issued only by governments; long term: issued only by firms",
+   "Money-market: coupons every six months; long term: face only at the end",
+   "Money-market: under a year, face only; long term: coupons plus face",
+   "Money-market: over a year and secured; long term: always unsecured",
+   "Money-market: trades on exchanges; long term: trades over the counter"
+  ],
+  "answer": 2,
+  "explanation": "The dividing line is the time to run (under or over a year) and the cash flows: face only against coupons plus face. Treasury bills and commercial paper are money-market; Treasury notes and debentures are long term. Both kinds are issued by governments and corporations, and security has nothing to do with the split.",
+  "source": "generated",
+  "ref": "L03 s13"
+ },
+ {
+  "id": "q07-1005",
+  "concept": "c07-bond-markets",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "All of the following describe the bond market in the lecture EXCEPT one. Which one does NOT?",
+  "options": [
+   "Most bonds are traded over the counter through dealers who make markets",
+   "Every bond trades on an exchange at one published price",
+   "Dealers earn money from the difference between the bid and the ask prices",
+   "Pension funds, insurers and banks are among the major holders of bonds",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Bonds trade mainly over the counter, with each dealer quoting its own bid and ask, so there is no single exchange price. The other statements are true: dealers make the market, they earn the bid-ask spread, and pension funds and other institutions are major holders of bonds.",
+  "source": "generated",
+  "ref": "L03 s39-42"
+ },
+ {
+  "id": "q07-1006",
+  "concept": "c07-bond-terminology",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "In the bond pricing formula, which input is set directly by the bond's coupon rate?",
+  "options": [
+   "R, the discount rate per period",
+   "N, the number of coupons left",
+   "FV, the face value repaid",
+   "B, the price of the bond",
+   "PMT, the coupon payment"
+  ],
+  "answer": 4,
+  "explanation": "The coupon rate is a percentage of face used only to work out the dollar coupon: PMT = (coupon rate/2) × FV. The discount rate comes from market yields, N from the time to maturity, and FV from the face held.",
+  "source": "generated",
+  "ref": "L03 s33-35"
+ },
+ {
+  "id": "q07-1007",
+  "concept": "c07-bond-terminology",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Which statement defines a bond's coupon rate?",
+  "options": [
+   "The yearly percentage of face the contract promises as coupons",
+   "The rate of return the market currently requires on the bond",
+   "The price of the bond expressed as a percentage of its face value",
+   "The rate used to discount the bond's cash flows back to today",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "The coupon rate is fixed in the contract and multiplies the face value to give the coupon. The market's required return is the yield (or discount rate), the price quote is a separate percentage of face, and the gain from buying below face is part of the yield, not the coupon rate.",
+  "source": "generated",
+  "ref": "L03 s33"
+ },
+ {
+  "id": "q07-1008",
+  "concept": "c07-bond-terminology",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement about a bond's coupon rate and its yield is correct?",
+  "options": [
+   "The coupon rate changes with market conditions; the yield is fixed by the contract",
+   "Both are fixed by the contract for the life of the bond",
+   "The coupon rate is fixed by the contract; the yield changes with market conditions",
+   "The coupon rate always equals the yield on the issue date and after",
+   "The yield sets the dollar coupon; the coupon rate sets the price"
+  ],
+  "answer": 2,
+  "explanation": "Only the coupon rate (and the face and maturity) are written into the contract. The yield is the return the market demands and moves day to day, which is why the price moves while the coupon does not. The two are equal only when the bond sells at par.",
+  "source": "generated",
+  "ref": "L03 s33"
+ },
+ {
+  "id": "q07-1009",
+  "concept": "c07-bond-terminology",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does the coupon rate go into the PMT of the bond formula and not into the discount rate?",
+  "options": [
+   "The coupon rate is quoted per annum and the discount rate per six months",
+   "The coupon rate is always lower than the discount rate for any bond",
+   "The discount rate is fixed by the contract, so the coupon goes elsewhere",
+   "It only sets the dollar payments; the market sets the required return",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "The coupon rate tells you how many dollars you will receive; it says nothing about what return investors require today. Discounting at the coupon rate would always return par, which is why the discount rate has to come from the market yield on similar bonds. The coupon can be above or below the discount rate.",
+  "source": "generated",
+  "ref": "L03 s33-34"
+ },
+ {
+  "id": "q07-1010",
+  "concept": "c07-bond-terminology",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "You hold $500,000 of face value of a 7.2% bond with 6 years to maturity and semi-annual coupons. What are the coupon payment and the number of coupons left?",
+  "options": [
+   "$36,000 every six months; 12 coupons",
+   "$18,000 every six months; 12 coupons",
+   "$18,000 every six months; 6 coupons",
+   "$36,000 every six months; 6 coupons",
+   "$9,000 every six months; 12 coupons"
+  ],
+  "answer": 1,
+  "explanation": "PMT = 7.2%/2 × 500,000 = $18,000 and N = 6 × 2 = 12. The $36,000 figure is the whole annual coupon, and N = 6 counts years rather than coupons; $9,000 halves the coupon twice.",
+  "source": "generated",
+  "ref": "L03 s34-35"
+ },
+ {
+  "id": "q07-1011",
+  "concept": "c07-bond-terminology",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about a bond's face value is NOT correct?",
+  "options": [
+   "It is also called par value or principal",
+   "It is repaid at maturity if the issuer does not default",
+   "It is the amount on which the coupon is calculated",
+   "'$1M of a bond' means $1M of face value",
+   "It changes every day as market yields change"
+  ],
+  "answer": 4,
+  "explanation": "Face value is fixed in the contract. What moves daily is the price, which is the present value of the remaining cash flows at the current yield. Face is called par or principal, is repaid at maturity, and is the base for the coupon.",
+  "source": "generated",
+  "ref": "L03 s33-35"
+ },
+ {
+  "id": "q07-1012",
+  "concept": "c07-bond-terminology",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You hold $750,000 of face value of a 5.4% bond with 3.5 years to maturity. It pays coupons semi-annually. What is the total of the coupon payments you will still receive, not counting the repayment of face? Answer in $.",
+  "answer": 141750.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1.0
+  },
+  "check": "0.054/2*750000*7",
+  "steps": [
+   {
+    "label": "Coupon per six months PMT",
+    "value": 20250.0,
+    "check": "0.054/2*750000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Coupons left N = 3.5 × 2",
+    "value": 7.0,
+    "check": "3.5*2",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Total coupons",
+    "value": 141750.0,
+    "check": "0.054/2*750000*7",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "PMT = 5.4%/2 × 750,000 = $20,250 every six months.",
+   "N = 3.5 × 2 = 7 coupons.",
+   "Total = 7 × 20,250 = $141,750."
+  ],
+  "keystrokes": [
+   "0.054 ÷ 2 × 750000 = 20,250",
+   "× 7 = 141,750"
+  ],
+  "errors": [
+   {
+    "id": "n-years",
+    "label": "Used 3.5 payments (years instead of coupons)",
+    "value": 70875.0,
+    "check": "0.054/2*750000*3.5",
+    "explain": "N counts six-month coupon dates, so 3.5 years hold 7 coupons."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Used the annual coupon for each of 7 payments",
+    "value": 283500.0,
+    "check": "0.054*750000*7",
+    "explain": "Each payment is half of the annual coupon."
+   },
+   {
+    "id": "added-face",
+    "label": "Added the face value",
+    "value": 891750.0,
+    "check": "0.054/2*750000*7+750000",
+    "explain": "The question excludes the repayment of face."
+   }
+  ],
+  "explanation": "Halve the 5.4% coupon to get $20,250 per payment, count 7 payments in 3.5 years, and multiply.",
+  "source": "generated",
+  "ref": "L03 s34-35"
+ },
+ {
+  "id": "q07-1013",
+  "concept": "c07-bond-terminology",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A bond with a face value of $87,000 pays a coupon of $2,262 every six months. It currently sells for $91,350. What is its coupon rate per annum? Answer in %.",
+  "answer": 5.2,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "2262*2/87000*100",
+  "steps": [
+   {
+    "label": "Annual coupon",
+    "value": 4524,
+    "check": "2262*2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Coupon rate = annual coupon ÷ face",
+    "value": 5.2,
+    "check": "2262*2/87000*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   }
+  ],
+  "solution": [
+   "Annual coupon = 2 × 2,262 = $4,524.",
+   "Coupon rate = 4,524/87,000 = 5.2% per annum (of face, not of price)."
+  ],
+  "keystrokes": [
+   "2262 × 2 ÷ 87000 × 100 = 5.2"
+  ],
+  "errors": [
+   {
+    "id": "six-month-only",
+    "label": "Reported the six-month rate",
+    "value": 2.6,
+    "check": "2262/87000*100",
+    "explain": "The coupon rate is quoted per annum: double the semi-annual payment."
+   },
+   {
+    "id": "divided-by-price",
+    "label": "Divided by the price instead of face",
+    "value": 4.9524,
+    "check": "2262*2/91350*100",
+    "explain": "The coupon rate is a percentage of face value, not of today's price."
+   },
+   {
+    "id": "annual-pmt-wrong",
+    "label": "Doubled twice",
+    "value": 10.4,
+    "check": "2262*4/87000*100",
+    "explain": "Two six-month coupons make one year, not four."
+   }
+  ],
+  "explanation": "The coupon rate is the annual coupon as a percentage of face. Double the six-month payment and divide by $87,000; the market price is irrelevant to the contract rate.",
+  "source": "generated",
+  "ref": "L03 s33-34"
+ },
+ {
+  "id": "q07-1014",
+  "concept": "c07-bond-terminology",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You hold $320,000 of face value of a 3.7% bond that pays coupons semi-annually. What is each coupon payment?",
+  "options": [
+   "$11,840.00",
+   "$2,960.00",
+   "$5,920.00",
+   "$18.50",
+   "$986.67"
+  ],
+  "answer": 2,
+  "explanation": "PMT = (coupon rate/2) × face = 0.0185 × 320,000 = $5,920. $11,840 is the full annual coupon, $2,960 halves it twice, and $18.50 is the coupon on $1,000 of face rather than on your holding.",
+  "source": "generated",
+  "ref": "L03 s34-35"
+ },
+ {
+  "id": "q07-1015",
+  "concept": "c07-bond-terminology",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A bond pays semi-annual coupons and matures in exactly 5.5 years. How many coupon payments are left?",
+  "options": [
+   "5.5",
+   "5",
+   "12",
+   "22",
+   "11"
+  ],
+  "answer": 4,
+  "explanation": "N = 2 × years to maturity = 11 coupons. 5.5 counts years, 5 drops the half year, 12 rounds up to a payment that never happens, and 22 doubles twice.",
+  "source": "generated",
+  "ref": "L03 s34-35"
+ },
+ {
+  "id": "q07-1016",
+  "concept": "c07-bond-features",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Which document sets out a bond issue's coupon rate, maturity, security and covenants, and is enforced on the holders' behalf by a trustee?",
+  "options": [
+   "The credit rating report",
+   "The indenture",
+   "The debenture",
+   "The sinking fund",
+   "The call schedule"
+  ],
+  "answer": 1,
+  "explanation": "The indenture is the legal contract of the issue and the trustee enforces it for the bondholders. A debenture is a kind of bond, a sinking fund is one provision inside the contract, and a call schedule is only the table of call prices.",
+  "source": "generated",
+  "ref": "L03 s26; TB 7.1"
+ },
+ {
+  "id": "q07-1017",
+  "concept": "c07-bond-features",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "What is a debenture?",
+  "options": [
+   "An unsecured bond backed by the issuer's general credit",
+   "A bond secured by a specific asset such as a building",
+   "A bond that holders may convert into shares of the issuer",
+   "A bond whose coupon changes with a benchmark interest rate",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "A debenture is unsecured: holders rely on the issuer's faith and credit. A bond secured by assets is the commercial (secured) bond; convertibles, floating-rate bonds and zeros are different features.",
+  "source": "generated",
+  "ref": "L03 s13, s26"
+ },
+ {
+  "id": "q07-1018",
+  "concept": "c07-bond-features",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Mount Royal Hydro's 15-year bonds allow each holder to shorten the maturity to 10 years at the same coupon, with no change to any price schedule. What kind of bond is this?",
+  "options": [
+   "Callable",
+   "Puttable",
+   "Extendible",
+   "Retractable",
+   "Convertible"
+  ],
+  "answer": 3,
+  "explanation": "A retractable bond lets the holder shorten the maturity and changes the maturity only. A puttable bond also carries a put price schedule, an extendible bond lengthens the maturity, and a callable bond gives the option to the issuer.",
+  "source": "generated",
+  "ref": "L03 s26"
+ },
+ {
+  "id": "q07-1019",
+  "concept": "c07-bond-features",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why must an issuer pay a higher coupon on a callable bond than on an otherwise identical non-callable bond?",
+  "options": [
+   "Holders lose out when the issuer repays early after rates fall",
+   "Callable bonds always have a longer maturity than non-callable bonds",
+   "The call price is always set below the face value of the bond",
+   "Holders can force early repayment of the bond when rates rise",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "A call is an option held by the issuer: it will use it when rates have fallen and refinance more cheaply, leaving holders to reinvest at lower rates. Holders price that disadvantage into a higher coupon. The right to force early repayment belongs to the holder of a put, not the issuer.",
+  "source": "generated",
+  "ref": "L03 s26; TB 7.1"
+ },
+ {
+  "id": "q07-1020",
+  "concept": "c07-bond-features",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Market rates have fallen well below the coupon rate on a company's outstanding bonds. Which action is the issuer most likely to take if the bonds carry an embedded option?",
+  "options": [
+   "Put the bonds back to investors at a set price",
+   "Extend the maturity of the bonds",
+   "Call the bonds and refinance at the lower rate",
+   "Retract the maturity of the bonds",
+   "Raise the coupon on the bonds"
+  ],
+  "answer": 2,
+  "explanation": "With rates below its coupon the issuer is overpaying, so it exercises a call and borrows again more cheaply. Puts, extensions and retractions are rights of the holders, and an issuer would never volunteer a higher coupon.",
+  "source": "generated",
+  "ref": "L03 s26"
+ },
+ {
+  "id": "q07-1021",
+  "concept": "c07-bond-features",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following is NOT a negative covenant?",
+  "options": [
+   "The firm must not sell its main production plant",
+   "The firm must not issue new debt ranking ahead of these bonds",
+   "The firm must not pay dividends above a stated limit",
+   "The firm must keep working capital above a stated minimum",
+   "The firm must not pledge its assets to other lenders"
+  ],
+  "answer": 3,
+  "explanation": "A negative covenant lists things the firm must not do. Keeping working capital above a minimum is something the firm must do, so it is a positive covenant. The other four are all prohibitions.",
+  "source": "generated",
+  "ref": "TB 7.1"
+ },
+ {
+  "id": "q07-1022",
+  "concept": "c07-bond-features",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "Similar 10-year bonds without any special features yield 5.1%, but a company's new 10-year issue sells at par with a 4.6% coupon. Which feature best explains the lower coupon?",
+  "options": [
+   "A face value that is lower than usual",
+   "A call option held by the issuer of the bonds",
+   "A longer maturity than the bonds yielding 5.1%",
+   "Unsecured status, with no assets pledged to holders",
+   "A put or conversion right held by investors"
+  ],
+  "answer": 4,
+  "explanation": "An investor accepts a lower coupon only when given something in return, such as the right to put the bond back or to convert it into shares. A call provision would push the coupon above 5.1%, and being unsecured would also require a higher coupon, not a lower one.",
+  "source": "generated",
+  "ref": "L03 s26"
+ },
+ {
+  "id": "q07-1023",
+  "concept": "c07-bond-features",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "What do callable and puttable bonds change that extendible and retractable bonds do not?",
+  "options": [
+   "Only the coupon rate of the bond",
+   "Both the maturity and the price",
+   "Only the maturity of the bond",
+   "Neither the maturity nor the price",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Callable and puttable bonds attach a schedule of prices at which the bond can be bought back or sold back, so they alter both the maturity and the price. Extendible and retractable bonds alter the maturity only.",
+  "source": "generated",
+  "ref": "L03 s26"
+ },
+ {
+  "id": "q07-1024",
+  "concept": "c07-bond-features",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "How does a sinking fund provision help the holders of a bond?",
+  "options": [
+   "It guarantees the bond a higher credit rating from agencies",
+   "It lets holders convert the bonds into shares of the firm",
+   "It raises the coupon automatically whenever rates rise",
+   "Buy-backs cut the final amount due and default risk",
+   "It lets the issuer skip coupons in a bad year"
+  ],
+  "answer": 3,
+  "explanation": "A sinking fund has the trustee retire part of the issue over time, so less is left to repay at maturity and default is less likely. It does not guarantee a rating, create a conversion right or adjust the coupon.",
+  "source": "generated",
+  "ref": "TB 7.1"
+ },
+ {
+  "id": "q07-1025",
+  "concept": "c07-bond-features",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "What is a convertible bond?",
+  "options": [
+   "A bond the holder may swap into the issuer's shares",
+   "A bond the issuer may buy back before its maturity",
+   "A bond whose coupon follows a benchmark rate",
+   "A bond whose coupons have been stripped from the face",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "The holder's right to swap into shares makes the bond part debt and part equity, and investors accept a lower coupon in exchange. A buy-back right is a call, a benchmark-linked coupon is floating, and stripping creates separate zeros.",
+  "source": "generated",
+  "ref": "L03 s26; TB 7.1"
+ },
+ {
+  "id": "q07-1026",
+  "concept": "c07-credit-ratings",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "On the S&P scale, which ratings count as investment grade?",
+  "options": [
+   "BB+ and above",
+   "A− and above",
+   "BBB− and above",
+   "AAA and AA only",
+   "B and above"
+  ],
+  "answer": 2,
+  "explanation": "Investment grade starts at BBB− (Baa3 at Moody's). BB+ and below is speculative or 'junk'. Requiring A− or better, or only AAA and AA, sets the bar too high, and B is well inside junk territory.",
+  "source": "generated",
+  "ref": "L03 s29"
+ },
+ {
+  "id": "q07-1027",
+  "concept": "c07-credit-ratings",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "What does a bond's credit rating measure?",
+  "options": [
+   "The size of the price change when yields move by one point",
+   "The issuer's ability to pay coupons and face on time",
+   "Whether the bond trades above or below its face value today",
+   "How easily the bond can be sold in the dealer market",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "A rating grades default (credit) risk: will the issuer pay on time? Price sensitivity to yields is interest-rate risk (duration), the price relative to face is a premium or discount, and ease of sale is liquidity.",
+  "source": "generated",
+  "ref": "L03 s29"
+ },
+ {
+  "id": "q07-1028",
+  "concept": "c07-credit-ratings",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "A 30-year AAA-rated bond is compared with a 2-year BB-rated bond. Which statement is correct?",
+  "options": [
+   "The AAA bond has less default risk and also smaller price swings from rate changes",
+   "The two bonds have the same risk because both are rated by the same agency",
+   "The BB bond has less default risk but larger price swings from rate changes",
+   "The AAA bond has more default risk but smaller price swings from rate changes",
+   "The AAA bond has less default risk but likely larger rate-driven price swings"
+  ],
+  "answer": 4,
+  "explanation": "Ratings speak to default risk only, and AAA is the safest. Interest-rate risk depends mainly on maturity (and coupon), and 30 years is far more sensitive to yield changes than 2 years. So the AAA bond is safer from default yet can still move more in price.",
+  "source": "generated",
+  "ref": "L03 s29, s45"
+ },
+ {
+  "id": "q07-1029",
+  "concept": "c07-credit-ratings",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Two 10-year bonds from different issuers have the same coupon and the same face value. One yields 4.6% and the other yields 6.3%. What does the gap most likely suggest?",
+  "options": [
+   "The 6.3% bond has a stronger credit rating than the 4.6% bond",
+   "The 4.6% bond has the longer maturity of the two",
+   "The 4.6% bond must be callable and the 6.3% bond must be puttable",
+   "The 6.3% bond has a weaker rating and carries a default premium",
+   "The two bonds must have been rated by different agencies"
+  ],
+  "answer": 3,
+  "explanation": "With the same maturity and coupon, the extra yield is the compensation for extra default risk: a higher yield goes with a lower rating. Better credit would show up as a lower yield, not a higher one.",
+  "source": "generated",
+  "ref": "L03 s29"
+ },
+ {
+  "id": "q07-1030",
+  "concept": "c07-credit-ratings",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why must a lower-rated company offer a higher coupon than a higher-rated one to sell a bond at par?",
+  "options": [
+   "The lower-rated bond has a much longer maturity than the other",
+   "Investors need a default premium for extra default risk",
+   "Rating agencies set the coupon on every bond they grade",
+   "Lower-rated bonds are always secured by specific assets",
+   "Higher-rated bonds pay their coupons less often than others"
+  ],
+  "answer": 1,
+  "explanation": "A bond sells at par when its coupon equals the yield investors require. More default risk means a higher required yield (a default premium), so the coupon must be higher. The agency only grades the risk; it does not set the coupon.",
+  "source": "generated",
+  "ref": "L03 s29"
+ },
+ {
+  "id": "q07-1031",
+  "concept": "c07-credit-ratings",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A pension fund may hold only investment-grade bonds. Which bond must it sell?",
+  "options": [
+   "A bond just downgraded from BBB− to BB+",
+   "A bond just downgraded from AA to A",
+   "A bond just downgraded from A− to BBB+",
+   "A bond just downgraded from BBB to BBB−",
+   "A bond just upgraded from BB+ to BBB−"
+  ],
+  "answer": 0,
+  "explanation": "BB+ is the first speculative grade, so a bond cut from BBB− to BB+ (a fallen angel) is no longer eligible. The other bonds are still BBB− or better, including the one upgraded into investment grade.",
+  "source": "generated",
+  "ref": "L03 s29"
+ },
+ {
+  "id": "q07-1032",
+  "concept": "c07-credit-ratings",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 3,
+  "stem": "Which statement about a Government of Canada bond issued in Canadian dollars is correct?",
+  "options": [
+   "It has no risk of any kind, since the government can print money",
+   "It has no default risk, so its price never changes with yields",
+   "It has negligible default risk, yet its price can fall",
+   "It has high default risk, because government bonds are unsecured",
+   "It has no interest-rate risk, because it carries a AAA rating"
+  ],
+  "answer": 2,
+  "explanation": "A sovereign borrowing in its own currency is treated as default-free, but its price still falls when yields rise, so it is default-free and not risk-free. A rating says nothing about interest-rate risk.",
+  "source": "generated",
+  "ref": "L03 s29; TB 7.1"
+ },
+ {
+  "id": "q07-1033",
+  "concept": "c07-zero-coupon",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A seven-year strip has a face value of $50,000 and is priced to yield 4.4% per annum with semi-annual compounding. What is its price? Answer in $.",
+  "answer": 36868.67,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "50000/1.022**14",
+  "steps": [
+   {
+    "label": "Six-month rate R",
+    "value": 2.2,
+    "check": "4.4/2",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Number of periods N",
+    "value": 14,
+    "check": "7*2",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Price = FV/(1 + R)^N",
+    "value": 36868.669321,
+    "check": "50000/1.022**14",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "R = 4.4%/2 = 2.2% per six months; N = 7 × 2 = 14.",
+   "B = 50,000/1.022^14 = $36,868.67."
+  ],
+  "keystrokes": [
+   "N = 14, I/Y = 2.2, PMT = 0, FV = 50000, CPT PV = −36,868.67"
+  ],
+  "errors": [
+   {
+    "id": "annual-periodic",
+    "label": "Compounded annually at 4.4% for 7 years",
+    "value": 36988.4825,
+    "check": "50000/1.044**7",
+    "explain": "The yield is stated with semi-annual compounding, so R = 2.2% for 14 periods."
+   },
+   {
+    "id": "n-years",
+    "label": "Used 2.2% for only 7 periods",
+    "value": 42935.2241,
+    "check": "50000/1.022**7",
+    "explain": "Seven years contain 14 six-month periods."
+   },
+   {
+    "id": "apr-as-r",
+    "label": "Used 4.4% per six months for 14 periods",
+    "value": 27362.9567,
+    "check": "50000/1.044**14",
+    "explain": "4.4% is a per annum rate; the six-month rate is half of it."
+   }
+  ],
+  "explanation": "A strip is a single lump sum: discount the face at 2.2% per six months for 14 periods.",
+  "source": "generated",
+  "ref": "L03 s31; TB 7.2"
+ },
+ {
+  "id": "q07-1034",
+  "concept": "c07-zero-coupon",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A nine-year zero-coupon bond has a face value of $1,000 and is priced to yield 5.0% per annum with semi-annual compounding. What is its price?",
+  "options": [
+   "$644.61",
+   "$800.73",
+   "$415.52",
+   "$550.00",
+   "$641.17"
+  ],
+  "answer": 4,
+  "explanation": "R = 5.0%/2 = 2.5% and N = 9 × 2 = 18, so B = 1,000/1.025^18 = $641.17. Annual compounding at 5% gives a higher price, 2.5% for only 9 periods and 5% for 18 periods are period mismatches, and $550.00 subtracts simple interest from face.",
+  "source": "generated",
+  "ref": "L03 s31"
+ },
+ {
+  "id": "q07-1035",
+  "concept": "c07-zero-coupon",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A five-year zero-coupon bond with a $1,000 face value sells for $744.09. What yield per annum (APR, semi-annual compounding) does this price imply?",
+  "options": [
+   "3.00%",
+   "6.00%",
+   "6.09%",
+   "6.88%",
+   "34.39%"
+  ],
+  "answer": 1,
+  "explanation": "The price grows to face over 10 six-month periods: R = (1,000/744.09)^(1/10) − 1 = 3.00%, so the APR is 2 × 3.00% = 6.00%. Stopping at 3.00% reports the six-month rate, 6.09% is the effective annual rate, 6.88% is simple interest, and 34.39% is the total gain over five years.",
+  "source": "generated",
+  "ref": "L03 s31"
+ },
+ {
+  "id": "q07-1036",
+  "concept": "c07-zero-coupon",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "A zero-coupon bond and a par bond (coupon equal to yield) have the same maturity and the same positive yield. How do their prices compare per 100 of face?",
+  "options": [
+   "The zero sells below 100 and the par bond sells at 100",
+   "The zero sells at 100 and the par bond sells below 100",
+   "Both sell at 100 because they have the same yield",
+   "The zero sells above 100 and the par bond sells at 100",
+   "The zero sells below the par bond only if its coupon is higher"
+  ],
+  "answer": 0,
+  "explanation": "The par bond pays its return as coupons, so it sells at face. The zero pays everything at maturity, so its price is the face discounted at a positive yield and is below 100. The zero has no coupon to compare.",
+  "source": "generated",
+  "ref": "L03 s31"
+ },
+ {
+  "id": "q07-1037",
+  "concept": "c07-zero-coupon",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does a zero-coupon bond sell below its face value whenever yields are positive?",
+  "options": [
+   "Issuers must pay a penalty to investors for not paying coupons",
+   "Zeros are only ever issued by riskier, lower-rated borrowers",
+   "Its face value is reduced when the bond reaches its maturity",
+   "Its only cash flow is the face, received later and discounted",
+   "Investors expect the face value to be cut by the issuer"
+  ],
+  "answer": 3,
+  "explanation": "The price is the present value of the single future payment, FV/(1 + R)^N, and any positive R makes that less than FV. The gap between price and face is the investor's entire return.",
+  "source": "generated",
+  "ref": "L03 s31"
+ },
+ {
+  "id": "q07-1038",
+  "concept": "c07-zero-coupon",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following can NOT be treated like a zero?",
+  "options": [
+   "A 30-day bankers' acceptance issued by a bank",
+   "A 91-day Government of Canada Treasury bill",
+   "A 60-day commercial paper note issued by a firm",
+   "A Government of Canada strip with five years to run",
+   "A 5% debenture with seven months remaining"
+  ],
+  "answer": 4,
+  "explanation": "A zero pays face only. A debenture with seven months left still owes a coupon at the next payment date as well as the face. Bills, commercial paper, acceptances and strips pay face only.",
+  "source": "generated",
+  "ref": "L03 s13, s31; MT1 PRAC q7"
+ },
+ {
+  "id": "q07-1039",
+  "concept": "c07-zero-coupon",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A 15-year strip bought today at $540 per $1,000 of face is held to maturity. What is the source of the investor's $460 gain per bond?",
+  "options": [
+   "The coupons paid every six months by the government",
+   "Interest paid at maturity on top of the face value",
+   "The price rising to face by maturity",
+   "Dividends paid by the government each year",
+   "A call premium paid by the issuer at maturity"
+  ],
+  "answer": 2,
+  "explanation": "A zero pays no coupons, so the whole return comes from its price rising toward face as time passes (the pull to par). There is nothing paid on top of the face at maturity.",
+  "source": "generated",
+  "ref": "L03 s31"
+ },
+ {
+  "id": "q07-1040",
+  "concept": "c07-bond-pricing",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A bond with a 4.5% coupon paid semi-annually has exactly 5 years to maturity. Similar bonds yield 6.0% per annum (APR, semi-annual compounding). What is its price per 100 of face?",
+  "options": [
+   "$100.00",
+   "$93.68",
+   "$93.60",
+   "$96.57",
+   "$19.19"
+  ],
+  "answer": 2,
+  "explanation": "PMT = 2.25, R = 3% per six months and N = 10, so B = 2.25/0.03 × (1 − 1/1.03^10) + 100/1.03^10 = 19.19 + 74.41 = $93.60. Discounting at the coupon rate gives par, annual periods give a slightly different price, N = 5 is the wrong coupon count, and leaving out the face value gives only the coupon annuity.",
+  "source": "generated",
+  "ref": "L03 s34; TB 7.2"
+ }
+]

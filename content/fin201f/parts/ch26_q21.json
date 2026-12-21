@@ -1,0 +1,299 @@
+[
+ {
+  "id": "q26-2041",
+  "concept": "c26-self-rating-optimism",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 3,
+  "stem": "Which statement correctly separates high self-rating from optimism bias?",
+  "options": [
+   "High self-rating is a bias, while optimism bias is a framing effect in the lecture",
+   "High self-rating needs a reference price, while optimism bias needs a comparison group",
+   "High self-rating is about losses and optimism bias is about gains",
+   "High self-rating compares you with others; optimism misjudges outcome odds",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "High self-rating is a comparison with other people ('I am above average'); optimism bias is a judgement about the probability of outcomes whoever is deciding. The lecture lists both as biases and they are separate traits.",
+  "source": "generated",
+  "ref": "L11 s76, s78, s80"
+ },
+ {
+  "id": "q26-2042",
+  "concept": "c26-self-rating-optimism",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "The lecture shows the Dunning-Kruger curve with named stages. Which is NOT one of them?",
+  "options": [
+   "Peak of Mount Stupid",
+   "Plateau of Despair",
+   "Valley of Despair",
+   "Slope of Enlightenment",
+   "Plateau of Sustainability"
+  ],
+  "answer": 1,
+  "explanation": "The slide's curve runs from Mount Stupid down to the Valley of Despair, up the Slope of Enlightenment and onto the Plateau of Sustainability. There is no 'Plateau of Despair'.",
+  "source": "generated",
+  "ref": "L11 s79"
+ },
+ {
+  "id": "q26-2043",
+  "concept": "c26-self-rating-optimism",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "In studies, 88% to 93% of drivers said they were in the top half. What does this show?",
+  "options": [
+   "Most drivers really are better than average, as they say",
+   "Drivers are following the crowd when they answer",
+   "Drivers anchor on the first speed limit they ever learned about",
+   "Drivers overweight their most recent accidents",
+   "Many rate themselves above average, which cannot hold for most"
+  ],
+  "answer": 4,
+  "explanation": "At most half of a group can be above its median, so the figures show a bias, which the lecture calls high self-rating. They do not show real skill, herding, anchoring or recency.",
+  "source": "generated",
+  "ref": "L11 s78"
+ },
+ {
+  "id": "q26-2044",
+  "concept": "c26-self-rating-optimism",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A team forecasts a 90% chance that a launch succeeds and pays $10 million at the end of the project (nothing if it fails). Similar launches succeed 60% of the time. By how much does the optimistic forecast overstate the expected payoff, in $ million, ignoring discounting?",
+  "options": [
+   "9.0",
+   "3.0",
+   "6.0",
+   "30.0",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Expected payoff is 0.90 × 10 = 9.0 against 0.60 × 10 = 6.0, an overstatement of 3.0. The numbers 9.0 and 6.0 are the two expected payoffs themselves, and 30.0 is the probability gap in per cent, not dollars.",
+  "source": "generated",
+  "ref": "L11 s80; TB 26 s26.2"
+ },
+ {
+  "id": "q26-2045",
+  "concept": "c26-self-rating-optimism",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "Why does an optimistic analyst's forecast tend to bias a project's NPV upward?",
+  "options": [
+   "The discount rate is always set far too high",
+   "The analyst copies the previous year's forecast without change",
+   "The analyst treats sunk costs as relevant to the decision",
+   "Cash flows are overestimated and failure is underrated",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Optimism bias means seeing too much chance of good outcomes, which inflates forecast cash flows and shrinks the failure probability, and both push NPV up. A too-high discount rate would lower NPV, and the other explanations describe different errors.",
+  "source": "generated",
+  "ref": "TB 26 s26.2"
+ },
+ {
+  "id": "q26-2046",
+  "concept": "c26-self-rating-optimism",
+  "also": [],
+  "type": "tf",
+  "angle": "interpret",
+  "difficulty": 1,
+  "stem": "On the Dunning-Kruger curve, confidence is at its highest at the Peak of Mount Stupid, when competence is still low.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explanation": "True. The curve starts with a confidence peak when competence is low, then confidence drops into the Valley of Despair as knowledge grows, before recovering along the Slope of Enlightenment.",
+  "source": "generated",
+  "ref": "L11 s79"
+ },
+ {
+  "id": "q26-2047",
+  "concept": "c26-confirmation-bias",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "What is confirmation bias?",
+  "options": [
+   "Leaning on information that confirms your view",
+   "Thinking your decisions are better than they truly are",
+   "Thinking you are better than the average person",
+   "Copying what your relatives and neighbours do",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Confirmation bias is leaning on supporting evidence and discounting contradicting evidence. The other descriptions are overconfidence, high self-rating and herd mentality.",
+  "source": "generated",
+  "ref": "L11 s81"
+ },
+ {
+  "id": "q26-2048",
+  "concept": "c26-confirmation-bias",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 3,
+  "stem": "Tomasz credits his investment wins to skill and blames his losses on bad luck. Which is the best contrast of this with confirmation bias?",
+  "options": [
+   "Confirmation bias is about who gets credit for outcomes; self-attribution is about evidence",
+   "Both are the same bias under different names",
+   "Self-attribution is about credit for outcomes; confirmation bias is about evidence",
+   "Self-attribution is a framing effect and confirmation bias is a heuristic",
+   "Confirmation bias applies only to losses"
+  ],
+  "answer": 2,
+  "explanation": "The textbook describes self-attribution as taking credit for good outcomes and blaming bad luck for bad ones, related to but distinct from confirmation bias, which is about favouring information that supports what you believe.",
+  "source": "generated",
+  "ref": "TB 26 s26.2"
+ },
+ {
+  "id": "q26-2049",
+  "concept": "c26-confirmation-bias",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "A rule says: 'if a card shows a circle on one side, the other side is blue'. Four cards show: circle, square, blue, red. Which two should you turn over to test the rule?",
+  "options": [
+   "Circle and red",
+   "Circle and blue",
+   "Square and red",
+   "Square and blue",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "The circle must be turned over: a non-blue back would disprove the rule. The red card must be turned over too, because a circle behind it would break the rule. The blue card can only confirm, and the square card is irrelevant because the rule says nothing about squares.",
+  "source": "generated",
+  "ref": "L11 s82"
+ },
+ {
+  "id": "q26-2050",
+  "concept": "c26-confirmation-bias",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "In the card test with the rule 'a vowel on one side means an even number on the other', why is turning over the card showing an even number a poor choice?",
+  "options": [
+   "It is the only card that can be tested",
+   "It might reveal a consonant, which disproves the rule",
+   "Whatever is behind it cannot show the rule is wrong",
+   "The rule says its other side must show a vowel",
+   "It would be the most expensive card to turn"
+  ],
+  "answer": 2,
+  "explanation": "A rule about vowels cannot be broken by an even-numbered card, so turning it can only confirm; the rule does not say an even number must have a vowel behind it, so a consonant there proves nothing. The card with an odd number deserves the flip because a vowel behind it would prove the rule wrong.",
+  "source": "generated",
+  "ref": "L11 s81-82"
+ },
+ {
+  "id": "q26-2051",
+  "concept": "c26-confirmation-bias",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which behaviour is NOT an example of confirmation bias?",
+  "options": [
+   "Weighing critical and supportive reports equally",
+   "Reading only the analysts who agree with your purchase",
+   "Skimming past news that contradicts your view",
+   "Asking colleagues only for praise of past decisions",
+   "Searching for evidence that you were right"
+  ],
+  "answer": 0,
+  "explanation": "Treating critical and supportive evidence equally is the opposite of confirmation bias. The other behaviours search for, or give extra weight to, information that agrees with what you already believe.",
+  "source": "generated",
+  "ref": "L11 s81"
+ },
+ {
+  "id": "q26-2052",
+  "concept": "c26-confirmation-bias",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Carla owns shares in a company and reads only the bullish blogs about it, closing any article that questions its outlook. Which bias best describes her?",
+  "options": [
+   "Anchoring",
+   "The gambler's fallacy",
+   "Mental accounting",
+   "Confirmation bias",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Reading only supporting information while avoiding contradicting information is confirmation bias. Anchoring relies on a reference price, the gambler's fallacy expects a reversal after a streak and mental accounting separates money into categories.",
+  "source": "generated",
+  "ref": "L11 s81"
+ },
+ {
+  "id": "q26-2053",
+  "concept": "c26-confirmation-bias",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A manager notices that she only ever hires analysts whose research agrees with her past calls. Which step would best counter confirmation bias?",
+  "options": [
+   "Hire more analysts who share her view, which speeds up decisions",
+   "Ask a colleague to argue the strongest case against her view",
+   "Sell any position as soon as it falls below her purchase price",
+   "Wait for the market to follow the crowd",
+   "Rate her own record as better than that of her peers"
+  ],
+  "answer": 1,
+  "explanation": "Confirmation bias is cured by looking for evidence that could prove you wrong, such as a deliberate case against your view. Hiring more agreeable analysts adds confirmation, and the other steps concern anchoring, herding and high self-rating.",
+  "source": "generated",
+  "ref": "L11 s81"
+ },
+ {
+  "id": "q26-2054",
+  "concept": "c26-comparing-mortgages",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Which of these is the effective annual rate of a mortgage quoted at 6.00% per annum compounded semi-annually?",
+  "options": [
+   "6.00%",
+   "3.00%",
+   "6.17%",
+   "6.18%",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "Halve the APR to get 3% per six months and compound over two half-years: 1.03^2 − 1 = 6.09%, so none of the listed figures is right. 6.00% is the APR, 3.00% is the six-month rate, 6.17% treats the quote as compounded monthly and 6.18% as compounded daily.",
+  "source": "generated",
+  "ref": "L11 s70"
+ },
+ {
+  "id": "q26-2055",
+  "concept": "c26-smith-manoeuvre",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Which of these loans, used as described, gives interest that the lecture's general rule would treat as deductible?",
+  "options": [
+   "A HELOC advance used to buy a car",
+   "A HELOC advance used for a holiday",
+   "A HELOC advance used to pay for a wedding",
+   "A HELOC advance used to renovate the owner's own kitchen",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "Interest is generally deductible only when it relates to an income-producing asset. A car, a holiday, a wedding and a renovation of the borrower's own home produce no investment income, so none of these gives deductible interest.",
+  "source": "generated",
+  "ref": "L11 s71-72"
+ }
+]

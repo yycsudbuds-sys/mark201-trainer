@@ -1,0 +1,730 @@
+[
+ {
+  "id": "q24-041",
+  "concept": "c24-options-vs-futures-hedge",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "You insure your $650,000 Winnipeg house against fire and storm damage. In option terms, your insurance policy is most like:",
+  "options": [
+   "selling a put option on the house",
+   "buying a call option on the house",
+   "buying a put option on the house",
+   "a short forward contract on the house",
+   "selling a call option on the house"
+  ],
+  "answer": 2,
+  "explanation": "If the house is destroyed you can, in effect, 'sell' the worthless house to the insurer for its insured value (the strike price), and you paid a premium for that right. That is buying a put; the insurer is the put writer.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 16"
+ },
+ {
+  "id": "q24-042",
+  "concept": "c24-hedge-contracts-outcome",
+  "also": [
+   "c24-futures-prices"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Maple Crunch Cereals needs 135,000 bushels of corn in July and wants to lock in its cost today. July corn futures settle at 441.25 cents per bushel, and each contract is 5,000 bushels. If corn is $4.02 per bushel in July, find the number of contracts, the cost locked in and the gain or loss on the futures. Enter a loss as a negative number ($).",
+  "answer": -52987.5,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "(4.02-441.25/100)*135000",
+  "steps": [
+   {
+    "label": "Contracts to buy = 135,000 ÷ 5,000",
+    "value": 27.0,
+    "check": "135000/5000",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Futures price in dollars = 441.25 ÷ 100",
+    "value": 4.4125,
+    "check": "441.25/100",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "Cost locked in = 4.4125 × 135,000",
+    "value": 595687.5,
+    "check": "441.25/100*135000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Futures gain or loss = (4.02 − 4.4125) × 135,000",
+    "value": -52987.5,
+    "check": "(4.02-441.25/100)*135000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "A buyer fearing higher prices goes long: 135,000 ÷ 5,000 = 27 July corn futures",
+   "441.25 cents = $4.4125 per bushel, so the locked-in cost is 4.4125 × 135,000 = $595,687.50",
+   "Futures result = (4.02 − 4.4125) × 135,000 = −0.3925 × 135,000 = −$52,987.50",
+   "Corn bought at spot costs 4.02 × 135,000 = $542,700; adding the futures loss gives $595,687.50, the locked-in cost"
+  ],
+  "keystrokes": [
+   "135000 ÷ 5000 = 27",
+   "441.25 ÷ 100 = 4.4125",
+   "4.02 − 4.4125 = −0.3925; × 135000 = −52,987.50"
+  ],
+  "errors": [
+   {
+    "id": "hedge-wrong-direction",
+    "label": "Treated the hedge as short",
+    "value": 52987.5,
+    "check": "(441.25/100-4.02)*135000",
+    "explain": "A buyer hedges with a long position, which loses when corn falls."
+   },
+   {
+    "id": "units",
+    "label": "Did not convert cents to dollars",
+    "value": -5298750.0,
+    "check": "(402-441.25)*135000",
+    "explain": "Corn futures are quoted in cents per bushel: 441.25 cents is $4.4125."
+   },
+   {
+    "id": "one-contract",
+    "label": "Counted only one contract",
+    "value": -1962.5,
+    "check": "(4.02-441.25/100)*5000",
+    "explain": "All 27 contracts, 135,000 bushels, are in the hedge."
+   }
+  ],
+  "explanation": "Buying 27 contracts locks in $4.4125 a bushel ($595,687.50). Corn fell, so the futures lost $52,987.50, but the corn cost that much less at spot.",
+  "source": "generated",
+  "ref": "TB US23 Q&P 7"
+ },
+ {
+  "id": "q24-043",
+  "concept": "c24-futures-prices",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "In the review lecture's CME WTI crude futures table (12 April 2018), the May 2018 contract last traded at $66.66 per barrel and its high for the day was $67.33. A trader bought one contract (1,000 barrels) at $66.66 and sold it later that day at $67.33. What was the trader's gain ($)?",
+  "answer": 670.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(67.33-66.66)*1000",
+  "steps": [
+   {
+    "label": "Price change per barrel = 67.33 − 66.66",
+    "value": 0.67,
+    "check": "67.33-66.66",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Gain = 0.67 × 1,000",
+    "value": 670.0,
+    "check": "(67.33-66.66)*1000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Gain per barrel on a long = sell price − buy price = 67.33 − 66.66 = $0.67",
+   "Gain = 0.67 × 1,000 barrels = $670.00"
+  ],
+  "keystrokes": [
+   "67.33 − 66.66 = 0.67",
+   "× 1000 = 670"
+  ],
+  "errors": [
+   {
+    "id": "forgot-contract-size",
+    "label": "Left out the 1,000 barrels",
+    "value": 0.67,
+    "check": "67.33-66.66",
+    "explain": "WTI prices are per barrel and one contract is 1,000 barrels."
+   },
+   {
+    "id": "used-prior-settle",
+    "label": "Measured from the prior settlement price",
+    "value": 510.0,
+    "check": "(67.33-66.82)*1000",
+    "explain": "The trader's own entry price was $66.66; the prior settle of $66.82 is yesterday's reference for marking to market, not this trade's cost."
+   },
+   {
+    "id": "mtm-sign",
+    "label": "Reversed the sign",
+    "value": -670.0,
+    "check": "(66.66-67.33)*1000",
+    "explain": "A long position gains when the price rises."
+   }
+  ],
+  "explanation": "Gain on a long futures position = (sell price − buy price) × contract size = (67.33 − 66.66) × 1,000 = $670.",
+  "source": "generated",
+  "ref": "REV s24"
+ },
+ {
+  "id": "q24-044",
+  "concept": "c24-futures-prices",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "In the review lecture's WTI table, futures prices fall steadily with maturity, from $66.66 for May 2018 to $60.44 for June 2019. With positive interest rates and storage costs, pure cost of carry would make later prices higher. What best explains the pattern?",
+  "options": [
+   "Holding physical oil now was worth more than the interest and storage it costs",
+   "Traders can lock in a riskless profit by buying June 2019 and selling May 2018",
+   "Interest rates in April 2018 must have been negative over the following year",
+   "The later delivery months are for fewer barrels per contract than May 2018",
+   "Trading volume is lower in later months, which forces their prices down"
+  ],
+  "answer": 0,
+  "explanation": "This is backwardation. Holders of oil valued having it on hand now (a convenience yield) by more than the interest and storage it costs to carry, so later futures sit below spot. It is not an arbitrage: you cannot sell oil you do not hold, and holders will not give up that convenience. Rates were positive, every CL contract is 1,000 barrels, and low volume does not set prices.",
+  "source": "generated",
+  "ref": "REV s24"
+ },
+ {
+  "id": "q24-045",
+  "concept": "c24-futures-prices",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Spot gold is $2,400.00 per troy ounce and the risk-free rate is 4% per annum EAR. Gold costs nothing to store and pays no income. What futures price for delivery in 9 months is consistent with no arbitrage ($ per ounce)?",
+  "answer": 2471.65,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "2400*1.04**(9/12)",
+  "steps": [
+   {
+    "label": "T in years = 9/12",
+    "value": 0.75,
+    "check": "9/12",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Carry factor = 1.04^0.75",
+    "value": 1.029852,
+    "check": "1.04**(9/12)",
+    "unit": "",
+    "tolerance": {
+     "abs": 5e-06
+    }
+   },
+   {
+    "label": "F0 = 2,400 × carry factor",
+    "value": 2471.645868,
+    "check": "2400*1.04**(9/12)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "T = 9/12 = 0.75 years",
+   "F0 = S0 × (1 + R_f)^T = 2,400 × 1.04^0.75 = 2,400 × 1.029852 = $2,471.65",
+   "Equivalently F0 = S0 × e^{rT} with r = ln(1.04) = 3.9221%: 2,400 × e^{0.039221 × 0.75} = $2,471.65"
+  ],
+  "keystrokes": [
+   "1.04 y^x 0.75 = 1.029852",
+   "× 2400 = 2,471.65"
+  ],
+  "errors": [
+   {
+    "id": "simple-interest",
+    "label": "Used simple interest",
+    "value": 2472.0,
+    "check": "2400*(1+0.04*0.75)",
+    "explain": "The rate is an EAR, so carry it with 1.04^0.75; 1 + 0.04 × 0.75 is a simple-interest shortcut."
+   },
+   {
+    "id": "discounted",
+    "label": "Discounted instead of compounding",
+    "value": 2330.430938,
+    "check": "2400/1.04**0.75",
+    "explain": "The futures price is the spot price carried forward to delivery, so multiply by the growth factor."
+   },
+   {
+    "id": "full-year",
+    "label": "Used a full year",
+    "value": 2496.0,
+    "check": "2400*1.04",
+    "explain": "Delivery is in 9 months: T = 0.75 years."
+   }
+  ],
+  "explanation": "Cost of carry: buying gold now and holding it to delivery must cost the same as the futures, so F0 = S0(1 + R_f)^T = 2,400 × 1.04^0.75 = $2,471.65.",
+  "source": "generated",
+  "ref": "L07 s47; REV s22"
+ },
+ {
+  "id": "q24-046",
+  "concept": "c24-hedge-speculate-arbitrage",
+  "also": [
+   "c24-futures-prices"
+  ],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "Spot gold is $2,400 per troy ounce, the risk-free rate is 4% per annum EAR, and gold has no storage cost or income. A one-year gold futures contract is quoted at $2,520 per ounce. Which strategy earns a riskless profit, and how much per ounce?",
+  "options": [
+   "Sell gold short, invest the cash and buy the futures: $24.00",
+   "Buy the futures and hold them until delivery: $24.00",
+   "Buy gold with borrowed money and sell the futures: $24.00",
+   "Buy gold with borrowed money and sell the futures: $120.00",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The no-arbitrage futures price is 2,400 × 1.04 = $2,496. At $2,520 the futures are too expensive, so sell them and carry gold yourself: borrow $2,400, buy gold, deliver it at $2,520 in a year and repay $2,496, keeping $24.00 an ounce with no risk. Ignoring the $96 of interest gives $120. Shorting gold and buying futures is the trade for a futures price that is too low, and simply buying futures is a speculation.",
+  "source": "generated",
+  "ref": "L07 s36, s52; REV s23"
+ },
+ {
+  "id": "q24-047",
+  "concept": "c24-hedge-speculate-arbitrage",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "In a bumper-crop year, a Saskatchewan farmer sells 8 canola futures contracts (20 tonnes each) at $640 per tonne to a speculator. The speculator expects the spot price at delivery to be $662 per tonne. What profit does the speculator expect to earn ($)?",
+  "answer": 3520.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(662-640)*8*20",
+  "steps": [
+   {
+    "label": "Tonnes covered = 8 × 20",
+    "value": 160.0,
+    "check": "8*20",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Expected gain per tonne = 662 − 640",
+    "value": 22.0,
+    "check": "662-640",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Expected profit = 22 × 160",
+    "value": 3520.0,
+    "check": "(662-640)*8*20",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "The speculator is long: expected gain per tonne = E[S_T] − F0 = 662 − 640 = $22",
+   "Quantity = 8 × 20 = 160 tonnes",
+   "Expected profit = 22 × 160 = $3,520, his compensation for taking the farmer's price risk"
+  ],
+  "keystrokes": [
+   "662 − 640 = 22",
+   "× 8 × 20 = 3,520"
+  ],
+  "errors": [
+   {
+    "id": "spec-sign",
+    "label": "Took the farmer's side",
+    "value": -3520.0,
+    "check": "(640-662)*8*20",
+    "explain": "The speculator is long, so he gains if the spot price ends above the $640 futures price."
+   },
+   {
+    "id": "one-contract",
+    "label": "Counted one contract",
+    "value": 440.0,
+    "check": "(662-640)*20",
+    "explain": "There are 8 contracts of 20 tonnes each."
+   },
+   {
+    "id": "forgot-contract-size",
+    "label": "Left out the 20 tonnes per contract",
+    "value": 176.0,
+    "check": "(662-640)*8",
+    "explain": "Each contract covers 20 tonnes."
+   }
+  ],
+  "explanation": "The speculator goes long at a futures price below the spot price he expects, so his expected profit is (E[S_T] − F0) × Q = (662 − 640) × 160 = $3,520. The farmer gets certainty at $640 and gives up that expected $3,520.",
+  "source": "generated",
+  "ref": "L07 s17"
+ },
+ {
+  "id": "q24-048",
+  "concept": "c24-hedge-speculate-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Which of these traders is acting as a speculator in the professor's sense?",
+  "options": [
+   "A canola crusher that buys canola futures to cover next quarter's purchases",
+   "A gold miner that sells gold futures against next year's expected output",
+   "A trader who buys spot gold and sells futures priced above spot plus carry",
+   "An exporter that sells euros forward against a contract payment due in May",
+   "A trader holding no oil who buys crude futures expecting prices to rise"
+  ],
+  "answer": 4,
+  "explanation": "A speculator has no interest in the underlying and takes on exposure for an expected profit. The crusher, the miner and the exporter all have genuine exposures and are hedging. Buying spot gold and selling overpriced futures locks in a riskless gain, which is arbitrage.",
+  "source": "generated",
+  "ref": "L07 s16, s36"
+ },
+ {
+  "id": "q24-049",
+  "concept": "c24-exposure-hedge-direction",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 1,
+  "stem": "An airline is worried that jet fuel prices will rise. According to the lecture, it could hedge in any of these ways EXCEPT:",
+  "options": [
+   "go long crude oil futures",
+   "buy call options on crude oil",
+   "go short crude oil futures",
+   "buy call options on crude oil futures",
+   "go long jet fuel or gasoline contracts"
+  ],
+  "answer": 2,
+  "explanation": "Rising fuel prices hurt the airline, so it needs positions that gain when prices rise: long crude futures, crude calls, calls on crude futures, or long jet fuel or gasoline contracts if those markets are big enough. Going short crude futures gains when prices fall and would add to its risk.",
+  "source": "generated",
+  "ref": "L07 s72"
+ },
+ {
+  "id": "q24-050",
+  "concept": "c24-open-interest-volume",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "At the start of a trading day, canola futures open interest is 12,400 contracts. During the day there are 450 trades in which both sides open positions, 170 in which both sides close, 260 in which a long position passes to a new trader and 90 in which a short position passes to a new trader. What is open interest at the end of the day (contracts)?",
+  "answer": 12680,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "12400+450-170",
+  "steps": [
+   {
+    "label": "Change in OI = opened − closed",
+    "value": 280.0,
+    "check": "450-170",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Closing OI",
+    "value": 12680.0,
+    "check": "12400+450-170",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Only trades where both sides open create contracts (+450) and only trades where both sides close remove them (−170)",
+   "Change in OI = 450 − 170 = +280; transfers of a long or short side leave OI unchanged",
+   "Closing OI = 12,400 + 280 = 12,680 contracts (the day's volume is 450 + 170 + 260 + 90 = 970)"
+  ],
+  "keystrokes": [
+   "450 − 170 = 280",
+   "12400 + 280 = 12,680"
+  ],
+  "errors": [
+   {
+    "id": "oi-added-volume",
+    "label": "Added the whole volume",
+    "value": 13370.0,
+    "check": "12400+450+170+260+90",
+    "explain": "Only trades that open on both sides add to OI; closings subtract and transfers leave it unchanged."
+   },
+   {
+    "id": "oi-transfers-counted",
+    "label": "Counted transfers as new contracts",
+    "value": 13030.0,
+    "check": "12400+450-170+260+90",
+    "explain": "When a long or short side passes to a new trader, the contract stays outstanding, so OI is unchanged."
+   },
+   {
+    "id": "oi-closings-added",
+    "label": "Added the closings",
+    "value": 13020.0,
+    "check": "12400+450+170",
+    "explain": "Contracts closed reduce open interest."
+   }
+  ],
+  "explanation": "The change in open interest is the difference between contracts opened and closed: 450 − 170 = +280, so OI ends at 12,680. Transfers change who holds a side, not how many contracts exist.",
+  "source": "generated",
+  "ref": "OI p5"
+ },
+ {
+  "id": "q24-051",
+  "concept": "c24-fx-hedging",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Okotoks Hydraulics will receive US$285,000 from a Texas customer in three months and sells it forward to its bank at CAD 1.3725 per US dollar. In three months the spot rate turns out to be CAD 1.3410 per US dollar. How many Canadian dollars does Okotoks receive for the US$285,000 (enter in $)?",
+  "answer": 391162.5,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "285000*1.3725",
+  "steps": [
+   {
+    "label": "CAD received = 285,000 × 1.3725 (forward rate)",
+    "value": 391162.5,
+    "check": "285000*1.3725",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "An exporter receiving US dollars sells them forward: CAD = 285,000 × 1.3725 = $391,162.50",
+   "At spot it would have received 285,000 × 1.3410 = $382,185.00",
+   "The forward delivered (1.3725 − 1.3410) × 285,000 = $8,977.50 more; had the CAD weakened instead, the forward would have given up that upside"
+  ],
+  "keystrokes": [
+   "285000 × 1.3725 = 391,162.50"
+  ],
+  "errors": [
+   {
+    "id": "fx-inverted",
+    "label": "Divided by the rate",
+    "value": 207650.273224,
+    "check": "285000/1.3725",
+    "explain": "The rate is CAD per USD, so multiply US dollars by it to get Canadian dollars."
+   },
+   {
+    "id": "fx-used-spot",
+    "label": "Converted at the later spot rate",
+    "value": 382185.0,
+    "check": "285000*1.3410",
+    "explain": "The forward fixed the rate at 1.3725; the later spot rate no longer applies to the hedged dollars."
+   },
+   {
+    "id": "fx-gain-only",
+    "label": "Gave only the hedge's gain over spot",
+    "value": 8977.5,
+    "check": "(1.3725-1.3410)*285000",
+    "explain": "The question asks for the total Canadian dollars received."
+   }
+  ],
+  "explanation": "A forward sale locks in the exchange rate: 285,000 × 1.3725 = CAD 391,162.50, whatever the spot rate turns out to be.",
+  "source": "generated",
+  "ref": "REV s6; TB 24 CTQ 12"
+ },
+ {
+  "id": "q24-052",
+  "concept": "c24-basis-imperfect-hedge",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A Saskatchewan heavy-oil producer hedges by selling WTI crude futures at $81.40 per barrel. When it sells its crude, it closes the futures at $76.10, and its local heavy crude sells at spot for $63.85 per barrel. Counting the futures gain, what price per barrel has it effectively received ($ per barrel)?",
+  "answer": 69.15,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "63.85+(81.40-76.10)",
+  "steps": [
+   {
+    "label": "Short futures gain per barrel = F0 − F1",
+    "value": 5.3,
+    "check": "81.40-76.10",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Basis at close = S1 − F1",
+    "value": -12.25,
+    "check": "63.85-76.10",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Effective price = S1 + futures gain = F0 + basis",
+    "value": 69.15,
+    "check": "63.85+(81.40-76.10)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "Short futures gain = 81.40 − 76.10 = $5.30 per barrel",
+   "Effective price = spot received + futures gain = 63.85 + 5.30 = $69.15",
+   "Check: F0 + basis = 81.40 + (63.85 − 76.10) = 81.40 − 12.25 = $69.15"
+  ],
+  "keystrokes": [
+   "81.40 − 76.10 = 5.30",
+   "63.85 + 5.30 = 69.15"
+  ],
+  "errors": [
+   {
+    "id": "assumed-perfect-hedge",
+    "label": "Assumed the hedge locked in $81.40",
+    "value": 81.4,
+    "check": "81.40",
+    "explain": "Heavy crude differs from WTI in grade and location, so the basis (−12.25) is added to the futures price locked in."
+   },
+   {
+    "id": "ignored-futures",
+    "label": "Ignored the futures gain",
+    "value": 63.85,
+    "check": "63.85",
+    "explain": "The short futures gained 81.40 − 76.10 = 5.30 per barrel, which adds to the spot sale."
+   },
+   {
+    "id": "futures-sign",
+    "label": "Subtracted the futures gain",
+    "value": 58.55,
+    "check": "63.85-(81.40-76.10)",
+    "explain": "A short gains when the futures price falls, so the 5.30 is added."
+   }
+  ],
+  "explanation": "Realized price = spot received + short futures gain = 63.85 + 5.30 = $69.15, which equals the futures price locked in plus the basis at close (81.40 − 12.25). Because the producer cross-hedges heavy crude with WTI, changes in the basis are risk the hedge cannot remove.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 4; TB US23 23.4"
+ },
+ {
+  "id": "q24-053",
+  "concept": "c24-margin-marking-to-market",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A trader goes long 3 WTI crude futures contracts (1,000 barrels each) at $70.20 per barrel and posts initial margin of $15,000. The contract settles at $71.35 at the end of day 1 and at $69.80 at the end of day 2. What is the margin balance at the end of day 2 ($)?",
+  "answer": 13800.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "15000+(71.35-70.20)*3000+(69.80-71.35)*3000",
+  "steps": [
+   {
+    "label": "Barrels covered = 3 × 1,000",
+    "value": 3000.0,
+    "check": "3*1000",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Day 1 gain = (71.35 − 70.20) × 3,000",
+    "value": 3450.0,
+    "check": "(71.35-70.20)*3000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Balance after day 1",
+    "value": 18450.0,
+    "check": "15000+(71.35-70.20)*3000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Day 2 gain = (69.80 − 71.35) × 3,000",
+    "value": -4650.0,
+    "check": "(69.80-71.35)*3000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Balance after day 2",
+    "value": 13800.0,
+    "check": "15000+(71.35-70.20)*3000+(69.80-71.35)*3000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Day 1: (71.35 − 70.20) × 3,000 = +$3,450, so the balance is 15,000 + 3,450 = $18,450",
+   "Day 2: measured from day 1's settle, (69.80 − 71.35) × 3,000 = −$4,650, so the balance is 18,450 − 4,650 = $13,800",
+   "Check: total = (69.80 − 70.20) × 3,000 = −$1,200 = 13,800 − 15,000"
+  ],
+  "keystrokes": [
+   "71.35 − 70.20 = 1.15; × 3000 = 3,450",
+   "69.80 − 71.35 = −1.55; × 3000 = −4,650",
+   "15000 + 3450 − 4650 = 13,800"
+  ],
+  "errors": [
+   {
+    "id": "mtm-wrong-reference",
+    "label": "Measured day 2 from the entry price",
+    "value": 17250.0,
+    "check": "15000+(71.35-70.20)*3000+(69.80-70.20)*3000",
+    "explain": "Each day's change is measured from the previous day's settlement price ($71.35 for day 2)."
+   },
+   {
+    "id": "one-contract",
+    "label": "Counted one contract",
+    "value": 14600.0,
+    "check": "15000+(69.80-70.20)*1000",
+    "explain": "The trader holds 3 contracts of 1,000 barrels each."
+   },
+   {
+    "id": "mtm-sign",
+    "label": "Reversed the sign",
+    "value": 16200.0,
+    "check": "15000-(69.80-70.20)*3000",
+    "explain": "A long loses when the price ends below the entry price."
+   }
+  ],
+  "explanation": "Marking to market credits or debits (today's settle − yesterday's settle) × contract size × contracts each day: +3,450 then −4,650, leaving $13,800. The total, −$1,200, is the same as (69.80 − 70.20) × 3,000.",
+  "source": "generated",
+  "ref": "L07 s6; REV s22"
+ }
+]

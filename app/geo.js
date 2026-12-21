@@ -68,6 +68,8 @@ export const SEA_LANES = [
 const CH_COLOR = { 1: '#C9A227', 6: '#B5623A', 7: '#4F6A3F', 8: '#2E4A7A', 9: '#6B4B2A', 10: '#8A2A1E', 11: '#7A4A1E', 12: '#1E6A7A' };
 /** A geography: the provinces of one course's campaign. Packs supply their own; this one is the marketing map. */
 export const DEFAULT_GEO = { order: ORDER, prov: PROV, roads: ROADS, ridges: RIDGES, seaLanes: SEA_LANES, roman: ROMAN, colors: CH_COLOR };
+/** The data map's blue channel holds slot * SLOT_STEP, so a map can carry up to MAX_SLOTS provinces (20 × 12 = 240). */
+export const SLOT_STEP = 12, MAX_SLOTS = 20;
 /** Province slot (1-based position in G.order) for a chapter; slots are what the data map and shaders carry. */
 export function slotOf(G, num) { const i = G.order.indexOf(num); return i < 0 ? 0 : i + 1; }
 
@@ -160,7 +162,7 @@ export function paintColorMap(canvas, geo, { next = null, G = DEFAULT_GEO } = {}
 
 /**
  * Paint the data map used by the shaders and for picking: R = height (sea 0, land 90, ridges up to 255),
- * G = land with border proximity (0 sea, 128 at a province border, 255 interior), B = province id * 20, A = 255.
+ * G = land with border proximity (0 sea, 128 at a province border, 255 interior), B = province slot * SLOT_STEP, A = 255.
  * Returns the ImageData too so JS can sample it (picking, road heights).
  */
 export function paintDataMap(canvas, geo, G = DEFAULT_GEO) {
@@ -170,7 +172,7 @@ export function paintDataMap(canvas, geo, G = DEFAULT_GEO) {
   const mk = () => { const c = document.createElement('canvas'); c.width = w; c.height = hgt; return c; };
   const land = mk(), ids = mk(), height = mk(), border = mk();
   let ctx = land.getContext('2d'); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, hgt); landPath(ctx, geo, P); ctx.fillStyle = '#fff'; ctx.fill('evenodd');
-  ctx = ids.getContext('2d'); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, hgt); ORDER.forEach((num, i) => { ctx.beginPath(); ringPath(ctx, PROV[num].poly, P); const v = (i + 1) * 20; ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.fill(); });
+  ctx = ids.getContext('2d'); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, hgt); ORDER.forEach((num, i) => { ctx.beginPath(); ringPath(ctx, PROV[num].poly, P); const v = (i + 1) * SLOT_STEP; ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.fill(); });
   ctx = height.getContext('2d'); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, hgt);
   for (const r of RIDGES) { const path = smoothPath(r.pts, 80); const rad = (r.w / (geo.bbox[2] - geo.bbox[0])) * w; for (const p of path) { const [x, y] = P(p[0], p[1]); const gr = ctx.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, `rgba(255,255,255,${0.5 * r.h})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = gr; ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2); } }
   // gentle inland rise so coasts are low and interiors a little higher
@@ -192,7 +194,7 @@ export function paintDataMap(canvas, geo, G = DEFAULT_GEO) {
 /** Sample the data map at lon/lat: { land, height01, slot, id (chapter number, 0 at sea or outside), edge01 }. */
 export function sampleData(dm, lon, lat) {
   const [u, v] = dm.proj.toUV(lon, lat); const x = Math.max(0, Math.min(dm.w - 1, Math.round(u * dm.w))); const y = Math.max(0, Math.min(dm.h - 1, Math.round((1 - v) * dm.h)));
-  const i = (y * dm.w + x) * 4; const g = dm.data[i + 1]; const slot = Math.round(dm.data[i + 2] / 20);
+  const i = (y * dm.w + x) * 4; const g = dm.data[i + 1]; const slot = Math.round(dm.data[i + 2] / SLOT_STEP);
   return { land: g > 0, height01: Math.max(0, dm.data[i] - 90) / 255, slot, id: slot ? (dm.order[slot - 1] || 0) : 0, edge01: g > 0 ? (255 - g) / 127 : 0 };
 }
 /** A tileable value-noise texture for fog of war. */

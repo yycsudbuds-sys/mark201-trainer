@@ -1,0 +1,390 @@
+[
+ {
+  "id": "q07-1041",
+  "concept": "c07-bond-pricing",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A holding of $400,000 of face value of a 5% bond has 4 years to maturity and pays coupons semi-annually. Similar bonds yield 7% per annum (APR, semi-annual compounding). What is the value of the holding?",
+  "options": [
+   "$292,516.63",
+   "$385,307.68",
+   "$372,902.31",
+   "$68,739.56",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "PMT = 5%/2 × 400,000 = $10,000; R = 3.5% and N = 8, so B = 10,000/0.035 × (1 − 1/1.035^8) + 400,000/1.035^8 = 68,739.56 + 303,764.62 = $372,504.18. None of the listed figures matches it: using 7% per six months, only 4 coupons, annual coupons at 7%, or leaving out the face each lands elsewhere.",
+  "source": "generated",
+  "ref": "L03 s34"
+ },
+ {
+  "id": "q07-1042",
+  "concept": "c07-bond-pricing",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Which description matches the price of a coupon bond in the lecture's formula?",
+  "options": [
+   "The face value minus the sum of all the coupons still to be paid",
+   "The PV of the coupons as an annuity plus the PV of the face",
+   "The face value divided by the coupon rate of the bond",
+   "The sum of the undiscounted coupons plus the face value",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "B = PMT/R × [1 − 1/(1 + R)^N] + FV/(1 + R)^N: an annuity of coupons plus a lump sum of face, both discounted at R. Summing undiscounted cash flows ignores the time value of money.",
+  "source": "generated",
+  "ref": "L03 s34"
+ },
+ {
+  "id": "q07-1043",
+  "concept": "c07-bond-pricing",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does discounting a bond's cash flows at its own coupon rate (per six months) always return the face value?",
+  "options": [
+   "The face value is always the largest cash flow of the bond",
+   "The coupon rate is always below the market yield on similar bonds",
+   "The discount rate is fixed by the contract of the bond",
+   "Each coupon exactly pays the required return on the face",
+   "The coupons are paid before the face is repaid at maturity"
+  ],
+  "answer": 3,
+  "explanation": "When R equals the coupon per period, each coupon exactly pays the required return on the face, so the face is worth itself today. This is why the coupon belongs in PMT, and a different market yield is what moves the price off par.",
+  "source": "generated",
+  "ref": "L03 s33-34"
+ },
+ {
+  "id": "q07-1044",
+  "concept": "c07-bond-pricing",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Two bonds have the same maturity and face value, and similar bonds yield 6.0% per annum (semi-annual). One has an 8% coupon and the other a 5% coupon. How do the prices compare?",
+  "options": [
+   "The 8% bond sells above face; the 5% bond sells below face",
+   "Both sell at face because they share a maturity",
+   "The 8% bond sells below face; the 5% bond sells above face",
+   "Both sell above face because the yield is positive",
+   "Both sell below face because the yield is positive"
+  ],
+  "answer": 0,
+  "explanation": "A coupon above the market yield makes the cash flows more valuable than a par bond's, so the 8% bond sells at a premium; a coupon below the yield sells at a discount. Maturity alone does not put a bond at par.",
+  "source": "generated",
+  "ref": "L03 s34, s46"
+ },
+ {
+  "id": "q07-1045",
+  "concept": "c07-bond-pricing",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Using the bond formula, an analyst finds that a 5.5% semi-annual coupon bond is worth 94.80 per 100 of face. What does this tell you?",
+  "options": [
+   "Similar bonds yield more than 5.5%, so the bond sells at a discount",
+   "Similar bonds yield less than 5.5%, so the bond sells at a discount",
+   "Similar bonds yield exactly 5.5%, so the bond sells at par",
+   "Similar bonds yield less than 5.5%, so the bond sells at a premium",
+   "The bond must be callable, because it sells below face"
+  ],
+  "answer": 0,
+  "explanation": "A price below 100 means the coupon is too small relative to what the market demands, so the required yield is above the 5.5% coupon. A call feature is not needed to explain a discount.",
+  "source": "generated",
+  "ref": "L03 s46"
+ },
+ {
+  "id": "q07-1046",
+  "concept": "c07-discount-rate",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "How much would you pay for $5M of face value of a 6% APR semi-annual bond that has 2 years to run, if your discount rate for this issue is 7% PA effective? Answer in $ to the nearest dollar.",
+  "answer": 4918930.65,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1.0
+  },
+  "check": "0.06/2*5000000/((1.07**0.5-1))*(1-1/(1+((1.07**0.5-1)))**4)+5000000/(1+((1.07**0.5-1)))**4",
+  "steps": [
+   {
+    "label": "Six-month discount rate R = 1.07^0.5 − 1",
+    "value": 3.440804,
+    "check": "(1.07**0.5-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Coupon PMT = 6%/2 × $5M",
+    "value": 150000.0,
+    "check": "0.06/2*5000000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Price B",
+    "value": 4918930.646727,
+    "check": "0.06/2*5000000/((1.07**0.5-1))*(1-1/(1+((1.07**0.5-1)))**4)+5000000/(1+((1.07**0.5-1)))**4",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "FV = $5,000,000; PMT = 3% × 5,000,000 = $150,000; N = 2 × 2 = 4.",
+   "7% is an EAR, so R = 1.07^(1/2) − 1 = 3.440%; note (1 + R)^4 = 1.07^2.",
+   "PV of coupons = 150,000/0.034408 × (1 − 1/1.07^2) = $551,737.01; PV of face = 5,000,000/1.07^2 = $4,367,193.64.",
+   "B = $4,918,930.65."
+  ],
+  "keystrokes": [
+   "1.07 √x − 1 = 0.0344",
+   "N = 4, I/Y = 3.4408, PMT = 150000, FV = 5000000, CPT PV"
+  ],
+  "errors": [
+   {
+    "id": "halved-ear",
+    "label": "Halved the effective rate (R = 3.5%)",
+    "value": 4908173.0198,
+    "check": "0.06/2*5000000/(0.035)*(1-1/(1+(0.035))**4)+5000000/(1+(0.035))**4",
+    "explain": "7% is per annum effective: R must compound twice to 7%, so R = 1.07^0.5 − 1."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Annual coupons of $300,000 at 7% for 2 years",
+    "value": 4909599.0916,
+    "check": "0.06*5000000/(0.07)*(1-1/(1+(0.07))**2)+5000000/(1+(0.07))**2",
+    "explain": "The coupons are semi-annual, so the periods must be six months."
+   },
+   {
+    "id": "coupon-as-yield",
+    "label": "Discounted at the 3% coupon per period",
+    "value": 5000000.0,
+    "check": "0.06/2*5000000/(0.03)*(1-1/(1+(0.03))**4)+5000000/(1+(0.03))**4",
+    "explain": "Discounting at the coupon rate returns par; your discount rate is 7% PA effective."
+   },
+   {
+    "id": "n-years",
+    "label": "Used N = 2 coupons",
+    "value": 4958094.5855,
+    "check": "0.06/2*5000000/((1.07**0.5-1))*(1-1/(1+((1.07**0.5-1)))**2)+5000000/(1+((1.07**0.5-1)))**2",
+    "explain": "N counts coupons: 2 years × 2 = 4."
+   }
+  ],
+  "explanation": "Convert the 7% effective rate with a square root, then price four coupons of $150,000 and the face. Because the coupon rate (6%) is below your 7% rate, the bond sells below face.",
+  "source": "generated",
+  "ref": "REV s30 variant"
+ },
+ {
+  "id": "q07-1047",
+  "concept": "c07-discount-rate",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Bonds of similar risk yield 7.5% PA effective. What discount rate per six months should be used to value a semi-annual coupon bond? Answer in %.",
+  "answer": 3.682,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(1.075**0.5-1)*100",
+  "steps": [
+   {
+    "label": "Growth over one year",
+    "value": 1.075,
+    "check": "1.075",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Six-month rate R",
+    "value": 3.682207,
+    "check": "(1.075**0.5-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   }
+  ],
+  "solution": [
+   "An effective annual rate is compounded over two periods: (1 + R)^2 = 1.075.",
+   "R = 1.075^(1/2) − 1 = 3.682% per six months."
+  ],
+  "keystrokes": [
+   "1.075 √x − 1 = 0.03682 → 3.682%"
+  ],
+  "errors": [
+   {
+    "id": "halved-ear",
+    "label": "Halved 7.5%",
+    "value": 3.75,
+    "check": "7.5/2",
+    "explain": "Halving works only for an APR; an effective annual rate needs a square root."
+   },
+   {
+    "id": "squared-ear",
+    "label": "Squared instead of taking the root",
+    "value": 15.5625,
+    "check": "(1.075**2-1)*100",
+    "explain": "A six-month rate is smaller than the annual rate, so take the root."
+   }
+  ],
+  "explanation": "Solve (1 + R)^2 = 1.075 for R. The six-month rate, 3.682%, is slightly less than half of 7.5% because of compounding.",
+  "source": "generated",
+  "ref": "REV s30 variant"
+ },
+ {
+  "id": "q07-1048",
+  "concept": "c07-discount-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A bond with a 4% coupon paid semi-annually has 3 years to maturity. Your discount rate for the issue is 6% per annum (APR, semi-annual compounding). What is its price per 100 of face?",
+  "options": [
+   "$80.33",
+   "$94.65",
+   "$100.00",
+   "$94.58",
+   "$97.17"
+  ],
+  "answer": 3,
+  "explanation": "R = 6%/2 = 3%, PMT = 2 and N = 6, so B = 2/0.03 × (1 − 1/1.03^6) + 100/1.03^6 = $94.58. Using 6% per six months, annual periods, the 4% coupon (par) or three coupons each give a different figure.",
+  "source": "generated",
+  "ref": "L03 s34"
+ },
+ {
+  "id": "q07-1049",
+  "concept": "c07-discount-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A bond with a 5% coupon paid semi-annually has 2 years to maturity. Your discount rate for this issue is 9% per annum effective. What is its price per 100 of face?",
+  "options": [
+   "$92.82",
+   "$93.16",
+   "$92.96",
+   "$100.00",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "R = 1.09^(1/2) − 1 = 4.4031%, PMT = 2.5 and N = 4, so B = $93.16. Halving 9% to 4.5% gives $92.82, annual periods give $92.96, and discounting at the coupon rate returns par.",
+  "source": "generated",
+  "ref": "REV s30 variant"
+ },
+ {
+  "id": "q07-1050",
+  "concept": "c07-discount-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How does the six-month rate R differ between a discount rate quoted as 8% per annum (APR, semi-annual) and one quoted as 8% per annum effective?",
+  "options": [
+   "Both give 4.0%",
+   "The APR gives 8% and the effective rate gives 4.0%",
+   "The APR gives about 3.92% and the effective rate gives 4.0%",
+   "Both give about 3.92%",
+   "The APR gives 4.0% and the effective rate gives about 3.92%"
+  ],
+  "answer": 4,
+  "explanation": "An APR with semi-annual compounding is halved: 8%/2 = 4.0%. An effective annual rate needs (1 + R)^2 = 1.08, so R = 3.923%. The effective rate compounds, so each six months needs slightly less.",
+  "source": "generated",
+  "ref": "L03 s37; f07-rate-convert"
+ },
+ {
+  "id": "q07-1051",
+  "concept": "c07-discount-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why is it wrong to halve a 10% PA effective discount rate to get the six-month rate for a bond?",
+  "options": [
+   "Effective rates apply only to annual coupon bonds",
+   "Halving always gives a rate that is too high for the coupon",
+   "Two periods at 5% compound to more than 10% a year",
+   "The coupon rate must be halved instead of the discount rate",
+   "Six-month rates cannot be smaller than half the annual rate"
+  ],
+  "answer": 2,
+  "explanation": "(1.05)^2 = 1.1025, which is 10.25% effective, not 10%. The correct six-month rate solves (1 + R)^2 = 1.10, so R = 4.881%. Halving is correct only for an APR with semi-annual compounding.",
+  "source": "generated",
+  "ref": "L03 s37"
+ },
+ {
+  "id": "q07-1052",
+  "concept": "c07-discount-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which conversion to a six-month discount rate for a semi-annual bond is WRONG?",
+  "options": [
+   "6% APR with semi-annual compounding becomes 3%",
+   "8% PA effective becomes 1.08^(1/2) − 1",
+   "12% APR with semi-annual compounding becomes 6%",
+   "8% PA effective becomes 4% per six months",
+   "(1 + 4%)^2 − 1 = 8.16% PA effective means R is 4%"
+  ],
+  "answer": 3,
+  "explanation": "Halving applies only to an APR compounded semi-annually. An 8% effective rate requires the square root of 1.08. The other statements are valid conversions, including the check that a 4% six-month rate gives 8.16% effective.",
+  "source": "generated",
+  "ref": "L03 s37"
+ },
+ {
+  "id": "q07-1053",
+  "concept": "c07-discount-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A bond's discount rate is 12% PA effective, and its coupons are paid semi-annually. Which value goes into I/Y on the BA II Plus when you set N to the number of coupons?",
+  "options": [
+   "5.8301",
+   "6.0000",
+   "12.0000",
+   "0.9489",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "I/Y is the percentage rate per period: 1.12^(1/2) − 1 = 5.8301% per six months. Halving gives 6.0000, 12 is the annual rate, and 0.9489% is the monthly rate that compounds to 12%.",
+  "source": "generated",
+  "ref": "L03 s37; f07-rate-convert"
+ },
+ {
+  "id": "q07-1054",
+  "concept": "c07-discount-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "The same 6% coupon bond is valued twice, once using 8% APR (semi-annual) as the discount rate and once using 8% PA effective. Which statement about the two prices is correct?",
+  "options": [
+   "The effective-rate price is lower, because its six-month rate is lower",
+   "The two prices are identical because both rates say 8%",
+   "The effective-rate price is higher, because its six-month rate is lower",
+   "The effective-rate price is higher, because its six-month rate is higher",
+   "The effective-rate price is lower, because it is quoted annually"
+  ],
+  "answer": 2,
+  "explanation": "The APR gives R = 4.000%, while 8% effective gives R = 3.923%. A lower discount rate per period raises the present value of the same cash flows, so the effective-rate price is higher. The two quotes look identical but are not the same rate.",
+  "source": "generated",
+  "ref": "L03 s37"
+ }
+]

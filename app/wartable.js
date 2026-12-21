@@ -4,7 +4,7 @@
 // a legion token, HTML labels with a collision pass, hover lift, a 1.2 s dolly into a province whose battle road
 // then unfolds into forts, and the reverse on Back. Everything reads existing engine data; nothing is written.
 import { h } from './ui.js';
-import { loadGeo, makeProjection, slotOf, paintColorMap, paintDataMap, paintNoise, sampleData, smoothPath, alongPath } from './geo.js';
+import { loadGeo, makeProjection, slotOf, SLOT_STEP, MAX_SLOTS, paintColorMap, paintDataMap, paintNoise, sampleData, smoothPath, alongPath } from './geo.js';
 import { createLabelLayer } from './maplabels.js';
 import { chapterProgress, provinceState, nextIsland } from './map.js';
 import { masteryLevel } from './engine.js';
@@ -63,25 +63,25 @@ export async function createWarTable(app, opts = {}) {
   const world = (lon, lat, up = 0) => { const [x, y] = proj.toXY(lon, lat); return new THREE.Vector3(x, heightAt(lon, lat) + up, -y); };
 
   // ---- land
-  const provState = new Float32Array(16), dissolve = new Float32Array(16);
+  const provState = new Float32Array(MAX_SLOTS + 1), dissolve = new Float32Array(MAX_SLOTS + 1);
   const landUniforms = { colorMap: { value: colorTex }, dataMap: { value: dataTex }, noiseMap: { value: noiseTex }, time: uTime, heightScale: { value: HEIGHT }, baseH: { value: BASE }, hoverId: { value: 0 }, liftAmt: { value: 0 }, focusId: { value: 0 }, dimOthers: { value: 0 }, provState: { value: provState }, dissolve: { value: dissolve }, lightDir: { value: new THREE.Vector3(-0.45, 0.8, -0.35).normalize() }, texel: { value: new THREE.Vector2(1 / TW, 1 / TH) }, nightMix: { value: 1 } };
   const landMat = new THREE.ShaderMaterial({ uniforms: landUniforms, vertexShader: `
     uniform sampler2D dataMap; uniform float heightScale; uniform float baseH; uniform float hoverId; uniform float liftAmt;
     varying vec2 vUv; varying float vH;
     void main() { vUv = uv; vec4 d = texture2D(dataMap, uv); float land = step(0.01, d.g); float hgt = baseH + max(d.r - 90.0 / 255.0, 0.0) * heightScale;
-      float id = floor(d.b * 255.0 / 20.0 + 0.5); float lift = abs(id - hoverId) < 0.5 ? liftAmt : 0.0;
+      float id = floor(d.b * 255.0 / ${SLOT_STEP}.0 + 0.5); float lift = abs(id - hoverId) < 0.5 ? liftAmt : 0.0;
       vec3 p = position + vec3(0.0, 0.0, hgt + lift * land); vH = hgt;
       gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`,
     fragmentShader: `
     uniform sampler2D colorMap; uniform sampler2D dataMap; uniform sampler2D noiseMap; uniform float time; uniform float hoverId; uniform float focusId; uniform float dimOthers;
-    uniform float provState[16]; uniform float dissolve[16]; uniform vec3 lightDir; uniform vec2 texel; uniform float nightMix;
+    uniform float provState[${MAX_SLOTS + 1}]; uniform float dissolve[${MAX_SLOTS + 1}]; uniform vec3 lightDir; uniform vec2 texel; uniform float nightMix;
     varying vec2 vUv; varying float vH;
     void main() { vec4 d = texture2D(dataMap, vUv); if (d.g < 0.02) discard; vec3 col = texture2D(colorMap, vUv).rgb;
       float hl = texture2D(dataMap, vUv - vec2(texel.x, 0.0)).r, hr = texture2D(dataMap, vUv + vec2(texel.x, 0.0)).r, hd = texture2D(dataMap, vUv - vec2(0.0, texel.y)).r, hu = texture2D(dataMap, vUv + vec2(0.0, texel.y)).r;
       vec3 n = normalize(vec3((hl - hr) * 13.0, 1.0, (hd - hu) * 13.0)); float diff = max(dot(n, lightDir), 0.0);
       col *= mix(0.7 + 0.26 * diff, 0.54 + 0.4 * diff, nightMix);
-      float id = floor(d.b * 255.0 / 20.0 + 0.5); int ii = int(id); float st = 0.0; float dis = 0.0;
-      for (int k = 0; k < 16; k++) { if (k == ii) { st = provState[k]; dis = dissolve[k]; } }
+      float id = floor(d.b * 255.0 / ${SLOT_STEP}.0 + 0.5); int ii = int(id); float st = 0.0; float dis = 0.0;
+      for (int k = 0; k < ${MAX_SLOTS + 1}; k++) { if (k == ii) { st = provState[k]; dis = dissolve[k]; } }
       float edge = clamp((1.0 - d.g) * 255.0 / 127.0, 0.0, 1.0);
       float nz = texture2D(noiseMap, vUv * 6.0 + vec2(time * 0.012, -time * 0.008)).r;
       if (id > 0.5) {
@@ -225,7 +225,7 @@ export async function createWarTable(app, opts = {}) {
     const nc = capitals.get(next || 1); token.position.copy(nc.group.position).add(new THREE.Vector3(1.6, 0, 1.1)); token.visible = !!next && mode === 'overview';
     // labels
     labels.set(prov.num ? fortLabels() : ORDER.map(num => { const ch = app.index.chapter.get(num); const pv = PROV[num]; const st = snap[num].st; const p = chapterProgress(app, ch);
-      return { id: 'p' + num, name: `Chapter ${num}`, numeral: ch.short || ch.title, state: st, next: next === num, priority: next === num ? 3 : st === 'open' ? 2 : 1, pos: world(pv.label[0], pv.label[1], 0.3), status: st === 'conquered' ? 'Conquered' : st === 'locked' ? 'Locked' : `${p.cleared} / ${p.topics} standards` }; }));
+      return { id: 'p' + num, dense: ORDER.length > 12, name: `Chapter ${num}`, numeral: ch.short || ch.title, state: st, next: next === num, priority: next === num ? 3 : st === 'open' ? 2 : 1, pos: world(pv.label[0], pv.label[1], 0.3), status: st === 'conquered' ? 'Conquered' : st === 'locked' ? 'Locked' : `${p.cleared} / ${p.topics} standards` }; }));
     // standards newly planted in the open province view
     if (prov.num && lastSnapshot && animate) { const ch = app.index.chapter.get(prov.num); for (const f of prov.forts) { const now = !!app.state.campaign.topics[f.topic.id]?.cleared; if (now && !lastSnapshot[prov.num].cleared.includes(f.topic.id)) { f.std.visible = true; f.std.scale.setScalar(0.01); const s = f.std; anims.push({ t: 0, dur: 0.9, fn: k => s.scale.setScalar(1.1 * spring(k)) }); app.sound && app.sound('horn'); } } }
     lastSnapshot = snap; labelsDirty = true;

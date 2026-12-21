@@ -1,0 +1,1116 @@
+[
+ {
+  "id": "q06-1001",
+  "concept": "c06-loan-types",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Dunmore Lumber borrows $90,000 for four years. It pays $5,400 at the end of each of the four years and, with the fourth payment, also repays the $90,000 in one lump sum. What type of loan is this?",
+  "options": [
+   "Interest-only loan",
+   "Pure discount loan",
+   "Equal-principal amortizing loan",
+   "Equal-payment amortizing loan",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Paying interest of 6% x $90,000 = $5,400 every year and the whole principal at the end is the definition of an interest-only loan. A pure discount loan would make no payment until the end, and both amortizing loans would reduce the principal along the way.",
+  "source": "generated",
+  "ref": "L02B; TB 6.4"
+ },
+ {
+  "id": "q06-1002",
+  "concept": "c06-loan-types",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Two $60,000 five-year loans carry 7% per annum with annual payments. One repays $12,000 of principal each year plus interest on the opening balance; the other has five equal total payments. How do the first-year payments compare?",
+  "options": [
+   "The equal-payment loan's is larger",
+   "They are identical in year one",
+   "The equal-principal loan's is larger",
+   "The equal-principal loan has no interest in year one",
+   "The equal-payment loan has no interest in year one"
+  ],
+  "answer": 2,
+  "explanation": "First-year payment on the equal-principal loan is 12,000 + 0.07 x 60,000 = $16,200.00; the equal-payment loan costs $14,633.44 every year. Equal-principal payments start higher and fall as the balance falls, while the equal-payment loan keeps the payment constant and front-loads interest instead.",
+  "source": "generated",
+  "ref": "TB 6.4; L02B"
+ },
+ {
+  "id": "q06-1003",
+  "concept": "c06-loan-types",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about a pure discount loan is NOT correct?",
+  "options": [
+   "The borrower receives PV = FV/(1 + R)^N at the start",
+   "No payment is made before maturity",
+   "The balance grows at R each period until repaid",
+   "The final lump sum includes all of the interest",
+   "Interest is paid each period, principal at the end"
+  ],
+  "answer": 4,
+  "explanation": "Paying interest each period and the principal at the end describes an interest-only loan. A pure discount loan has a single payment of FV at maturity, so the balance simply compounds at R and the single payment contains all the interest.",
+  "source": "generated",
+  "ref": "L02B; TB 6.4"
+ },
+ {
+  "id": "q06-1004",
+  "concept": "c06-loan-types",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "Why does an interest-only loan cost the borrower more total interest than an equal-payment loan of the same amount, term and rate?",
+  "options": [
+   "Its stated interest rate is always set higher by lenders",
+   "The whole principal stays outstanding until the end",
+   "It compounds more often than an annuity loan does",
+   "Equal-payment loans charge interest only in the first year",
+   "Its final payment is discounted at a higher rate"
+  ],
+  "answer": 1,
+  "explanation": "Interest each period is R x balance. With an interest-only loan the balance stays at the full principal until the last payment; with an equal-payment loan every payment reduces the balance, so later interest is smaller. The rate and compounding are the same by assumption.",
+  "source": "generated",
+  "ref": "TB 6.4"
+ },
+ {
+  "id": "q06-1005",
+  "concept": "c06-loan-types",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Prairie Coop borrows $48,000 for four years at 7% per annum. The loan repays $12,000 of principal at the end of each year plus interest on the balance owed at the start of the year. What is the first annual payment?",
+  "options": [
+   "$15,360.00",
+   "$14,170.95",
+   "$12,840.00",
+   "$3,360.00",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "First payment = 12,000 + 0.07 x 48,000 = $15,360.00. $14,170.95 is the level payment of an equal-payment loan (wrong loan type); $12,840.00 charges interest on the principal repayment instead of the balance; $3,360.00 is the interest part only.",
+  "source": "generated",
+  "ref": "TB 6.4 Q&P"
+ },
+ {
+  "id": "q06-1006",
+  "concept": "c06-loan-types",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Kodiak Tools signs a pure discount loan: it will make a single payment of $15,000 at the end of three years. The lender charges 9% per annum, compounded annually. How much does Kodiak receive today? Answer in $.",
+  "answer": 11582.75,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "15000/1.09**3",
+  "steps": [
+   {
+    "label": "Amount received = FV/(1 + R)^N",
+    "value": 11582.75,
+    "check": "15000/1.09**3",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "Pure discount loan: PV = FV/(1 + R)^N = 15,000/1.09^3 = 15,000/1.295029 = $11,582.75"
+  ],
+  "keystrokes": [
+   "1.09 y^x 3 = 1.295029",
+   "15000 ÷ 1.295029 = 11582.75"
+  ],
+  "errors": [
+   {
+    "id": "fv-for-pv",
+    "label": "Grew the amount instead of discounting",
+    "value": 19425.44,
+    "check": "15000*1.09**3",
+    "explain": "The $15,000 is the amount repaid in the future; the amount received today is smaller."
+   },
+   {
+    "id": "simple-interest-discount",
+    "label": "Discounted with simple interest",
+    "value": 11811.02,
+    "check": "15000/(1+3*0.09)",
+    "explain": "Interest compounds each year; 1 + 3 x 9% understates the three-year growth factor."
+   },
+   {
+    "id": "discount-interest",
+    "label": "Subtracted 27% of the face amount",
+    "value": 10950.0,
+    "check": "15000*(1-3*0.09)",
+    "explain": "That treats the interest as a discount taken from the face value, which is a different (and costlier) loan."
+   }
+  ],
+  "explanation": "Money received is the present value of the single repayment at the loan rate, 15,000/1.09^3 = $11,582.75.",
+  "source": "generated",
+  "ref": "TB 6.4 Q&P"
+ },
+ {
+  "id": "q06-1007",
+  "concept": "c06-loan-types",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Lakeview Dental borrows $60,000 for five years at 8% per annum. Each year it repays $12,000 of principal plus interest on the balance owed at the start of that year. What total interest does it pay over the five years? Answer in $.",
+  "answer": 14400.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "0.08*(60000+48000+36000+24000+12000)",
+  "steps": [
+   {
+    "label": "Interest in year 1",
+    "value": 4800.0,
+    "check": "0.08*60000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   },
+   {
+    "label": "Sum of balances at start of years 1 to 5",
+    "value": 180000.0,
+    "check": "60000+48000+36000+24000+12000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   },
+   {
+    "label": "Total interest",
+    "value": 14400.0,
+    "check": "0.08*(60000+48000+36000+24000+12000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "Opening balances: 60,000, 48,000, 36,000, 24,000, 12,000 (sum 180,000)",
+   "Total interest = 0.08 x 180,000 = $14,400"
+  ],
+  "keystrokes": [
+   "60000 + 48000 + 36000 + 24000 + 12000 = 180000",
+   "x 0.08 = 14400"
+  ],
+  "errors": [
+   {
+    "id": "interest-only-total",
+    "label": "Interest on the full $60,000 for five years",
+    "value": 24000.0,
+    "check": "0.08*60000*5",
+    "explain": "The balance falls by $12,000 each year, so later interest is on less than $60,000."
+   },
+   {
+    "id": "level-payment-total",
+    "label": "Total interest on an equal-payment loan",
+    "value": 15136.94,
+    "check": "5*60000*0.08/(1-1.08**-5)-60000",
+    "explain": "That is a different loan type: level payments keep more principal outstanding longer than equal-principal payments."
+   },
+   {
+    "id": "year-one-interest",
+    "label": "Only year 1 interest",
+    "value": 4800.0,
+    "check": "0.08*60000",
+    "explain": "The question asks for interest over all five years."
+   }
+  ],
+  "explanation": "Interest each year is 8% of the opening balance; the balances fall by 12,000 a year, so the total is 8% x 180,000 = $14,400, less than the interest-only total of $24,000.",
+  "source": "generated",
+  "ref": "TB 6.4"
+ },
+ {
+  "id": "q06-1008",
+  "concept": "c06-loan-payment",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Tamarack Landscaping borrows $25,000 for equipment at 5.5% per annum with monthly payments and monthly compounding over 4 years. What is the monthly payment?",
+  "options": [
+   "$594.36",
+   "$114.58",
+   "$520.83",
+   "$581.41",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "R = 0.055/12 = 0.458333% per month, N = 48: PMT = $581.41. $594.36 is the annual payment for 4 years at 5.5% divided by 12; $114.58 is interest only; $520.83 ignores interest completely.",
+  "source": "generated",
+  "ref": "L02B s7"
+ },
+ {
+  "id": "q06-1009",
+  "concept": "c06-loan-payment",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A dealer finances a $40,000 truck at 6% per annum with monthly payments and compounding over 60 months, with a final balloon of $8,000 due at the end of month 60 in addition to the 60th monthly payment. What is the monthly payment?",
+  "options": [
+   "$773.31",
+   "$618.65",
+   "$906.65",
+   "$658.65",
+   "$927.97"
+  ],
+  "answer": 3,
+  "explanation": "PV = 40,000, FV = -8,000: PMT = (40,000 - 8,000/1.005^60) x 0.005/(1 - 1.005^-60) = $658.65. $773.31 forgets the balloon; $618.65 subtracts the balloon from the loan without discounting it; $906.65 adds the balloon spread over 60 months; $927.97 adds it to the loan.",
+  "source": "generated",
+  "ref": "L02C s24; L02B"
+ },
+ {
+  "id": "q06-1010",
+  "concept": "c06-loan-payment",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Ridgeline Auto lends $18,000 for a car, repaid with 60 equal month-end payments that retire the loan completely. On the calculator, which setup solves for the payment?",
+  "options": [
+   "PV = 18,000, N = 60, FV = 0, R per month, CPT PMT",
+   "PV = 0, N = 60, FV = 18,000, R per month, CPT PMT",
+   "PV = 18,000, N = 5, FV = 0, R per month, CPT PMT",
+   "PV = 18,000, N = 60, FV = 18,000, R per year, CPT PMT",
+   "PV = 18,000, N = 60, FV = 0, R per year, CPT PMT"
+  ],
+  "answer": 0,
+  "explanation": "A fixed-payment loan is an ordinary annuity: the amount borrowed is the PV, the loan is fully repaid so FV = 0, and N and R must both be per payment period (60 months, monthly rate). Mixing years and months, or setting FV to the loan, gives a wrong payment.",
+  "source": "generated",
+  "ref": "L02B s5"
+ },
+ {
+  "id": "q06-1011",
+  "concept": "c06-loan-payment",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "A dealer advertises a lower monthly payment on a car loan with a $10,000 balloon due at the end. Same price, same rate, same term. Why is the monthly payment lower?",
+  "options": [
+   "Interest on the balloon is waived by the dealer",
+   "The effective rate falls because of the balloon",
+   "Less principal is repaid by the level payments",
+   "The balloon is not part of the amount financed",
+   "Total interest paid over the loan also falls"
+  ],
+  "answer": 2,
+  "explanation": "The balloon defers part of the principal to the end, so the level payments only need to cover the rest. The loan rate is unchanged and the deferred principal keeps accruing interest, so total interest is actually higher, not lower.",
+  "source": "generated",
+  "ref": "L02C s24"
+ },
+ {
+  "id": "q06-1012",
+  "concept": "c06-loan-payment",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "A buyer can borrow $30,000 at 6% per annum, monthly compounding, over either 48 or 60 monthly payments. How do the two choices compare?",
+  "options": [
+   "60 payments: lower payment, less total interest",
+   "60 payments: higher payment, more total interest",
+   "The payments are equal; only the interest differs",
+   "48 payments: lower payment, more total interest",
+   "60 payments: lower payment, more total interest"
+  ],
+  "answer": 4,
+  "explanation": "PMT(48) = $704.55 totals $33,818.44; PMT(60) = $579.98 totals $34,799.04. A longer loan spreads principal thinner each month, so the payment falls, but interest accrues on the balance for more months.",
+  "source": "generated",
+  "ref": "L02B"
+ },
+ {
+  "id": "q06-1013",
+  "concept": "c06-loan-payment",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Bowfort Bakery owes $15,000 on a loan at 9% per annum, monthly compounding. It can afford $400 per month. How many monthly payments (to two decimals; the last one is a partial payment in practice) will it take to retire the loan? Answer in months.",
+  "answer": 44.2,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "-ln(1-15000*(0.09/12)/400)/ln(1+0.09/12)",
+  "steps": [
+   {
+    "label": "Monthly rate R = 0.09/12",
+    "value": 0.0075,
+    "check": "0.09/12",
+    "unit": "",
+    "tolerance": {
+     "abs": 1e-05
+    }
+   },
+   {
+    "label": "PV x R / PMT",
+    "value": 0.28125,
+    "check": "15000*(0.09/12)/400",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "N in months",
+    "value": 44.2,
+    "check": "-ln(1-15000*(0.09/12)/400)/ln(1+0.09/12)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.02
+    }
+   }
+  ],
+  "solution": [
+   "R = 0.0075 per month; PV x R/PMT = 112.50/400 = 0.28125",
+   "N = -ln(1 - 0.28125)/ln(1.0075) = 0.330242/0.0074720 = 44.20 months"
+  ],
+  "keystrokes": [
+   "PV = 15000, I/Y = 0.75, PMT = -400, FV = 0, CPT N = 44.20"
+  ],
+  "errors": [
+   {
+    "id": "ignored-interest",
+    "label": "Divided the debt by the payment",
+    "value": 37.5,
+    "check": "15000/400",
+    "explain": "That gives 37.5 payments and ignores the interest that accrues while the balance is unpaid."
+   },
+   {
+    "id": "units",
+    "label": "Counted years instead of months",
+    "value": 3.6831,
+    "check": "-ln(1-15000*(0.09/12)/400)/ln(1+0.09/12)/12",
+    "explain": "N is in monthly periods because R is monthly; 3.69 would be years."
+   }
+  ],
+  "explanation": "Solve the annuity formula for N with a monthly rate: N = -ln(1 - PV x R/PMT)/ln(1 + R) = 44.20 months.",
+  "source": "generated",
+  "ref": "L02B"
+ },
+ {
+  "id": "q06-1014",
+  "concept": "c06-amortization-table",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "In an amortization table, one column is always R multiplied by the opening balance of the period. Which column is it?",
+  "options": [
+   "Amortization component",
+   "Closing balance",
+   "Interest component",
+   "Payment",
+   "Opening balance of the next period"
+  ],
+  "answer": 2,
+  "explanation": "Interest for a period is the periodic rate times the balance owed at its start. The amortization component is what is left of the payment after interest, and the closing balance is the opening balance less the amortization.",
+  "source": "generated",
+  "ref": "L02B s9"
+ },
+ {
+  "id": "q06-1015",
+  "concept": "c06-amortization-table",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "On a fixed-payment loan, how does the interest part of a payment differ from the amortization part?",
+  "options": [
+   "Interest cuts the balance; amortization is the cost of borrowing",
+   "Both cut the balance, in a fixed 50/50 split",
+   "Both stay the same in every payment",
+   "Interest is paid only once, with the final payment",
+   "Interest is the cost of use; amortization cuts the balance"
+  ],
+  "answer": 4,
+  "explanation": "Each payment = interest + amortization. Interest pays for using the money in that period and does not change what is owed; amortization is the part that reduces the balance, so it is the only part that lowers the next period's interest.",
+  "source": "generated",
+  "ref": "L02B s8-9"
+ },
+ {
+  "id": "q06-1016",
+  "concept": "c06-amortization-table",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about the amortization table of an equal-payment loan is NOT correct?",
+  "options": [
+   "Each closing balance is the next opening balance",
+   "The interest part rises each period",
+   "The amortization part rises each period",
+   "The amortization parts add up to the amount borrowed",
+   "Every payment has the same total amount"
+  ],
+  "answer": 1,
+  "explanation": "Interest = R x opening balance, and the balance keeps falling, so interest falls, and since the payment is fixed the amortization part rises. The other statements are all true: the balance rolls forward, the principal repaid sums to the loan, and the payment is level.",
+  "source": "generated",
+  "ref": "L02B s8-9"
+ },
+ {
+  "id": "q06-1017",
+  "concept": "c06-amortization-table",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "On a monthly-payment loan, the third payment is $450.00 and $138.60 of it is interest. What does the remaining $311.40 represent?",
+  "options": [
+   "Prepaid interest charged for the following period",
+   "A fixed fee that does not change the balance owed",
+   "Interest charged on the interest already paid",
+   "Principal repaid, so next interest is lower",
+   "The closing balance owed after the third payment"
+  ],
+  "answer": 3,
+  "explanation": "Payment minus interest is the amortization component: it reduces the amount owed, so the next month's interest (R x the lower balance) is smaller. It is not a fee, and it is not the balance itself.",
+  "source": "generated",
+  "ref": "L02B s8"
+ },
+ {
+  "id": "q06-1018",
+  "concept": "c06-amortization-table",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Elk Island Printing borrows $12,000 at 0.8% per month, repaid with 48 monthly payments of $302.05. How much of the third payment is interest?",
+  "options": [
+   "$96.00",
+   "$94.35",
+   "$92.69",
+   "$209.36",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Balance after payment 1 = 12,000 x 1.008 - 302.05 = $11,793.95; after payment 2 = $11,586.25. Interest in payment 3 = 0.008 x 11,586.25 = $92.69. $96.00 charges interest on the original principal; $94.35 is payment 2's interest; $209.36 is the amortization, not the interest.",
+  "source": "generated",
+  "ref": "L02B; PRAC1 q12"
+ },
+ {
+  "id": "q06-1019",
+  "concept": "c06-amortization-table",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A $50,000 loan at 7% per annum is repaid with four equal annual payments of $14,761.41. How much of the first payment is amortization?",
+  "options": [
+   "$3,500.00",
+   "$14,761.41",
+   "$12,049.71",
+   "$11,261.41",
+   "$12,500.00"
+  ],
+  "answer": 3,
+  "explanation": "Interest in year 1 = 0.07 x 50,000 = $3,500, so amortization = 14,761.41 - 3,500 = $11,261.41. $3,500 is the interest part; the full payment is not all principal; 12,049.71 is next year's amortization (payment 2); 12,500 splits principal evenly and ignores the level-payment structure.",
+  "source": "generated",
+  "ref": "L02B s8"
+ },
+ {
+  "id": "q06-1020",
+  "concept": "c06-amortization-table",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Wapiti Outfitters borrows $18,000 at 6% per annum, monthly compounding, with 36 monthly payments of $547.59. How much of the tenth payment is amortization? Answer in $ (use the rounded payment).",
+  "answer": 478.6,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "547.59-0.005*(18000*1.005**9-547.59*(1.005**9-1)/0.005)",
+  "steps": [
+   {
+    "label": "Balance after 9 payments",
+    "value": 13798.36,
+    "check": "(18000*1.005**9-547.59*(1.005**9-1)/0.005)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   },
+   {
+    "label": "Interest in payment 10 = 0.5% x balance",
+    "value": 68.99,
+    "check": "0.005*(18000*1.005**9-547.59*(1.005**9-1)/0.005)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   },
+   {
+    "label": "Amortization in payment 10",
+    "value": 478.6,
+    "check": "547.59-0.005*(18000*1.005**9-547.59*(1.005**9-1)/0.005)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "Balance after 9 payments = 18,000 x 1.005^9 - 547.59 x (1.005^9 - 1)/0.005 = $13,798.36",
+   "Interest in payment 10 = 0.005 x 13,798.36 = $68.99",
+   "Amortization = 547.59 - 68.99 = $478.60"
+  ],
+  "keystrokes": [
+   "Roll the balance forward 9 months (or CPT FV with N = 9)",
+   "Interest = 0.005 x balance; amortization = payment - interest"
+  ],
+  "errors": [
+   {
+    "id": "interest-as-amortization",
+    "label": "Gave the interest part",
+    "value": 68.99,
+    "check": "0.005*(18000*1.005**9-547.59*(1.005**9-1)/0.005)",
+    "explain": "That is the interest in payment 10; amortization is the remainder of the payment."
+   },
+   {
+    "id": "original-balance",
+    "label": "Interest on the original $18,000",
+    "value": 457.59,
+    "check": "547.59-0.005*18000",
+    "explain": "Interest is charged on the balance owed at the start of the period, which has fallen since the first payment."
+   },
+   {
+    "id": "wrong-payment-number",
+    "label": "Used the ninth payment",
+    "value": 476.22,
+    "check": "547.59-0.005*(18000*1.005**8-547.59*(1.005**8-1)/0.005)",
+    "explain": "The tenth payment's interest is on the balance after nine payments, not eight."
+   }
+  ],
+  "explanation": "Amortization in payment 10 = payment - 0.5% x (balance after 9 payments).",
+  "source": "generated",
+  "ref": "L02B; PRAC1 q12"
+ },
+ {
+  "id": "q06-1021",
+  "concept": "c06-balance-outstanding",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A car loan has 60 monthly payments and the borrower has made 18 of them. Which calculation gives the balance still owed?",
+  "options": [
+   "PV of the 42 payments still to come",
+   "PV of the 18 payments already made",
+   "The 42 remaining payments added together",
+   "FV of the 42 remaining payments at the monthly rate",
+   "The amount borrowed less 18 payments"
+  ],
+  "answer": 0,
+  "explanation": "What the borrower still owes is exactly what the lender is still to receive, valued today: the PV of the 42 remaining payments at the loan rate. Adding the payments undiscounted overstates it, and subtracting payments from the loan ignores interest.",
+  "source": "generated",
+  "ref": "L02B s24"
+ },
+ {
+  "id": "q06-1022",
+  "concept": "c06-balance-outstanding",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 3,
+  "stem": "After k payments on an amortizing loan, how does the true balance compare with 'amount borrowed less k x PMT'?",
+  "options": [
+   "The true balance is smaller, since interest is added back",
+   "They are equal because every payment reduces the loan",
+   "True balance is larger: part of each payment is interest",
+   "The true balance is larger only when k is small",
+   "They differ only if the loan has a balloon"
+  ],
+  "answer": 2,
+  "explanation": "Only the amortization part of a payment reduces the balance. Subtracting whole payments treats interest as principal and understates what is still owed, at every k (not just early ones).",
+  "source": "generated",
+  "ref": "L02B s24"
+ },
+ {
+  "id": "q06-1023",
+  "concept": "c06-balance-outstanding",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "A borrower has made 3 of 5 equal annual payments. Which method is NOT a valid way to find the balance owed?",
+  "options": [
+   "Roll the opening balance through the amortization table",
+   "PV of the 2 remaining payments",
+   "FV of the loan at year 3 less FV of the 3 payments made",
+   "PMT/R x [1 - 1/(1 + R)^(5-3)]",
+   "Amount borrowed less 3 payments"
+  ],
+  "answer": 4,
+  "explanation": "Subtracting payments from the loan ignores the interest in each payment. The table, the PV of what is left, the FV difference and the annuity formula with N - k are four ways to the same number.",
+  "source": "generated",
+  "ref": "L02B s24-26"
+ },
+ {
+  "id": "q06-1024",
+  "concept": "c06-balance-outstanding",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "Halfway through a ten-year, $50,000 loan at 8% per annum with equal annual payments of $7,451.47, the borrower still owes $29,751.58. What explains why about 59.5% of the principal remains after half of the payments?",
+  "options": [
+   "Lenders keep half the principal until the final payment",
+   "Early payments are mostly interest",
+   "The interest rate rises in the second half of the loan",
+   "Payments are applied to principal before interest",
+   "The balance only falls once the loan is half repaid"
+  ],
+  "answer": 1,
+  "explanation": "Interest in year 1 is 8% x 50,000 = $4,000 of a $7,451.47 payment, so only $3,451.47 reduces the balance; the principal repaid per year grows over time. After 5 payments the balance is the PV of the last five payments, $29,751.58.",
+  "source": "generated",
+  "ref": "L02B s8-10"
+ },
+ {
+  "id": "q06-1025",
+  "concept": "c06-balance-outstanding",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Dunvegan Farms borrows $28,000 at 6.6% per annum, monthly compounding, with 60 monthly payments of $549.16. What is the balance owed immediately after the 24th payment?",
+  "options": [
+   "$17,891.13",
+   "$12,315.36",
+   "$14,820.16",
+   "$31,939.48",
+   "$19,769.76"
+  ],
+  "answer": 0,
+  "explanation": "Balance = PV of the 36 payments left = 549.16 x [1 - 1.0055^-36]/0.0055 = $17,891.13. $12,315.36 is the PV of the 24 payments already made; $14,820.16 subtracts payments and ignores interest (it is far too low); $31,939.48 grows the loan without deducting the payments. $19,769.76 adds up the 36 remaining payments without discounting them. Rolling the loan forward 24 months with the rounded $549.16 gives $17,891.40, the same balance up to rounding.",
+  "source": "generated",
+  "ref": "L02B s24-26; REV1 s3"
+ },
+ {
+  "id": "q06-1026",
+  "concept": "c06-balance-outstanding",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A $40,000 loan at 8% per annum is repaid with five equal annual payments of $10,018.26. What is owed right after the second payment?",
+  "options": [
+   "$17,865.21",
+   "$25,818.02",
+   "$19,963.48",
+   "$46,656.00",
+   "$23,163.48"
+  ],
+  "answer": 1,
+  "explanation": "Balance = PV of the 3 payments left = 10,018.26 x (1 - 1.08^-3)/0.08 = $25,818.02. $17,865.21 values the 2 payments already made; $19,963.48 subtracts payments and ignores interest; $46,656.00 grows the loan without deducting any payment.",
+  "source": "generated",
+  "ref": "L02B s24"
+ },
+ {
+  "id": "q06-1027",
+  "concept": "c06-balance-outstanding",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Foothills Courier finances a $22,000 van at 4.8% per annum, monthly compounding, with 48 monthly payments of $504.65. Right after the 20th payment the owner wants to pay out the loan. What amount clears it? Answer in $.",
+  "answer": 13342.44,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.2
+  },
+  "check": "504.65*(1-1.004**-28)/0.004",
+  "steps": [
+   {
+    "label": "Monthly rate",
+    "value": 0.4,
+    "check": "0.048/12*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "Payments left = 48 - 20",
+    "value": 28.0,
+    "check": "48-20",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Payout = PV of 28 payments",
+    "value": 13342.44,
+    "check": "504.65*(1-1.004**-28)/0.004",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.2
+    }
+   }
+  ],
+  "solution": [
+   "R = 0.048/12 = 0.4% per month; payments left = 48 - 20 = 28",
+   "Payout = 504.65 x [1 - 1.004^-28]/0.004 = $13,342.44",
+   "Rolling the loan forward 20 months with the rounded $504.65 gives $13,342.62 (the payment is rounded); answers within $0.20 are accepted."
+  ],
+  "keystrokes": [
+   "N = 28, I/Y = 0.4, PMT = -504.65, FV = 0, CPT PV"
+  ],
+  "errors": [
+   {
+    "id": "paid-count-for-remaining",
+    "label": "PV of the 20 payments made",
+    "value": 9681.25,
+    "check": "504.65*(1-1.004**-20)/0.004",
+    "explain": "The balance is the value of the payments still to come (28), not the 20 already made."
+   },
+   {
+    "id": "ignored-interest",
+    "label": "Loan less 20 payments",
+    "value": 11907.0,
+    "check": "22000-20*504.65",
+    "explain": "Part of each payment is interest, so principal falls by less than 20 payments."
+   },
+   {
+    "id": "forgot-payments",
+    "label": "Loan grown for 20 months",
+    "value": 23828.51,
+    "check": "22000*1.004**20",
+    "explain": "The 20 payments already made reduce the balance; growing the loan alone ignores them."
+   }
+  ],
+  "explanation": "The payout is the PV of the 28 remaining payments at the monthly rate.",
+  "source": "generated",
+  "ref": "L02B s24; REV1 s3"
+ },
+ {
+  "id": "q06-1028",
+  "concept": "c06-apr-ear",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A credit-card statement shows 19.2% per annum, compounded monthly. What is the 19.2%?",
+  "options": [
+   "An EAR: 1.6% per month compounded",
+   "A periodic rate charged each month",
+   "The rate after interest on interest",
+   "An APR: 1.6% per month times 12",
+   "A rate that is higher than the EAR"
+  ],
+  "answer": 3,
+  "explanation": "A rate quoted 'per annum, compounded monthly' is an APR (nominal annual rate): the periodic rate (1.6% per month) times 12. The EAR is larger, 1.016^12 - 1 = 20.98%.",
+  "source": "generated",
+  "ref": "L02A s28-30"
+ },
+ {
+  "id": "q06-1029",
+  "concept": "c06-apr-ear",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 1,
+  "stem": "A savings account quotes 6% per annum compounded monthly. How does its EAR compare with 6%?",
+  "options": [
+   "EAR is higher: interest earns interest",
+   "The EAR is lower, because of monthly deposits",
+   "The EAR is equal when payments are monthly",
+   "The EAR is 0.5% times 12 with no compounding",
+   "The EAR is lower, since 6% is already effective"
+  ],
+  "answer": 0,
+  "explanation": "The EAR is 1.005^12 - 1 = 6.1678%. Whenever compounding is more than once a year, interest earns interest and the EAR exceeds the APR; they are equal only with annual compounding.",
+  "source": "generated",
+  "ref": "L02A s28-30"
+ },
+ {
+  "id": "q06-1030",
+  "concept": "c06-apr-ear",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about APR, EAR and effective periodic rates is NOT correct?",
+  "options": [
+   "R = APR/M when compounding and payment periods match",
+   "More frequent compounding of one APR raises its EAR",
+   "A monthly rate is found by dividing the EAR by 12",
+   "The EAR is the rate actually earned over a year",
+   "EAR = (1 + APR/M)^M - 1"
+  ],
+  "answer": 2,
+  "explanation": "Dividing an EAR by 12 overstates the monthly rate because twelve months of compounding at that rate would exceed the EAR; the correct monthly rate is (1 + EAR)^(1/12) - 1. The other statements are the standard definitions.",
+  "source": "generated",
+  "ref": "L02C s2; REV wk4 s33"
+ },
+ {
+  "id": "q06-1031",
+  "concept": "c06-apr-ear",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "You must borrow money and have two quotes: Lender X at 7.9% per annum compounded daily, or Lender Y at 8.1% per annum compounded annually. Which is the cheaper loan?",
+  "options": [
+   "Lender Y: 8.1000% EAR beats X's 8.2195% EAR",
+   "Lender X: its 7.9% APR is below Y's 8.1%",
+   "Lender X: daily compounding lowers its cost",
+   "Lender Y: its EAR of 8.1% equals X's EAR",
+   "They cost the same because both are quoted per annum"
+  ],
+  "answer": 0,
+  "explanation": "Compare effective rates. X: (1 + 0.079/365)^365 - 1 = 8.2195% EAR. Y: 8.1% EAR. Y is cheaper. Comparing APRs with different compounding periods misleads, because daily compounding pushes X above its quoted rate.",
+  "source": "generated",
+  "ref": "L02A s28-30; TB 6.3"
+ },
+ {
+  "id": "q06-1032",
+  "concept": "c06-periodic-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A saver earns an effective annual rate (EAR) of 7.5% and makes monthly deposits. Which expression gives the effective monthly rate for the annuity formula?",
+  "options": [
+   "0.075/12",
+   "(1 + 0.075)^12 - 1",
+   "1.075^(1/12) - 1",
+   "12 x 0.075",
+   "(1 + 0.075/12)^12 - 1"
+  ],
+  "answer": 2,
+  "explanation": "A monthly rate that compounds to the 7.5% EAR over 12 months satisfies (1 + R)^12 = 1.075, so R = 1.075^(1/12) - 1 = 0.6045%. Dividing by 12 gives 0.625%, which compounds to more than 7.5% a year.",
+  "source": "generated",
+  "ref": "L02C s2; REV wk4 s33"
+ },
+ {
+  "id": "q06-1033",
+  "concept": "c06-periodic-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "An equipment lease quotes 9.6% per annum compounded quarterly, but the payments are made monthly. What effective monthly rate belongs in the annuity formula?",
+  "options": [
+   "0.8000%",
+   "0.8293%",
+   "0.7668%",
+   "0.7937%",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "One month is one third of a quarter: R = 1.024^(1/3) - 1 = 0.7937%. 0.8000% is APR/12, which pretends the compounding is monthly; 0.8293% divides the EAR (9.9512%) by 12; 0.7668% treats the APR as if it were an EAR.",
+  "source": "generated",
+  "ref": "REV wk4 s36; L02C"
+ },
+ {
+  "id": "q06-1034",
+  "concept": "c06-periodic-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about effective periodic rates is NOT correct?",
+  "options": [
+   "The same EAR can be split into any payment frequency",
+   "Quarterly compounding gives a monthly rate of APR/12",
+   "Compounding the periodic rate for a year gives the EAR",
+   "R = APR/M only if the compounding matches the payments",
+   "Monthly flows need a monthly rate and N in months"
+  ],
+  "answer": 1,
+  "explanation": "When the compounding period (quarter) differs from the payment period (month), APR/12 is wrong: the monthly rate is (1 + APR/4)^(1/3) - 1. The other statements are true.",
+  "source": "generated",
+  "ref": "L02C s2"
+ },
+ {
+  "id": "q06-1035",
+  "concept": "c06-periodic-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 1,
+  "stem": "Why is dividing a 10.8% EAR by 12 not the correct way to get the effective monthly rate?",
+  "options": [
+   "Monthly rates are always higher than EAR divided by 12",
+   "The EAR is a nominal rate that must be halved",
+   "Dividing by 12 ignores the length of each month",
+   "Compounding 0.9% for 12 months exceeds 10.8%",
+   "The EAR only applies to annual payments"
+  ],
+  "answer": 3,
+  "explanation": "Compounding 0.9% twelve times gives 1.009^12 - 1 = 11.35%, more than the 10.8% EAR. The correct monthly rate is 1.108^(1/12) - 1 = 0.8583%, which compounds back to exactly 10.8%.",
+  "source": "generated",
+  "ref": "REV wk4 s33"
+ },
+ {
+  "id": "q06-1036",
+  "concept": "c06-periodic-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "A $20,000 loan has a stated rate of 6% per annum compounded semi-annually, with equal quarterly payments over 3 years. Which rate per quarter and N should be used?",
+  "options": [
+   "R = 1.5000% per quarter, N = 12",
+   "R = 1.4889% per quarter, N = 12",
+   "R = 3.0000% per quarter (the semi-annual rate), N = 12",
+   "R = 1.4889% per quarter, N = 6",
+   "R = 1.5000% per quarter, N = 3"
+  ],
+  "answer": 1,
+  "explanation": "A quarter is half of a six-month compounding period, so R = 1.03^(1/2) - 1 = 1.4889%; 3 years of quarterly payments give N = 12. 1.5% is APR/4, which assumes quarterly compounding; N = 6 counts semi-annual periods against a quarterly rate.",
+  "source": "generated",
+  "ref": "L02A s31; REV wk4"
+ },
+ {
+  "id": "q06-1037",
+  "concept": "c06-periodic-rate",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A loan is quoted at 7.8% per annum compounded quarterly, but its payments are made weekly (52 per year). What is the effective weekly rate? Answer in % per week to 4 decimals.",
+  "answer": 0.1487,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.0005
+  },
+  "check": "((1+0.078/4)**(4/52)-1)*100",
+  "steps": [
+   {
+    "label": "Quarterly rate = 0.078/4",
+    "value": 1.95,
+    "check": "0.078/4*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "EAR = (1.0195)^4 - 1",
+    "value": 8.0311,
+    "check": "((1+0.078/4)**4-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Weekly rate = (1.0195)^(4/52) - 1",
+    "value": 0.1487,
+    "check": "((1+0.078/4)**(4/52)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   }
+  ],
+  "solution": [
+   "Quarterly rate 0.078/4 = 1.95%; EAR = 1.0195^4 - 1 = 8.0311%",
+   "Weekly rate = 1.0195^(4/52) - 1 = 0.1487%"
+  ],
+  "keystrokes": [
+   "1.0195 y^x (4 ÷ 52) = , then - 1 = 0.001487"
+  ],
+  "errors": [
+   {
+    "id": "apr-divided-by-52",
+    "label": "APR/52",
+    "value": 0.15,
+    "check": "0.078/52*100",
+    "explain": "Compounding is quarterly, not weekly, so APR/52 pretends weekly compounding."
+   },
+   {
+    "id": "ear-divided-by-m",
+    "label": "EAR/52",
+    "value": 0.1544,
+    "check": "((1+0.078/4)**4-1)*100/52",
+    "explain": "Dividing the EAR by 52 ignores interest on interest within the year."
+   }
+  ],
+  "explanation": "Weekly rate = (1 + APR/4)^(4/52) - 1: 52 weeks equal 4 quarters, so one week is 4/52 of a quarterly compounding period.",
+  "source": "generated",
+  "ref": "L02C s2; REV wk4 s36"
+ },
+ {
+  "id": "q06-1038",
+  "concept": "c06-canadian-mortgage",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "By law, the quoted rate must be an APR compounded semi-annually, whatever the payment frequency, for which of these?",
+  "options": [
+   "A $22,000 car loan from a dealer",
+   "A credit-card balance",
+   "A line of credit for a business",
+   "A Canadian home mortgage",
+   "A savings account"
+  ],
+  "answer": 3,
+  "explanation": "Semi-annual compounding applies to Canadian mortgages only. Car loans, credit cards and lines of credit can be quoted with any compounding period, usually monthly.",
+  "source": "generated",
+  "ref": "L02A s35"
+ },
+ {
+  "id": "q06-1039",
+  "concept": "c06-canadian-mortgage",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "A 6% per annum Canadian mortgage and a 6% per annum car loan (monthly compounding) are each paid monthly. How do their effective monthly rates compare?",
+  "options": [
+   "Mortgage 0.4939%, car loan 0.5000%",
+   "Mortgage 0.5000%, car loan 0.4939%",
+   "Both 0.5000%, because both are quoted per annum",
+   "Both 0.4939%, because both pay monthly",
+   "Mortgage 3.0000%, car loan 0.5000%"
+  ],
+  "answer": 0,
+  "explanation": "The mortgage compounds semi-annually: R = 1.03^(1/6) - 1 = 0.4939% per month. The car loan, with monthly compounding, is 6%/12 = 0.5000%. The same quoted rate is slightly cheaper on the mortgage.",
+  "source": "generated",
+  "ref": "L02A s35; HW EH 0917"
+ },
+ {
+  "id": "q06-1040",
+  "concept": "c06-canadian-mortgage",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "A mortgage with a 5-year term has a 25-year amortization. Why is the monthly payment calculated with N = 300 rather than N = 60?",
+  "options": [
+   "The term is the period over which interest is charged",
+   "N = 60 would give a lower payment than the lender allows",
+   "The payment repays the loan over the amortization",
+   "The payment is recalculated every year with N = 300",
+   "Interest compounds only over the amortization period"
+  ],
+  "answer": 2,
+  "explanation": "The amortization period is how long the schedule takes to retire the loan, so it sets the payment. The term is only how long the quoted rate lasts before renewal; at its end a balance remains (the PV of the payments still left).",
+  "source": "generated",
+  "ref": "REV wk4 s10-16"
+ }
+]

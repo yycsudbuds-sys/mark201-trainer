@@ -1,0 +1,2083 @@
+[
+ {
+  "id": "q16-041",
+  "concept": "c16-mm2-no-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Birch Ltd. and Cedar Ltd. are identical except for capital structure. Birch is all-equity and worth $900,000. Cedar has $450,000 of stock and $450,000 of perpetual debt at 6%. Both expect EBIT of $81,000 a year forever, pay out all earnings, and there are no taxes. What return do Cedar's shareholders expect? Answer in % per annum.",
+  "answer": 12.0,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(81000-0.06*450000)/450000*100",
+  "steps": [
+   {
+    "label": "Cedar's interest",
+    "value": 27000.0,
+    "check": "0.06*450000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Cedar's net income",
+    "value": 54000.0,
+    "check": "81000-0.06*450000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Return on Cedar's equity",
+    "value": 12.0,
+    "check": "(81000-0.06*450000)/450000*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Interest = 6% × $450,000 = $27,000",
+   "Net income = $81,000 − $27,000 = $54,000",
+   "Return = $54,000/$450,000 = 12% (Birch's shareholders expect $81,000/$900,000 = 9%)",
+   "Check with MM II: 9% + (9% − 6%)(1) = 12%"
+  ],
+  "keystrokes": [
+   "81,000 − 27,000 = 54,000",
+   "54,000 ÷ 450,000 = 0.12"
+  ],
+  "errors": [
+   {
+    "id": "forgot-interest",
+    "label": "Left out the interest",
+    "value": 18.0,
+    "check": "81000/450000*100",
+    "explain": "Cedar's shareholders are paid only after the $27,000 of interest."
+   },
+   {
+    "id": "wacc-as-ke",
+    "label": "Gave Birch's 9%",
+    "value": 9.0,
+    "check": "81000/900000*100",
+    "explain": "9% is the unlevered return; Cedar's equity carries financial risk too."
+   },
+   {
+    "id": "whole-firm-base",
+    "label": "Divided net income by the whole firm",
+    "value": 6.0,
+    "check": "(81000-27000)/900000*100",
+    "explain": "The $54,000 belongs to $450,000 of equity, not to the $900,000 firm."
+   }
+  ],
+  "explanation": "Cedar's equity earns 12% against Birch's 9%: the extra 3 points are the premium for financial risk, (k_U − k_D) × D/E.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 9"
+ },
+ {
+  "id": "q16-042",
+  "concept": "c16-mm1-no-tax",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Birch Ltd. and Cedar Ltd. are identical except for capital structure. Birch is all-equity and worth $900,000. Cedar has $450,000 of stock and $450,000 of perpetual debt at 6%. Both expect EBIT of $81,000 a year forever, pay out all earnings, and there are no taxes. An investor owns $36,000 of Cedar's stock. To copy that position with Birch instead, she borrows $36,000 at 6% on her own account and buys $72,000 of Birch's stock. What is her annual net cash flow from the copy? Answer in $.",
+  "answer": 4320.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "72000/900000*81000-0.06*36000",
+  "steps": [
+   {
+    "label": "Share of Birch owned = $72,000/$900,000",
+    "value": 8.0,
+    "check": "72000/900000*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Dividends from Birch",
+    "value": 6480.0,
+    "check": "72000/900000*81000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Interest on personal loan",
+    "value": 2160.0,
+    "check": "0.06*36000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Net cash flow",
+    "value": 4320.0,
+    "check": "72000/900000*81000-0.06*36000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "She owns 8% of Birch: dividends = 0.08 × $81,000 = $6,480",
+   "She pays 6% × $36,000 = $2,160 on her loan",
+   "Net = $6,480 − $2,160 = $4,320, the same as 8% of Cedar's $54,000 net income"
+  ],
+  "keystrokes": [
+   "72,000 ÷ 900,000 = 0.08",
+   "0.08 × 81,000 = 6,480",
+   "6,480 − 2,160 = 4,320"
+  ],
+  "errors": [
+   {
+    "id": "forgot-interest",
+    "label": "Ignored the interest on her loan",
+    "value": 6480.0,
+    "check": "72000/900000*81000",
+    "explain": "Homemade leverage costs interest on the personal borrowing."
+   },
+   {
+    "id": "interest-on-position",
+    "label": "Charged interest on the whole $72,000",
+    "value": 2160.0,
+    "check": "72000/900000*81000-0.06*72000",
+    "explain": "She borrowed only $36,000; the other half is her own money."
+   },
+   {
+    "id": "no-leverage",
+    "label": "Invested only her own $36,000 in Birch",
+    "value": 3240.0,
+    "check": "36000/900000*81000",
+    "explain": "To copy Cedar she must borrow and buy $72,000 of Birch."
+   }
+  ],
+  "explanation": "Homemade leverage: borrowing personally at the firm's rate recreates Cedar's $4,320 exactly, so no one would pay a premium for Cedar's leverage (MM Proposition I).",
+  "source": "generated",
+  "ref": "TB 16 Q&P 9"
+ },
+ {
+  "id": "q16-043",
+  "concept": "c16-mm2-no-tax",
+  "also": [
+   "c16-wacc-leverage"
+  ],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Birch Ltd. and Cedar Ltd. are identical except for capital structure. Birch is all-equity and worth $900,000. Cedar has $450,000 of stock and $450,000 of perpetual debt at 6%. Both expect EBIT of $81,000 a year forever, pay out all earnings, and there are no taxes. What is Cedar's weighted average cost of capital?",
+  "options": [
+   "12.00%",
+   "6.00%",
+   "18.00%",
+   "10.50%",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "Cedar's equity earns ($81,000 − $27,000)/$450,000 = 12% and its debt 6%, so WACC = 0.5 × 6% + 0.5 × 12% = 9%: exactly Birch's cost of capital, as MM predicts without taxes. 12% is the cost of equity alone, 6% the cost of debt, 18% is EBIT over Cedar's equity, and 10.50% averages the costs of equity and capital rather than of equity and debt.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 9"
+ },
+ {
+  "id": "q16-044",
+  "concept": "c16-mm1-no-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Aurora Lighting has no debt, a market value of $14.5 million and a cost of capital of 9.2%. Its EBIT is expected to be the same every year forever and there are no taxes. What EBIT does the market expect? Answer in $ million.",
+  "answer": 1.33,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "14.5*0.092",
+  "steps": [
+   {
+    "label": "EBIT = V × WACC ($ million)",
+    "value": 1.33,
+    "check": "14.5*0.092",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "With no taxes and no growth, V = EBIT/WACC",
+   "EBIT = $14.5M × 0.092 = $1.334M"
+  ],
+  "keystrokes": [
+   "14.5 × 0.092 = 1.334"
+  ],
+  "errors": [
+   {
+    "id": "divided",
+    "label": "Divided value by the rate",
+    "value": 157.6087,
+    "check": "14.5/0.092",
+    "explain": "V = EBIT/WACC, so EBIT = V × WACC."
+   },
+   {
+    "id": "its-one-minus-t",
+    "label": "Took tax off",
+    "value": 0.9872,
+    "check": "14.5*0.092*0.74",
+    "explain": "There are no taxes in this question."
+   },
+   {
+    "id": "pct-decimal-mix",
+    "label": "Used 0.92% instead of 9.2%",
+    "value": 0.1334,
+    "check": "14.5*0.0092",
+    "explain": "9.2% = 0.092."
+   }
+  ],
+  "explanation": "A no-growth, no-tax firm is a perpetuity: EBIT = V × WACC = $1.334 million. With no taxes the capital structure would not change this value.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 10"
+ },
+ {
+  "id": "q16-045",
+  "concept": "c16-mm1-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Aurora Lighting has no debt, a market value of $14.5 million and an unlevered cost of capital of 9.2%. Its EBIT is the same every year forever and the corporate tax rate is 26%. What EBIT does the market expect? Answer in $ million.",
+  "answer": 1.8,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "14.5*0.092/(1-0.26)",
+  "steps": [
+   {
+    "label": "After-tax cash flow = V_U × k_U ($ million)",
+    "value": 1.33,
+    "check": "14.5*0.092",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "EBIT = after-tax cash flow / (1 − T) ($ million)",
+    "value": 1.8,
+    "check": "14.5*0.092/(1-0.26)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "V_U = EBIT (1 − T)/k_U ⇒ EBIT = V_U k_U/(1 − T)",
+   "After-tax cash flow = $14.5M × 0.092 = $1.334M",
+   "EBIT = $1.334M/0.74 = $1.8027M"
+  ],
+  "keystrokes": [
+   "14.5 × 0.092 = 1.334",
+   "1.334 ÷ 0.74 = 1.802703"
+  ],
+  "errors": [
+   {
+    "id": "forgot-tax",
+    "label": "Ignored the tax",
+    "value": 1.334,
+    "check": "14.5*0.092",
+    "explain": "$1.334M is the after-tax cash flow; EBIT is before tax."
+   },
+   {
+    "id": "its-one-minus-t",
+    "label": "Multiplied by (1 − T)",
+    "value": 0.9872,
+    "check": "14.5*0.092*0.74",
+    "explain": "Gross the after-tax cash flow up by dividing by (1 − T)."
+   },
+   {
+    "id": "grossed-by-1-plus-t",
+    "label": "Multiplied by (1 + T)",
+    "value": 1.6808,
+    "check": "14.5*0.092*1.26",
+    "explain": "EBIT × (1 − T) = $1.334M, so EBIT = 1.334/0.74, not 1.334 × 1.26."
+   }
+  ],
+  "explanation": "Value comes from after-tax cash flow: EBIT (1 − T)/k_U = V_U, so EBIT = $1.8027 million.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 11"
+ },
+ {
+  "id": "q16-046",
+  "concept": "c16-wacc-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Aurora Lighting has no debt and an unlevered cost of capital of 9.2%; the corporate tax rate is 26%. What is Aurora's WACC?",
+  "options": [
+   "6.81%",
+   "12.43%",
+   "9.20%",
+   "11.59%",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "With no debt there is no interest tax shield: WACC = k_E = k_U = 9.2%, whatever the tax rate. 6.81% applies the (1 − T) factor, which belongs only to the cost of debt; 12.43% and 11.59% gross the rate up for tax, which the cost of capital never does.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 11"
+ },
+ {
+  "id": "q16-047",
+  "concept": "c16-capital-structure",
+  "also": [
+   "c16-wacc-leverage"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Halcyon Ltd. has a debt-equity ratio of 1.4, a WACC of 8.1% and a pre-tax cost of debt of 5.6%; the corporate tax rate is 25%. What is Halcyon's cost of equity? Answer in % per annum.",
+  "answer": 13.56,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(8.1-(1.4/2.4)*5.6*0.75)*2.4",
+  "steps": [
+   {
+    "label": "D/V = 1.4/2.4",
+    "value": 0.5833,
+    "check": "1.4/2.4",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "E/V = 1/2.4",
+    "value": 0.4167,
+    "check": "1/2.4",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "After-tax cost of debt",
+    "value": 4.2,
+    "check": "5.6*0.75",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "k_E = (WACC − (D/V) k_D (1 − T))/(E/V)",
+    "value": 13.56,
+    "check": "(8.1-(1.4/2.4)*5.6*0.75)*2.4",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "D/E = 1.4 ⇒ D/V = 1.4/2.4 = 0.583333, E/V = 1/2.4 = 0.416667",
+   "8.1% = 0.583333 × 5.6% × 0.75 + 0.416667 × k_E",
+   "k_E = (8.1% − 2.45%)/0.416667 = 13.56%"
+  ],
+  "keystrokes": [
+   "1.4 ÷ 2.4 × 4.2 = 2.45",
+   "8.1 − 2.45 = 5.65",
+   "5.65 × 2.4 = 13.56"
+  ],
+  "errors": [
+   {
+    "id": "pre-tax-kd",
+    "label": "Used the pre-tax cost of debt",
+    "value": 11.6,
+    "check": "(8.1-(1.4/2.4)*5.6)*2.4",
+    "explain": "The WACC uses k_D (1 − T) = 4.2%."
+   },
+   {
+    "id": "forgot-divide-we",
+    "label": "Did not divide by E/V",
+    "value": 5.65,
+    "check": "8.1-(1.4/2.4)*5.6*0.75",
+    "explain": "5.65% is w_E × k_E; divide by w_E = 1/2.4."
+   },
+   {
+    "id": "inverted-de",
+    "label": "Swapped the debt and equity weights",
+    "value": 10.8857,
+    "check": "(8.1-(1/2.4)*5.6*0.75)/(1.4/2.4)",
+    "explain": "D/E = 1.4 means debt is 1.4 of 2.4 parts."
+   }
+  ],
+  "explanation": "Convert D/E into weights, then solve the WACC formula for k_E = 13.56%.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 12"
+ },
+ {
+  "id": "q16-048",
+  "concept": "c16-mm2-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Halcyon Ltd. has a debt-equity ratio of 1.4, a WACC of 8.1% and a pre-tax cost of debt of 5.6%; the corporate tax rate is 25%. What is Halcyon's unlevered cost of capital k_U? Answer in % per annum.",
+  "answer": 9.4829,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(((8.1-(1.4/2.4)*5.6*0.75)*2.4)+5.6*1.4*0.75)/(1+1.4*0.75)",
+  "steps": [
+   {
+    "label": "Cost of equity from the WACC",
+    "value": 13.56,
+    "check": "(8.1-(1.4/2.4)*5.6*0.75)*2.4",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "(D/E)(1 − T)",
+    "value": 1.05,
+    "check": "1.4*0.75",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "k_U = [k_E + k_D (D/E)(1 − T)]/[1 + (D/E)(1 − T)]",
+    "value": 9.4829,
+    "check": "(((8.1-(1.4/2.4)*5.6*0.75)*2.4)+5.6*1.4*0.75)/(1+1.4*0.75)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Step 1: k_E = 13.56% (solve the WACC formula)",
+   "Step 2 (unlever): k_U = [13.56% + 5.6% × 1.4 × 0.75]/[1 + 1.4 × 0.75] = 19.44%/2.05 = 9.4829%",
+   "Check: WACC = k_U (1 − T D/V) = 9.4829% × (1 − 0.25 × 0.583333) = 8.1%"
+  ],
+  "keystrokes": [
+   "1.4 × 0.75 = 1.05; 5.6 × 1.05 = 5.88",
+   "13.56 + 5.88 = 19.44",
+   "19.44 ÷ 2.05 = 9.482927"
+  ],
+  "errors": [
+   {
+    "id": "wacc-as-ku",
+    "label": "Used the WACC as k_U",
+    "value": 8.1,
+    "check": "8.1+0",
+    "explain": "With taxes the WACC is below k_U; unlever the cost of equity."
+   },
+   {
+    "id": "no-tax-mm2",
+    "label": "Unlevered without (1 − T)",
+    "value": 8.9167,
+    "check": "(((8.1-(1.4/2.4)*5.6*0.75)*2.4)+5.6*1.4)/(1+1.4)",
+    "explain": "With corporate tax the formula uses (D/E)(1 − T)."
+   },
+   {
+    "id": "de-vs-dv",
+    "label": "Used D/V in place of D/E",
+    "value": 11.1374,
+    "check": "(((8.1-(1.4/2.4)*5.6*0.75)*2.4)+5.6*(1.4/2.4)*0.75)/(1+(1.4/2.4)*0.75)",
+    "explain": "The sheet's formula uses D/E = 1.4."
+   }
+  ],
+  "explanation": "Find k_E from the WACC (13.56%), then unlever with the formula-sheet expression: k_U = 9.4829%.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 12"
+ },
+ {
+  "id": "q16-049",
+  "concept": "c16-mm2-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Halcyon Ltd. has a debt-equity ratio of 1.4, a WACC of 8.1% and a pre-tax cost of debt of 5.6%; the corporate tax rate is 25%. If Halcyon changed its debt-equity ratio to 2.0, what would its cost of equity be? Answer in % per annum.",
+  "answer": 15.3073,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((((8.1-(1.4/2.4)*5.6*0.75)*2.4)+5.6*1.4*0.75)/(1+1.4*0.75))+(((((8.1-(1.4/2.4)*5.6*0.75)*2.4)+5.6*1.4*0.75)/(1+1.4*0.75))-5.6)*2*0.75",
+  "steps": [
+   {
+    "label": "Current cost of equity",
+    "value": 13.56,
+    "check": "(8.1-(1.4/2.4)*5.6*0.75)*2.4",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Unlevered cost of capital",
+    "value": 9.4829,
+    "check": "(((8.1-(1.4/2.4)*5.6*0.75)*2.4)+5.6*1.4*0.75)/(1+1.4*0.75)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New k_E = k_U + (k_U − k_D)(D/E)(1 − T)",
+    "value": 15.3073,
+    "check": "((((8.1-(1.4/2.4)*5.6*0.75)*2.4)+5.6*1.4*0.75)/(1+1.4*0.75))+(((((8.1-(1.4/2.4)*5.6*0.75)*2.4)+5.6*1.4*0.75)/(1+1.4*0.75))-5.6)*2*0.75",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "k_E now = 13.56%; unlever: k_U = 9.4829%",
+   "Relever at D/E = 2: k_E = 9.4829% + (9.4829% − 5.6%)(2)(0.75) = 15.3073%"
+  ],
+  "keystrokes": [
+   "9.482927 − 5.6 = 3.882927",
+   "× 1.5 = 5.824390",
+   "+ 9.482927 = 15.307317"
+  ],
+  "errors": [
+   {
+    "id": "no-tax-mm2",
+    "label": "Left out (1 − T)",
+    "value": 17.2488,
+    "check": "((((8.1-(1.4/2.4)*5.6*0.75)*2.4)+5.6*1.4*0.75)/(1+1.4*0.75))+(((((8.1-(1.4/2.4)*5.6*0.75)*2.4)+5.6*1.4*0.75)/(1+1.4*0.75))-5.6)*2",
+    "explain": "With corporate tax, MM II carries (1 − T)."
+   },
+   {
+    "id": "ke-as-ku",
+    "label": "Relevered the current 13.56%",
+    "value": 25.5,
+    "check": "((8.1-(1.4/2.4)*5.6*0.75)*2.4)+(((8.1-(1.4/2.4)*5.6*0.75)*2.4)-5.6)*2*0.75",
+    "explain": "13.56% is already levered at D/E 1.4; unlever it first."
+   },
+   {
+    "id": "wacc-as-ku",
+    "label": "Relevered the 8.1% WACC",
+    "value": 11.85,
+    "check": "8.1+(8.1-5.6)*2*0.75",
+    "explain": "The WACC includes the tax shield; relever k_U."
+   }
+  ],
+  "explanation": "Unlever then relever: at D/E = 2 the cost of equity rises to 15.31%.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 12"
+ },
+ {
+  "id": "q16-050",
+  "concept": "c16-mm2-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Halcyon Ltd. has a debt-equity ratio of 1.4, a WACC of 8.1% and a pre-tax cost of debt of 5.6%; the corporate tax rate is 25%. If Halcyon cut its debt-equity ratio to 0.5, what would its cost of equity be?",
+  "options": [
+   "11.42%",
+   "10.45%",
+   "16.55%",
+   "9.04%",
+   "10.94%"
+  ],
+  "answer": 4,
+  "explanation": "k_E = 13.56% from the WACC; unlever to k_U = 9.4829%; relever at D/E = 0.5: 9.4829% + (9.4829% − 5.6%)(0.5)(0.75) = 10.94%. 11.42% drops the (1 − T) factor, 10.45% uses D/V = 0.5/1.5 in place of D/E, 16.55% relevers the current 13.56% as if it were k_U, and 9.04% relevers the WACC.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 12"
+ },
+ {
+  "id": "q16-051",
+  "concept": "c16-wacc-leverage",
+  "also": [
+   "c16-capital-structure"
+  ],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Corvid Ltd. uses no debt. Its WACC is 10.2%, it could borrow at 5.8%, and the corporate tax rate is 26%. What is Corvid's cost of equity?",
+  "options": [
+   "7.55%",
+   "5.80%",
+   "13.78%",
+   "10.20%",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "An all-equity firm's WACC is its cost of equity: k_E = WACC = k_U = 10.2%. Tax would matter only through interest deductions, and Corvid has no debt. 7.55% wrongly applies (1 − T), 13.78% grosses the rate up for tax and 5.80% is the borrowing rate.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 13"
+ },
+ {
+  "id": "q16-052",
+  "concept": "c16-mm2-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Corvid Ltd. uses no debt. Its WACC is 10.2%, it could borrow at 5.8%, and the corporate tax rate is 26%. If Corvid converted to 30% debt (debt-to-value), what would its cost of equity be? Answer in % per annum.",
+  "answer": 11.5954,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "10.2+(10.2-5.8)*(0.3/0.7)*(1-0.26)",
+  "steps": [
+   {
+    "label": "D/E = 0.3/0.7",
+    "value": 0.4286,
+    "check": "0.3/0.7",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "k_E = k_U + (k_U − k_D)(D/E)(1 − T)",
+    "value": 11.5954,
+    "check": "10.2+(10.2-5.8)*(0.3/0.7)*(1-0.26)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "All-equity, so k_U = 10.2%",
+   "30% debt ⇒ D/E = 0.3/0.7 = 0.428571",
+   "k_E = 10.2% + (10.2% − 5.8%)(0.428571)(0.74) = 11.5954%"
+  ],
+  "keystrokes": [
+   "0.3 ÷ 0.7 = 0.428571",
+   "4.4 × 0.428571 × 0.74 = 1.395429",
+   "+ 10.2 = 11.595429"
+  ],
+  "errors": [
+   {
+    "id": "de-vs-dv",
+    "label": "Used D/V = 0.3",
+    "value": 11.1768,
+    "check": "10.2+(10.2-5.8)*0.3*0.74",
+    "explain": "MM II needs D/E = 0.3/0.7."
+   },
+   {
+    "id": "no-tax-mm2",
+    "label": "Left out (1 − T)",
+    "value": 12.0857,
+    "check": "10.2+(10.2-5.8)*(0.3/0.7)",
+    "explain": "With corporate tax, multiply by (1 − T)."
+   },
+   {
+    "id": "kd-for-spread",
+    "label": "Used k_D in place of (k_U − k_D)",
+    "value": 12.0394,
+    "check": "10.2+5.8*(0.3/0.7)*0.74",
+    "explain": "The spread is 10.2% − 5.8% = 4.4%."
+   }
+  ],
+  "explanation": "Turn 30% debt into D/E = 0.4286 and apply MM II with taxes: 11.60%.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 13"
+ },
+ {
+  "id": "q16-053",
+  "concept": "c16-mm2-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Corvid Ltd. uses no debt. Its WACC is 10.2%, it could borrow at 5.8%, and the corporate tax rate is 26%. If Corvid converted to 60% debt (debt-to-value), what would its cost of equity be? Answer in % per annum.",
+  "answer": 15.084,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "10.2+(10.2-5.8)*(0.6/0.4)*(1-0.26)",
+  "steps": [
+   {
+    "label": "D/E = 0.6/0.4",
+    "value": 1.5,
+    "check": "0.6/0.4",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "k_E",
+    "value": 15.084,
+    "check": "10.2+(10.2-5.8)*(0.6/0.4)*(1-0.26)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "60% debt ⇒ D/E = 0.6/0.4 = 1.5",
+   "k_E = 10.2% + (4.4%)(1.5)(0.74) = 15.084%"
+  ],
+  "keystrokes": [
+   "4.4 × 1.5 × 0.74 = 4.884",
+   "+ 10.2 = 15.084"
+  ],
+  "errors": [
+   {
+    "id": "de-vs-dv",
+    "label": "Used D/V = 0.6",
+    "value": 12.1536,
+    "check": "10.2+(10.2-5.8)*0.6*0.74",
+    "explain": "MM II needs D/E = 1.5."
+   },
+   {
+    "id": "no-tax-mm2",
+    "label": "Left out (1 − T)",
+    "value": 16.8,
+    "check": "10.2+(10.2-5.8)*1.5",
+    "explain": "With corporate tax, multiply by (1 − T)."
+   },
+   {
+    "id": "inverted-de",
+    "label": "Used E/D = 0.4/0.6",
+    "value": 12.3707,
+    "check": "10.2+(10.2-5.8)*(0.4/0.6)*0.74",
+    "explain": "D/E = debt over equity = 0.6/0.4."
+   }
+  ],
+  "explanation": "At 60% debt the cost of equity rises to 15.08%: more financial risk.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 13"
+ },
+ {
+  "id": "q16-054",
+  "concept": "c16-wacc-leverage",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Corvid Ltd. uses no debt. Its WACC is 10.2%, it could borrow at 5.8%, and the corporate tax rate is 26%. If Corvid converted to 30% debt (debt-to-value), what would its WACC be? Answer in % per annum.",
+  "answer": 9.4044,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "0.3*5.8*0.74+0.7*(10.2+(10.2-5.8)*(0.3/0.7)*0.74)",
+  "steps": [
+   {
+    "label": "New cost of equity",
+    "value": 11.5954,
+    "check": "10.2+(10.2-5.8)*(0.3/0.7)*0.74",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "After-tax cost of debt",
+    "value": 4.292,
+    "check": "5.8*0.74",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "WACC",
+    "value": 9.4044,
+    "check": "0.3*5.8*0.74+0.7*(10.2+(10.2-5.8)*(0.3/0.7)*0.74)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "k_E = 11.5954% (MM II with taxes at D/E = 0.4286)",
+   "WACC = 0.3 × 5.8% × 0.74 + 0.7 × 11.5954% = 1.2876% + 8.1168% = 9.4044%",
+   "Check: k_U (1 − T D/V) = 10.2% × (1 − 0.26 × 0.3) = 9.4044%"
+  ],
+  "keystrokes": [
+   "0.3 × 4.292 = 1.2876",
+   "0.7 × 11.595429 = 8.1168",
+   "sum = 9.4044"
+  ],
+  "errors": [
+   {
+    "id": "pre-tax-kd",
+    "label": "Used the pre-tax cost of debt",
+    "value": 9.8568,
+    "check": "0.3*5.8+0.7*(10.2+(10.2-5.8)*(0.3/0.7)*0.74)",
+    "explain": "The WACC uses k_D (1 − T)."
+   },
+   {
+    "id": "old-ke",
+    "label": "Kept k_E at 10.2%",
+    "value": 8.4276,
+    "check": "0.3*5.8*0.74+0.7*10.2",
+    "explain": "Borrowing raises the cost of equity to 11.60%."
+   },
+   {
+    "id": "wacc-unchanged",
+    "label": "Left the WACC at 10.2%",
+    "value": 10.2,
+    "check": "10.2+0",
+    "explain": "An unchanged WACC is the no-tax result; the tax shield lowers it."
+   }
+  ],
+  "explanation": "With 30% debt the WACC falls from 10.2% to 9.40%: the tax shield is the only source of the drop.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 13"
+ },
+ {
+  "id": "q16-055",
+  "concept": "c16-wacc-leverage",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Corvid Ltd. uses no debt. Its WACC is 10.2%, it could borrow at 5.8%, and the corporate tax rate is 26%. If Corvid converted to 60% debt (debt-to-value), what would its WACC be? Answer in % per annum.",
+  "answer": 8.6088,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "0.6*5.8*0.74+0.4*(10.2+(10.2-5.8)*1.5*0.74)",
+  "steps": [
+   {
+    "label": "New cost of equity",
+    "value": 15.084,
+    "check": "10.2+(10.2-5.8)*1.5*0.74",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "WACC",
+    "value": 8.6088,
+    "check": "0.6*5.8*0.74+0.4*(10.2+(10.2-5.8)*1.5*0.74)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "k_E = 15.084% at D/E = 1.5",
+   "WACC = 0.6 × 5.8% × 0.74 + 0.4 × 15.084% = 2.5752% + 6.0336% = 8.6088%",
+   "Check: 10.2% × (1 − 0.26 × 0.6) = 8.6088%"
+  ],
+  "keystrokes": [
+   "0.6 × 4.292 = 2.5752",
+   "0.4 × 15.084 = 6.0336",
+   "sum = 8.6088"
+  ],
+  "errors": [
+   {
+    "id": "pre-tax-kd",
+    "label": "Used the pre-tax cost of debt",
+    "value": 9.5136,
+    "check": "0.6*5.8+0.4*(10.2+(10.2-5.8)*1.5*0.74)",
+    "explain": "The WACC uses k_D (1 − T)."
+   },
+   {
+    "id": "old-ke",
+    "label": "Kept k_E at 10.2%",
+    "value": 6.6552,
+    "check": "0.6*5.8*0.74+0.4*10.2",
+    "explain": "At 60% debt k_E is 15.08%."
+   },
+   {
+    "id": "weights-swapped",
+    "label": "Swapped the weights",
+    "value": 10.7672,
+    "check": "0.4*5.8*0.74+0.6*(10.2+(10.2-5.8)*1.5*0.74)",
+    "explain": "60% is debt, 40% equity."
+   }
+  ],
+  "explanation": "At 60% debt the WACC is 8.61%: in MM's tax world, the more debt, the lower the WACC.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 13"
+ },
+ {
+  "id": "q16-056",
+  "concept": "c16-mm1-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Tamarack Outfitters expects EBIT of $84,000 every year forever. It has no debt, its unlevered cost of capital is 12% and the corporate tax rate is 27%. What is Tamarack worth? Answer in $.",
+  "answer": 511000.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "84000*(1-0.27)/0.12",
+  "steps": [
+   {
+    "label": "After-tax cash flow EBIT (1 − T)",
+    "value": 61320.0,
+    "check": "84000*0.73",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "V_U = EBIT (1 − T)/k_U",
+    "value": 511000.0,
+    "check": "84000*0.73/0.12",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "EBIT (1 − T) = $84,000 × 0.73 = $61,320",
+   "V_U = $61,320/0.12 = $511,000"
+  ],
+  "keystrokes": [
+   "84,000 × 0.73 = 61,320",
+   "÷ 0.12 = 511,000"
+  ],
+  "errors": [
+   {
+    "id": "forgot-tax",
+    "label": "Used pre-tax EBIT",
+    "value": 700000.0,
+    "check": "84000/0.12",
+    "explain": "Value comes from after-tax cash flow."
+   },
+   {
+    "id": "used-t-not-1-minus-t",
+    "label": "Multiplied by T instead of (1 − T)",
+    "value": 189000.0,
+    "check": "84000*0.27/0.12",
+    "explain": "Shareholders keep (1 − T) = 73% of EBIT."
+   },
+   {
+    "id": "wrong-rate",
+    "label": "Discounted at the tax rate",
+    "value": 227111.1111,
+    "check": "84000*0.73/0.27",
+    "explain": "Discount at the unlevered cost of capital, 12%."
+   }
+  ],
+  "explanation": "V_U = EBIT (1 − T)/k_U = $511,000.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 14"
+ },
+ {
+  "id": "q16-057",
+  "concept": "c16-mm1-tax",
+  "also": [
+   "c16-interest-tax-shield"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Tamarack Outfitters expects EBIT of $84,000 every year forever. It has no debt, its unlevered cost of capital is 12% and the corporate tax rate is 27%. If Tamarack borrows $150,000 of perpetual debt at 6.5% and uses it to buy back shares, what is the firm worth? Answer in $.",
+  "answer": 551500.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "84000*0.73/0.12+0.27*150000",
+  "steps": [
+   {
+    "label": "V_U",
+    "value": 511000.0,
+    "check": "84000*0.73/0.12",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "PV of tax shield D × T",
+    "value": 40500.0,
+    "check": "0.27*150000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "V_L",
+    "value": 551500.0,
+    "check": "84000*0.73/0.12+0.27*150000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "V_U = $84,000 × 0.73/0.12 = $511,000",
+   "PV ITS = $150,000 × 0.27 = $40,500",
+   "V_L = $511,000 + $40,500 = $551,500"
+  ],
+  "keystrokes": [
+   "511,000 + 40,500 = 551,500"
+  ],
+  "errors": [
+   {
+    "id": "forgot-its",
+    "label": "Value unchanged",
+    "value": 511000.0,
+    "check": "84000*0.73/0.12",
+    "explain": "With tax, the new debt adds D × T."
+   },
+   {
+    "id": "its-annual-not-pv",
+    "label": "Added one year's tax saving",
+    "value": 513632.5,
+    "check": "84000*0.73/0.12+0.065*150000*0.27",
+    "explain": "Permanent debt's shield is worth D × T, not k_D D T."
+   },
+   {
+    "id": "added-new-debt",
+    "label": "Added the $150,000 of debt",
+    "value": 661000.0,
+    "check": "84000*0.73/0.12+150000",
+    "explain": "The borrowed money is paid out to shareholders; only the tax shield is new value."
+   },
+   {
+    "id": "its-one-minus-t",
+    "label": "Added D × (1 − T)",
+    "value": 620500.0,
+    "check": "84000*0.73/0.12+0.73*150000",
+    "explain": "The gain per dollar of debt is T."
+   }
+  ],
+  "explanation": "MM Proposition I with taxes: V_L = V_U + D T_C = $551,500.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 14"
+ },
+ {
+  "id": "q16-058",
+  "concept": "c16-mm2-tax",
+  "also": [
+   "c16-recapitalisation"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Tamarack Outfitters expects EBIT of $84,000 every year forever. It has no debt, its unlevered cost of capital is 12% and the corporate tax rate is 27%. After borrowing $150,000 of perpetual debt at 6.5% to buy back shares, what is Tamarack's cost of equity? Answer in % per annum.",
+  "answer": 13.5,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "12+(12-6.5)*(150000/(84000*0.73/0.12+0.27*150000-150000))*0.73",
+  "steps": [
+   {
+    "label": "V_L",
+    "value": 551500.0,
+    "check": "84000*0.73/0.12+0.27*150000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "E = V_L − D",
+    "value": 401500.0,
+    "check": "84000*0.73/0.12+0.27*150000-150000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "k_E = k_U + (k_U − k_D)(D/E)(1 − T)",
+    "value": 13.5,
+    "check": "12+(12-6.5)*(150000/(84000*0.73/0.12+0.27*150000-150000))*0.73",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "V_L = $551,500, so E = $551,500 − $150,000 = $401,500",
+   "k_E = 12% + (12% − 6.5%)(150,000/401,500)(0.73) = 13.5%",
+   "Check: NI = ($84,000 − $9,750)(0.73) = $54,202.50; $54,202.50/$401,500 = 13.5%"
+  ],
+  "keystrokes": [
+   "150,000 ÷ 401,500 = 0.373599",
+   "5.5 × 0.373599 × 0.73 = 1.5",
+   "12 + 1.5 = 13.5"
+  ],
+  "errors": [
+   {
+    "id": "forgot-its",
+    "label": "Used E = $361,000 (no tax shield)",
+    "value": 13.6683,
+    "check": "12+(12-6.5)*(150000/361000)*0.73",
+    "explain": "E = V_L − D = $401,500 including the shield."
+   },
+   {
+    "id": "no-tax-mm2",
+    "label": "Left out (1 − T)",
+    "value": 14.0548,
+    "check": "12+(12-6.5)*(150000/(84000*0.73/0.12+0.27*150000-150000))",
+    "explain": "With corporate tax, MM II carries (1 − T)."
+   },
+   {
+    "id": "de-vs-dv",
+    "label": "Used D/V",
+    "value": 13.092,
+    "check": "12+(12-6.5)*(150000/(84000*0.73/0.12+0.27*150000))*0.73",
+    "explain": "MM II uses D/E = 150,000/401,500."
+   }
+  ],
+  "explanation": "After the recapitalisation, the equity is worth $401,500 and its cost rises from 12% to 13.5%.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 15"
+ },
+ {
+  "id": "q16-059",
+  "concept": "c16-wacc-leverage",
+  "also": [
+   "c16-recapitalisation"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Tamarack Outfitters expects EBIT of $84,000 every year forever. It has no debt, its unlevered cost of capital is 12% and the corporate tax rate is 27%. After borrowing $150,000 of perpetual debt at 6.5% to buy back shares, what is Tamarack's WACC? Answer in % per annum.",
+  "answer": 11.1188,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "150000/(84000*0.73/0.12+0.27*150000)*6.5*0.73+(84000*0.73/0.12+0.27*150000-150000)/(84000*0.73/0.12+0.27*150000)*(12+(12-6.5)*(150000/(84000*0.73/0.12+0.27*150000-150000))*0.73)",
+  "steps": [
+   {
+    "label": "V_L",
+    "value": 551500.0,
+    "check": "84000*0.73/0.12+0.27*150000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Cost of equity",
+    "value": 13.5,
+    "check": "12+(12-6.5)*(150000/(84000*0.73/0.12+0.27*150000-150000))*0.73",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "WACC",
+    "value": 11.1188,
+    "check": "150000/(84000*0.73/0.12+0.27*150000)*6.5*0.73+(84000*0.73/0.12+0.27*150000-150000)/(84000*0.73/0.12+0.27*150000)*(12+(12-6.5)*(150000/(84000*0.73/0.12+0.27*150000-150000))*0.73)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "V_L = $551,500; D = $150,000; E = $401,500; k_E = 13.5%",
+   "WACC = (150,000/551,500)(6.5%)(0.73) + (401,500/551,500)(13.5%) = 1.2906% + 9.8282% = 11.1188%",
+   "Checks: EBIT (1 − T)/V_L = $61,320/$551,500 = 11.1188%; k_U (1 − T D/V) = 12% × (1 − 0.27 × 0.27199) = 11.1188%"
+  ],
+  "keystrokes": [
+   "150,000 ÷ 551,500 = 0.271985; × 4.745 = 1.290571",
+   "0.728015 × 13.5 = 9.828196",
+   "sum = 11.118767"
+  ],
+  "errors": [
+   {
+    "id": "pre-tax-kd",
+    "label": "Used the pre-tax cost of debt",
+    "value": 11.5961,
+    "check": "150000/(84000*0.73/0.12+0.27*150000)*6.5+(84000*0.73/0.12+0.27*150000-150000)/(84000*0.73/0.12+0.27*150000)*13.5",
+    "explain": "Use k_D (1 − T)."
+   },
+   {
+    "id": "old-ke",
+    "label": "Kept k_E at 12%",
+    "value": 10.0267,
+    "check": "150000/(84000*0.73/0.12+0.27*150000)*6.5*0.73+(84000*0.73/0.12+0.27*150000-150000)/(84000*0.73/0.12+0.27*150000)*12",
+    "explain": "The cost of equity rises to 13.5% after borrowing."
+   },
+   {
+    "id": "wacc-unchanged",
+    "label": "Left the WACC at 12%",
+    "value": 12.0,
+    "check": "12+0",
+    "explain": "With taxes, debt lowers the WACC."
+   }
+  ],
+  "explanation": "The WACC falls from 12% to 11.12%; it equals the after-tax cash flow over the levered firm value.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 15"
+ },
+ {
+  "id": "q16-060",
+  "concept": "c16-mm1-tax",
+  "also": [
+   "c16-interest-tax-shield"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Kestrel Ltd. expects EBIT of $46,000 every year forever and the corporate tax rate is 26.5%. It has $110,000 of perpetual debt at 5.2%, and the cost of capital of an identical all-equity firm is 10.5%. Using MM Proposition I with taxes, what is Kestrel worth? Answer in $.",
+  "answer": 351150.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "46000*(1-0.265)/0.105+0.265*110000",
+  "steps": [
+   {
+    "label": "V_U = EBIT (1 − T)/k_U",
+    "value": 322000.0,
+    "check": "46000*0.735/0.105",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "PV of tax shield D × T",
+    "value": 29150.0,
+    "check": "0.265*110000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "V_L",
+    "value": 351150.0,
+    "check": "46000*0.735/0.105+0.265*110000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "V_U = $46,000 × 0.735/0.105 = $322,000",
+   "PV ITS = 0.265 × $110,000 = $29,150",
+   "V_L = $351,150"
+  ],
+  "keystrokes": [
+   "46,000 × 0.735 = 33,810; ÷ 0.105 = 322,000",
+   "322,000 + 29,150 = 351,150"
+  ],
+  "errors": [
+   {
+    "id": "forgot-its",
+    "label": "Gave V_U",
+    "value": 322000.0,
+    "check": "46000*0.735/0.105",
+    "explain": "Kestrel has debt, so add the D × T shield."
+   },
+   {
+    "id": "forgot-tax",
+    "label": "Valued pre-tax EBIT",
+    "value": 467245.2381,
+    "check": "46000/0.105+0.265*110000",
+    "explain": "V_U uses EBIT (1 − T)."
+   },
+   {
+    "id": "its-annual-not-pv",
+    "label": "Added one year's tax saving",
+    "value": 323515.8,
+    "check": "46000*0.735/0.105+0.052*110000*0.265",
+    "explain": "The PV of a permanent shield is D × T."
+   }
+  ],
+  "explanation": "V_L = V_U + D T_C = $322,000 + $29,150 = $351,150.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 16"
+ },
+ {
+  "id": "q16-061",
+  "concept": "c16-mm1-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Kestrel Ltd. pays corporate tax at 26.5% and has some perpetual debt. If MM Proposition I with taxes (and nothing else) is the guide, what should Kestrel do with its debt-equity ratio?",
+  "options": [
+   "Raise it: each $1 of debt adds $0.265 of value",
+   "Keep it: firm value does not depend on how it is financed",
+   "Lower it: interest payments cut its net income and EPS",
+   "Keep it: its current debt already maximises its value",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "With corporate tax and no costs of distress, V_L = V_U + D T_C rises by T_C for every dollar of debt, so MM alone says borrow more (in the extreme, 100% debt). Irrelevance is the no-tax result; lower net income does not lower firm value; and only once bankruptcy and agency costs are added does an interior optimum appear.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 16"
+ },
+ {
+  "id": "q16-062",
+  "concept": "c16-interest-tax-shield",
+  "also": [
+   "c16-mm1-tax"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Sable Ltd. expects EBIT of $27,500 every year forever. As an all-equity firm its cost of equity is 12.5%, and the corporate tax rate is 27%. If Sable issues perpetual debt equal to 50% of its unlevered value and buys back shares, what will it be worth? Answer in $.",
+  "answer": 182281.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "27500*0.73/0.125*(1+0.5*0.27)",
+  "steps": [
+   {
+    "label": "V_U",
+    "value": 160600.0,
+    "check": "27500*0.73/0.125",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Debt = 50% of V_U",
+    "value": 80300.0,
+    "check": "0.5*27500*0.73/0.125",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "V_L = V_U + D T",
+    "value": 182281.0,
+    "check": "27500*0.73/0.125*(1+0.5*0.27)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "V_U = $27,500 × 0.73/0.125 = $160,600",
+   "D = 0.5 × $160,600 = $80,300; PV ITS = 0.27 × $80,300 = $21,681",
+   "V_L = $182,281"
+  ],
+  "keystrokes": [
+   "27,500 × 0.73 = 20,075; ÷ 0.125 = 160,600",
+   "80,300 × 0.27 = 21,681",
+   "160,600 + 21,681 = 182,281"
+  ],
+  "errors": [
+   {
+    "id": "forgot-its",
+    "label": "Gave V_U",
+    "value": 160600.0,
+    "check": "27500*0.73/0.125",
+    "explain": "The new debt adds D × T."
+   },
+   {
+    "id": "its-one-minus-t",
+    "label": "Added D × (1 − T)",
+    "value": 219219.0,
+    "check": "27500*0.73/0.125+0.73*0.5*27500*0.73/0.125",
+    "explain": "Each dollar of debt adds T, not (1 − T)."
+   },
+   {
+    "id": "added-new-debt",
+    "label": "Added the debt itself",
+    "value": 240900.0,
+    "check": "1.5*27500*0.73/0.125",
+    "explain": "The borrowed money goes out to shareholders; only the shield is new value."
+   }
+  ],
+  "explanation": "With D = 50% of V_U = $80,300, the shield adds $21,681 and V_L = $182,281.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 17"
+ },
+ {
+  "id": "q16-063",
+  "concept": "c16-mm1-tax",
+  "also": [
+   "c16-interest-tax-shield"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Sable Ltd. expects EBIT of $27,500 every year forever. As an all-equity firm its cost of equity is 12.5%, and the corporate tax rate is 27%. If Sable instead issues perpetual debt equal to 50% of its levered value and buys back shares, what will it be worth? Answer in $.",
+  "answer": 185664.74,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "27500*0.73/0.125/(1-0.5*0.27)",
+  "steps": [
+   {
+    "label": "V_U",
+    "value": 160600.0,
+    "check": "27500*0.73/0.125",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "V_L = V_U/(1 − 0.5 T)",
+    "value": 185664.74,
+    "check": "27500*0.73/0.125/(1-0.5*0.27)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Debt = 50% of V_L",
+    "value": 92832.37,
+    "check": "0.5*27500*0.73/0.125/(1-0.5*0.27)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "V_L = V_U + T × D with D = 0.5 V_L",
+   "V_L = $160,600 + 0.27 × 0.5 V_L ⇒ V_L (1 − 0.135) = $160,600",
+   "V_L = $160,600/0.865 = $185,664.74 (D = $92,832.37)"
+  ],
+  "keystrokes": [
+   "0.27 × 0.5 = 0.135",
+   "160,600 ÷ 0.865 = 185,664.74"
+  ],
+  "errors": [
+   {
+    "id": "used-vu-base",
+    "label": "Set debt at 50% of V_U",
+    "value": 182281.0,
+    "check": "27500*0.73/0.125*(1+0.5*0.27)",
+    "explain": "Here the debt is half of the levered value, so solve V_L = V_U + 0.135 V_L."
+   },
+   {
+    "id": "forgot-its",
+    "label": "Gave V_U",
+    "value": 160600.0,
+    "check": "27500*0.73/0.125",
+    "explain": "The debt adds a tax shield."
+   },
+   {
+    "id": "forgot-times-t",
+    "label": "Divided by (1 − 0.5)",
+    "value": 321200.0,
+    "check": "27500*0.73/0.125/0.5",
+    "explain": "Only T × D is added: divide by (1 − 0.5 × T)."
+   }
+  ],
+  "explanation": "When debt is a fraction of V_L itself, solve V_L = V_U + T (0.5 V_L): V_L = V_U/(1 − 0.135) = $185,664.74.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 17"
+ },
+ {
+  "id": "q16-064",
+  "concept": "c16-mm1-no-tax",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Osprey Ltd. and Heron Ltd. have identical operations, each earning $300,000 a year forever, and there are no taxes. Osprey has no debt and its stock is worth $2,000,000. Heron's stock is worth $1,450,000 and it has $700,000 of perpetual debt on which it pays $42,000 of interest a year. Both pay out all earnings, and investors can borrow at 6%. You own 4% of Heron's stock. You sell it, borrow just enough at 6% to buy 4% of Osprey's stock, and buy it. What is your annual cash flow after the switch? Answer in $.",
+  "answer": 10680.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "0.04*300000-0.06*(0.04*2000000-0.04*1450000)",
+  "steps": [
+   {
+    "label": "Cash flow from 4% of Heron (before)",
+    "value": 10320.0,
+    "check": "0.04*(300000-42000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Proceeds from selling the Heron stake",
+    "value": 58000.0,
+    "check": "0.04*1450000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Borrowing needed for 4% of Osprey",
+    "value": 22000.0,
+    "check": "0.04*2000000-0.04*1450000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Cash flow after the switch",
+    "value": 10680.0,
+    "check": "0.04*300000-0.06*(0.04*2000000-0.04*1450000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Before: 4% × ($300,000 − $42,000) = $10,320",
+   "Sell for 4% × $1,450,000 = $58,000; 4% of Osprey costs $80,000, so borrow $22,000",
+   "After: 4% × $300,000 − 6% × $22,000 = $12,000 − $1,320 = $10,680",
+   "Same 4% claim on operations, less leverage ($22,000 of personal debt vs your $28,000 share of Heron's debt), and more cash: Heron is overvalued"
+  ],
+  "keystrokes": [
+   "0.04 × 1,450,000 = 58,000; 80,000 − 58,000 = 22,000",
+   "0.06 × 22,000 = 1,320",
+   "12,000 − 1,320 = 10,680"
+  ],
+  "errors": [
+   {
+    "id": "forgot-interest",
+    "label": "Ignored the interest on the loan",
+    "value": 12000.0,
+    "check": "0.04*300000",
+    "explain": "The $22,000 borrowed costs $1,320 a year."
+   },
+   {
+    "id": "stayed-put",
+    "label": "Gave the Heron cash flow",
+    "value": 10320.0,
+    "check": "0.04*(300000-42000)",
+    "explain": "That is the cash flow before the switch."
+   },
+   {
+    "id": "interest-on-position",
+    "label": "Charged interest on the whole $80,000",
+    "value": 7200.0,
+    "check": "0.04*300000-0.06*80000",
+    "explain": "$58,000 of the purchase is your own money."
+   }
+  ],
+  "explanation": "The switch earns $10,680 instead of $10,320 with less leverage. Investors doing this push Heron's price down and Osprey's up until the two firms are worth the same (MM Proposition I).",
+  "source": "generated",
+  "ref": "TB 16 Q&P 18"
+ },
+ {
+  "id": "q16-065",
+  "concept": "c16-mm1-no-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Osprey Ltd. and Heron Ltd. have identical operations, each earning $300,000 a year forever, and there are no taxes. Osprey has no debt and its stock is worth $2,000,000. Heron's stock is worth $1,450,000 and it has $700,000 of perpetual debt on which it pays $42,000 of interest a year. Both pay out all earnings, and investors can borrow at 6%. Investors find they can earn more by selling Heron's stock and using homemade leverage to buy Osprey's. When will this stop?",
+  "options": [
+   "When Heron's stock is worth the same as Osprey's stock",
+   "When Heron has repaid its debt, so the two firms are identical",
+   "When both firms have the same total value, debt plus equity",
+   "When the 6% personal rate rises above Heron's cost of debt",
+   "When Osprey borrows the same $700,000 as Heron has"
+  ],
+  "answer": 2,
+  "explanation": "With no taxes, MM Proposition I says identical operations must be worth the same in total: V_L = V_U. The arbitrage continues until Heron's equity plus debt equals Osprey's total value (if Osprey stayed at $2,000,000, Heron's stock would have to fall to $1,300,000). Equal stock values would ignore Heron's debt, and the firms need not change their capital structures for prices to adjust.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 18"
+ },
+ {
+  "id": "q16-066",
+  "concept": "c16-wacc-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "formula",
+  "difficulty": 2,
+  "stem": "Combining the WACC formula with MM Proposition II with corporate taxes (permanent debt), the WACC of a levered firm can be written in terms of its unlevered cost of capital as:",
+  "options": [
+   "WACC = k_U [1 − T_C (D/E)]",
+   "WACC = k_U (1 − T_C)",
+   "WACC = k_U [1 + T_C (D/V)]",
+   "WACC = k_U [1 − T_C (D/V)]",
+   "WACC = k_U (1 − T_C)(D/V)"
+  ],
+  "answer": 3,
+  "explanation": "Substitute k_E = k_U + (D/E)(1 − T)(k_U − k_D) into WACC = (D/V) k_D (1 − T) + (E/V) k_E: the k_D terms cancel and WACC = k_U − T_C (D/V) k_U = k_U [1 − T_C (D/V)]. The WACC falls in a straight line with the debt weight, not with D/E, and equals k_U when D = 0.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 19"
+ },
+ {
+  "id": "q16-067",
+  "concept": "c16-mm2-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "formula",
+  "difficulty": 2,
+  "stem": "A levered firm's assets equal the unlevered assets plus the tax shield: V_U + T_C D = D + E. Weighting each side by its required return, with permanent debt, gives which cost of levered equity?",
+  "options": [
+   "k_E = k_U + (k_U − k_D)(D/E)",
+   "k_E = k_U + (k_U − k_D)(D/V)(1 − T_C)",
+   "k_E = k_D + (k_U − k_D)(D/E)(1 − T_C)",
+   "k_E = k_U + (k_U − k_D)(D/E)(1 − T_C)",
+   "k_E = k_U (1 − T_C) + (k_U − k_D)(D/E)"
+  ],
+  "answer": 3,
+  "explanation": "k_U V_U + k_D T_C D = k_D D + k_E E; replacing V_U with E + D(1 − T_C) and solving gives k_E = k_U + (k_U − k_D)(D/E)(1 − T_C): MM Proposition II with taxes, which is on the formula sheet. Without the (1 − T_C) it is the no-tax version; the premium is based on D/E and is added to k_U, not to k_D.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 20"
+ },
+ {
+  "id": "q16-068",
+  "concept": "c16-beta-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "formula",
+  "difficulty": 2,
+  "stem": "With no taxes and risk-free debt (β_D = 0), combining the CAPM with MM Proposition II gives which relation between equity beta and asset beta?",
+  "options": [
+   "β_E = β_A (1 + D/V)",
+   "β_E = β_A (1 − D/E)",
+   "β_E = β_A (1 + D/E)",
+   "β_E = β_A / (1 + D/E)",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "From the sheet, β_E = β_A + (β_A − β_D) D/E; with β_D = 0 this is β_E = β_A (1 + D/E). Equity beta rises in a straight line with D/E, and dividing would make leverage lower equity risk, which is backwards.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 21"
+ },
+ {
+  "id": "q16-069",
+  "concept": "c16-beta-leverage",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Quillan Ltd.'s assets have a beta of 0.8. Its debt is risk-free and there are no taxes. If its debt-equity ratio is 3, what is its equity beta? Answer as a number (no units).",
+  "answer": 3.2,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "0.8*(1+3)",
+  "steps": [
+   {
+    "label": "β_E = β_A (1 + D/E)",
+    "value": 3.2,
+    "check": "0.8*(1+3)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "β_E = β_A + (β_A − β_D) D/E with β_D = 0",
+   "β_E = 0.8 × (1 + 3) = 3.2"
+  ],
+  "keystrokes": [
+   "1 + 3 = 4",
+   "0.8 × 4 = 3.2"
+  ],
+  "errors": [
+   {
+    "id": "de-vs-dv",
+    "label": "Used D/V = 0.75",
+    "value": 1.4,
+    "check": "0.8*(1+0.75)",
+    "explain": "The formula uses D/E = 3."
+   },
+   {
+    "id": "beta-direction",
+    "label": "Divided by (1 + D/E)",
+    "value": 0.2,
+    "check": "0.8/(1+3)",
+    "explain": "That unlevers; here we lever up from the asset beta."
+   },
+   {
+    "id": "dropped-the-one",
+    "label": "Multiplied by D/E only",
+    "value": 2.4,
+    "check": "0.8*3",
+    "explain": "β_E = β_A (1 + D/E): keep the 1 for the asset risk itself."
+   }
+  ],
+  "explanation": "Leverage multiplies equity risk: at D/E = 3 the equity beta is four times the asset beta, 3.2.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 22"
+ },
+ {
+  "id": "q16-070",
+  "concept": "c16-beta-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Quillan Ltd.'s asset beta is 0.8, its debt is risk-free and there are no taxes. As its debt-equity ratio goes from 0 to 1 to 4 to 10, its equity beta:",
+  "options": [
+   "Stays at 0.8 at every debt-equity ratio",
+   "Goes from 0.8 to 1.6, then 4.0, then 8.8",
+   "Goes from 0.8 to 1.6, then 3.2, then 8.0",
+   "Goes from 0.8 to 0.4, then 0.16, then 0.07",
+   "Goes from 0.8 to 1.2, then 1.44, then 1.53"
+  ],
+  "answer": 1,
+  "explanation": "β_E = 0.8 (1 + D/E): 0.8 × 1 = 0.8, 0.8 × 2 = 1.6, 0.8 × 5 = 4.0, 0.8 × 11 = 8.8. The asset beta stays 0.8 while equity risk rises in a straight line with D/E. The 3.2/8.0 path drops the 1, and the falling path divides by (1 + D/E).",
+  "source": "generated",
+  "ref": "TB 16 Q&P 22"
+ },
+ {
+  "id": "q16-071",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Coldwater Mining plans to increase its debt from $70 million to $112 million at an unchanged 6% interest rate, using the new debt to buy back shares. It has 14 million shares outstanding at $30 each, and there are no taxes. What is the minimum EBIT management must expect for the restructuring to raise EPS? Answer in $ million.",
+  "answer": 29.4,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(0.06*112*14-0.06*70*(14-42/30))/(42/30)",
+  "steps": [
+   {
+    "label": "Shares repurchased (million)",
+    "value": 1.4,
+    "check": "42/30",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Old interest ($ million)",
+    "value": 4.2,
+    "check": "0.06*70",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New interest ($ million)",
+    "value": 6.72,
+    "check": "0.06*112",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Break-even EBIT ($ million)",
+    "value": 29.4,
+    "check": "(0.06*112*14-0.06*70*(14-42/30))/(42/30)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Shares repurchased = $42M/$30 = 1.4M, leaving 12.6M",
+   "(EBIT − 4.2)/14 = (EBIT − 6.72)/12.6",
+   "12.6 EBIT − 52.92 = 14 EBIT − 94.08 ⇒ 1.4 EBIT = 41.16 ⇒ EBIT = $29.4M",
+   "Check: break-even EBIT = k_D × V = 6% × ($70M + $420M) = $29.4M"
+  ],
+  "keystrokes": [
+   "42 ÷ 30 = 1.4",
+   "6.72 × 14 = 94.08; 4.2 × 12.6 = 52.92",
+   "(94.08 − 52.92) ÷ 1.4 = 29.4"
+  ],
+  "errors": [
+   {
+    "id": "be-interest-only",
+    "label": "Gave the new interest bill",
+    "value": 6.72,
+    "check": "0.06*112",
+    "explain": "Break-even is where EPS is equal, not where net income is zero."
+   },
+   {
+    "id": "ignored-old-debt",
+    "label": "Used only the equity in k_D × V",
+    "value": 25.2,
+    "check": "0.06*14*30",
+    "explain": "Firm value includes the existing $70M of debt."
+   },
+   {
+    "id": "be-wrong-shares",
+    "label": "Paired each interest bill with its own share count",
+    "value": 18.48,
+    "check": "(0.06*112*12.6-0.06*70*14)/1.4",
+    "explain": "Cross-multiply: the new interest goes with the old 14M shares."
+   }
+  ],
+  "explanation": "Above EBIT of $29.4 million the extra leverage raises EPS (and ROE); below it, EPS falls.",
+  "source": "generated",
+  "ref": "TB 16 Self-test 16.1"
+ },
+ {
+  "id": "q16-072",
+  "concept": "c16-mm2-no-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Juniper Corp. has a WACC of 11.6% and a cost of debt of 7.4%, and there are no taxes. If its debt-equity ratio is 1.5, what is its cost of equity? Answer in % per annum.",
+  "answer": 17.9,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "11.6+(11.6-7.4)*1.5",
+  "steps": [
+   {
+    "label": "k_U − k_D",
+    "value": 4.2,
+    "check": "11.6-7.4",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "k_E = k_U + (k_U − k_D) D/E",
+    "value": 17.9,
+    "check": "11.6+(11.6-7.4)*1.5",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "No taxes: WACC = k_U = 11.6%",
+   "k_E = 11.6% + (11.6% − 7.4%)(1.5) = 17.9%"
+  ],
+  "keystrokes": [
+   "11.6 − 7.4 = 4.2; × 1.5 = 6.3; + 11.6 = 17.9"
+  ],
+  "errors": [
+   {
+    "id": "de-vs-dv",
+    "label": "Used D/V = 0.6",
+    "value": 14.12,
+    "check": "11.6+(11.6-7.4)*0.6",
+    "explain": "MM II uses D/E = 1.5."
+   },
+   {
+    "id": "kd-for-spread",
+    "label": "Used k_D in place of the spread",
+    "value": 22.7,
+    "check": "11.6+7.4*1.5",
+    "explain": "The premium is (k_U − k_D) D/E."
+   },
+   {
+    "id": "inverted-de",
+    "label": "Used E/D",
+    "value": 14.4,
+    "check": "11.6+(11.6-7.4)/1.5",
+    "explain": "D/E = 1.5: multiply, do not divide."
+   }
+  ],
+  "explanation": "Without taxes, WACC = k_U, and MM II gives k_E = 17.9%. At D/E = 0 the cost of equity would be the WACC itself.",
+  "source": "generated",
+  "ref": "TB 16 Self-test 16.2"
+ },
+ {
+  "id": "q16-073",
+  "concept": "c16-mm1-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Wolverine Ltd. expects EBIT of $20,000 every year forever. It has no debt, its unlevered cost of capital is 15% and the corporate tax rate is 25%. If it borrows $40,000 of perpetual debt at 8% and uses the money to repurchase shares, what is the firm worth?",
+  "options": [
+   "$130,000",
+   "$100,000",
+   "$110,000",
+   "$140,000",
+   "$133,333"
+  ],
+  "answer": 2,
+  "explanation": "V_U = $20,000 × 0.75/0.15 = $100,000; V_L = V_U + D T_C = $100,000 + $40,000 × 0.25 = $110,000. $100,000 ignores the tax shield, $130,000 adds D (1 − T), $140,000 adds the whole debt, and $133,333 values pre-tax EBIT.",
+  "source": "generated",
+  "ref": "TB 16 Self-test 16.3"
+ },
+ {
+  "id": "q16-074",
+  "concept": "c16-mm2-no-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Ptarmigan Air has a WACC (ignoring taxes) of 10% and can borrow at 6%. If its target capital structure is 75% equity and 25% debt, what is its cost of equity?",
+  "options": [
+   "11.00%",
+   "12.00%",
+   "11.33%",
+   "22.00%",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "D/E = 0.25/0.75 = 1/3, so k_E = 10% + (10% − 6%)(1/3) = 11.33%. Check: 0.75 × 11.33% + 0.25 × 6% = 10%. 11.00% uses D/V = 0.25, 12.00% multiplies k_D rather than the spread by D/E, and 22.00% uses E/D = 3.",
+  "source": "generated",
+  "ref": "TB 16 Example 16.3"
+ },
+ {
+  "id": "q16-075",
+  "concept": "c16-mm2-no-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Firm A has more business risk than Firm B. Is it true that Firm A must have a higher cost of equity?",
+  "options": [
+   "Yes: business risk is the only risk that equity carries",
+   "No: Firm B may use more debt, adding financial risk",
+   "Yes: business risk determines k_D, which drives k_E",
+   "No: the cost of equity depends only on the tax rate",
+   "No: business risk affects only the firm's cost of debt"
+  ],
+  "answer": 1,
+  "explanation": "Equity risk has two parts: business risk (the riskiness of the operations, reflected in k_U or β_A) and financial risk (from the debt the firm chooses). k_E = k_U + (k_U − k_D) D/E, so a firm with safer operations but much more leverage can have the higher cost of equity.",
+  "source": "generated",
+  "ref": "TB 16 CTQ 1"
+ },
+ {
+  "id": "q16-076",
+  "concept": "c16-wacc-leverage",
+  "also": [
+   "c16-mm2-no-tax"
+  ],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "More borrowing makes a firm's equity riskier and its debt riskier. Does it follow that more debt must raise the firm's overall cost of capital and lower its value?",
+  "options": [
+   "Yes: when both sources get riskier, their average does too",
+   "Yes: more default risk always destroys value for the firm",
+   "No: weight shifts to debt, which is still cheaper",
+   "No: equity gets riskier but the debt itself stays risk-free",
+   "Yes: the WACC rises once the debt is no longer risk-free"
+  ],
+  "answer": 2,
+  "explanation": "Both k_D and k_E can rise while the WACC does not, because borrowing moves weight from expensive equity to cheaper debt. Without taxes the effects offset exactly (MM I); with taxes the WACC falls. Default risk matters only through the costs of financial distress, and the debt does get riskier.",
+  "source": "generated",
+  "ref": "TB 16 CTQ 2"
+ },
+ {
+  "id": "q16-077",
+  "concept": "c16-tradeoff-optimal",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why is there no easily identifiable debt-equity ratio that maximises a firm's value?",
+  "options": [
+   "Firm value never depends on the debt-equity ratio",
+   "Bankruptcy and agency costs cannot be measured precisely",
+   "The interest tax shield changes value by too little",
+   "The optimum is always 100% debt, which cannot be reached",
+   "Debt-equity ratios cannot be measured at market values"
+  ],
+  "answer": 1,
+  "explanation": "In the static trade-off theory the optimum is where the marginal tax benefit of debt equals the marginal expected cost of distress, but those costs (and agency costs) cannot be quantified precisely, so managers can only aim for a range. A sharp rise in the cost of new debt is a warning sign of too much leverage.",
+  "source": "generated",
+  "ref": "TB 16 CTQ 3"
+ },
+ {
+  "id": "q16-078",
+  "concept": "c16-tradeoff-optimal",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Electric utilities and airlines tend to carry much more debt than drug developers and software firms. Which explanation fits the trade-off theory?",
+  "options": [
+   "Tangible assets and steady cash flows cut distress costs",
+   "Utilities and airlines pay lower tax rates, so debt suits them",
+   "Drug and software firms already have bankruptcy protection",
+   "Highly profitable firms always choose the most debt they can",
+   "Regulators require capital-intensive firms to borrow heavily"
+  ],
+  "answer": 0,
+  "explanation": "Firms with tangible, resaleable assets and predictable earnings face lower expected costs of financial distress and can use the tax shield, so they borrow more. Firms whose value is intangible or growth opportunities lose more in distress, and they also have more years of uncertain earnings, so they use little debt. A lower tax rate would point the other way.",
+  "source": "generated",
+  "ref": "TB 16 CTQ 4"
+ },
+ {
+  "id": "q16-079",
+  "concept": "c16-capital-structure",
+  "also": [
+   "c16-eps-ebit"
+  ],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 1,
+  "stem": "Why is the use of debt financing called financial \"leverage\"?",
+  "options": [
+   "It raises the firm's EBIT in good and bad years",
+   "It lowers the business risk of the firm's operations",
+   "It keeps the firm's EPS the same in every economy",
+   "It magnifies shareholders' gains and losses",
+   "It ties the firm's interest rate to its share price"
+  ],
+  "answer": 3,
+  "explanation": "Like a lever, fixed interest payments magnify the effect of a change in EBIT on EPS and ROE, up or down (in the U.K. it is called gearing). Debt does not change EBIT or business risk, which come from the operations, and EPS becomes more variable, not constant.",
+  "source": "generated",
+  "ref": "TB 16 CTQ 5"
+ },
+ {
+  "id": "q16-080",
+  "concept": "c16-capital-structure",
+  "also": [
+   "c16-wacc-leverage"
+  ],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "What is the basic goal of financial management with regard to capital structure?",
+  "options": [
+   "To pick the debt-equity mix that maximises firm value",
+   "To choose the mix of debt and equity that maximises EPS",
+   "To use as little debt as possible to avoid bankruptcy risk",
+   "To keep the debt-equity ratio equal to the industry average",
+   "To pick the mix that minimises the firm's cost of debt"
+  ],
+  "answer": 0,
+  "explanation": "The capital structure that maximises the value of the firm is the one that minimises the WACC, so it is the best one for shareholders. Maximising EPS is a different goal (more debt can raise expected EPS while raising risk), and no debt or matching the industry average are not goals in themselves.",
+  "source": "generated",
+  "ref": "TB 16 CTQ 10"
+ }
+]

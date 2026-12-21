@@ -1,0 +1,1877 @@
+[
+ {
+  "id": "q05-081",
+  "concept": "c05-annuity-fv",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "If you save $500 per month and your bank pays you 4% per annum with monthly compounding, how much money will you have at the end of a year? Answer in $.",
+  "answer": 6111.23,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "500/(0.04/12)*((1+0.04/12)**12-1)",
+  "steps": [
+   {
+    "label": "Rate per month R = 4%/12",
+    "value": 0.3333,
+    "check": "4/12",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "FV of 12 deposits",
+    "value": 6111.23,
+    "check": "500/(0.04/12)*((1+0.04/12)**12-1)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "R = 4%/12 = 0.333333% per month; N = 12",
+   "FV = (500/(0.04/12))[(1 + 0.04/12)^12 − 1] = $6,111.23"
+  ],
+  "keystrokes": [
+   "N = 12, I/Y = 4 ÷ 12, PV = 0, PMT = −500, CPT FV"
+  ],
+  "errors": [
+   {
+    "id": "no-interest",
+    "label": "Added the deposits with no interest",
+    "value": 6000.0,
+    "check": "500*12",
+    "explain": "Each deposit earns interest until year end."
+   },
+   {
+    "id": "simple-interest",
+    "label": "Added 4% to the year's total",
+    "value": 6240.0,
+    "check": "6000*1.04",
+    "explain": "Deposits arrive through the year, so most earn interest for less than a year."
+   },
+   {
+    "id": "due-for-ordinary",
+    "label": "Treated the deposits as an annuity due",
+    "value": 6131.6,
+    "check": "500/(0.04/12)*((1+0.04/12)**12-1)*(1+0.04/12)",
+    "explain": "Saving at the end of each month is an ordinary annuity."
+   }
+  ],
+  "explanation": "FV of an ordinary annuity with the monthly rate 4%/12: just over $6,110.",
+  "source": "official",
+  "ref": "MT1 REV §3"
+ },
+ {
+  "id": "q05-082",
+  "concept": "c05-annuity-fv",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Suppose you begin saving for your retirement by depositing $2000 per year (starting in one year) in an RRSP. If the interest rate is 7.5% per annum, how much will you have in 40 years? Answer in $.",
+  "answer": 454513.04,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "2000*(1.075**40-1)/0.075",
+  "steps": [
+   {
+    "label": "FV annuity factor (1.075^40 − 1)/0.075",
+    "value": 227.25652,
+    "check": "(1.075**40-1)/0.075",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "FV",
+    "value": 454513.04,
+    "check": "2000*(1.075**40-1)/0.075",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "Solution 1: FV = 2000 × (1.075^40 − 1)/0.075 = $454,513.04",
+   "Solution 2: PV = (2000/0.075)(1 − 1/1.075^40) = $25,188.82, then FV = $25,188.82 × 1.075^40 = $454,513.04"
+  ],
+  "keystrokes": [
+   "N = 40, I/Y = 7.5, PV = 0, PMT = −2000, CPT FV"
+  ],
+  "errors": [
+   {
+    "id": "no-interest",
+    "label": "Added the deposits",
+    "value": 80000.0,
+    "check": "2000*40",
+    "explain": "Forty years of compounding is the whole point of the RRSP."
+   },
+   {
+    "id": "pv-not-fv",
+    "label": "Stopped at the present value",
+    "value": 25188.82,
+    "check": "2000/0.075*(1-1/1.075**40)",
+    "explain": "Compound the PV forward 40 years (× 1.075^40)."
+   },
+   {
+    "id": "due-for-ordinary",
+    "label": "Treated the deposits as an annuity due",
+    "value": 488601.52,
+    "check": "2000*(1.075**40-1)/0.075*1.075",
+    "explain": "The first deposit is in one year: ordinary annuity."
+   }
+  ],
+  "explanation": "Two routes give the same answer: the FV annuity formula directly, or the annuity PV compounded 40 years.",
+  "source": "official",
+  "ref": "REV-S4 s36"
+ },
+ {
+  "id": "q05-083",
+  "concept": "c05-annuity-fv",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You deposit $3,800 at the end of each year into an account paying 8.9% per annum. How much will you have after 25 years? How much if you keep the deposits going for 45 years? Answer the 45-year balance in $.",
+  "answer": 1937225.82,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "3800*(1.089**45-1)/0.089",
+  "steps": [
+   {
+    "label": "Balance after 25 years",
+    "value": 317127.75,
+    "check": "3800*(1.089**25-1)/0.089",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Balance after 45 years",
+    "value": 1937225.82,
+    "check": "3800*(1.089**45-1)/0.089",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "FV_25 = 3800 × (1.089^25 − 1)/0.089 = $317,127.75",
+   "FV_45 = 3800 × (1.089^45 − 1)/0.089 = $1,937,225.82"
+  ],
+  "keystrokes": [
+   "N = 25, I/Y = 8.9, PV = 0, PMT = −3800, CPT FV; then N = 45, CPT FV"
+  ],
+  "errors": [
+   {
+    "id": "stopped-deposits",
+    "label": "Grew the 25-year balance 20 more years with no new deposits",
+    "value": 1744985.57,
+    "check": "3800*(1.089**25-1)/0.089*1.089**20",
+    "explain": "The deposits continue for all 45 years."
+   },
+   {
+    "id": "due-for-ordinary",
+    "label": "Treated the deposits as an annuity due",
+    "value": 2109638.91,
+    "check": "3800*(1.089**45-1)/0.089*1.089",
+    "explain": "Deposits are at the end of each year."
+   },
+   {
+    "id": "no-interest",
+    "label": "Added the deposits",
+    "value": 171000.0,
+    "check": "3800*45",
+    "explain": "Deposits earn compound interest."
+   }
+  ],
+  "explanation": "Twenty extra years of deposits and compounding multiply the balance several times over.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 7"
+ },
+ {
+  "id": "q05-084",
+  "concept": "c05-annuity-fv",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You want $75,000 in your savings account 14 years from now and will make equal deposits at the end of each year into an account paying 5.8% per annum. How much must each deposit be? Answer in $.",
+  "answer": 3619.24,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "75000*0.058/(1.058**14-1)",
+  "steps": [
+   {
+    "label": "FV annuity factor (1.058^14 − 1)/0.058",
+    "value": 20.722567,
+    "check": "(1.058**14-1)/0.058",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Deposit = FV ÷ factor",
+    "value": 3619.24,
+    "check": "75000*0.058/(1.058**14-1)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "FV = (PMT/R)[(1 + R)^N − 1] ⇒ PMT = FV × R/[(1 + R)^N − 1] = 75,000 × 0.058/(1.058^14 − 1) = $3,619.24"
+  ],
+  "keystrokes": [
+   "N = 14, I/Y = 5.8, PV = 0, FV = 75000, CPT PMT"
+  ],
+  "errors": [
+   {
+    "id": "pv-formula-for-fv",
+    "label": "Used the loan-payment (PV) formula",
+    "value": 7969.24,
+    "check": "75000*0.058/(1-1/1.058**14)",
+    "explain": "$75,000 is a target in the future, so it is an FV, not a PV."
+   },
+   {
+    "id": "divided-by-n",
+    "label": "Divided by 14",
+    "value": 5357.14,
+    "check": "75000/14",
+    "explain": "The deposits earn interest, so each can be smaller."
+   },
+   {
+    "id": "due-for-ordinary",
+    "label": "Used annuity-due deposits",
+    "value": 3420.83,
+    "check": "75000*0.058/(1.058**14-1)/1.058",
+    "explain": "Deposits are at the end of each year."
+   }
+  ],
+  "explanation": "A savings target is a future value: rearrange the FV annuity formula for PMT.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 8"
+ },
+ {
+  "id": "q05-085",
+  "concept": "c05-annuity-fv",
+  "also": [
+   "c05-annuity-pv"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "For the next 25 years you will invest $600 per month in a stock fund earning 9% per annum compounded monthly and $300 per month in a bond fund earning 5% per annum compounded monthly. At retirement you combine both into an account earning 4.5% per annum compounded monthly. How much can you withdraw each month for 20 years, the first withdrawal one month after you retire? Answer in $.",
+  "answer": 5385.91,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "(600/(0.09/12)*((1+0.09/12)**300-1)+300/(0.05/12)*((1+0.05/12)**300-1))*(0.045/12)/(1-1/(1+0.045/12)**240)",
+  "steps": [
+   {
+    "label": "Stock fund at retirement",
+    "value": 672673.16,
+    "check": "600/(0.09/12)*((1+0.09/12)**300-1)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Bond fund at retirement",
+    "value": 178652.91,
+    "check": "300/(0.05/12)*((1+0.05/12)**300-1)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Combined balance",
+    "value": 851326.07,
+    "check": "600/(0.09/12)*((1+0.09/12)**300-1)+300/(0.05/12)*((1+0.05/12)**300-1)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Monthly withdrawal",
+    "value": 5385.91,
+    "check": "(600/(0.09/12)*((1+0.09/12)**300-1)+300/(0.05/12)*((1+0.05/12)**300-1))*(0.045/12)/(1-1/(1+0.045/12)**240)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "Stock: (600/0.0075)(1.0075^300 − 1) = $672,673.16",
+   "Bond: (300/(0.05/12))((1 + 0.05/12)^300 − 1) = $178,652.91",
+   "Total = $851,326.07; this is the PV of 240 withdrawals at 0.375% per month",
+   "PMT = $851,326.07 × 0.00375/[1 − 1/1.00375^240] = $5,385.91"
+  ],
+  "keystrokes": [
+   "N = 300, I/Y = 0.75, PV = 0, PMT = −600, CPT FV; STO 1",
+   "I/Y = 5 ÷ 12, PMT = −300, CPT FV; STO 2",
+   "PV = RCL 1 + RCL 2, N = 240, I/Y = 0.375, FV = 0, CPT PMT"
+  ],
+  "errors": [
+   {
+    "id": "one-rate",
+    "label": "Grew both funds at 9%",
+    "value": 6383.49,
+    "check": "(900/(0.09/12)*((1+0.09/12)**300-1))*(0.045/12)/(1-1/(1+0.045/12)**240)",
+    "explain": "The bond fund earns only 5%."
+   },
+   {
+    "id": "divided-by-n",
+    "label": "Spread the balance over 240 months without interest",
+    "value": 3547.19,
+    "check": "(600/(0.09/12)*((1+0.09/12)**300-1)+300/(0.05/12)*((1+0.05/12)**300-1))/240",
+    "explain": "The balance keeps earning 4.5% while you withdraw."
+   },
+   {
+    "id": "stock-only",
+    "label": "Forgot the bond fund",
+    "value": 4255.66,
+    "check": "600/(0.09/12)*((1+0.09/12)**300-1)*(0.045/12)/(1-1/(1+0.045/12)**240)",
+    "explain": "Both funds are combined at retirement."
+   }
+  ],
+  "explanation": "Two FV-of-annuity steps build the nest egg; that balance is then the PV of the withdrawal annuity.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 32"
+ },
+ {
+  "id": "q05-086",
+  "concept": "c05-annuity-fv",
+  "also": [],
+  "type": "mc",
+  "angle": "formula",
+  "difficulty": 1,
+  "stem": "What happens to the future value of an ordinary annuity if the rate R increases, and what happens to its present value?",
+  "options": [
+   "Both rise",
+   "FV falls and PV rises",
+   "FV rises and PV falls",
+   "Both fall",
+   "FV rises and PV is unchanged"
+  ],
+  "answer": 2,
+  "explanation": "A higher rate compounds the earlier deposits more (FV up) and discounts the later payments more (PV down).",
+  "source": "generated",
+  "ref": "TB 6 CTQ 3"
+ },
+ {
+  "id": "q05-087",
+  "concept": "c05-annuity-fv",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "You deposit $2,400 at the end of each year for 12 years in an account paying 6% per annum. How much will the account hold right after the 12th deposit?",
+  "options": [
+   "$20,121.23",
+   "$42,917.13",
+   "$28,800.00",
+   "$35,931.94",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "FV = 2,400 × (1.06^12 − 1)/0.06 = $40,487.86, which is not listed. $20,121.23 is the present value of the deposits; $42,917.13 assumes start-of-year deposits; $28,800.00 ignores interest; $35,931.94 counts only 11 deposits.",
+  "source": "generated",
+  "ref": "L02B s6"
+ },
+ {
+  "id": "q05-088",
+  "concept": "c05-annuity-fv",
+  "also": [],
+  "type": "mc",
+  "angle": "formula",
+  "difficulty": 2,
+  "stem": "The formula sheet prints the present value of an annuity but not its future value. Which route gives the balance right after the Nth end-of-period deposit?",
+  "options": [
+   "Compute PV = (PMT/R)[1 − 1/(1 + R)^N] and divide it by (1 + R)^N",
+   "Multiply PMT by N, then multiply that total by (1 + R)^N to compound it",
+   "Compute PV = (PMT/R)[1 − 1/(1 + R)^N] and multiply it by (1 + R)^N",
+   "Compute the perpetuity value PMT/R and multiply it by N",
+   "Compute PV = (PMT/R)[1 − 1/(1 + R)^N] and multiply it by (1 + R)"
+  ],
+  "answer": 2,
+  "explanation": "FV = PV × (1 + R)^N, and (PMT/R)[1 − 1/(1 + R)^N] × (1 + R)^N = (PMT/R)[(1 + R)^N − 1], the FV annuity formula from the lecture summary. Multiplying the total by (1 + R)^N compounds every deposit for all N periods, which overstates it.",
+  "source": "generated",
+  "ref": "L02B s6; REV-S4 s36"
+ },
+ {
+  "id": "q05-089",
+  "concept": "c05-annuity-due",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "If you will receive $10,000 per annum for ever, paid at the beginning of each year, and your discount rate is 10% per annum, what is this worth today as a capital amount? Answer in $.",
+  "answer": 110000.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "1.1*10000/0.1",
+  "steps": [
+   {
+    "label": "Ordinary perpetuity PMT/R",
+    "value": 100000.0,
+    "check": "10000/0.1",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Perpetuity due (1 + R) × PMT/R",
+    "value": 110000.0,
+    "check": "1.1*10000/0.1",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "Payments at the beginning of each year: a perpetuity due",
+   "PV = (1 + R) × PMT/R = 1.10 × 10,000/0.10 = 1.10 × 100,000 = $110,000",
+   "Check: $10,000 received today + an ordinary perpetuity worth $100,000 = $110,000"
+  ],
+  "keystrokes": [
+   "10000 ÷ 0.1 = 100000, × 1.1 = 110000"
+  ],
+  "errors": [
+   {
+    "id": "ordinary-for-due",
+    "label": "Valued it as an ordinary perpetuity",
+    "value": 100000.0,
+    "check": "10000/0.1",
+    "explain": "The first $10,000 arrives today, so every payment is one year earlier than in PMT/R."
+   },
+   {
+    "id": "divided-not-multiplied",
+    "label": "Divided by (1 + R)",
+    "value": 90909.09,
+    "check": "10000/0.1/1.1",
+    "explain": "Payments moved earlier are worth more: multiply by (1 + R)."
+   },
+   {
+    "id": "pmt-times-r",
+    "label": "Multiplied the payment by R",
+    "value": 1000.0,
+    "check": "10000*0.1",
+    "explain": "PV = PMT/R."
+   }
+  ],
+  "explanation": "A perpetuity due is today's payment plus an ordinary perpetuity: (1 + R)PMT/R = $110,000.",
+  "source": "official",
+  "ref": "MT1 REV §3"
+ },
+ {
+  "id": "q05-090",
+  "concept": "c05-annuity-due",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You will receive $14,200 per year for 6 years, and the appropriate rate is 7.3% per annum. Find the present value if the payments form an ordinary annuity and if they form an annuity due. Then find the future value at the end of year 6 for each. Answer the future value of the annuity due in $.",
+  "answer": 109819.13,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "14200*(1.073**6-1)/0.073*1.073",
+  "steps": [
+   {
+    "label": "PV, ordinary annuity",
+    "value": 67062.53,
+    "check": "14200/0.073*(1-1/1.073**6)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "PV, annuity due",
+    "value": 71958.1,
+    "check": "14200/0.073*(1-1/1.073**6)*1.073",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "FV, ordinary annuity",
+    "value": 102347.75,
+    "check": "14200*(1.073**6-1)/0.073",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "FV, annuity due",
+    "value": 109819.13,
+    "check": "14200*(1.073**6-1)/0.073*1.073",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "PV ordinary = (14,200/0.073)(1 − 1/1.073^6) = $67,062.53; PV due = × 1.073 = $71,958.10",
+   "FV ordinary = 14,200 × (1.073^6 − 1)/0.073 = $102,347.75; FV due = × 1.073 = $109,819.13"
+  ],
+  "keystrokes": [
+   "END mode: N = 6, I/Y = 7.3, PMT = 14200, CPT PV, then CPT FV (PV = 0)",
+   "2ND BGN, 2ND SET (BGN mode): repeat; switch back to END afterwards"
+  ],
+  "errors": [
+   {
+    "id": "ordinary-for-due",
+    "label": "Gave the ordinary-annuity FV",
+    "value": 102347.75,
+    "check": "14200*(1.073**6-1)/0.073",
+    "explain": "Start-of-period payments each compound one extra period: multiply by 1.073."
+   },
+   {
+    "id": "divided-not-multiplied",
+    "label": "Divided by (1 + R)",
+    "value": 95384.67,
+    "check": "14200*(1.073**6-1)/0.073/1.073",
+    "explain": "The due version is worth more, not less."
+   },
+   {
+    "id": "no-interest",
+    "label": "Added the payments",
+    "value": 85200.0,
+    "check": "14200*6",
+    "explain": "Payments earn interest until year 6."
+   }
+  ],
+  "explanation": "Every value of an annuity due is the ordinary value × (1 + R), for PV and FV alike.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 53"
+ },
+ {
+  "id": "q05-091",
+  "concept": "c05-annuity-due",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "At a positive interest rate, compare an ordinary annuity with an otherwise identical annuity due. Which has the higher present value, which has the higher future value, and is this always so?",
+  "options": [
+   "The annuity due has the higher PV, but the ordinary annuity has the higher FV",
+   "They have equal values, because the payments are identical in size and number",
+   "The ordinary annuity has both the higher PV and the higher FV",
+   "The annuity due has both the higher PV and the higher FV, as long as R > 0",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Each payment of the annuity due comes one period earlier, so it is discounted one period less and compounds one period more: both values are larger by the factor (1 + R). Only at R = 0 would they be equal.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 53(c)"
+ },
+ {
+  "id": "q05-092",
+  "concept": "c05-annuity-due",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why is the value of an annuity due equal to the value of the otherwise identical ordinary annuity multiplied by (1 + R), for both present and future values?",
+  "options": [
+   "The annuity due has one extra payment, which is worth exactly R times all the others",
+   "An annuity due is discounted at a higher rate equal to 1 + R instead of R",
+   "Only the first payment moves to time 0, so only that payment is multiplied by (1 + R)",
+   "The last payment of an annuity due earns one extra period of interest; the others do not move",
+   "Each payment comes one period earlier: discounted one period less, or compounded one more"
+  ],
+  "answer": 4,
+  "explanation": "Shifting the whole stream one period earlier multiplies every term of the PV sum (and of the FV sum) by (1 + R). The number of payments does not change.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 75; L02B s10"
+ },
+ {
+  "id": "q05-093",
+  "concept": "c05-annuity-due",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You lease restaurant equipment worth $46,000 under a 48-month contract structured as an annuity due (first payment today) at 6.6% per annum compounded monthly. What is the monthly payment? Answer in $.",
+  "answer": 1087.03,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "46000*0.066/12/((1-1/(1+0.066/12)**48)*(1+0.066/12))",
+  "steps": [
+   {
+    "label": "Rate per month 6.6%/12",
+    "value": 0.55,
+    "check": "6.6/12",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Ordinary annuity factor [1 − 1/1.0055^48]/0.0055",
+    "value": 42.08559,
+    "check": "(1-1/(1+0.066/12)**48)/(0.066/12)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Annuity-due factor = ordinary × 1.0055",
+    "value": 42.317061,
+    "check": "(1-1/(1+0.066/12)**48)/(0.066/12)*(1+0.066/12)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Monthly payment",
+    "value": 1087.03,
+    "check": "46000*0.066/12/((1-1/(1+0.066/12)**48)*(1+0.066/12))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "R = 6.6%/12 = 0.55% per month, N = 48",
+   "Ordinary annuity factor = [1 − 1/1.0055^48]/0.0055 = 42.085590",
+   "46,000 = PMT × (1 + R) × [1 − 1/(1 + R)^48]/R = PMT × 1.0055 × 42.085590 = PMT × 42.317061",
+   "PMT = 46,000/42.317061 = $1,087.03"
+  ],
+  "keystrokes": [
+   "2ND BGN, 2ND SET; N = 48, I/Y = 0.55, PV = 46000, FV = 0, CPT PMT",
+   "(switch back to END afterwards)"
+  ],
+  "errors": [
+   {
+    "id": "ordinary-for-due",
+    "label": "Used the ordinary-annuity payment",
+    "value": 1093.01,
+    "check": "46000*0.066/12/(1-1/(1+0.066/12)**48)",
+    "explain": "The first payment is today, so the payment is smaller by the factor 1/(1 + R)."
+   },
+   {
+    "id": "multiplied-not-divided",
+    "label": "Multiplied the ordinary payment by (1 + R)",
+    "value": 1099.02,
+    "check": "46000*0.066/12/(1-1/(1+0.066/12)**48)*(1+0.066/12)",
+    "explain": "Earlier payments are worth more, so each can be smaller: divide."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Computed annual payments and divided by 12",
+    "value": 1052.07,
+    "check": "46000*0.066/((1-1/1.066**4)*1.066)/12",
+    "explain": "Monthly payments need the monthly rate and N = 48."
+   }
+  ],
+  "explanation": "Value the lease as an annuity due: PV = (1 + R)(PMT/R)[1 − 1/(1 + R)^N], then solve for PMT.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 54"
+ },
+ {
+  "id": "q05-094",
+  "concept": "c05-annuity-due",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Which of these payment streams is an annuity due?",
+  "options": [
+   "Monthly rent paid on the first day of each month of a lease",
+   "Car loan payments starting one month after the loan is made",
+   "Interest credited to a savings account at the end of each month",
+   "Semi-annual coupons on a bond, the first in six months",
+   "A monthly pension that starts in ten years"
+  ],
+  "answer": 0,
+  "explanation": "Payments at the start of each period form an annuity due; rent is the professor's example. Loan payments and interest normally come at the end of each period (ordinary), and a pension starting in ten years is deferred.",
+  "source": "generated",
+  "ref": "L02B s8"
+ },
+ {
+  "id": "q05-095",
+  "concept": "c05-annuity-due",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A 12-month apartment lease requires payments of $1,850, each due at the start of the month. At 0.5% per month, what is the present value of the lease payments?",
+  "options": [
+   "$21,495.02",
+   "$21,602.50",
+   "$22,200.00",
+   "$21,388.08",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Annuity due: PV = 1.005 × (1,850/0.005)[1 − 1/1.005^12] = $21,602.50. $21,495.02 is the ordinary-annuity value; $21,388.08 divides by (1 + R) instead of multiplying; $22,200.00 ignores discounting.",
+  "source": "generated",
+  "ref": "L02B s8-11"
+ },
+ {
+  "id": "q05-096",
+  "concept": "c05-deferred",
+  "also": [
+   "c05-growing-perpetuity"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Suppose something will pay you $100 in 5 years and every year thereafter growing at 2% per annum, and suppose your discount rate is 10% per annum. What is it worth today? Answer in $.",
+  "answer": 853.77,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "100/(0.10-0.02)/1.1**4",
+  "steps": [
+   {
+    "label": "PV_4 = CF_5/(R − g)",
+    "value": 1250.0,
+    "check": "100/(0.10-0.02)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Discount factor 1/1.1^4",
+    "value": 0.683013,
+    "check": "1/1.1**4",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "PV_0",
+    "value": 853.77,
+    "check": "100/(0.10-0.02)/1.1**4",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "Gordon growth: PV = CF1/(R − g), always valued one period before the first cash flow",
+   "First cash flow is CF_5, so PV_4 = CF_5/(R − g) = 100/(0.10 − 0.02) = $1250",
+   "PV_0 = PV_4/(1 + R)^4 = 1250 × 0.683013 = $853.77 today"
+  ],
+  "keystrokes": [
+   "100 ÷ 0.08 = 1250",
+   "N = 4, I/Y = 10, FV = 1250, PMT = 0, CPT PV → 853.77"
+  ],
+  "errors": [
+   {
+    "id": "deferred-k-plus-1",
+    "label": "Discounted five years",
+    "value": 776.15,
+    "check": "100/(0.10-0.02)/1.1**5",
+    "explain": "CF5/(R − g) is already a value at year 4; discount it four years, not five."
+   },
+   {
+    "id": "no-deferral",
+    "label": "Did not discount the year-4 value",
+    "value": 1250.0,
+    "check": "100/(0.10-0.02)",
+    "explain": "$1250 is the value at year 4, not today."
+   },
+   {
+    "id": "grew-twice",
+    "label": "Grew the first cash flow before using it",
+    "value": 870.84,
+    "check": "102/(0.10-0.02)/1.1**4",
+    "explain": "The $100 at year 5 is already the first cash flow of the stream."
+   },
+   {
+    "id": "r-plus-g",
+    "label": "Added g to R",
+    "value": 569.18,
+    "check": "100/(0.10+0.02)/1.1**4",
+    "explain": "The denominator is R − g."
+   }
+  ],
+  "explanation": "The growing-perpetuity formula gives a value one period before the first cash flow (year 4); discount that four years: $853.77.",
+  "source": "official",
+  "ref": "HW 0917 p2"
+ },
+ {
+  "id": "q05-097",
+  "concept": "c05-deferred",
+  "also": [
+   "c05-growing-perpetuity",
+   "c05-annuity-pv"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "You retire in 10 years and want $3,000 at the end of year 10; then $5,000 per month for 5 years, the first payment one month after year 10; then, from one month after year 15, monthly payments growing at 0.5% per month forever, the first being $5,000 × 1.005. The effective monthly rate is 0.662271% (8% per annum compounded quarterly). What is the plan worth today? Answer in $.",
+  "answer": 1056987.91,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "3000/1.02**40+5000/(1.02**(1/3)-1)*(1-1/(1+(1.02**(1/3)-1))**60)/1.02**40+5000*1.005/((1.02**(1/3)-1)-0.005)/1.02**60",
+  "steps": [
+   {
+    "label": "PV_0 of the $3,000 at year 10",
+    "value": 1358.67,
+    "check": "3000/1.02**40",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "PV_10 of the 60-payment annuity",
+    "value": 246899.45,
+    "check": "5000/(1.02**(1/3)-1)*(1-1/(1+(1.02**(1/3)-1))**60)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "PV_0 of the annuity",
+    "value": 111818.39,
+    "check": "5000/(1.02**(1/3)-1)*(1-1/(1+(1.02**(1/3)-1))**60)/1.02**40",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "PV_15 of the growing perpetuity",
+    "value": 3096672.46,
+    "check": "5000*1.005/((1.02**(1/3)-1)-0.005)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "PV_0 of the growing perpetuity",
+    "value": 943810.85,
+    "check": "5000*1.005/((1.02**(1/3)-1)-0.005)/1.02**60",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Total PV_0",
+    "value": 1056987.91,
+    "check": "3000/1.02**40+5000/(1.02**(1/3)-1)*(1-1/(1+(1.02**(1/3)-1))**60)/1.02**40+5000*1.005/((1.02**(1/3)-1)-0.005)/1.02**60",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "(a) PV_0 = 3000/1.00662271^120 = $1,358.67",
+   "(b) PV_10 = (5000/0.00662271)[1 − 1/1.00662271^60] = $246,899.45; PV_0 = PV_10/1.00662271^120 = $111,818.39",
+   "(c) PV_15 = PMT_first/(r − g) = 5000 × 1.005/(0.00662271 − 0.005) = $3,096,672.46; PV_0 = PV_15/1.00662271^180 = $943,810.85",
+   "Total PV_0 = $1,358.67 + $111,818.39 + $943,810.85 = $1,056,987.91 (r, g and PMT are all per month)"
+  ],
+  "keystrokes": [
+   "(a) N = 120, I/Y = 0.662271, FV = 3000, CPT PV",
+   "(b) N = 60, PMT = 5000, FV = 0, CPT PV; then N = 120, FV = that value, PMT = 0, CPT PV",
+   "(c) 5025 ÷ 0.00162271; then N = 180, FV = that value, PMT = 0, CPT PV; add the three"
+  ],
+  "errors": [
+   {
+    "id": "undiscounted-component",
+    "label": "Added the growing perpetuity's year-15 value without discounting it",
+    "value": 3209849.52,
+    "check": "3000/1.02**40+5000/(1.02**(1/3)-1)*(1-1/(1+(1.02**(1/3)-1))**60)/1.02**40+5000*1.005/((1.02**(1/3)-1)-0.005)",
+    "explain": "PV_15 sits at year 15; it must be discounted 180 months before it can be added to time-0 values."
+   },
+   {
+    "id": "deferred-k-plus-1",
+    "label": "Discounted the annuity from year 10 plus one month",
+    "value": 1056252.25,
+    "check": "3000/1.02**40+5000/(1.02**(1/3)-1)*(1-1/(1+(1.02**(1/3)-1))**60)/(1+(1.02**(1/3)-1))**121+5000*1.005/((1.02**(1/3)-1)-0.005)/1.02**60",
+    "explain": "The annuity formula already values the payments one month before the first (at year 10)."
+   },
+   {
+    "id": "grew-twice",
+    "label": "Used $5,000 rather than $5,025 as the first growing payment",
+    "value": 1052292.34,
+    "check": "3000/1.02**40+5000/(1.02**(1/3)-1)*(1-1/(1+(1.02**(1/3)-1))**60)/1.02**40+5000/((1.02**(1/3)-1)-0.005)/1.02**60",
+    "explain": "The stem says the first growing payment is $5,000 × 1.005."
+   }
+  ],
+  "explanation": "Value each piece at its own anchor date (year 10 for the lump sum and the annuity, year 15 for the growing perpetuity), discount each to today, then add.",
+  "source": "official",
+  "ref": "REV-S4 s17-21"
+ },
+ {
+  "id": "q05-098",
+  "concept": "c05-deferred",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "What is the value today of $5,200 per year, at a discount rate of 7.6% per annum, if the first payment is received 7 years from today and the last payment 22 years from today? Answer in $.",
+  "answer": 30431.68,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "5200/0.076*(1-1/1.076**16)/1.076**6",
+  "steps": [
+   {
+    "label": "Number of payments N = 22 − 7 + 1",
+    "value": 16.0,
+    "check": "22-7+1",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Value at t = 6 (one year before the first payment)",
+    "value": 47228.01,
+    "check": "5200/0.076*(1-1/1.076**16)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "PV today",
+    "value": 30431.68,
+    "check": "5200/0.076*(1-1/1.076**16)/1.076**6",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "N = 22 − 7 + 1 = 16 payments; first payment at t = 7 = K + 1, so K = 6",
+   "Value at t = 6: (5200/0.076)[1 − 1/1.076^16] = $47,228.01",
+   "PV_0 = $47,228.01/1.076^6 = $30,431.68  (formula sheet: [1/(1 + R)^K](PMT/R)[1 − 1/(1 + R)^N])"
+  ],
+  "keystrokes": [
+   "N = 16, I/Y = 7.6, PMT = 5200, FV = 0, CPT PV",
+   "N = 6, FV = that value, PMT = 0, CPT PV"
+  ],
+  "errors": [
+   {
+    "id": "deferred-k-plus-1",
+    "label": "Discounted seven years",
+    "value": 28282.23,
+    "check": "5200/0.076*(1-1/1.076**16)/1.076**7",
+    "explain": "The annuity formula values the payments at t = 6, one year before the first payment."
+   },
+   {
+    "id": "wrong-n-annuity",
+    "label": "Counted 15 payments",
+    "value": 29393.84,
+    "check": "5200/0.076*(1-1/1.076**15)/1.076**6",
+    "explain": "Years 7 to 22 inclusive is 16 payments."
+   },
+   {
+    "id": "no-deferral",
+    "label": "Stopped at the value at t = 6",
+    "value": 47228.01,
+    "check": "5200/0.076*(1-1/1.076**16)",
+    "explain": "Discount the t = 6 value back to today."
+   }
+  ],
+  "explanation": "Deferred annuity: count the payments (16), value them one period before the first (t = 6), then discount K = 6 years.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 47"
+ },
+ {
+  "id": "q05-099",
+  "concept": "c05-deferred",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "At 4.8% per annum, what is the value at date t = 5 of a perpetual stream of $7,500 per year whose first payment arrives at t = 12? Answer in $.",
+  "answer": 117937.61,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "7500/0.048/1.048**6",
+  "steps": [
+   {
+    "label": "Value at t = 11 (PMT/R)",
+    "value": 156250.0,
+    "check": "7500/0.048",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Value at t = 5",
+    "value": 117937.61,
+    "check": "7500/0.048/1.048**6",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "PMT/R values the perpetuity one period before its first payment: at t = 11",
+   "V_11 = 7500/0.048 = $156,250.00",
+   "V_5 = V_11/1.048^(11 − 5) = $156,250.00/1.048^6 = $117,937.61"
+  ],
+  "keystrokes": [
+   "7500 ÷ 0.048 = 156250",
+   "N = 6, I/Y = 4.8, FV = 156250, PMT = 0, CPT PV"
+  ],
+  "errors": [
+   {
+    "id": "deferred-k-plus-1",
+    "label": "Discounted seven years",
+    "value": 112535.89,
+    "check": "7500/0.048/1.048**7",
+    "explain": "PMT/R is a value at t = 11, so only 6 years separate it from t = 5."
+   },
+   {
+    "id": "to-time-zero",
+    "label": "Discounted all the way to t = 0",
+    "value": 93292.33,
+    "check": "7500/0.048/1.048**11",
+    "explain": "The question asks for the value at t = 5."
+   },
+   {
+    "id": "no-deferral",
+    "label": "Did not discount",
+    "value": 156250.0,
+    "check": "7500/0.048",
+    "explain": "$156,250 is the value at t = 11."
+   }
+  ],
+  "explanation": "Use V_B = V_A(1 + R)^(B − A) with A = 11 (one period before the first payment) and B = 5.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 50"
+ },
+ {
+  "id": "q05-100",
+  "concept": "c05-deferred",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Using the formula-sheet convention, an annuity is deferred by K periods. Which statement is NOT correct?",
+  "options": [
+   "Its first payment occurs at time K + 1",
+   "Its PV is 1/(1 + R)^K times the PV of the same annuity without deferral",
+   "Valuing it at time K with the ordinary formula and discounting K periods gives its PV",
+   "Its first payment occurs at time K, so its value is discounted K + 1 periods",
+   "Its number of payments N does not depend on K"
+  ],
+  "answer": 3,
+  "explanation": "Deferred by K means the first payment is at K + 1 (an ordinary stream starts at time 1). The ordinary formula then gives a value at time K, discounted K periods. The professor notes that some people defer by K − 1, which is why the definition matters.",
+  "source": "generated",
+  "ref": "L02B s9-11"
+ },
+ {
+  "id": "q05-101",
+  "concept": "c05-deferred",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "An annuity pays $2,000 per year for 5 years, with the first payment at the end of year 4. At 8% per annum, what is it worth today?",
+  "options": [
+   "$5,869.52",
+   "$7,985.42",
+   "$5,258.55",
+   "$6,846.21",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "First payment at year 4 = K + 1, so K = 3: PV = (2,000/0.08)[1 − 1/1.08^5]/1.08^3 = $6,339.08, which is not listed. $5,869.52 discounts four years; $7,985.42 ignores the deferral; $5,258.55 counts four payments; $6,846.21 wrongly adds a (1 + R) factor.",
+  "source": "generated",
+  "ref": "L02B s11"
+ },
+ {
+  "id": "q05-102",
+  "concept": "c05-deferred",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Today is your 40th birthday, and a pension will pay you a fixed amount each year, the first payment on your 65th birthday. In PV = [1/(1 + R)^K](PMT/R)[1 − 1/(1 + R)^N], what is K?",
+  "options": [
+   "25",
+   "24",
+   "65",
+   "26",
+   "40"
+  ],
+  "answer": 1,
+  "explanation": "The first payment is 25 years away, at time K + 1, so K = 24: the ordinary annuity formula values the payments at age 64, one year before the first, and that value is discounted 24 years to today.",
+  "source": "generated",
+  "ref": "L02B s9-11"
+ },
+ {
+  "id": "q05-103",
+  "concept": "c05-growing-perpetuity",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Your local pizza restaurant offers a deal where you can pay a fixed amount today for the right to receive a pizza every year forever at the end of each year. In the first year, the pizza they give you will be worth $20. In the second year, you believe it would be priced at $20.40 because prices are going up at 2% per annum, and you think the price of the pizzas that they give you will continue growing at that rate every year. If your discount rate for pizzas is 8% per annum, how much would you be willing to pay today for this deal? Answer in $.",
+  "answer": 333.33,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "20/(0.08-0.02)",
+  "steps": [
+   {
+    "label": "R − g",
+    "value": 6.0,
+    "check": "(0.08-0.02)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "PV = D1/(R − g)",
+    "value": 333.33,
+    "check": "20/(0.08-0.02)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "Growing perpetuity: PV = D1/(R − g)",
+   "D1 = $20 (the pizza at the end of the first year)",
+   "PV = 20/(0.08 − 0.02) = $333.3333 → $333.33"
+  ],
+  "keystrokes": [
+   "0.08 − 0.02 = 0.06; 20 ÷ 0.06 = 333.33"
+  ],
+  "errors": [
+   {
+    "id": "used-cf2",
+    "label": "Used the second pizza ($20.40) as D1",
+    "value": 340.0,
+    "check": "20.40/(0.08-0.02)",
+    "explain": "D1 is the first cash flow, one period from now: $20."
+   },
+   {
+    "id": "r-plus-g",
+    "label": "Added g to R",
+    "value": 200.0,
+    "check": "20/(0.08+0.02)",
+    "explain": "The denominator is R − g."
+   },
+   {
+    "id": "no-growth",
+    "label": "Ignored the growth",
+    "value": 250.0,
+    "check": "20/0.08",
+    "explain": "Prices grow 2% a year: use the growing perpetuity."
+   },
+   {
+    "id": "pct-decimal-mix",
+    "label": "Used percentages as whole numbers",
+    "value": 3.33,
+    "check": "20/(8-2)",
+    "explain": "Rates go into the formula as decimals."
+   }
+  ],
+  "explanation": "A growing perpetuity with the first cash flow one year away: $20/(8% − 2%) = $333.33.",
+  "source": "official",
+  "ref": "MT1 PRAC q11"
+ },
+ {
+  "id": "q05-104",
+  "concept": "c05-growing-perpetuity",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A corporation is expected to pay a dividend of $2.25 per share next year. Investors anticipate that the annual dividend will rise by 3.5% per year forever. The required rate of return is 12% per annum. What is the price of the stock today? Answer in $.",
+  "answer": 26.47,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "2.25/(0.12-0.035)",
+  "steps": [
+   {
+    "label": "PV = D1/(R − g)",
+    "value": 26.47,
+    "check": "2.25/(0.12-0.035)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "Stock price = PV of all future dividends, a growing perpetuity",
+   "P0 = D1/(R − g) = 2.25/(0.12 − 0.035) = $26.47"
+  ],
+  "keystrokes": [
+   "0.12 − 0.035 = 0.085; 2.25 ÷ 0.085 = 26.47"
+  ],
+  "errors": [
+   {
+    "id": "grew-twice",
+    "label": "Grew next year's dividend again",
+    "value": 27.4,
+    "check": "2.25*1.035/(0.12-0.035)",
+    "explain": "$2.25 is already next year's dividend, D1."
+   },
+   {
+    "id": "r-plus-g",
+    "label": "Added g to R",
+    "value": 14.52,
+    "check": "2.25/(0.12+0.035)",
+    "explain": "The denominator is R − g."
+   },
+   {
+    "id": "no-growth",
+    "label": "Ignored growth",
+    "value": 18.75,
+    "check": "2.25/0.12",
+    "explain": "The dividend grows 3.5% a year."
+   }
+  ],
+  "explanation": "Next year's dividend over (R − g): $26.47.",
+  "source": "official",
+  "ref": "REV-S4 s9-11"
+ },
+ {
+  "id": "q05-105",
+  "concept": "c05-growing-perpetuity",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Would you rather receive $1,000,000 per year forever, or $600,000 in the first year growing 4% per year forever (first payments one year from now)? What happens as your discount rate falls from 10% to 5% and then to 4% or 3%?",
+  "options": [
+   "At 10% both are $10M; at 5% the growing one is $60M against $20M; at 4% or 3% its formula breaks down",
+   "The level stream is always worth more, because it pays $400,000 more in the first year at every discount rate",
+   "At 10% the growing stream is worth $15M against $10M; at 4% it is worth $15M; at 3% it is worth $20M",
+   "At 10% both are worth $10M; at 4% the growing stream is worth $30M and at 3% it is worth $60M",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "At 10%: 1,000,000/0.10 = $10M and 600,000/(0.10 − 0.04) = $10M. At 5%: $20M against 600,000/0.01 = $60M. At 4% or 3%, R ≤ g, so the payments never shrink in present-value terms and CF1/(R − g) is meaningless (infinite).",
+  "source": "generated",
+  "ref": "L02B s16"
+ },
+ {
+  "id": "q05-106",
+  "concept": "c05-growing-perpetuity",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A perpetual royalty on a Saskatchewan potash claim will pay $48,000 next year, and the payments will grow at 2.5% per year forever. Investors pay $800,000 for it today. What annual rate of return are they expecting? Answer in % per annum.",
+  "answer": 8.5,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(48000/800000+0.025)*100",
+  "steps": [
+   {
+    "label": "Cash yield CF1/PV",
+    "value": 6.0,
+    "check": "48000/800000*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "R = CF1/PV + g",
+    "value": 8.5,
+    "check": "(48000/800000+0.025)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "From PV = CF1/(R − g): R = CF1/PV + g (printed on the formula sheet)",
+   "R = 48,000/800,000 + 2.5% = 6.0% + 2.5% = 8.5000% per annum"
+  ],
+  "keystrokes": [
+   "48000 ÷ 800000 = 0.06; + 0.025 = 0.085"
+  ],
+  "errors": [
+   {
+    "id": "omitted-growth",
+    "label": "Left out g",
+    "value": 6.0,
+    "check": "48000/800000*100",
+    "explain": "The investor also gains from 2.5% annual growth: R = CF1/PV + g."
+   },
+   {
+    "id": "subtracted-growth",
+    "label": "Subtracted g",
+    "value": 3.5,
+    "check": "(48000/800000-0.025)*100",
+    "explain": "Rearranging PV = CF1/(R − g) adds g."
+   },
+   {
+    "id": "grew-twice",
+    "label": "Grew the $48,000 first",
+    "value": 8.65,
+    "check": "(48000*1.025/800000+0.025)*100",
+    "explain": "$48,000 is already next year's cash flow."
+   }
+  ],
+  "explanation": "The expected return of a growing perpetuity is its cash yield plus its growth rate.",
+  "source": "generated",
+  "ref": "FS p1; L02B s15"
+ },
+ {
+  "id": "q05-107",
+  "concept": "c05-growing-perpetuity",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does the growing-perpetuity formula PV = CF1/(R − g) require R > g?",
+  "options": [
+   "Because the formula sheet prints it only for positive growth rates g",
+   "Because growth g must always be smaller than inflation for any stream to be valued",
+   "If g ≥ R the discounted cash flows never shrink, so their sum has no finite value",
+   "Because when g ≥ R the cash flows themselves become negative after a few years",
+   "Because the formula assumes R and g are measured over different periods"
+  ],
+  "answer": 2,
+  "explanation": "Each term is CF1(1 + g)^(t − 1)/(1 + R)^t. If g < R the terms shrink and the sum converges to CF1/(R − g); if g ≥ R they do not shrink, the sum is unbounded, and the formula's negative or infinite answer means nothing.",
+  "source": "generated",
+  "ref": "L02B s16"
+ },
+ {
+  "id": "q05-108",
+  "concept": "c05-growing-perpetuity",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about the growing perpetuity PV = CF1/(R − g) is NOT correct?",
+  "options": [
+   "CF1 is the cash flow that was just paid",
+   "The formula values the stream one period before CF1",
+   "Each cash flow is (1 + g) times the one before it",
+   "If a cash flow was just paid, CF1 = CF0(1 + g)",
+   "Rearranged, R = CF1/PV + g"
+  ],
+  "answer": 0,
+  "explanation": "CF1 is the next cash flow, one period after the valuation date, not one just paid. The other statements are the professor's: CF_{i+1} = (1 + g)CF_i, the value is always one period before the first cash flow, and R = CF1/PV + g.",
+  "source": "generated",
+  "ref": "L02B s14-15; HW 0917 p2"
+ },
+ {
+  "id": "q05-109",
+  "concept": "c05-growing-perpetuity",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A charitable endowment will pay $15,000 one year from now, and the payments will grow at 3% per year forever. At a discount rate of 8% per annum, what is the endowment worth today?",
+  "options": [
+   "$300,000.00",
+   "$309,000.00",
+   "$187,500.00",
+   "$136,363.64",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "PV = 15,000/(0.08 − 0.03) = $300,000.00. Growing the first payment again gives $309,000.00; ignoring growth gives $187,500.00; adding g to R gives $136,363.64.",
+  "source": "generated",
+  "ref": "L02B s15"
+ },
+ {
+  "id": "q05-110",
+  "concept": "c05-growing-perpetuity",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly contrasts a level perpetuity with a growing perpetuity whose first payment is the same?",
+  "options": [
+   "Both divide the payment by R, but the growing one then multiplies the result by (1 + g)",
+   "The level one divides by R; the growing one divides by R − g, so it is worth more",
+   "The growing one is worth less, because its later payments are less certain",
+   "The level one uses CF1, while the growing one uses the cash flow just paid, CF0",
+   "The growing one divides by R + g, so it is worth less than the level one"
+  ],
+  "answer": 1,
+  "explanation": "PMT/R versus CF1/(R − g): with the same first payment and R > g > 0, the smaller denominator makes the growing perpetuity worth more. Both use the cash flow one period from now.",
+  "source": "generated",
+  "ref": "L02A s48; L02B s15"
+ },
+ {
+  "id": "q05-111",
+  "concept": "c05-growing-annuity",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A retiree will receive a pension income of $35,000 a year for the next 26 years (first payment in one year, last payment in 26 years). The pension income will increase by 3% a year. Given an interest rate of 4% per annum, what is the present value of the pension today? Answer in $.",
+  "answer": 777492.62,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "35000/(0.04-0.03)*(1-(1.03/1.04)**26)",
+  "steps": [
+   {
+    "label": "((1 + g)/(1 + R))^N = (1.03/1.04)^26",
+    "value": 0.777859,
+    "check": "(1.03/1.04)**26",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "PV of the growing annuity",
+    "value": 777492.62,
+    "check": "35000/(0.04-0.03)*(1-(1.03/1.04)**26)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "Growing annuity: PV = [CF1/(R − g)][1 − ((1 + g)/(1 + R))^N]",
+   "= [35,000/(0.04 − 0.03)][1 − (1.03/1.04)^26] = 3,500,000 × (1 − 0.777859) = $777,492.62"
+  ],
+  "keystrokes": [
+   "1.03 ÷ 1.04 = 0.990385, y^x 26, 1 − result, × 3500000"
+  ],
+  "errors": [
+   {
+    "id": "no-growth",
+    "label": "Valued it as a level annuity",
+    "value": 559396.92,
+    "check": "35000/0.04*(1-1/1.04**26)",
+    "explain": "The pension rises 3% a year."
+   },
+   {
+    "id": "growing-perpetuity",
+    "label": "Valued it as a growing perpetuity",
+    "value": 3500000.0,
+    "check": "35000/(0.04-0.03)",
+    "explain": "The pension stops after 26 payments."
+   },
+   {
+    "id": "wrong-exponent",
+    "label": "Used 25 in the exponent",
+    "value": 751060.51,
+    "check": "35000/(0.04-0.03)*(1-(1.03/1.04)**25)",
+    "explain": "N is the number of payments, 26."
+   }
+  ],
+  "explanation": "A growing annuity is a growing perpetuity minus the part beyond year 26: $777,492.62 today.",
+  "source": "official",
+  "ref": "REV-S4 s13"
+ },
+ {
+  "id": "q05-112",
+  "concept": "c05-growing-annuity",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You have won a lottery that pays $1,200,000 one year from now and 24 more annual payments after that (25 in all), each 3.1% larger than the one before. At a discount rate of 7.2% per annum, what is the prize worth today? Answer in $.",
+  "answer": 18227649.17,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "1200000/(0.072-0.031)*(1-(1.031/1.072)**25)",
+  "steps": [
+   {
+    "label": "((1 + g)/(1 + R))^N",
+    "value": 0.377222,
+    "check": "(1.031/1.072)**25",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "PV",
+    "value": 18227649.17,
+    "check": "1200000/(0.072-0.031)*(1-(1.031/1.072)**25)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "PV = [1,200,000/(0.072 − 0.031)][1 − (1.031/1.072)^25] = $29,268,292.68 × (1 − 0.377222) = $18,227,649.17"
+  ],
+  "keystrokes": [
+   "1.031 ÷ 1.072 y^x 25 = ratio; (1 − ratio) × 1200000 ÷ 0.041"
+  ],
+  "errors": [
+   {
+    "id": "no-growth",
+    "label": "Ignored the growth",
+    "value": 13735914.36,
+    "check": "1200000/0.072*(1-1/1.072**25)",
+    "explain": "Each payment is 3.1% larger than the last."
+   },
+   {
+    "id": "growing-perpetuity",
+    "label": "Treated it as a growing perpetuity",
+    "value": 29268292.68,
+    "check": "1200000/(0.072-0.031)",
+    "explain": "There are only 25 payments."
+   },
+   {
+    "id": "wrong-exponent",
+    "label": "Used 24 in the exponent",
+    "value": 17788593.51,
+    "check": "1200000/(0.072-0.031)*(1-(1.031/1.072)**24)",
+    "explain": "N = 25 payments in total."
+   }
+  ],
+  "explanation": "Growing annuity with CF1 = $1.2M, g = 3.1%, R = 7.2%, N = 25.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 37"
+ },
+ {
+  "id": "q05-113",
+  "concept": "c05-growing-annuity",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Today, 31 December, you received your annual salary of $62,000 and spent all of it. Starting one year from today you will deposit 8% of each year's salary into an account earning 9% per annum. Your salary will grow 3.5% per year. How much will you have on the day you retire, 35 years from today, right after your 35th deposit? Answer in $.",
+  "answer": 1594251.38,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05,
+   "rel": 1e-05
+  },
+  "check": "0.08*62000*1.035/(0.09-0.035)*(1-(1.035/1.09)**35)*1.09**35",
+  "steps": [
+   {
+    "label": "First deposit = 8% × 62,000 × 1.035",
+    "value": 5133.6,
+    "check": "0.08*62000*1.035",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "PV of the 35 growing deposits",
+    "value": 78096.1,
+    "check": "0.08*62000*1.035/(0.09-0.035)*(1-(1.035/1.09)**35)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "FV at year 35 = PV × 1.09^35",
+    "value": 1594251.38,
+    "check": "0.08*62000*1.035/(0.09-0.035)*(1-(1.035/1.09)**35)*1.09**35",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   }
+  ],
+  "solution": [
+   "First deposit (next year's salary × 8%) = 0.08 × 62,000 × 1.035 = $5,133.60",
+   "PV = [$5,133.60/(0.09 − 0.035)][1 − (1.035/1.09)^35] = $78,096.10",
+   "FV_35 = $78,096.10 × 1.09^35 = $1,594,251.38"
+  ],
+  "keystrokes": [
+   "5133.60 ÷ 0.055 × (1 − (1.035 ÷ 1.09)^35) = PV",
+   "× 1.09 y^x 35 = FV"
+  ],
+  "errors": [
+   {
+    "id": "d0-for-d1",
+    "label": "Based the first deposit on this year's salary",
+    "value": 1540339.5,
+    "check": "0.08*62000/(0.09-0.035)*(1-(1.035/1.09)**35)*1.09**35",
+    "explain": "The first deposit comes from next year's salary, 62,000 × 1.035."
+   },
+   {
+    "id": "no-growth",
+    "label": "Ignored salary growth",
+    "value": 1107372.73,
+    "check": "0.08*62000*1.035*(1.09**35-1)/0.09",
+    "explain": "Deposits grow 3.5% a year with the salary."
+   },
+   {
+    "id": "pv-not-fv",
+    "label": "Stopped at the present value",
+    "value": 78096.1,
+    "check": "0.08*62000*1.035/(0.09-0.035)*(1-(1.035/1.09)**35)",
+    "explain": "The question asks for the balance at retirement: compound the PV 35 years."
+   }
+  ],
+  "explanation": "Value the growing deposits as a growing annuity, then move that value to the retirement date with (1 + R)^N.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 38"
+ },
+ {
+  "id": "q05-114",
+  "concept": "c05-growing-annuity",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "You have 40 years until retirement and want $3,500,000 on that day. Your salary, paid at the end of each year, will be $56,000 this year and will grow 3.2% per year. You can earn 8.5% per annum and will save the same percentage of each year's salary (40 deposits, the last on retirement day). What percentage must you save? Answer in %.",
+  "answer": 14.652,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "3500000/1.085**40/(56000/(0.085-0.032)*(1-(1.032/1.085)**40))*100",
+  "steps": [
+   {
+    "label": "PV of the $3.5M target",
+    "value": 133930.2,
+    "check": "3500000/1.085**40",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "PV of 40 years of salary (growing annuity)",
+    "value": 914072.38,
+    "check": "56000/(0.085-0.032)*(1-(1.032/1.085)**40)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05,
+     "rel": 0.0002
+    }
+   },
+   {
+    "label": "Percentage to save",
+    "value": 14.652,
+    "check": "3500000/1.085**40/(56000/(0.085-0.032)*(1-(1.032/1.085)**40))*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "PV of target = 3,500,000/1.085^40 = $133,930.20",
+   "PV of salaries = [56,000/(0.085 − 0.032)][1 − (1.032/1.085)^40] = $914,072.38",
+   "Saving s% of each salary makes the deposits worth s × $914,072.38; set equal: s = $133,930.20/$914,072.38 = 14.6520%"
+  ],
+  "keystrokes": [
+   "3500000 ÷ 1.085 y^x 40 = PV target",
+   "56000 ÷ 0.053 × (1 − (1.032 ÷ 1.085)^40) = PV salaries",
+   "divide, × 100"
+  ],
+  "errors": [
+   {
+    "id": "no-growth",
+    "label": "Ignored salary growth",
+    "value": 21.1375,
+    "check": "3500000*0.085/(1.085**40-1)/56000*100",
+    "explain": "The salary, and so each deposit, grows 3.2% a year."
+   },
+   {
+    "id": "no-discounting",
+    "label": "Compared the target with the undiscounted sum of salaries",
+    "value": 79.2006,
+    "check": "3500000/(56000*(1.032**40-1)/0.032)*100",
+    "explain": "Both sides must be valued at the same date with the 8.5% rate."
+   },
+   {
+    "id": "mixed-dates",
+    "label": "Compared the year-40 target with the PV of salaries",
+    "value": 382.9018,
+    "check": "3500000/(56000/(0.085-0.032)*(1-(1.032/1.085)**40))*100",
+    "explain": "The target is at year 40; discount it to today (or compound the salaries to year 40)."
+   }
+  ],
+  "explanation": "Put the target and the stream of salaries at the same date. The fraction saved is PV(target)/PV(salaries).",
+  "source": "generated",
+  "ref": "TB 6 Q&P 76"
+ },
+ {
+  "id": "q05-115",
+  "concept": "c05-growing-annuity",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Two players each sign 10-year contracts with a stated value of $80 million. One is paid in 10 equal annual instalments; the other in 10 annual instalments that grow 5% per year. At any positive discount rate, who got the better deal?",
+  "options": [
+   "The player with growing instalments, because the later payments are larger",
+   "Neither, because both contracts add up to the same $80 million in total",
+   "The player with growing instalments, because growth offsets the effect of discounting",
+   "The player with equal instalments, because a growing contract is riskier for the team",
+   "The player with equal instalments, because more of the $80 million arrives earlier"
+  ],
+  "answer": 4,
+  "explanation": "Both total $80 million in nominal terms, but the growing contract must start lower and back-load the money. Since later dollars are discounted more, the equal-instalment contract has the higher present value.",
+  "source": "generated",
+  "ref": "TB 6 CTQ 6"
+ },
+ {
+  "id": "q05-116",
+  "concept": "c05-growing-annuity",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A pension pays $30,000 next year and then rises 2% a year until the 21st and final payment. Which formula from the sheet values it directly?",
+  "options": [
+   "PV = CF1/(R − g), a growing perpetuity",
+   "PV = (PMT/R)[1 − 1/(1 + R)^N], an ordinary annuity of 21 payments",
+   "PV = (1 + R)PMT/R, a perpetuity due",
+   "PV = [CF1/(R − g)][1 − ((1 + g)/(1 + R))^N], a growing annuity",
+   "PV = FV/(1 + R)^N, a single cash flow"
+  ],
+  "answer": 3,
+  "explanation": "A constant percentage growth for a fixed number of payments (N = 21) is a growing annuity. Without the end date it would be a growing perpetuity; without the growth, an ordinary annuity.",
+  "source": "generated",
+  "ref": "FS p1; L02B s15"
+ },
+ {
+  "id": "q05-117",
+  "concept": "c05-growing-annuity",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Royalties will be $40,000 next year and will grow 4% per year, for 10 payments in all. At 9% per annum, what are they worth today?",
+  "options": [
+   "$256,706.31",
+   "$299,783.05",
+   "$800,000.00",
+   "$275,734.16",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "PV = [40,000/(0.09 − 0.04)][1 − (1.04/1.09)^10] = $299,783.05. Ignoring growth gives $256,706.31; dropping the end date gives $800,000.00; an exponent of 9 gives $275,734.16.",
+  "source": "generated",
+  "ref": "FS p1"
+ }
+]

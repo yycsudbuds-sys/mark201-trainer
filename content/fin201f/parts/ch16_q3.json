@@ -1,0 +1,827 @@
+[
+ {
+  "id": "q16-081",
+  "concept": "c16-bankruptcy-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Which of the following is an indirect cost of bankruptcy?",
+  "options": [
+   "Fees paid to lawyers and accountants in court proceedings",
+   "Interest the firm pays on its bonds every year",
+   "Customers leave because they fear the firm will fail",
+   "The tax saved on each dollar of interest the firm pays",
+   "The fall in share price when the firm issues new equity"
+  ],
+  "answer": 2,
+  "explanation": "Indirect bankruptcy costs are the costs of avoiding or living near bankruptcy: lost sales, suppliers demanding cash, staff leaving and management time spent on the crisis. Legal and accounting fees are direct costs. Ordinary interest and the tax it saves are not distress costs, and an equity-issue price drop is a pecking-order signal.",
+  "source": "generated",
+  "ref": "L09; TB 16.5"
+ },
+ {
+  "id": "q16-082",
+  "concept": "c16-bankruptcy-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about the costs of financial distress is NOT correct?",
+  "options": [
+   "Their expected value rises as the firm takes on more debt",
+   "They include lost sales and management distraction",
+   "Their expected value depends on the probability of distress",
+   "They fall entirely on bondholders, not shareholders"
+  ],
+  "answer": 3,
+  "explanation": "Bondholders anticipate distress costs and charge for them in the interest rate, so the expected costs come out of firm value, which shareholders own: ultimately shareholders bear them. The expected cost grows with debt because both the probability of distress and the amount at stake rise.",
+  "source": "generated",
+  "ref": "L09; TB 16.5"
+ },
+ {
+  "id": "q16-083",
+  "concept": "c16-bankruptcy-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why do the costs of financial distress lower a levered firm's value today, even when it is not yet in trouble?",
+  "options": [
+   "Every levered firm pays distress costs in cash every year",
+   "Investors deduct expected distress costs from value today",
+   "Distress makes the interest tax shield worth more than D × T",
+   "Shareholders must pay distress costs before receiving dividends",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Value today is a present value of expected cash flows; the probability-weighted costs of a future bankruptcy reduce it now: V_L = V_U + D T_C − PV(costs of financial distress). The costs are not paid every year, and distress, if anything, makes the tax shield less certain.",
+  "source": "generated",
+  "ref": "L09 s40; S9 case 3"
+ },
+ {
+  "id": "q16-084",
+  "concept": "c16-agency-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A firm owes $40 million due next year, but its assets are worth only $30 million, including $10 million of cash. The managers bet the $10 million of cash on a project that pays $60 million with probability 10% and nothing otherwise. This is an example of:",
+  "options": [
+   "Underinvestment in a positive-NPV project",
+   "Risk shifting at the bondholders' expense",
+   "Milking the property by paying out the cash",
+   "Signalling under the pecking-order theory",
+   "Capturing a bigger interest tax shield"
+  ],
+  "answer": 1,
+  "explanation": "Near bankruptcy, shareholders have little to lose: if the gamble wins they keep the upside, and if it loses the bondholders bear most of the loss. Taking on a negative-NPV, high-risk project for that reason is the 'gamble for resurrection' agency cost of debt.",
+  "source": "generated",
+  "ref": "L09 s42"
+ },
+ {
+  "id": "q16-085",
+  "concept": "c16-agency-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A firm owes $40 million due next year, but its assets are worth only $30 million, including $10 million of cash. The managers bet the $10 million of cash on a project that pays $60 million with probability 10% and nothing otherwise. Ignoring discounting, what is the NPV of the gamble?",
+  "options": [
+   "+$50 million",
+   "+$6 million",
+   "−$10 million",
+   "+$4 million",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "Expected payoff = 0.10 × $60M = $6M against a $10M cost, so NPV = −$4M: the project destroys value. It still appeals to shareholders because their expected payoff rises from $0 to 0.10 × ($20M + $60M − $40M) = +$4M while the bondholders' expected recovery falls from $30M to $22M. +$6M ignores the cost and +$50M uses only the winning outcome.",
+  "source": "generated",
+  "ref": "L09 s42"
+ },
+ {
+  "id": "q16-086",
+  "concept": "c16-agency-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A firm in financial distress, with more debt than it can comfortably service, issues new shares and keeps the cash in the business. Who gains most from the issue?",
+  "options": [
+   "Existing shareholders: the new cash raises the share price",
+   "New shareholders: they always buy in at a discount",
+   "Bondholders: their claims become safer and rise in value",
+   "Managers: they gain more free cash flow to spend",
+   "Nobody: issuing equity is a zero-NPV transaction"
+  ],
+  "answer": 2,
+  "explanation": "Debt is paid first, including out of the new share capital, so the bonds rise in value. The gain to bondholders comes at the expense of the existing shareholders, who are diluted; that is why distressed firms resist issuing equity even when it would help the firm.",
+  "source": "generated",
+  "ref": "L09 s45"
+ },
+ {
+  "id": "q16-087",
+  "concept": "c16-agency-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "A firm close to bankruptcy has a safe, positive-NPV project, but the shareholders refuse to put up the cash for it. Why?",
+  "options": [
+   "Most of the payoff would go to the bondholders",
+   "Positive-NPV projects always lower the share price",
+   "The project would reduce the firm's interest tax shield",
+   "The bondholders are legally barred from benefiting",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "This is underinvestment (debt overhang). The project's cash first repairs the bondholders' shortfall, so shareholders can put in more than they get back even though the project creates value overall. Both groups could be better off if the project were financed, but the shareholders who must pay for it will not.",
+  "source": "generated",
+  "ref": "L09 s43"
+ },
+ {
+  "id": "q16-088",
+  "concept": "c16-agency-costs",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Loonie Freight owes $40 million due in one year, and its assets will be worth $30 million then for certain. A project needs $10 million from the shareholders today and pays a certain $18 million in one year. Ignoring discounting, what is the shareholders' net gain from funding the project (negative if a loss)? Answer in $ million.",
+  "answer": -2.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(30+18-40)-10",
+  "steps": [
+   {
+    "label": "Project NPV ($ million)",
+    "value": 8.0,
+    "check": "18-10",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Equity value next year with the project ($ million)",
+    "value": 8.0,
+    "check": "30+18-40",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Shareholders' net gain ($ million)",
+    "value": -2.0,
+    "check": "(30+18-40)-10",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Without the project: assets $30M < debt $40M, so the equity gets $0",
+   "With it: assets $48M; bondholders take $40M and equity gets $8M",
+   "Shareholders paid $10M to get $8M: net gain = −$2M, although the project's NPV is +$8M",
+   "Bondholders gain $40M − $30M = $10M"
+  ],
+  "keystrokes": [
+   "30 + 18 = 48; 48 − 40 = 8",
+   "8 − 10 = −2"
+  ],
+  "errors": [
+   {
+    "id": "npv-not-equity",
+    "label": "Gave the project's NPV",
+    "value": 8.0,
+    "check": "18-10",
+    "explain": "The project creates $8M, but most of it goes to the bondholders."
+   },
+   {
+    "id": "forgot-contribution",
+    "label": "Ignored the $10M the shareholders put in",
+    "value": 8.0,
+    "check": "30+18-40",
+    "explain": "Net gain = equity received minus cash contributed."
+   },
+   {
+    "id": "bondholder-gain",
+    "label": "Gave the bondholders' gain",
+    "value": 10.0,
+    "check": "40-30",
+    "explain": "That $10M gain belongs to the bondholders."
+   }
+  ],
+  "explanation": "Debt overhang: a +$8M project is a −$2M deal for the shareholders, so they pass it up. This underinvestment is an agency cost of debt.",
+  "source": "generated",
+  "ref": "L09 s43"
+ },
+ {
+  "id": "q16-089",
+  "concept": "c16-pecking-order",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "According to the pecking-order theory, in what order do firms prefer to raise funds?",
+  "options": [
+   "New equity, then debt, then internal funds",
+   "Debt, then internal funds, then new equity",
+   "Internal funds, then new equity, then debt",
+   "Internal funds, then debt, then new equity",
+   "Debt until its tax benefit equals distress costs"
+  ],
+  "answer": 3,
+  "explanation": "Managers know more than investors, and the market reads an equity issue as a sign the shares are overpriced. Firms therefore use retained earnings first, then debt, and new equity only as a last resort. Borrowing up to where tax benefits equal distress costs is the trade-off theory, not the pecking order.",
+  "source": "generated",
+  "ref": "L09; TB 16.7"
+ },
+ {
+  "id": "q16-090",
+  "concept": "c16-pecking-order",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following is NOT an implication of the pecking-order theory?",
+  "options": [
+   "Firms have no target or optimal debt-equity ratio",
+   "Profitable firms tend to use less debt",
+   "Firms want financial slack to avoid selling equity",
+   "Firms issue equity when their shares are undervalued",
+   "An equity issue is read as a sign the shares are overpriced"
+  ],
+  "answer": 3,
+  "explanation": "Managers with inside information would issue equity when the shares are overvalued, which is why the market treats an issue as bad news. The other statements are the textbook's implications: no target ratio (debt is whatever the financing needs require), profitable firms fund themselves internally, and firms hoard slack.",
+  "source": "generated",
+  "ref": "TB 16.7"
+ },
+ {
+  "id": "q16-091",
+  "concept": "c16-pecking-order",
+  "also": [
+   "c16-tradeoff-optimal"
+  ],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does the pecking-order theory say firms avoid issuing new equity?",
+  "options": [
+   "New shares must legally be sold above the current market price",
+   "Equity issues remove the interest tax shield on existing debt",
+   "Securities rules forbid equity issues while debt is outstanding",
+   "The market reads an equity issue as a sign of overpricing",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Information asymmetry: managers are more likely to sell shares when they think the price is too high, so the market marks the price down when an issue is announced. To avoid that cost firms use internal funds and debt first.",
+  "source": "generated",
+  "ref": "L09; TB 16.7"
+ },
+ {
+  "id": "q16-092",
+  "concept": "c16-tradeoff-optimal",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "In the static trade-off theory, a firm's optimal capital structure is where:",
+  "options": [
+   "Debt makes up 100% of the firm's total market value",
+   "Earnings per share reach their highest possible level",
+   "Marginal tax benefit of debt = marginal distress cost",
+   "The cost of equity falls to its lowest possible level",
+   "The debt-equity ratio is exactly equal to one"
+  ],
+  "answer": 2,
+  "explanation": "Each extra dollar of debt adds T_C of tax shield but also raises the expected costs of financial distress. The firm should borrow until the two are equal at the margin; there firm value is highest and the WACC lowest. 100% debt is the MM-with-taxes extreme, and EPS or the cost of equity are not the target.",
+  "source": "generated",
+  "ref": "L09 s46; TB 16.6"
+ },
+ {
+  "id": "q16-093",
+  "concept": "c16-tradeoff-optimal",
+  "also": [
+   "c16-bankruptcy-costs"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Fenwick Ltd. is worth $400 million unlevered and pays corporate tax at 25%. It is considering perpetual debt of $100 million, $200 million or $300 million, which would create expected costs of financial distress with present values of $5 million, $18 million and $45 million. What is the highest firm value it can reach among these choices? Answer in $ million.",
+  "answer": 432.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "400+0.25*200-18",
+  "steps": [
+   {
+    "label": "V_L with D = $100M",
+    "value": 420.0,
+    "check": "400+0.25*100-5",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "V_L with D = $200M",
+    "value": 432.0,
+    "check": "400+0.25*200-18",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "V_L with D = $300M",
+    "value": 430.0,
+    "check": "400+0.25*300-45",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Highest value",
+    "value": 432.0,
+    "check": "400+0.25*200-18",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "V_L = V_U + D T_C − PV(distress costs)",
+   "D = $100M: 400 + 25 − 5 = $420M; D = $200M: 400 + 50 − 18 = $432M; D = $300M: 400 + 75 − 45 = $430M",
+   "Best of the three: $432M at $200M of debt; beyond that the extra distress costs outweigh the tax shield"
+  ],
+  "keystrokes": [
+   "400 + 25 − 5 = 420",
+   "400 + 50 − 18 = 432",
+   "400 + 75 − 45 = 430"
+  ],
+  "errors": [
+   {
+    "id": "forgot-distress",
+    "label": "Ignored the distress costs",
+    "value": 475.0,
+    "check": "400+0.25*300",
+    "explain": "Without distress costs MM says borrow the most; the trade-off subtracts them."
+   },
+   {
+    "id": "chose-max-debt",
+    "label": "Picked the largest debt",
+    "value": 430.0,
+    "check": "400+0.25*300-45",
+    "explain": "$300M gives $430M, less than $432M at $200M."
+   },
+   {
+    "id": "subtracted-its",
+    "label": "Subtracted the tax shield",
+    "value": 370.0,
+    "check": "400-0.25*100-5",
+    "explain": "The tax shield adds value."
+   }
+  ],
+  "explanation": "The trade-off theory's optimum: firm value peaks at $432 million with $200 million of debt.",
+  "source": "generated",
+  "ref": "L09 s46; S9 case 3"
+ },
+ {
+  "id": "q16-094",
+  "concept": "c16-tradeoff-optimal",
+  "also": [
+   "c16-bankruptcy-costs"
+  ],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Vireo Ltd. expects EBIT of $36 million every year forever, its unlevered cost of capital is 12% and the corporate tax rate is 25%. It plans to borrow $90 million of perpetual debt to buy back shares, which would create expected costs of financial distress with a present value of $8.5 million. What would Vireo be worth?",
+  "options": [
+   "$247.5 million",
+   "$225.0 million",
+   "$216.5 million",
+   "$239.0 million",
+   "$306.5 million"
+  ],
+  "answer": 3,
+  "explanation": "V_U = $36M × 0.75/0.12 = $225M; V_L = V_U + D T_C − PV(distress costs) = $225M + $22.5M − $8.5M = $239.0M. $247.5M forgets the distress costs, $225.0M is the unlevered value, $216.5M forgets the tax shield, and $306.5M adds the borrowed $90M instead of its tax shield.",
+  "source": "generated",
+  "ref": "L09 s46; S9 case 3"
+ },
+ {
+  "id": "q16-095",
+  "concept": "c16-tradeoff-optimal",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "In the lecture's graph of the static trade-off theory, what is true at the optimal amount of debt?",
+  "options": [
+   "The cost of equity is at its minimum",
+   "The WACC equals the after-tax cost of debt",
+   "The WACC is lowest and firm value is highest",
+   "Firm value equals V_U plus the full D × T_C tax shield",
+   "Earnings per share are at their maximum"
+  ],
+  "answer": 2,
+  "explanation": "Firm value and the WACC are mirror images: the debt level that maximises V_L = V_U + D T_C − PV(distress costs) also minimises the WACC. The cost of equity keeps rising with debt, and at the optimum the distress costs have already eaten part of the tax shield, so value is below the MM line.",
+  "source": "generated",
+  "ref": "L09 s46"
+ },
+ {
+  "id": "q16-096",
+  "concept": "c16-capital-structure",
+  "also": [
+   "c16-wacc-leverage"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Kingfisher Ltd. has a debt-equity ratio of 0.6 at market values. What weight of debt (D/V) should it use in its WACC? Answer in %.",
+  "answer": 37.5,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "0.6/1.6*100",
+  "steps": [
+   {
+    "label": "D/V = (D/E)/(1 + D/E)",
+    "value": 37.5,
+    "check": "0.6/1.6*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "D/E = 0.6 means $0.60 of debt for every $1 of equity, so V = $1.60",
+   "D/V = 0.6/1.6 = 37.5% (E/V = 62.5%)"
+  ],
+  "keystrokes": [
+   "0.6 ÷ 1.6 = 0.375"
+  ],
+  "errors": [
+   {
+    "id": "de-vs-dv",
+    "label": "Used D/E as the weight",
+    "value": 60.0,
+    "check": "0.6*100",
+    "explain": "0.6 is D/E; the weight divides by V = D + E."
+   },
+   {
+    "id": "gave-equity-weight",
+    "label": "Gave the equity weight",
+    "value": 62.5,
+    "check": "1/1.6*100",
+    "explain": "62.5% is E/V."
+   },
+   {
+    "id": "one-minus-de",
+    "label": "Took 1 − D/E",
+    "value": 40.0,
+    "check": "(1-0.6)*100",
+    "explain": "Convert with D/V = (D/E)/(1 + D/E)."
+   }
+  ],
+  "explanation": "D/V = (D/E)/(1 + D/E) = 37.5%: always convert D/E into weights before computing a WACC.",
+  "source": "generated",
+  "ref": "L09; TB 16.1"
+ },
+ {
+  "id": "q16-097",
+  "concept": "c16-interest-tax-shield",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Ravenhill Ltd. has $45 million of perpetual debt at 6% and pays corporate tax at 27%. How much tax does the interest save it each year?",
+  "options": [
+   "$12.15 million",
+   "$2.70 million",
+   "$1.971 million",
+   "$7.29 million",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "Annual interest tax shield = k_D × D × T_C = 0.06 × $45M × 0.27 = $0.729M, which is not listed. $7.29M slips a decimal place, $12.15M is the present value of the shield (D × T_C), $2.70M is the interest itself, and $1.971M is the after-tax interest cost.",
+  "source": "generated",
+  "ref": "L09; TB 16.4"
+ },
+ {
+  "id": "q16-098",
+  "concept": "c16-interest-tax-shield",
+  "also": [
+   "c16-mm1-tax"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Moosejaw Ltd. has $28 million of perpetual debt at 5.5% and pays corporate tax at 26%. What is the present value of its interest tax shield? Answer in $ million.",
+  "answer": 7.28,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "28*0.26",
+  "steps": [
+   {
+    "label": "Annual tax saving k_D × D × T ($ million)",
+    "value": 0.4,
+    "check": "0.055*28*0.26",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "PV = annual saving / k_D ($ million)",
+    "value": 7.28,
+    "check": "0.055*28*0.26/0.055",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Annual saving = 0.055 × $28M × 0.26 = $0.4004M a year forever",
+   "Discounted at k_D (as risky as the debt): PV = $0.4004M/0.055 = $7.28M = D × T_C"
+  ],
+  "keystrokes": [
+   "0.055 × 28 × 0.26 = 0.4004",
+   "0.4004 ÷ 0.055 = 7.28"
+  ],
+  "errors": [
+   {
+    "id": "its-annual-not-pv",
+    "label": "Gave the annual saving",
+    "value": 0.4004,
+    "check": "0.055*28*0.26",
+    "explain": "That is one year; the shield lasts forever, so divide by k_D."
+   },
+   {
+    "id": "its-interest-not-shield",
+    "label": "Gave the annual interest",
+    "value": 1.54,
+    "check": "0.055*28",
+    "explain": "The shield is the tax saved on the interest, not the interest."
+   },
+   {
+    "id": "its-one-minus-t",
+    "label": "Used (1 − T)",
+    "value": 20.72,
+    "check": "28*0.74",
+    "explain": "PV ITS = D × T_C."
+   }
+  ],
+  "explanation": "For permanent debt the PV of the interest tax shield is D × T_C = $7.28 million; the interest rate cancels.",
+  "source": "generated",
+  "ref": "L09; TB 16.4"
+ },
+ {
+  "id": "q16-099",
+  "concept": "c16-mm1-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Fernwood Co. expects EBIT of $180,000 every year forever. It has $400,000 of perpetual debt at 7%, its unlevered cost of capital is 15%, and the corporate tax rate is 25%. What is the value of Fernwood's equity? Answer in $.",
+  "answer": 600000.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "180000*0.75/0.15+0.25*400000-400000",
+  "steps": [
+   {
+    "label": "V_U = EBIT (1 − T)/k_U",
+    "value": 900000.0,
+    "check": "180000*0.75/0.15",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "V_L = V_U + D T",
+    "value": 1000000.0,
+    "check": "180000*0.75/0.15+0.25*400000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "E = V_L − D",
+    "value": 600000.0,
+    "check": "180000*0.75/0.15+0.25*400000-400000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "V_U = $180,000 × 0.75/0.15 = $900,000",
+   "V_L = $900,000 + 0.25 × $400,000 = $1,000,000",
+   "E = $1,000,000 − $400,000 = $600,000"
+  ],
+  "keystrokes": [
+   "135,000 ÷ 0.15 = 900,000",
+   "900,000 + 100,000 = 1,000,000",
+   "1,000,000 − 400,000 = 600,000"
+  ],
+  "errors": [
+   {
+    "id": "forgot-its",
+    "label": "Used V_U − D",
+    "value": 500000.0,
+    "check": "180000*0.75/0.15-400000",
+    "explain": "With tax the firm is worth V_U + D T before subtracting debt."
+   },
+   {
+    "id": "reported-firm-value",
+    "label": "Gave the firm value",
+    "value": 1000000.0,
+    "check": "180000*0.75/0.15+0.25*400000",
+    "explain": "Equity is V_L minus the $400,000 of debt."
+   },
+   {
+    "id": "forgot-tax",
+    "label": "Used pre-tax EBIT",
+    "value": 800000.0,
+    "check": "180000/0.15-400000",
+    "explain": "Value comes from EBIT (1 − T)."
+   }
+  ],
+  "explanation": "Value the unlevered firm, add the tax shield, then subtract the debt: E = $600,000.",
+  "source": "generated",
+  "ref": "TB 16 Example 16.4"
+ },
+ {
+  "id": "q16-100",
+  "concept": "c16-mm2-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Fernwood Co. expects EBIT of $180,000 every year forever. It has $400,000 of perpetual debt at 7%, its unlevered cost of capital is 15%, and the corporate tax rate is 25%. What is Fernwood's cost of equity? Answer in % per annum.",
+  "answer": 19.0,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "15+(15-7)*(400000/(180000*0.75/0.15+0.25*400000-400000))*0.75",
+  "steps": [
+   {
+    "label": "Equity value",
+    "value": 600000.0,
+    "check": "180000*0.75/0.15+0.25*400000-400000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "D/E",
+    "value": 0.6667,
+    "check": "400000/(180000*0.75/0.15+0.25*400000-400000)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "k_E = k_U + (k_U − k_D)(D/E)(1 − T)",
+    "value": 19.0,
+    "check": "15+(15-7)*(400000/(180000*0.75/0.15+0.25*400000-400000))*0.75",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "E = $600,000 so D/E = 400,000/600,000 = 0.6667",
+   "k_E = 15% + (15% − 7%)(0.6667)(0.75) = 19%"
+  ],
+  "keystrokes": [
+   "8 × 0.666667 = 5.333333",
+   "× 0.75 = 4",
+   "15 + 4 = 19"
+  ],
+  "errors": [
+   {
+    "id": "no-tax-mm2",
+    "label": "Left out (1 − T)",
+    "value": 20.3333,
+    "check": "15+(15-7)*(400000/600000)",
+    "explain": "With corporate tax, MM II carries (1 − T)."
+   },
+   {
+    "id": "forgot-its",
+    "label": "Used E = $500,000",
+    "value": 19.8,
+    "check": "15+(15-7)*(400000/500000)*0.75",
+    "explain": "Equity includes the $100,000 tax shield."
+   },
+   {
+    "id": "de-vs-dv",
+    "label": "Used D/V = 0.4",
+    "value": 17.4,
+    "check": "15+(15-7)*0.4*0.75",
+    "explain": "MM II uses D/E."
+   }
+  ],
+  "explanation": "MM II with taxes: k_E = 19%, above the 15% unlevered cost because of financial risk.",
+  "source": "generated",
+  "ref": "TB 16 Example 16.4"
+ },
+ {
+  "id": "q16-101",
+  "concept": "c16-wacc-leverage",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Fernwood Co. expects EBIT of $180,000 every year forever. It has $400,000 of perpetual debt at 7%, its unlevered cost of capital is 15%, and the corporate tax rate is 25%. What is Fernwood's WACC? Answer in % per annum.",
+  "answer": 13.5,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "0.4*7*0.75+0.6*(15+(15-7)*(400000/600000)*0.75)",
+  "steps": [
+   {
+    "label": "Weight of debt D/V",
+    "value": 40.0,
+    "check": "400000/(180000*0.75/0.15+0.25*400000)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Cost of equity",
+    "value": 19.0,
+    "check": "15+(15-7)*(400000/600000)*0.75",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "WACC",
+    "value": 13.5,
+    "check": "0.4*7*0.75+0.6*(15+(15-7)*(400000/600000)*0.75)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "V_L = $1,000,000: D/V = 40%, E/V = 60%; k_E = 19%",
+   "WACC = 0.4 × 7% × 0.75 + 0.6 × 19% = 2.1% + 11.4% = 13.5%",
+   "Checks: k_U (1 − T D/V) = 15% × 0.9 = 13.5%; EBIT (1 − T)/V_L = $135,000/$1,000,000 = 13.5%"
+  ],
+  "keystrokes": [
+   "0.4 × 5.25 = 2.1",
+   "0.6 × 19 = 11.4",
+   "2.1 + 11.4 = 13.5"
+  ],
+  "errors": [
+   {
+    "id": "pre-tax-kd",
+    "label": "Used the pre-tax cost of debt",
+    "value": 14.2,
+    "check": "0.4*7+0.6*19",
+    "explain": "The WACC uses k_D (1 − T)."
+   },
+   {
+    "id": "wacc-unchanged",
+    "label": "Gave k_U",
+    "value": 15.0,
+    "check": "15+0",
+    "explain": "Debt with a tax shield lowers the WACC below k_U."
+   },
+   {
+    "id": "old-ke",
+    "label": "Used k_U as the cost of equity",
+    "value": 11.1,
+    "check": "0.4*7*0.75+0.6*15",
+    "explain": "Levered equity costs 19%, not 15%."
+   }
+  ],
+  "explanation": "The WACC is 13.5%, below the 15% unlevered cost of capital: with taxes, debt financing is advantageous.",
+  "source": "generated",
+  "ref": "TB 16 Example 16.4"
+ }
+]

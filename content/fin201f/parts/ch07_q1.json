@@ -1,0 +1,2381 @@
+[
+ {
+  "id": "q07-001",
+  "concept": "c07-discount-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Which of the following terms would best describe the variable that we use in a mathematical calculation to determine the value of a bond holding today given its future coupons and face value?",
+  "options": [
+   "coupon rate",
+   "rate of return",
+   "discount rate",
+   "interest rate",
+   "cost of capital"
+  ],
+  "answer": 2,
+  "explanation": "The variable that turns future coupons and face value into today's value is the discount rate: B = PMT/R × [1 − 1/(1 + R)^N] + FV/(1 + R)^N, where R is the discount rate per period (the yield on bonds of similar risk). The coupon rate only sets the size of PMT. 'Rate of return' and 'interest rate' are too vague, and cost of capital is the firm's required return on a source of funds, related but not the name of the variable in the valuation. The professor's key is the discount rate.",
+  "source": "official",
+  "ref": "MT1 PRAC q3"
+ },
+ {
+  "id": "q07-002",
+  "concept": "c07-zero-coupon",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Which of the following can be treated like a \"zero\" in bond terminology?",
+  "options": [
+   "a 5% debenture with 9 months remaining",
+   "a 5-year 6% US Treasury note",
+   "a 5-year 6% corporate bond",
+   "a 120-day US Treasury bill",
+   "a 30-year amortizing loan with three months remaining"
+  ],
+  "answer": 3,
+  "explanation": "A zero pays only its face value, with no coupons. A 120-day Treasury bill is a money-market instrument that pays face only, so it is treated like a zero. The debenture with 9 months left still owes coupons as well as face (a semi-annual coupon in 3 months and coupon plus face in 9). The Treasury note and the corporate bond pay coupons for 5 years, and the amortizing loan still has three monthly payments to make.",
+  "source": "official",
+  "ref": "MT1 PRAC q7"
+ },
+ {
+  "id": "q07-003",
+  "concept": "c07-accrued-interest",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Suppose we are buying $100,000 of a 6% bond today and we are one month into the current six-month coupon period. Approximately how much interest has accrued?",
+  "options": [
+   "$500",
+   "$1000",
+   "$2500",
+   "$6000",
+   "$3000"
+  ],
+  "answer": 0,
+  "explanation": "'$100,000 of a bond' means $100,000 of face, so the six-month coupon is 6%/2 × 100,000 = $3,000. One month of the six has elapsed: accrued interest = 1/6 × 3,000 = $500. $1,000 takes one-sixth of the annual coupon ($6,000); $2,500 is the five-sixths still to come; $3,000 is the whole coupon; $6,000 is a full year of interest.",
+  "source": "official",
+  "ref": "MT1 PRAC q8"
+ },
+ {
+  "id": "q07-004",
+  "concept": "c07-discount-rate",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "How much would you pay for $10M of a 4% APR semi-annual bond which has 3 years to run, if your discount rate for this issue is 8% PA effective? Answer in $ to the nearest dollar.",
+  "answer": 8989381.36,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1.0
+  },
+  "check": "200000/(1.08**0.5-1)*(1-1/1.08**3)+10000000/1.08**3",
+  "steps": [
+   {
+    "label": "Six-month discount rate R = 1.08^0.5 − 1",
+    "value": 3.923048,
+    "check": "(1.08**0.5-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 5e-05
+    }
+   },
+   {
+    "label": "Coupon every six months PMT = 4%/2 × $10M",
+    "value": 200000.0,
+    "check": "0.04/2*10000000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "PV of the 6 coupons",
+    "value": 1051058.95,
+    "check": "200000/(1.08**0.5-1)*(1-1/1.08**3)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1.0
+    }
+   },
+   {
+    "label": "PV of the face value",
+    "value": 7938322.41,
+    "check": "10000000/1.08**3",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1.0
+    }
+   },
+   {
+    "label": "Price B",
+    "value": 8989381.36,
+    "check": "200000/(1.08**0.5-1)*(1-1/1.08**3)+10000000/1.08**3",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1.0
+    }
+   }
+  ],
+  "solution": [
+   "$10M of the bond is $10M of face: FV = $10,000,000.",
+   "PMT = 4%/2 × 10,000,000 = $200,000 every six months; N = 3 × 2 = 6 coupons.",
+   "The discount rate is an EAR, so R = 1.08^(1/2) − 1 = 0.03923048 (3.923048% per six months). Note (1 + R)^6 = 1.08^3 = 1.259712.",
+   "PV of coupons = 200,000/0.03923048 × (1 − 1/1.259712) = $1,051,058.95",
+   "PV of face = 10,000,000/1.259712 = $7,938,322.41",
+   "B = 1,051,058.95 + 7,938,322.41 = $8,989,381.36"
+  ],
+  "keystrokes": [
+   "1.08 √x = 1.0392305; − 1 = 0.0392305 → I/Y = 3.923048",
+   "N = 6, I/Y = 3.923048, PMT = 200000, FV = 10000000, CPT PV = −8,989,381.36"
+  ],
+  "errors": [
+   {
+    "id": "halved-ear",
+    "label": "Halved the effective annual rate (R = 4%)",
+    "value": 8951572.63,
+    "check": "200000/0.04*(1-1/1.04**6)+10000000/1.04**6",
+    "explain": "8% is per annum effective; halving is only for an APR. Six months at R must compound to 8%: R = 1.08^0.5 − 1."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Valued with annual coupons of $400,000 at 8% for 3 years",
+    "value": 8969161.21,
+    "check": "400000/0.08*(1-1/1.08**3)+10000000/1.08**3",
+    "explain": "The coupons come every six months, so the periods must be six months long too."
+   },
+   {
+    "id": "n-years",
+    "label": "Used N = 3 instead of 6 coupons",
+    "value": 9465556.18,
+    "check": "200000/(1.08**0.5-1)*(1-1/(1+(1.08**0.5-1))**3)+10000000/(1+(1.08**0.5-1))**3",
+    "explain": "N counts coupon payments: 3 years × 2 = 6."
+   },
+   {
+    "id": "coupon-as-yield",
+    "label": "Discounted at the 4% coupon rate",
+    "value": 10000000.0,
+    "check": "200000/0.02*(1-1/1.02**6)+10000000/1.02**6",
+    "explain": "Discounting at the coupon rate always returns par; the discount rate is your 8% PA effective."
+   }
+  ],
+  "explanation": "Convert the 8% PA effective discount rate to six months with a square root, then price the six coupons and the face. The bond's coupon (4%) is far below the rate you require, so you pay well under face.",
+  "source": "official",
+  "ref": "REV s30"
+ },
+ {
+  "id": "q07-005",
+  "concept": "c07-bond-pricing",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "We are considering buying the XYZ 8% 2032 bond, which happens to have exactly 4 years remaining and pays coupons semi-annually. If similar bonds (bonds from issuers with similar risk) are yielding 6% PA (APR), how much should we pay per $100 face value? Answer in $ to four decimals.",
+  "answer": 107.0197,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.005
+  },
+  "check": "4/0.03*(1-1/1.03**8)+100/1.03**8",
+  "steps": [
+   {
+    "label": "Coupon per six months PMT = 8%/2 × 100",
+    "value": 4.0,
+    "check": "0.08/2*100",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Coupons left N = 4 × 2",
+    "value": 8.0,
+    "check": "4*2",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.500000001
+    }
+   },
+   {
+    "label": "Six-month yield R = 6%/2",
+    "value": 3.0,
+    "check": "6/2",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "PV of the coupons",
+    "value": 28.0788,
+    "check": "4/0.03*(1-1/1.03**8)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "PV of the face value",
+    "value": 78.9409,
+    "check": "100/1.03**8",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Price B per 100 par",
+    "value": 107.0197,
+    "check": "4/0.03*(1-1/1.03**8)+100/1.03**8",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   }
+  ],
+  "solution": [
+   "FV = $100, PMT = 8%/2 × $100 = $4 every six months, N = 4 × 2 = 8 six-month periods, R = 6%/2 = 3% per six months.",
+   "PV = PMT/R × (1 − 1/(1 + R)^N) + FV/(1 + R)^N = 4/0.03 × (1 − 1/1.03^8) + 100/1.03^8",
+   "= 28.0788 + 78.9409 = $107.019692 per 100 par"
+  ],
+  "keystrokes": [
+   "N = 8, I/Y = 3, PMT = 4, FV = 100, CPT PV = −107.0197 (FV and PMT positive, PV negative)"
+  ],
+  "errors": [
+   {
+    "id": "coupon-as-yield",
+    "label": "Discounted at the 8% coupon rate",
+    "value": 100.0,
+    "check": "4/0.04*(1-1/1.04**8)+100/1.04**8",
+    "explain": "The coupon rate gives PMT; the 6% yield on similar bonds gives R."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Used annual coupons of $8 at 6% for 4 years",
+    "value": 106.9302,
+    "check": "8/0.06*(1-1/1.06**4)+100/1.06**4",
+    "explain": "The bond pays every six months: halve the coupon and the APR, double the years."
+   },
+   {
+    "id": "n-years",
+    "label": "Used N = 4 with the six-month rate",
+    "value": 103.7171,
+    "check": "4/0.03*(1-1/1.03**4)+100/1.03**4",
+    "explain": "Four years hold eight coupon periods."
+   },
+   {
+    "id": "no-face-term",
+    "label": "Left out the face value",
+    "value": 28.0788,
+    "check": "4/0.03*(1-1/1.03**8)",
+    "explain": "The $100 face at maturity is part of the price: add FV/(1 + R)^N."
+   }
+  ],
+  "explanation": "The professor's worked example: halve the coupon and the APR, double the years, then annuity of coupons plus PV of face. The bond trades at a premium because its 8% coupon beats the 6% yield.",
+  "source": "official",
+  "ref": "L03 s34; HW 0915 p2"
+ },
+ {
+  "id": "q07-006",
+  "concept": "c07-bond-terminology",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Suppose we buy $1M of a 6% bond that pays coupons semi-annually. What coupon payment do we receive every six months? Answer in $.",
+  "answer": 30000.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "0.06/2*1000000",
+  "steps": [
+   {
+    "label": "PMT = 6%/2 × $1,000,000",
+    "value": 30000.0,
+    "check": "0.06/2*1000000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "'$1M of a bond' means $1M of face value: FV = $1,000,000.",
+   "PMT = 6%/2 × $1,000,000 = $30,000 every six months.",
+   "We are told nothing about the price (PV) or the yield."
+  ],
+  "keystrokes": [
+   "0.06 ÷ 2 × 1,000,000 = 30,000"
+  ],
+  "errors": [
+   {
+    "id": "annual-periodic",
+    "label": "Gave the annual coupon",
+    "value": 60000.0,
+    "check": "0.06*1000000",
+    "explain": "Semi-annual coupons split the 6% into two payments of 3% of face."
+   },
+   {
+    "id": "monthly-coupon",
+    "label": "Divided the coupon rate by 12",
+    "value": 5000.0,
+    "check": "0.06/12*1000000",
+    "explain": "Bonds pay every six months, not monthly."
+   }
+  ],
+  "explanation": "Bond quantity is measured in face value, and the coupon rate (halved) times face gives the coupon payment.",
+  "source": "official",
+  "ref": "L03 s36"
+ },
+ {
+  "id": "q07-007",
+  "concept": "c07-premium-par-discount",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Your company wants to raise $100M of debt capital by issuing $100M (face value) of semi-annual bonds with a 10-year maturity, and it wants them to trade initially at close to par so that it receives approximately $100M. If bonds of similar-risk companies are yielding 8% (APR), what coupon rate should it offer? Answer in % per annum (APR).",
+  "answer": 8.0,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "2*(8/2)",
+  "steps": [
+   {
+    "label": "Six-month yield on similar bonds",
+    "value": 4.0,
+    "check": "8/2",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Coupon rate (APR) that makes B = FV",
+    "value": 8.0,
+    "check": "2*(8/2)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "A bond trades at par when its yield equals its coupon rate, stated the same way.",
+   "Similar bonds yield 8% APR (4% per six months), so a coupon of 4% per six months, 8% APR, prices the issue at par.",
+   "Check: with PMT = R the formula gives B = PMT/R × (1 − v^N) + FV × v^N = FV."
+  ],
+  "keystrokes": [
+   "No calculation needed: coupon rate = yield = 8% APR. Check: N = 20, I/Y = 4, PMT = 4, FV = 100, CPT PV = −100"
+  ],
+  "errors": [
+   {
+    "id": "six-month-as-annual",
+    "label": "Gave the six-month rate",
+    "value": 4.0,
+    "check": "8/2",
+    "explain": "4% is the rate per six months; coupon rates are quoted per annum."
+   },
+   {
+    "id": "ear-for-apr",
+    "label": "Converted the yield to an EAR",
+    "value": 8.16,
+    "check": "(1.04**2-1)*100",
+    "explain": "The yield is already an APR with semi-annual compounding, the same way coupon rates are quoted."
+   },
+   {
+    "id": "apr-from-ear",
+    "label": "Treated the 8% as an EAR and converted it",
+    "value": 7.85,
+    "check": "2*(1.08**0.5-1)*100",
+    "explain": "Bond yields are quoted as APRs with semi-annual compounding, so 8% is already the APR."
+   }
+  ],
+  "explanation": "Par needs yield = coupon, so set the coupon equal to the 8% APR that similar bonds yield.",
+  "source": "official",
+  "ref": "L03 s49"
+ },
+ {
+  "id": "q07-008",
+  "concept": "c07-accrued-interest",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Today is 1 October 2026 and we are buying a 6% corporate bond maturing on 1 December 2028, with coupons every six months on 1 June and 1 December. The clean price is quoted at $101 (per 100 par) and US corporate bonds use the 30/360 convention. How much will we pay per 100 par? Answer in $.",
+  "answer": 103.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.005
+  },
+  "check": "101+(4*30)/(6*30)*(0.06/2*100)",
+  "steps": [
+   {
+    "label": "Coupon per six months PMT = 6%/2 × 100",
+    "value": 3.0,
+    "check": "0.06/2*100",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Months elapsed since 1 June",
+    "value": 4.0,
+    "check": "4",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.500000001
+    }
+   },
+   {
+    "label": "Accrued interest = 4/6 × PMT",
+    "value": 2.0,
+    "check": "(4*30)/(6*30)*(0.06/2*100)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Dirty price = clean + accrued",
+    "value": 103.0,
+    "check": "101+(4*30)/(6*30)*(0.06/2*100)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "The last coupon was paid on 1 June 2026 and the next is on 1 December 2026, so 4 of the 6 months have elapsed.",
+   "PMT = 6%/2 × $100 = $3 per 100 par.",
+   "Accrued interest = (4 × 30 days)/(6 × 30 days) × $3 = $2 per 100 par.",
+   "Dirty price = clean price + accrued interest = $101 + $2 = $103 per 100 par."
+  ],
+  "keystrokes": [
+   "4 ÷ 6 × 3 = 2; 101 + 2 = 103"
+  ],
+  "errors": [
+   {
+    "id": "remaining-not-elapsed",
+    "label": "Used the 2 months still to go",
+    "value": 102.0,
+    "check": "101+2/6*3",
+    "explain": "The seller earned the months already elapsed (4), not the months remaining."
+   },
+   {
+    "id": "annual-coupon-ai",
+    "label": "Used the annual coupon of $6",
+    "value": 105.0,
+    "check": "101+4/6*6",
+    "explain": "Accrued interest is a share of the next six-month coupon, $3."
+   },
+   {
+    "id": "clean-minus-ai",
+    "label": "Subtracted the accrued interest",
+    "value": 99.0,
+    "check": "101-4/6*3",
+    "explain": "The buyer pays the seller for the interest earned so far: add it to the clean price."
+   }
+  ],
+  "explanation": "Value the bond as if on a coupon date (clean, $101), then add the seller's share of the next coupon: 4/6 × $3 = $2.",
+  "source": "official",
+  "ref": "L03 s55; HW 0917 p2"
+ },
+ {
+  "id": "q07-009",
+  "concept": "c07-modified-duration",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Suppose you have a bond portfolio worth $20M with duration 6.78. Suppose interest rates unexpectedly rise by 25 bps. What is the expected change in portfolio value? Answer in $ (negative for a fall).",
+  "answer": -339000.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1.0
+  },
+  "check": "-6.78*20000000*0.0025",
+  "steps": [
+   {
+    "label": "Δy = 25 bp in decimals",
+    "value": 0.0025,
+    "check": "25*0.0001",
+    "unit": "",
+    "tolerance": {
+     "abs": 5e-05
+    }
+   },
+   {
+    "label": "ΔB ≈ −D* × B × Δy",
+    "value": -339000.0,
+    "check": "-6.78*20000000*0.0025",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1.0
+    }
+   }
+  ],
+  "solution": [
+   "25 basis points = 25 × 0.0001 = 0.0025.",
+   "ΔB ≈ −D* × B × Δy = −6.78 × $20,000,000 × 0.0025 = −$339,000.",
+   "The portfolio is expected to fall to about $19,661,000."
+  ],
+  "keystrokes": [
+   "6.78 × 20,000,000 × 0.0025 = 339,000, then change the sign: −339,000"
+  ],
+  "errors": [
+   {
+    "id": "bp-scale",
+    "label": "Used 0.025 (2.5%) for 25 bp",
+    "value": -3390000.0,
+    "check": "-6.78*20000000*0.025",
+    "explain": "One basis point is 0.01% = 0.0001, so 25 bp is 0.0025."
+   },
+   {
+    "id": "pct-decimal-mix",
+    "label": "Used 0.25 for 25 bp",
+    "value": -33900000.0,
+    "check": "-6.78*20000000*0.25",
+    "explain": "0.25% is 0.0025 in decimals."
+   },
+   {
+    "id": "sign-delta-b",
+    "label": "Dropped the minus sign",
+    "value": 339000.0,
+    "check": "6.78*20000000*0.0025",
+    "explain": "Yields up means prices down: ΔB is negative."
+   }
+  ],
+  "explanation": "Duration says the portfolio loses about 6.78 × 0.25% = 1.695% of its value: −$339,000.",
+  "source": "official",
+  "ref": "L03 s66"
+ },
+ {
+  "id": "q07-010",
+  "concept": "c07-modified-duration",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "If yields increase by 0.01% (1 basis point) and your bond portfolio, worth $1,000,000, has duration 3, by about how much should its value drop?",
+  "options": [
+   "$3",
+   "$30",
+   "$300",
+   "$3,000",
+   "$30,000"
+  ],
+  "answer": 2,
+  "explanation": "ΔB ≈ −D* × B × Δy = −3 × 1,000,000 × 0.0001 = −$300, a drop of 0.03% to about $999,700. $3,000 treats 1 bp as 0.001, $30,000 treats it as a full point (0.01), and $30 treats it as 0.00001.",
+  "source": "official",
+  "ref": "L03 s62"
+ },
+ {
+  "id": "q07-011",
+  "concept": "c07-premium-par-discount",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Sketching the price-yield relations per $100 par for two 5% bonds with semi-annual coupons, one with 4 years and one with 10 years remaining until maturity: what is the 10-year bond's price at a yield of 0%? Answer in $ per 100 par.",
+  "answer": 150.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.005
+  },
+  "check": "20*(0.05/2*100)+100",
+  "steps": [
+   {
+    "label": "Coupon per six months",
+    "value": 2.5,
+    "check": "0.05/2*100",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Coupons left N",
+    "value": 20.0,
+    "check": "10*2",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.500000001
+    }
+   },
+   {
+    "label": "Price at 0% yield = N × PMT + FV",
+    "value": 150.0,
+    "check": "20*(0.05/2*100)+100",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "At a 0% yield nothing is discounted, so the price is simply the sum of all cash flows.",
+   "PMT = 5%/2 × 100 = $2.50; N = 10 × 2 = 20.",
+   "B(0%) = 20 × 2.50 + 100 = $150 (the 4-year bond: 8 × 2.50 + 100 = $120)."
+  ],
+  "keystrokes": [
+   "20 × 2.5 + 100 = 150"
+  ],
+  "errors": [
+   {
+    "id": "n-years",
+    "label": "Counted 10 coupons instead of 20",
+    "value": 125.0,
+    "check": "10*2.5+100",
+    "explain": "Semi-annual coupons: 10 years hold 20 payments."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Used $5 coupons twice a year",
+    "value": 200.0,
+    "check": "20*5+100",
+    "explain": "Each semi-annual coupon is half of 5% of face, $2.50."
+   },
+   {
+    "id": "par-at-zero",
+    "label": "Assumed the price stays at par",
+    "value": 100.0,
+    "check": "100",
+    "explain": "Par (100) is where the yield equals the 5% coupon; at 0% the price is the undiscounted sum."
+   }
+  ],
+  "explanation": "The vertical intercept of a price-yield curve is the sum of the cash flows; both curves pass through 100 at a 5% yield, and the 10-year curve starts higher and falls more steeply.",
+  "source": "official",
+  "ref": "L03 s47; HW 0917 p1"
+ },
+ {
+  "id": "q07-012",
+  "concept": "c07-interest-rate-risk",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "In the professor's sketch of price against yield for two 5% semi-annual bonds per $100 par, one with 4 years and one with 10 years remaining, which description of the two curves is correct?",
+  "options": [
+   "They cross at a 5% yield (price 100) and the 4-year curve is steeper",
+   "They cross at a 0% yield (price 100) and the 4-year curve is steeper",
+   "They are parallel, the 10-year curve lying 30 above the 4-year curve",
+   "They cross at a 5% yield (price 100) and the 10-year curve is steeper",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "At a 0% yield the 4-year bond is worth 120 and the 10-year bond 150. At a 5% yield (= coupon) both are worth exactly par, 100, so the curves cross there. The 10-year curve falls further for every change in yield, so it is steeper: longer tenors are affected more by yield changes. Neither curve is parallel to the other.",
+  "source": "official",
+  "ref": "L03 s47; HW 0917 p1"
+ },
+ {
+  "id": "q07-013",
+  "concept": "c07-macaulay-duration",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "What is the Macaulay duration of an unusual bond that pays $1,100 one year from today and $1,210 two years from today, if the discount rate is 10% EAR? (It makes no other payments.) Answer in years.",
+  "answer": 1.5,
+  "unit": "years",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(1100/1.1*1+1210/1.1**2*2)/(1100/1.1+1210/1.1**2)",
+  "steps": [
+   {
+    "label": "PV of the year-1 payment",
+    "value": 1000.0,
+    "check": "1100/1.1",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "PV of the year-2 payment",
+    "value": 1000.0,
+    "check": "1210/1.1**2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Price = sum of PVs",
+    "value": 2000.0,
+    "check": "1100/1.1+1210/1.1**2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "D = Σ(t × PV)/Σ PV",
+    "value": 1.5,
+    "check": "(1100/1.1*1+1210/1.1**2*2)/(1100/1.1+1210/1.1**2)",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "PV1 = 1,100/1.10 = $1,000 and PV2 = 1,210/1.10^2 = $1,000, so the price is $2,000.",
+   "D = (1 × 1,000 + 2 × 1,000)/2,000 = 1.5 years."
+  ],
+  "keystrokes": [
+   "1100 ÷ 1.1 = 1000; 1210 ÷ 1.1² = 1000",
+   "(1 × 1000 + 2 × 1000) ÷ 2000 = 1.5"
+  ],
+  "errors": [
+   {
+    "id": "undiscounted-weights",
+    "label": "Weighted the times by the raw cash flows",
+    "value": 1.52,
+    "check": "(1100*1+1210*2)/(1100+1210)",
+    "explain": "The weights are the present values of the payments, not the payments themselves."
+   },
+   {
+    "id": "maturity-as-duration",
+    "label": "Gave the maturity",
+    "value": 2.0,
+    "check": "2",
+    "explain": "Only a zero has duration equal to its maturity; here half the value arrives after one year."
+   }
+  ],
+  "explanation": "Each payment is worth $1,000 today, so the PV-weighted average time is halfway between years 1 and 2.",
+  "source": "official",
+  "ref": "RS4 s41-44"
+ },
+ {
+  "id": "q07-014",
+  "concept": "c07-macaulay-duration",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "At a 10% EAR, Bond A (paying $1,100 in one year and $1,210 in two years) and Bond B (a zero paying $2,420 in two years) both cost $2,000 and both mature in two years. Compare their Macaulay durations: what does this tell you?",
+  "options": [
+   "A has less interest-rate risk because some of its money arrives earlier",
+   "B has less interest-rate risk because its single payment is larger",
+   "Both carry the same interest-rate risk because both mature in two years",
+   "A carries more default risk because it makes two payments, not one",
+   "B has less interest-rate risk because a zero has no coupons to reinvest"
+  ],
+  "answer": 0,
+  "explanation": "Duration measures exposure to interest-rate risk. A gets half its value back after one year, so its price is less sensitive to yield changes: roughly a 1.5% price change per 1-point yield change against about 2% for B (strictly, that sensitivity is the modified duration). Equal maturities do not mean equal risk, and duration says nothing about default risk.",
+  "source": "official",
+  "ref": "RS4 s45"
+ },
+ {
+  "id": "q07-015",
+  "concept": "c07-macaulay-duration",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Three years ago an investor bought $100,000 face value of a 5-year, 8% semi-annual bond, so 2 years remain. If the yield to maturity (compounded semi-annually) is now 5%, what is the bond's Macaulay duration today? Answer in years to three decimals.",
+  "answer": 1.891,
+  "unit": "years",
+  "tolerance": {
+   "abs": 0.005
+  },
+  "check": "(0.5*4000/1.025+1*4000/1.025**2+1.5*4000/1.025**3+2*104000/1.025**4)/(4000/1.025+4000/1.025**2+4000/1.025**3+104000/1.025**4)",
+  "steps": [
+   {
+    "label": "Six-month yield R",
+    "value": 2.5,
+    "check": "5/2",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Price B = Σ PV",
+    "value": 105642.96,
+    "check": "4000/1.025+4000/1.025**2+4000/1.025**3+104000/1.025**4",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Σ (years × PV)",
+    "value": 199767.81,
+    "check": "0.5*4000/1.025+1*4000/1.025**2+1.5*4000/1.025**3+2*104000/1.025**4",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "D = Σ(years × PV)/B",
+    "value": 1.891,
+    "check": "(0.5*4000/1.025+1*4000/1.025**2+1.5*4000/1.025**3+2*104000/1.025**4)/(4000/1.025+4000/1.025**2+4000/1.025**3+104000/1.025**4)",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "PMT = 8%/2 × 100,000 = $4,000; N = 4; R = 5%/2 = 2.5%.",
+   "PVs: 4,000/1.025 = 3,902.44; 4,000/1.025^2 = 3,807.26; 4,000/1.025^3 = 3,714.40; 104,000/1.025^4 = 94,218.87. B = $105,642.96.",
+   "Σ(years × PV) = 0.5 × 3,902.44 + 1 × 3,807.26 + 1.5 × 3,714.40 + 2 × 94,218.87 = 199,767.81.",
+   "D = 199,767.81/105,642.96 = 1.891 years (3.782 six-month periods ÷ 2)."
+  ],
+  "keystrokes": [
+   "N = 4, I/Y = 2.5, PMT = 4000, FV = 100000, CPT PV = −105,642.96",
+   "Weighted sum: 0.5 × 3902.44 + 1 × 3807.26 + 1.5 × 3714.40 + 2 × 94218.87 = 199,767.8; ÷ 105,642.96 = 1.891"
+  ],
+  "errors": [
+   {
+    "id": "periods-not-years",
+    "label": "Left the duration in six-month periods",
+    "value": 3.782,
+    "check": "2*1.8909713",
+    "explain": "Divide the period numbers by 2 (or the result by 2) to get years."
+   },
+   {
+    "id": "maturity-as-duration",
+    "label": "Gave the time to maturity",
+    "value": 2.0,
+    "check": "2",
+    "explain": "A coupon bond's duration is shorter than its maturity because coupons arrive earlier."
+   },
+   {
+    "id": "modified-for-macaulay",
+    "label": "Divided by 1 + y/2 (that is the modified duration)",
+    "value": 1.845,
+    "check": "1.8909713/1.025",
+    "explain": "D* = D/(1 + y/2) is a different measure; the question asks for Macaulay duration."
+   }
+  ],
+  "explanation": "Most of the value arrives at year 2 ($104,000) but three $4,000 coupons come earlier, so the PV-weighted time is a bit under 2 years: 1.891.",
+  "source": "official",
+  "ref": "RS4 s46-49"
+ },
+ {
+  "id": "q07-016",
+  "concept": "c07-macaulay-duration",
+  "also": [
+   "c07-zero-coupon"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "What is the Macaulay duration of a 10-year zero-coupon bond with a face value of $1,000 when the market interest rate is 10%? Assume semi-annual compounding. Work out the price first, then the duration in years.",
+  "answer": 10.0,
+  "unit": "years",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "20*(1000/1.05**20)/(1000/1.05**20)/2",
+  "steps": [
+   {
+    "label": "Six-month rate R",
+    "value": 5.0,
+    "check": "10/2",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Price P0 = 1,000/1.05^20",
+    "value": 376.89,
+    "check": "1000/1.05**20",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Duration in six-month periods",
+    "value": 20.0,
+    "check": "20*(1000/1.05**20)/(1000/1.05**20)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Duration in years",
+    "value": 10.0,
+    "check": "20*(1000/1.05**20)/(1000/1.05**20)/2",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "R = 10%/2 = 5% per six months, N = 20; P0 = 1,000/1.05^20 = $376.89.",
+   "There is one cash flow, so D = 20 × 376.89/376.89 = 20 periods = 10 years: a zero's duration equals its maturity."
+  ],
+  "keystrokes": [
+   "N = 20, I/Y = 5, PMT = 0, FV = 1000, CPT PV = −376.89"
+  ],
+  "errors": [
+   {
+    "id": "periods-not-years",
+    "label": "Left the answer in six-month periods",
+    "value": 20.0,
+    "check": "20",
+    "explain": "20 half-years is 10 years."
+   },
+   {
+    "id": "modified-for-macaulay",
+    "label": "Gave the modified duration",
+    "value": 9.52,
+    "check": "10/1.05",
+    "explain": "D* = D/(1 + y/2) = 9.52 is the sensitivity measure, not Macaulay duration."
+   }
+  ],
+  "explanation": "No summation is needed: a zero has a single cash flow at maturity, so its Macaulay duration is its maturity, 10 years.",
+  "source": "official",
+  "ref": "RS4 s50"
+ },
+ {
+  "id": "q07-017",
+  "concept": "c07-ytm",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 1,
+  "stem": "Is a bond's yield to maturity the same thing as its required return? Is it the same as its coupon rate?",
+  "options": [
+   "Same as the coupon rate but not the required return",
+   "Same as the required return but not the coupon rate",
+   "Same as both the required return and the coupon rate",
+   "Same as neither: it is the annual coupon over the price",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "The YTM is the market's required return on the bond, the rate that discounts its cash flows to the market price. The coupon rate is fixed in the indenture and equals the YTM only when the bond happens to sell at par. Annual coupon over price is the textbook's current yield, a different measure.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 1"
+ },
+ {
+  "id": "q07-018",
+  "concept": "c07-ytm",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "Prairie Rail issued 9% coupon bonds at par. Three years later the required return on the same bonds is 6.5%. What are the bonds' coupon rate and yield to maturity now?",
+  "options": [
+   "Coupon rate 6.5%, YTM 9%",
+   "Coupon rate 6.5%, YTM 6.5%",
+   "Coupon rate 9%, YTM 9%",
+   "Coupon rate 7.75%, YTM 6.5%",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "None of the listed pairs is right: the coupon rate is written into the bond, so it stays at 9%, and the YTM is the market's required return, now 6.5%, so the bond trades at a premium. The coupon only matched the yield on the day the bond was issued at par; it is never reset towards the market rate.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 1"
+ },
+ {
+  "id": "q07-019",
+  "concept": "c07-interest-rate-risk",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 1,
+  "stem": "You buy a newly issued 7% coupon, 20-year Laurentian Hydro bond at par. Soon afterwards, yields on similar bonds jump to 13%. What happens to the value of your bond, and why?",
+  "options": [
+   "It rises above par, because new bonds now pay a higher coupon",
+   "It stays at par, because its coupon and face value are fixed",
+   "It falls, because the issuer must now raise its coupon to 13%",
+   "It rises, because a higher yield means a higher present value",
+   "It falls below par as its fixed flows are discounted at 13%"
+  ],
+  "answer": 4,
+  "explanation": "The bond's coupons and face are fixed, so when the discount rate rises to 13% their present value falls: the bond now trades at a deep discount. Its coupon does not change to 13%; only new bonds would carry the higher coupon.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 2"
+ },
+ {
+  "id": "q07-020",
+  "concept": "c07-interest-rate-risk",
+  "also": [
+   "c07-bond-pricing"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A newly issued Fundy Power bond with a 6.5% coupon (paid semi-annually), 25 years to maturity and $1,000 face was bought at par. Immediately afterwards, yields on similar bonds jump to 12% (APR). What is the bond worth now? Answer in $.",
+  "answer": 566.55,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "32.5/0.06*(1-1/1.06**50)+1000/1.06**50",
+  "steps": [
+   {
+    "label": "Coupon per six months",
+    "value": 32.5,
+    "check": "0.065/2*1000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "New six-month yield R",
+    "value": 6.0,
+    "check": "12/2",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Price at the new yield",
+    "value": 566.55,
+    "check": "32.5/0.06*(1-1/1.06**50)+1000/1.06**50",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "PMT = 6.5%/2 × 1,000 = $32.50; N = 25 × 2 = 50; R = 12%/2 = 6%.",
+   "B = 32.50/0.06 × (1 − 1/1.06^50) + 1,000/1.06^50 = 512.26 + 54.29 = $566.55.",
+   "The bond lost about 43% of its value."
+  ],
+  "keystrokes": [
+   "N = 50, I/Y = 6, PMT = 32.5, FV = 1000, CPT PV = −566.55"
+  ],
+  "errors": [
+   {
+    "id": "coupon-as-yield",
+    "label": "Kept discounting at the 6.5% coupon",
+    "value": 1000.0,
+    "check": "1000",
+    "explain": "The coupon gives PMT; the new 12% market yield gives R."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Used annual coupons at 12% for 25 years",
+    "value": 568.63,
+    "check": "65/0.12*(1-1/1.12**25)+1000/1.12**25",
+    "explain": "Semi-annual coupons: R = 6% per six months for 50 periods."
+   },
+   {
+    "id": "n-years",
+    "label": "Used N = 25 with the six-month rate",
+    "value": 648.46,
+    "check": "32.5/0.06*(1-1/1.06**25)+1000/1.06**25",
+    "explain": "25 years hold 50 coupon periods."
+   }
+  ],
+  "explanation": "Same fixed cash flows, higher discount rate: the price falls from $1,000 to $566.55. Long bonds suffer most from a jump in yields.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 2"
+ },
+ {
+  "id": "q07-021",
+  "concept": "c07-bond-pricing",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Montcalm Rail, a Quebec company, has a bond outstanding with a $1,000 par value, 21 years to maturity and a 4.1% coupon paid once a year. If its yield to maturity is 5.3% per annum, what is its price? Answer in $.",
+  "answer": 850.13,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "41/0.053*(1-1/1.053**21)+1000/1.053**21",
+  "steps": [
+   {
+    "label": "Annual coupon",
+    "value": 41.0,
+    "check": "0.041*1000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "PV of the 21 coupons",
+    "value": 512.06,
+    "check": "41/0.053*(1-1/1.053**21)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "PV of the face",
+    "value": 338.07,
+    "check": "1000/1.053**21",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Price",
+    "value": 850.13,
+    "check": "41/0.053*(1-1/1.053**21)+1000/1.053**21",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "Annual coupons: PMT = 4.1% × 1,000 = $41, N = 21, R = 5.3%.",
+   "B = 41/0.053 × (1 − 1/1.053^21) + 1,000/1.053^21 = 512.06 + 338.07 = $850.13."
+  ],
+  "keystrokes": [
+   "N = 21, I/Y = 5.3, PMT = 41, FV = 1000, CPT PV = −850.13"
+  ],
+  "errors": [
+   {
+    "id": "semi-for-annual",
+    "label": "Treated the coupons as semi-annual",
+    "value": 849.06,
+    "check": "20.5/0.0265*(1-1/1.0265**42)+1000/1.0265**42",
+    "explain": "This bond pays once a year, so use the full coupon, the annual yield and N = 21."
+   },
+   {
+    "id": "coupon-as-yield",
+    "label": "Discounted at the 4.1% coupon",
+    "value": 1000.0,
+    "check": "1000",
+    "explain": "Discounting at the coupon rate always gives par."
+   },
+   {
+    "id": "no-face-term",
+    "label": "Left out the face value",
+    "value": 512.06,
+    "check": "41/0.053*(1-1/1.053**21)",
+    "explain": "Add the PV of the $1,000 repaid in year 21."
+   }
+  ],
+  "explanation": "Annual-pay bonds use the same formula with yearly periods. The yield is above the coupon, so the bond sells at a discount.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 3"
+ },
+ {
+  "id": "q07-022",
+  "concept": "c07-ytm",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A Yukon mining company's bond pays a 4.6% coupon once a year, matures in 14 years and sells for 104.62% of its $1,000 par value. What is its yield to maturity? Answer in % per annum.",
+  "answer": 4.16,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "4.158053",
+  "steps": [
+   {
+    "label": "Price in $",
+    "value": 1046.2,
+    "check": "1.0462*1000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Yield found by trial (or CPT I/Y)",
+    "value": 4.1581,
+    "check": "4.158053",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Check: price at 4.158053%",
+    "value": 1046.2,
+    "check": "46/0.04158053*(1-1/1.04158053**14)+1000/1.04158053**14",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Price = 104.62% × 1,000 = $1,046.20; PMT = $46 a year; N = 14; FV = 1,000.",
+   "Solve 1,046.20 = 46/R × (1 − 1/(1 + R)^14) + 1,000/(1 + R)^14 by trial: R = 4.158% (the bond is at a premium, so R < 4.6%).",
+   "Annual coupons, so the YTM is 4.16% per annum."
+  ],
+  "keystrokes": [
+   "N = 14, PV = −1046.20, PMT = 46, FV = 1000, CPT I/Y = 4.158"
+  ],
+  "errors": [
+   {
+    "id": "coupon-as-yield",
+    "label": "Gave the coupon rate",
+    "value": 4.6,
+    "check": "4.6",
+    "explain": "The bond trades above par, so its yield must be below its 4.6% coupon."
+   },
+   {
+    "id": "coupon-over-price",
+    "label": "Divided the coupon by the price",
+    "value": 4.4,
+    "check": "46/1046.2*100",
+    "explain": "Coupon ÷ price ignores the $46.20 premium lost by maturity; the YTM solves the full bond equation."
+   }
+  ],
+  "explanation": "Solve the bond formula for R. A premium bond's yield is below its coupon, a quick sanity check on the answer.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 4"
+ },
+ {
+  "id": "q07-023",
+  "concept": "c07-bond-pricing",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Okanagan Orchards has bonds with annual coupons, 11 years to maturity and a $1,000 par value, selling for $962.40. At this price they yield 5.4% per annum. What must their coupon rate be? Answer in %.",
+  "answer": 4.94,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(962.40-1000/1.054**11)/((1-1/1.054**11)/0.054)/1000*100",
+  "steps": [
+   {
+    "label": "PV of the face",
+    "value": 560.73,
+    "check": "1000/1.054**11",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "PV of the coupons = price − PV of face",
+    "value": 401.67,
+    "check": "962.40-1000/1.054**11",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Annuity factor (1 − 1.054^−11)/0.054",
+    "value": 8.1346,
+    "check": "(1-1/1.054**11)/0.054",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Annual coupon PMT",
+    "value": 49.38,
+    "check": "(962.40-1000/1.054**11)/((1-1/1.054**11)/0.054)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Coupon rate",
+    "value": 4.94,
+    "check": "(962.40-1000/1.054**11)/((1-1/1.054**11)/0.054)/1000*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "PV of face = 1,000/1.054^11 = $560.73, so the coupons are worth 962.40 − 560.73 = $401.67.",
+   "Annuity factor = (1 − 1/1.054^11)/0.054 = 8.1346, so PMT = 401.67/8.1346 = $49.38 a year.",
+   "Coupon rate = 49.38/1,000 = 4.94%."
+  ],
+  "keystrokes": [
+   "N = 11, I/Y = 5.4, PV = −962.40, FV = 1000, CPT PMT = 49.38"
+  ],
+  "errors": [
+   {
+    "id": "yield-as-coupon",
+    "label": "Set the coupon equal to the yield",
+    "value": 5.4,
+    "check": "5.4",
+    "explain": "The bond sells below par, so its coupon must be below the 5.4% yield."
+   },
+   {
+    "id": "price-times-yield",
+    "label": "Multiplied the price by the yield",
+    "value": 5.2,
+    "check": "962.40*0.054/1000*100",
+    "explain": "Solve the bond equation for PMT; price × yield ignores the gain to face at maturity."
+   }
+  ],
+  "explanation": "Run the bond formula backwards for PMT. A discount bond's coupon is below its yield, which this answer respects.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 5"
+ },
+ {
+  "id": "q07-024",
+  "concept": "c07-bond-pricing",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Kelso Industries issued 12-year bonds a year ago at a coupon rate of 5.6%. The bonds make semi-annual payments and have a $1,000 par value. If their YTM is now 4.9% (APR), what is the current bond price? Answer in $.",
+  "answer": 1058.98,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "28/0.0245*(1-1/1.0245**22)+1000/1.0245**22",
+  "steps": [
+   {
+    "label": "Coupon per six months",
+    "value": 28.0,
+    "check": "0.056/2*1000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Coupons left N",
+    "value": 22.0,
+    "check": "11*2",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.500000001
+    }
+   },
+   {
+    "label": "Six-month yield R",
+    "value": 2.45,
+    "check": "4.9/2",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Price",
+    "value": 1058.98,
+    "check": "28/0.0245*(1-1/1.0245**22)+1000/1.0245**22",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "One year has passed, so 11 years (22 coupons) remain.",
+   "PMT = 5.6%/2 × 1,000 = $28; R = 4.9%/2 = 2.45%.",
+   "B = 28/0.0245 × (1 − 1/1.0245^22) + 1,000/1.0245^22 = $1,058.98."
+  ],
+  "keystrokes": [
+   "N = 22, I/Y = 2.45, PMT = 28, FV = 1000, CPT PV = −1,058.98"
+  ],
+  "errors": [
+   {
+    "id": "original-maturity",
+    "label": "Used the original 12 years (24 coupons)",
+    "value": 1062.94,
+    "check": "28/0.0245*(1-1/1.0245**24)+1000/1.0245**24",
+    "explain": "The bonds were issued a year ago: only 22 coupons remain."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Used annual coupons at 4.9% for 11 years",
+    "value": 1058.45,
+    "check": "56/0.049*(1-1/1.049**11)+1000/1.049**11",
+    "explain": "Semi-annual payments need six-month periods."
+   },
+   {
+    "id": "coupon-as-yield",
+    "label": "Discounted at the coupon rate",
+    "value": 1000.0,
+    "check": "1000",
+    "explain": "The 4.9% YTM is the discount rate; the coupon gives PMT."
+   }
+  ],
+  "explanation": "Count the coupons left, not the original term; the coupon beats the yield, so the bond is at a premium.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 6"
+ },
+ {
+  "id": "q07-025",
+  "concept": "c07-ytm",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Harbourfront Corp. issued 20-year bonds 4 years ago at a coupon rate of 5.2%. The bonds make semi-annual payments and sell for 94.8% of par. What is their yield to maturity? Answer in % per annum (APR).",
+  "answer": 5.7,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "2*2.8498588",
+  "steps": [
+   {
+    "label": "Coupons left N",
+    "value": 32.0,
+    "check": "16*2",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.500000001
+    }
+   },
+   {
+    "label": "Six-month yield R (trial or CPT I/Y)",
+    "value": 2.8499,
+    "check": "2.8498588",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Check: price per 100 at that R",
+    "value": 94.8,
+    "check": "2.6/0.028498588*(1-1/1.028498588**32)+100/1.028498588**32",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "YTM (APR) = 2R",
+    "value": 5.7,
+    "check": "2*2.8498588",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "Per 100 par: PV = 94.80, PMT = 5.2%/2 × 100 = 2.60, FV = 100, N = (20 − 4) × 2 = 32.",
+   "Solve for R: R = 2.8499% per six months (above the 2.6% coupon rate per period, as a discount bond must be).",
+   "YTM = 2 × 2.8499% = 5.70% APR with semi-annual compounding."
+  ],
+  "keystrokes": [
+   "N = 32, PV = −94.8, PMT = 2.6, FV = 100, CPT I/Y = 2.8499; × 2 = 5.70"
+  ],
+  "errors": [
+   {
+    "id": "six-month-as-annual",
+    "label": "Reported the six-month rate",
+    "value": 2.85,
+    "check": "2.8498588",
+    "explain": "The calculator's I/Y is per six months; double it for the APR yield."
+   },
+   {
+    "id": "original-maturity",
+    "label": "Used the original 40 coupons",
+    "value": 5.64,
+    "check": "5.6368170",
+    "explain": "Four years have passed, so 32 coupons remain."
+   },
+   {
+    "id": "coupon-as-yield",
+    "label": "Gave the coupon rate",
+    "value": 5.2,
+    "check": "5.2",
+    "explain": "A bond selling below par yields more than its coupon."
+   }
+  ],
+  "explanation": "Solve for the six-month R with 32 coupons left, then double it to quote the yield as an APR.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 7"
+ },
+ {
+  "id": "q07-026",
+  "concept": "c07-bond-pricing",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Lakehead Paper's bonds have 13.5 years to maturity, a YTM of 5.6% (APR), a par value of $1,000 and a price of $1,038. They make semi-annual payments. What must their coupon rate be? Answer in % per annum.",
+  "answer": 6.0,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "2*(1038-1000/1.028**27)/((1-1/1.028**27)/0.028)/1000*100",
+  "steps": [
+   {
+    "label": "Coupons left N",
+    "value": 27.0,
+    "check": "13.5*2",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.500000001
+    }
+   },
+   {
+    "label": "PV of the face at 2.8%",
+    "value": 474.45,
+    "check": "1000/1.028**27",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "PMT = (price − PV face)/annuity factor",
+    "value": 30.02,
+    "check": "(1038-1000/1.028**27)/((1-1/1.028**27)/0.028)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Coupon rate = 2 × PMT/1,000",
+    "value": 6.0,
+    "check": "2*(1038-1000/1.028**27)/((1-1/1.028**27)/0.028)/1000*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "N = 13.5 × 2 = 27, R = 5.6%/2 = 2.8%.",
+   "PV of face = 1,000/1.028^27 = $474.45, so the coupons are worth 1,038 − 474.45 = $563.55.",
+   "Annuity factor = (1 − 1/1.028^27)/0.028 = 18.7698, so PMT = $30.02 every six months.",
+   "Coupon rate = 2 × 30.02/1,000 = 6.00%."
+  ],
+  "keystrokes": [
+   "N = 27, I/Y = 2.8, PV = −1038, FV = 1000, CPT PMT = 30.02; × 2 ÷ 1000 = 6.00%"
+  ],
+  "errors": [
+   {
+    "id": "yield-as-coupon",
+    "label": "Set the coupon equal to the yield",
+    "value": 5.6,
+    "check": "5.6",
+    "explain": "The bond sells above par, so its coupon must exceed its yield."
+   },
+   {
+    "id": "forgot-double",
+    "label": "Gave the six-month coupon as the rate",
+    "value": 3.0,
+    "check": "(1038-1000/1.028**27)/((1-1/1.028**27)/0.028)/1000*100",
+    "explain": "Coupon rates are quoted per annum: double the six-month PMT."
+   }
+  ],
+  "explanation": "Solve the formula for PMT with six-month periods, then annualize: 2 × $30.02 on $1,000 face is a 6.00% coupon.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 8"
+ },
+ {
+  "id": "q07-027",
+  "concept": "c07-zero-coupon",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You find a zero-coupon bond with a par value of $25,000 and 14 years to maturity. Its yield to maturity is 3.8%. Assuming semi-annual compounding periods, what is its price? Answer in $.",
+  "answer": 14759.2,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "25000/1.019**28",
+  "steps": [
+   {
+    "label": "Six-month rate R",
+    "value": 1.9,
+    "check": "3.8/2",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Periods N",
+    "value": 28.0,
+    "check": "14*2",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.500000001
+    }
+   },
+   {
+    "label": "Price = FV/(1 + R)^N",
+    "value": 14759.2,
+    "check": "25000/1.019**28",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "R = 3.8%/2 = 1.9%, N = 14 × 2 = 28.",
+   "B = 25,000/1.019^28 = $14,759.20."
+  ],
+  "keystrokes": [
+   "N = 28, I/Y = 1.9, PMT = 0, FV = 25000, CPT PV = −14,759.20"
+  ],
+  "errors": [
+   {
+    "id": "annual-periodic",
+    "label": "Compounded annually at 3.8%",
+    "value": 14831.23,
+    "check": "25000/1.038**14",
+    "explain": "The question fixes semi-annual compounding periods: R = 1.9% for 28 periods."
+   },
+   {
+    "id": "n-years",
+    "label": "Used the six-month rate for only 14 periods",
+    "value": 19208.85,
+    "check": "25000/1.019**14",
+    "explain": "14 years hold 28 six-month periods."
+   }
+  ],
+  "explanation": "A zero is a single lump sum: discount the face at the six-month rate for twice the years.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 9"
+ },
+ {
+  "id": "q07-028",
+  "concept": "c07-bond-pricing",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "The City of Lethbridge has a bond outstanding with a coupon rate of 3.2% paid semi-annually and 18 years to maturity. Its yield to maturity is 3.9% (APR) and its par value is $5,000. What is its price? Answer in $.",
+  "answer": 4550.34,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "80/0.0195*(1-1/1.0195**36)+5000/1.0195**36",
+  "steps": [
+   {
+    "label": "Coupon per six months on $5,000",
+    "value": 80.0,
+    "check": "0.032/2*5000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Six-month yield R",
+    "value": 1.95,
+    "check": "3.9/2",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Price",
+    "value": 4550.34,
+    "check": "80/0.0195*(1-1/1.0195**36)+5000/1.0195**36",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "PMT = 3.2%/2 × 5,000 = $80; N = 36; R = 1.95%.",
+   "B = 80/0.0195 × (1 − 1/1.0195^36) + 5,000/1.0195^36 = $4,550.34 (91.007% of par)."
+  ],
+  "keystrokes": [
+   "N = 36, I/Y = 1.95, PMT = 80, FV = 5000, CPT PV = −4,550.34"
+  ],
+  "errors": [
+   {
+    "id": "par-1000",
+    "label": "Priced it per $1,000 of face",
+    "value": 910.07,
+    "check": "16/0.0195*(1-1/1.0195**36)+1000/1.0195**36",
+    "explain": "This bond's face is $5,000: scale PMT and FV to it."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Used annual coupons at 3.9% for 18 years",
+    "value": 4553.3,
+    "check": "160/0.039*(1-1/1.039**18)+5000/1.039**18",
+    "explain": "Semi-annual coupons need six-month periods."
+   },
+   {
+    "id": "coupon-as-yield",
+    "label": "Discounted at the coupon rate",
+    "value": 5000.0,
+    "check": "5000",
+    "explain": "The yield, not the coupon, is the discount rate."
+   }
+  ],
+  "explanation": "Same formula with a $5,000 face: PMT and FV both scale with the face value.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 11"
+ },
+ {
+  "id": "q07-029",
+  "concept": "c07-bond-markets",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A dealer quotes a Government of Canada 3.5% bond maturing 1 March 2036 at bid 98.3720 and ask 98.4410 (clean, per 100 of face). How much would you pay, before accrued interest, for $25,000 face value? Answer in $.",
+  "answer": 24610.25,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "98.4410/100*25000",
+  "steps": [
+   {
+    "label": "Ask price as a fraction of face",
+    "value": 0.98441,
+    "check": "98.4410/100",
+    "unit": "",
+    "tolerance": {
+     "abs": 5e-07
+    }
+   },
+   {
+    "label": "Price for $25,000 face",
+    "value": 24610.25,
+    "check": "98.4410/100*25000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "You buy from the dealer at the ask: 98.4410% of face.",
+   "0.984410 × 25,000 = $24,610.25 (plus accrued interest at settlement)."
+  ],
+  "keystrokes": [
+   "98.441 ÷ 100 × 25,000 = 24,610.25"
+  ],
+  "errors": [
+   {
+    "id": "bid-for-ask",
+    "label": "Used the bid price",
+    "value": 24593.0,
+    "check": "98.3720/100*25000",
+    "explain": "The bid is what the dealer pays when you sell; buyers pay the ask."
+   },
+   {
+    "id": "units",
+    "label": "Treated the quote as per $1,000 of face",
+    "value": 2461.03,
+    "check": "98.4410/1000*25000",
+    "explain": "Prices are quoted per 100 of face (a percentage), so divide by 100."
+   }
+  ],
+  "explanation": "Quotes are percentages of face: buy at the ask, 98.441% × $25,000 = $24,610.25, then add accrued interest. Paying the bid ($24,593.00) is the seller's side of the market.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 16"
+ },
+ {
+  "id": "q07-030",
+  "concept": "c07-premium-par-discount",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "A quote shows a Government of Canada 4.75% bond maturing 1 December 2037: bid 109.6230, ask 109.7010, ask yield 3.71%. Which statement is correct?",
+  "options": [
+   "Discount bond: its yield is above its coupon rate",
+   "Premium bond: its yield is above its coupon rate",
+   "Par bond: the bid and ask both sit near 100",
+   "Premium bond: its yield is below its coupon rate",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "The price is above 100, so it is a premium bond, and premium bonds yield less than their coupon (3.71% < 4.75%). A discount bond would trade below 100 with a yield above its coupon.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 17"
+ },
+ {
+  "id": "q07-031",
+  "concept": "c07-bond-markets",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A Government of Canada 4.25% bond is quoted at bid 106.4180 and ask 106.4870 per 100 of face. What is the bid-ask spread in dollars on $20,000 of face value? Answer in $.",
+  "answer": 13.8,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.005
+  },
+  "check": "(106.4870-106.4180)/100*20000",
+  "steps": [
+   {
+    "label": "Spread per 100 of face",
+    "value": 0.069,
+    "check": "106.4870-106.4180",
+    "unit": "",
+    "tolerance": {
+     "abs": 5e-05
+    }
+   },
+   {
+    "label": "Spread on $20,000 face",
+    "value": 13.8,
+    "check": "(106.4870-106.4180)/100*20000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "Spread = 106.4870 − 106.4180 = 0.0690 per 100 of face.",
+   "On $20,000 of face: 0.0690/100 × 20,000 = $13.80."
+  ],
+  "keystrokes": [
+   "106.487 − 106.418 = 0.069; ÷ 100 × 20,000 = 13.80"
+  ],
+  "errors": [
+   {
+    "id": "units",
+    "label": "Treated the quote as per $1,000 of face",
+    "value": 1.38,
+    "check": "(106.4870-106.4180)/1000*20000",
+    "explain": "The quote is per 100 of face."
+   },
+   {
+    "id": "pct-decimal-mix",
+    "label": "Multiplied the spread by $20,000 without dividing by 100",
+    "value": 1380.0,
+    "check": "(106.4870-106.4180)*20000",
+    "explain": "0.078 per 100 means 0.078% of face."
+   }
+  ],
+  "explanation": "The spread is the dealer's gross profit on a round trip: (ask − bid)/100 × face.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 17"
+ },
+ {
+  "id": "q07-032",
+  "concept": "c07-premium-par-discount",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Bond X is a premium bond making semi-annual payments: coupon rate 6.6%, YTM 5.8% (APR), 12 years to maturity, $1,000 face. Work out its price today and its price 4 years from now if its YTM stays at 5.8%. Give the price in 4 years as your answer, in $.",
+  "answer": 1050.63,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "33/0.029*(1-1/1.029**16)+1000/1.029**16",
+  "steps": [
+   {
+    "label": "Price today (N = 24)",
+    "value": 1068.48,
+    "check": "33/0.029*(1-1/1.029**24)+1000/1.029**24",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Coupons left in 4 years",
+    "value": 16.0,
+    "check": "8*2",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.500000001
+    }
+   },
+   {
+    "label": "Price in 4 years (N = 16)",
+    "value": 1050.63,
+    "check": "33/0.029*(1-1/1.029**16)+1000/1.029**16",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "PMT = 6.6%/2 × 1,000 = $33; R = 5.8%/2 = 2.9%.",
+   "Today: N = 24, B = $1,068.48.",
+   "In 4 years: N = 16, B = 33/0.029 × (1 − 1/1.029^16) + 1,000/1.029^16 = $1,050.63."
+  ],
+  "keystrokes": [
+   "N = 16, I/Y = 2.9, PMT = 33, FV = 1000, CPT PV = −1,050.63"
+  ],
+  "errors": [
+   {
+    "id": "price-unchanged",
+    "label": "Assumed the price stays at today's level",
+    "value": 1068.48,
+    "check": "33/0.029*(1-1/1.029**24)+1000/1.029**24",
+    "explain": "With the yield unchanged, a premium bond's price still falls towards par as it ages."
+   },
+   {
+    "id": "n-years",
+    "label": "Used N = 8 (years, not coupons)",
+    "value": 1028.2,
+    "check": "33/0.029*(1-1/1.029**8)+1000/1.029**8",
+    "explain": "8 years left means 16 coupons."
+   }
+  ],
+  "explanation": "A premium bond loses part of its premium each year as maturity approaches: $1,068.48 today, $1,050.63 in 4 years, $1,000 at maturity.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 18"
+ },
+ {
+  "id": "q07-033",
+  "concept": "c07-premium-par-discount",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Bond Y is a discount bond making semi-annual payments: coupon rate 5.8%, YTM 6.6% (APR), 12 years to maturity, $1,000 face. Work out its price today and its price 11 years from now (1 year before maturity) if its YTM stays at 6.6%. Give the later price as your answer, in $.",
+  "answer": 992.38,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "29/0.033*(1-1/1.033**2)+1000/1.033**2",
+  "steps": [
+   {
+    "label": "Price today (N = 24)",
+    "value": 934.4,
+    "check": "29/0.033*(1-1/1.033**24)+1000/1.033**24",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Coupons left with 1 year to go",
+    "value": 2.0,
+    "check": "1*2",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.500000001
+    }
+   },
+   {
+    "label": "Price with 1 year left (N = 2)",
+    "value": 992.38,
+    "check": "29/0.033*(1-1/1.033**2)+1000/1.033**2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "PMT = 5.8%/2 × 1,000 = $29; R = 6.6%/2 = 3.3%.",
+   "Today: N = 24, B = $934.40.",
+   "With 1 year left: N = 2, B = 29/0.033 × (1 − 1/1.033^2) + 1,000/1.033^2 = $992.38."
+  ],
+  "keystrokes": [
+   "N = 2, I/Y = 3.3, PMT = 29, FV = 1000, CPT PV = −992.38"
+  ],
+  "errors": [
+   {
+    "id": "price-unchanged",
+    "label": "Assumed the price stays at today's level",
+    "value": 934.4,
+    "check": "29/0.033*(1-1/1.033**24)+1000/1.033**24",
+    "explain": "A discount bond's price rises towards par as it ages, even with the yield unchanged."
+   },
+   {
+    "id": "n-years",
+    "label": "Used N = 1 with the six-month rate",
+    "value": 996.13,
+    "check": "29/0.033*(1-1/1.033**1)+1000/1.033**1",
+    "explain": "One year left is two coupons."
+   }
+  ],
+  "explanation": "A discount bond is pulled up towards par: $934.40 today, $992.38 one year before maturity, $1,000 at maturity.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 18"
+ },
+ {
+  "id": "q07-034",
+  "concept": "c07-premium-par-discount",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Bond M (7.4% coupon, 6.2% YTM) and Bond N (6.2% coupon, 7.4% YTM) both have $1,000 face, pay semi-annually and mature in 15 years. If both yields stay where they are until maturity, what happens to the two prices over time?",
+  "options": [
+   "M falls and N rises until both equal $1,000 at maturity",
+   "Both stay at today's prices, since their yields never change",
+   "M rises and N falls, so the gap between them widens",
+   "Both fall each year, since every bond loses value as it ages",
+   "N rises above $1,000 while M falls below it by maturity"
+  ],
+  "answer": 0,
+  "explanation": "M is a premium bond (coupon above yield) and N a discount bond. With yields fixed, M's premium shrinks and N's discount shrinks as maturity nears, because at maturity each pays exactly face: the pull to par. Prices change even though yields do not.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 18"
+ },
+ {
+  "id": "q07-035",
+  "concept": "c07-interest-rate-risk",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Bond Short and Bond Long both have 7.2% coupons, pay semi-annually and are priced at par ($1,000 face). Short has 3 years to maturity and Long has 22 years. If interest rates (APRs) suddenly rise by 2 percentage points, what is the percentage change in the price of Bond Long? Answer in % (negative for a fall).",
+  "answer": -18.73,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "((36/0.046*(1-1/1.046**44)+1000/1.046**44)/1000-1)*100",
+  "steps": [
+   {
+    "label": "New six-month yield R",
+    "value": 4.6,
+    "check": "(7.2+2)/2",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Long's new price (N = 44)",
+    "value": 812.66,
+    "check": "36/0.046*(1-1/1.046**44)+1000/1.046**44",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "% change",
+    "value": -18.73,
+    "check": "((36/0.046*(1-1/1.046**44)+1000/1.046**44)/1000-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "At par the yield equals the coupon, 7.2%; it rises to 9.2%, so R = 4.6%.",
+   "Long: N = 44, PMT = 36, B = $812.66.",
+   "% change = 812.66/1,000 − 1 = −18.73% (Short would fall only 5.14%, to $948.59)."
+  ],
+  "keystrokes": [
+   "N = 44, I/Y = 4.6, PMT = 36, FV = 1000, CPT PV = −812.66; ÷ 1000 − 1 = −18.73%"
+  ],
+  "errors": [
+   {
+    "id": "bp-scale",
+    "label": "Treated the rise as 2 basis points",
+    "value": -0.22,
+    "check": "((36/0.0361*(1-1/1.0361**44)+1000/1.0361**44)/1000-1)*100",
+    "explain": "2 percentage points is 0.02, not 0.0002."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Used annual coupons and a 9.2% annual rate",
+    "value": -18.6,
+    "check": "((72/0.092*(1-1/1.092**22)+1000/1.092**22)/1000-1)*100",
+    "explain": "Semi-annual bonds: R = 4.2% per six months for 50 periods."
+   },
+   {
+    "id": "sign",
+    "label": "Reported a rise",
+    "value": 18.73,
+    "check": "-((36/0.046*(1-1/1.046**44)+1000/1.046**44)/1000-1)*100",
+    "explain": "Yields up means prices down."
+   }
+  ],
+  "explanation": "A 2-point rise cuts the 22-year bond by about 19% but the 3-year bond by only about 5%: longer tenors carry more interest-rate risk.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 19"
+ },
+ {
+  "id": "q07-036",
+  "concept": "c07-interest-rate-risk",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A 3-year Saint John Shipyards bond with a 5.8% coupon, paid semi-annually, trades at par ($1,000 face). If yields on similar bonds (APRs) suddenly fall by 2 percentage points, by what percentage does its price change? Answer in %.",
+  "answer": 5.62,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "((29/0.019*(1-1/1.019**6)+1000/1.019**6)/1000-1)*100",
+  "steps": [
+   {
+    "label": "New six-month yield R",
+    "value": 1.9,
+    "check": "(5.8-2)/2",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "New price (N = 6)",
+    "value": 1056.2,
+    "check": "29/0.019*(1-1/1.019**6)+1000/1.019**6",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "% change",
+    "value": 5.62,
+    "check": "((29/0.019*(1-1/1.019**6)+1000/1.019**6)/1000-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "The yield falls from 5.8% to 3.8%, so R = 1.9%; N = 6, PMT = 29.",
+   "B = 29/0.019 × (1 − 1/1.019^6) + 1,000/1.019^6 = $1,056.20.",
+   "% change = 1,056.20/1,000 − 1 = +5.62%."
+  ],
+  "keystrokes": [
+   "N = 6, I/Y = 1.9, PMT = 29, FV = 1000, CPT PV = −1,056.20"
+  ],
+  "errors": [
+   {
+    "id": "sign",
+    "label": "Reported a fall",
+    "value": -5.62,
+    "check": "-((29/0.019*(1-1/1.019**6)+1000/1.019**6)/1000-1)*100",
+    "explain": "Yields down means prices up."
+   },
+   {
+    "id": "n-years",
+    "label": "Used N = 3 with the six-month rate",
+    "value": 2.89,
+    "check": "((29/0.019*(1-1/1.019**3)+1000/1.019**3)/1000-1)*100",
+    "explain": "Two years hold four coupons."
+   }
+  ],
+  "explanation": "A short bond moves little: +5.62% for a 2-point fall. A long bond with the same coupon would rise far more, because longer tenors carry more interest-rate risk.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 19"
+ },
+ {
+  "id": "q07-037",
+  "concept": "c07-interest-rate-risk",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 1,
+  "stem": "Two 6.4% semi-annual bonds start at par. For a 2-point rise in yields the 2-year bond falls 3.61% and the 25-year bond falls 20.77%; for a 2-point fall they rise 3.79% and 30.14%. What does this tell you?",
+  "options": [
+   "Shorter-term bonds carry more interest-rate risk",
+   "Both carry the same risk because their coupons match",
+   "The 25-year bond must carry more default risk",
+   "Price changes are equal in size for rises and falls",
+   "Longer-term bonds carry more interest-rate risk"
+  ],
+  "answer": 4,
+  "explanation": "The longer bond's price swings far more for the same yield change: longer tenors are more exposed to interest-rate risk (they have higher duration). Equal coupons do not equalize the risk, nothing here concerns default, and the rises are larger than the falls (that asymmetry is convexity).",
+  "source": "generated",
+  "ref": "TB 7 Q&P 19"
+ },
+ {
+  "id": "q07-038",
+  "concept": "c07-interest-rate-risk",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Bond J has a 2.5% coupon and Bond K an 8.5% coupon. Both have 12 years to maturity, pay semi-annually, have $1,000 face and yield 5.5% (APR). If yields suddenly rise by 2 percentage points, what is the percentage change in Bond J's price? Answer in %.",
+  "answer": -17.61,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "((12.5/0.0375*(1-1/1.0375**24)+1000/1.0375**24)/(12.5/0.0275*(1-1/1.0275**24)+1000/1.0275**24)-1)*100",
+  "steps": [
+   {
+    "label": "J's price now (R = 2.75%)",
+    "value": 738.99,
+    "check": "12.5/0.0275*(1-1/1.0275**24)+1000/1.0275**24",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "J's price after (R = 3.75%)",
+    "value": 608.88,
+    "check": "12.5/0.0375*(1-1/1.0375**24)+1000/1.0375**24",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "% change",
+    "value": -17.61,
+    "check": "((12.5/0.0375*(1-1/1.0375**24)+1000/1.0375**24)/(12.5/0.0275*(1-1/1.0275**24)+1000/1.0275**24)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "PMT = 2.5%/2 × 1,000 = $12.50; N = 24.",
+   "Now (R = 2.75%): B = $738.99. After (R = 3.75%): B = $608.88.",
+   "% change = 608.88/738.99 − 1 = −17.61% (K falls 14.50%)."
+  ],
+  "keystrokes": [
+   "N = 24, I/Y = 2.75, PMT = 12.5, FV = 1000, CPT PV = −738.99; I/Y = 3.75, CPT PV = −608.88"
+  ],
+  "errors": [
+   {
+    "id": "face-base",
+    "label": "Measured the change from face instead of today's price",
+    "value": -39.11,
+    "check": "((12.5/0.0375*(1-1/1.0375**24)+1000/1.0375**24)/1000-1)*100",
+    "explain": "The % change compares the new price with today's price, $738.99, not with $1,000."
+   },
+   {
+    "id": "sign",
+    "label": "Reported a rise",
+    "value": 17.61,
+    "check": "-((12.5/0.0375*(1-1/1.0375**24)+1000/1.0375**24)/(12.5/0.0275*(1-1/1.0275**24)+1000/1.0275**24)-1)*100",
+    "explain": "Yields up means prices down."
+   }
+  ],
+  "explanation": "Price J before and after the shock and compare: −17.61%, more than the high-coupon bond's −14.50%.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 20"
+ },
+ {
+  "id": "q07-039",
+  "concept": "c07-interest-rate-risk",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Bonds P (3% coupon) and Q (9% coupon) both have 15 years left, pay semi-annually and yield 6% (APR). For a 2-point rise in yields P falls 19.59% and Q falls 16.04%; for a 2-point fall P rises 25.78% and Q 20.55%. Which conclusion is correct?",
+  "options": [
+   "Higher-coupon bonds carry more interest-rate risk",
+   "Coupon rates make no difference to interest-rate risk",
+   "The bond trading at a premium carries more interest-rate risk",
+   "Bond prices rise when yields rise if the coupon is high enough",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "None of these is right. The low-coupon bond P moves more both ways, so lower coupons carry more interest-rate risk (more of the value sits in the distant face payment, so duration is longer). Q is the premium bond and moves less, and no bond's price rises with its yield. The lecture stresses tenor; the textbook and the revision seminar add this coupon effect.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 20"
+ },
+ {
+  "id": "q07-040",
+  "concept": "c07-ytm",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Nipigon Software has 5.9% coupon bonds with 16 years to maturity. They make semi-annual payments and sell for 93.62% of par. What is their effective annual yield? Answer in % per annum effective.",
+  "answer": 6.66,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(1.03274728**2-1)*100",
+  "steps": [
+   {
+    "label": "Six-month yield R (trial or CPT I/Y)",
+    "value": 3.2747,
+    "check": "3.274728",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Check: price per 1,000 at that R",
+    "value": 936.2,
+    "check": "29.5/0.03274728*(1-1/1.03274728**32)+1000/1.03274728**32",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "YTM as an APR = 2R",
+    "value": 6.55,
+    "check": "2*3.274728",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "EAR = (1 + R)^2 − 1",
+    "value": 6.66,
+    "check": "(1.03274728**2-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "Per $1,000: PV = 936.20, PMT = 29.50, FV = 1,000, N = 32.",
+   "Solve for R: 3.2747% per six months, so the YTM is 6.55% APR.",
+   "EAR = 1.032747^2 − 1 = 6.66%."
+  ],
+  "keystrokes": [
+   "N = 32, PV = −936.2, PMT = 29.5, FV = 1000, CPT I/Y = 3.2747",
+   "1.032747 x² = 1.06657; − 1 = 6.66%"
+  ],
+  "errors": [
+   {
+    "id": "six-month-as-annual",
+    "label": "Reported the six-month rate",
+    "value": 3.27,
+    "check": "3.274728",
+    "explain": "I/Y is per six months; annualize it."
+   },
+   {
+    "id": "doubled-not-compounded",
+    "label": "Gave the APR (doubled R)",
+    "value": 6.55,
+    "check": "2*3.274728",
+    "explain": "The question asks for the effective annual yield: compound, (1 + R)^2 − 1."
+   }
+  ],
+  "explanation": "Find the six-month yield, then compound it over two periods for the EAR (6.66%), which exceeds the 6.55% APR.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 21"
+ }
+]

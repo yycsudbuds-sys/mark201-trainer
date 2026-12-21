@@ -1,0 +1,1040 @@
+{
+ "chapter": 15,
+ "title": "Raising capital",
+ "topics": [
+  {
+   "id": "t15-1",
+   "order": 1,
+   "title": "Financing a firm over its life",
+   "summary": "Firms fund themselves with equity or debt. Young firms raise outside equity in private rounds from angels, venture capital and later institutional, corporate and private-equity investors. Each round sets a pre-money and a post-money valuation and dilutes the founders' percentage. The practice final asks for a pre-money valuation.",
+   "concepts": [
+    "c15-financing-sources",
+    "c15-pre-post-money"
+   ]
+  },
+  {
+   "id": "t15-2",
+   "order": 2,
+   "title": "Going public: IPOs and underwriting",
+   "summary": "An IPO is a firm's first sale of shares to the public. The firm and its underwriters value it, usually from comparables, and sell it either through underwriters (firm commitment or best efforts) or by a Dutch auction in which every winner pays one clearing price.",
+   "concepts": [
+    "c15-ipo-process",
+    "c15-underwriting",
+    "c15-dutch-auction"
+   ]
+  },
+  {
+   "id": "t15-3",
+   "order": 3,
+   "title": "IPO underpricing and the costs of issuing",
+   "summary": "IPO shares usually jump on the first day, so the firm leaves money on the table. The lecture gives three reasons why underwriters aim for this. Together with the underwriter's spread and other direct costs, the cost of going public is about 10% to 14% of the money raised.",
+   "concepts": [
+    "c15-ipo-underpricing",
+    "c15-issue-costs"
+   ]
+  },
+  {
+   "id": "t15-4",
+   "order": 4,
+   "title": "Seasoned offerings and rights issues",
+   "summary": "A listed firm raising more equity makes a seasoned equity offering, either a cash offer to anyone or a rights offer to existing holders. Prices fall when an SEO is announced because of adverse selection. A rights offer lowers the share price to the ex-rights price, but a holder who exercises or sells the rights loses nothing.",
+   "concepts": [
+    "c15-seo-reaction",
+    "c15-rights-terms",
+    "c15-rights-value",
+    "c15-rights-wealth"
+   ]
+  },
+  {
+   "id": "t15-5",
+   "order": 5,
+   "title": "Raising debt capital",
+   "summary": "Debt comes as intermediated loans or as directly issued bonds, and it can be private or public. Public bonds need an indenture, which sets out covenants, security, seniority, sinking funds and embedded options. Credit ratings and hybrids such as convertible bonds and preference shares complete the picture.",
+   "concepts": [
+    "c15-debt-sources",
+    "c15-indenture-covenants",
+    "c15-credit-quality",
+    "c15-embedded-options",
+    "c15-hybrids"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "c15-financing-sources",
+   "topic": "t15-1",
+   "term": "Financing options and sources of equity over a firm's life",
+   "definition": "A firm finances itself with equity (owners' money: retained earnings, private placements, public offerings) or debt (intermediated loans from banks, or direct issues such as bonds). Outside equity usually arrives in stages: angel investors, venture capital, then institutional, corporate and private-equity investors, and finally the public through an IPO and later SEOs.",
+   "explain": "The professor's business cycle: seed capital buys assets, assets earn revenue, revenue becomes profit, and profit is either retained or paid out as dividends. Start-ups rely on angels (individuals, usually the first round of outside money) and venture capital firms (specialists in high-growth young firms that demand a lot of influence or control and invest in stages, one milestone at a time). Growing firms add institutional investors (pension funds, insurers, endowments, mutual funds, foundations, sovereign funds), corporate investors (strategic or for returns) and private equity (unlisted stakes in its areas of expertise). Investors exit by acquisition, public offering or liquidation.",
+   "example": "A Calgary software start-up raises $150,000 from an angel to build a prototype, then $4M from a VC firm that takes two board seats, then $20M from a pension fund and a strategic corporate investor. Five years later it floats on the TSX (IPO), which lets the VC exit, and three years after that it sells new shares again (SEO).",
+   "contrast": "Private placement (shares sold to a few chosen investors, no public listing) vs public offering (IPO first, SEO afterwards). Intermediated debt (a bank lends its depositors' money) vs direct debt (the firm sells bonds to investors). Angel = an individual; venture capital = a firm pooling others' money for young firms; private equity = funds buying unlisted stakes, often in established firms.",
+   "trap": "Retained earnings are equity, not debt, and they are the main source of equity for profitable firms, which is why debt issues outnumber equity issues. An SEO is any later public equity offering, not a second private round. Venture capitalists want control and an exit; they are not passive long-term holders.",
+   "mnemonic": "Angel, VC, institutions and PE, IPO, SEO: friends, specialists, big money, the public.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": {
+    "type": "list",
+    "title": "The professor's financing map (lecture slides 4 and 52)",
+    "items": [
+     "Equity, public offering: IPO (first public sale) or SEO (later public sale)",
+     "Equity, private placement: angels, venture capital, institutional and corporate investors, private equity",
+     "Equity, internal: retained earnings",
+     "Debt, intermediated (e.g. banks): bank loans, lines of credit",
+     "Debt, direct: paper (commercial paper, bankers' acceptances) and bonds",
+     "Hybrids (review lecture): convertible bonds, preference shares"
+    ]
+   }
+  },
+  {
+   "id": "c15-pre-post-money",
+   "topic": "t15-1",
+   "term": "Pre-money and post-money valuation (private placements)",
+   "definition": "Pre-money valuation is the theoretical value of the company before the new funds are received; post-money valuation is its value after the funds are received. If an investor pays I for a fraction f of the company, post-money = I/f and pre-money = post-money − I.",
+   "explain": "The price the new investor pays per share values every share. Multiply that price by all the shares after the round to get post-money, or by the shares before the round to get pre-money; the difference is exactly the new cash. Each round dilutes the existing owners' percentage, but the higher the price per share, the smaller the share of the firm they give up for the same money.",
+   "example": "Practice final: $1M for a 25% holding gives post-money = 1/0.25 = $4M and pre-money = 4 − 1 = $3M. Seminar: a VC pays $5M for 2M new shares (5M shares after the round), so the price is $2.50, post-money = 2.50 × 5M = $12.5M and pre-money = 2.50 × 3M = $7.5M; the founder's 2M shares are 40% of the firm and worth $5M.",
+   "contrast": "Post-money includes the new cash; pre-money does not. Ownership % uses the total shares after the round. The value of a holding is its shares × the new price per share, not what the holder originally paid. Dilution of percentage ownership is not a loss of value when the new money comes in at a fair price.",
+   "trap": "Reporting post-money when pre-money is asked ($4M instead of $3M); dividing by (1 − f) ($1M/0.75 = $1.33M); computing ownership with the shares before the round; using the founder's original cost ($200,000) as the value of her stake.",
+   "mnemonic": "Post = cash ÷ stake; pre = post − cash.",
+   "formula": "Post-money = I/f = price per new share × shares after; Pre-money = post-money − I = price per new share × shares before; Ownership = shares held / shares after",
+   "given": false,
+   "archetypes": [
+    "PREMONEY",
+    "OWNERSHIP"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Seminar 10 Example 1: two funding rounds",
+    "head": [
+     "Round",
+     "Price per share",
+     "Shares after",
+     "Post-money",
+     "Founder's 2M shares"
+    ],
+    "rows": [
+     [
+      "Founder ($200,000)",
+      "$0.10",
+      "2,000,000",
+      "$200,000",
+      "100%"
+     ],
+     [
+      "Angel: $500,000 for 1M shares",
+      "$0.50",
+      "3,000,000",
+      "$1.5M",
+      "66.7%, worth $1.0M"
+     ],
+     [
+      "VC: $5M for 2M shares",
+      "$2.50",
+      "5,000,000",
+      "$12.5M (pre-money $7.5M)",
+      "40%, worth $5.0M"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c15-ipo-process",
+   "topic": "t15-2",
+   "term": "Going public: the IPO and its valuation",
+   "definition": "An initial public offering (IPO) is a privately held firm's first public offering of shares; later public issues are seasoned equity offerings (SEOs). An IPO usually sells new shares (cash for the firm) plus some of the existing owners' shares, at a price based on a valuation set out in the prospectus.",
+   "explain": "Going public lets the firm raise more capital more easily, gives shareholders an easier exit, makes its valuation visible and motivates employees. Staying private keeps control, keeps the profits and avoids compliance costs. The underwriters and the firm value the company by comparables (P/E or price/revenue of recently listed peers), DCF or DCFE, file a prospectus (the preliminary one is called a red herring) and take a price range on a road show to institutional investors.",
+   "example": "Seminar (Wagner): earnings $15M, revenue $325M, 20M shares after the IPO; recent IPO peers average a P/E of 21.2 and a price/revenue ratio of 0.9. By P/E: 21.2 × 15 = $318M, or $15.90 per share. By price/revenue: 0.9 × 325 = $292.5M, or $14.63. The underwriters take a range of about $13 to $17 on the road show.",
+   "contrast": "IPO (first public sale, no market price yet) vs SEO (firm already listed, market price observable). New (primary) shares send cash to the firm; existing owners' (secondary) shares send cash to those owners. Private placement (a few investors) vs public offering (anyone).",
+   "trap": "Dividing total value by the shares before the IPO instead of the shares outstanding after it; applying a P/E multiple to revenue; assuming all IPO proceeds go to the firm when part of the offering is existing owners selling.",
+   "mnemonic": "Private, prospectus, price range, public.",
+   "formula": "IPO price per share = (peer multiple × firm's earnings or revenue) / shares outstanding after the IPO",
+   "given": false,
+   "archetypes": [
+    "IPOVAL"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Public or private? (lecture slide 8)",
+    "head": [
+     "Advantages of staying private",
+     "Advantages of going public"
+    ],
+    "rows": [
+     [
+      "Maintaining control",
+      "Can raise more capital more easily"
+     ],
+     [
+      "Keep profits",
+      "Provides an easier exit for shareholders"
+     ],
+     [
+      "Lower compliance costs",
+      "Visibility of company valuation in the market"
+     ],
+     [
+      "",
+      "Forthcoming IPO is an incentive for employees"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c15-underwriting",
+   "topic": "t15-2",
+   "term": "Underwriting: firm commitment, best efforts, syndicates and the spread",
+   "definition": "Underwriters (investment banks) advise on, price and sell a new issue. In a firm commitment they buy the whole issue from the firm at a discount and resell it, taking the selling risk; in best efforts they only try to sell at the agreed price and the issuer keeps the risk. The gross spread is the offer price minus the price the issuer receives.",
+   "explain": "Lecture: a firm commitment is more expensive for the issuing company but transfers the risk of selling to the underwriter; best efforts is cheaper, and the underwriter may reduce the price if necessary. A syndicate is a group of underwriters, liaising with a lead underwriter, that helps sell a big offering. The underwriting contract also carries the green shoe (an over-allotment option to buy about 15% more shares from the issuer at the offer price for about 30 days) and lock-ups (insiders may not sell for about 180 days), and the lead underwriter may support the price in the aftermarket.",
+   "example": "An IPO is offered to the public at $14.00 and the firm sells the shares to the underwriter at $13.02. Spread = $0.98 per share = 0.98/14 = 7%, the most common IPO spread. On 4.8M shares the firm receives 4.8M × 13.02 = $62.496M and the spread costs $4.704M.",
+   "contrast": "Firm commitment (underwriter bears the risk, dearer) vs best efforts (issuer bears it, cheaper) vs Dutch auction (price set by investors' bids). Standby underwriting is the rights-offer version: the underwriter takes up any unsubscribed shares. Green shoe (extra shares for the underwriter at the offer price) vs lock-up (insiders barred from selling).",
+   "trap": "The spread is measured against the offer (public) price, not against the price the firm receives. A firm commitment is the more expensive option for the issuer, not the cheaper one. The green shoe lets underwriters buy more shares from the issuer; it is neither a fee nor a lock-up.",
+   "mnemonic": "Firm commitment: the bank buys it, so the bank bears it.",
+   "formula": "Spread = offer price − price paid to the issuer; spread % = spread / offer price; issuer's proceeds = shares × offer price × (1 − spread %)",
+   "given": false,
+   "archetypes": [
+    "SPREAD"
+   ],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c15-dutch-auction",
+   "topic": "t15-2",
+   "term": "Book building versus the Dutch (uniform price) auction",
+   "definition": "In a Dutch auction IPO investors submit bids (a quantity and a price); the offer price is the highest price at which the whole offering can be sold, and every winning bidder pays that same price. In book building the underwriter gathers indications of demand on a road show and then sets the offer price itself.",
+   "explain": "Rank the bids from the highest price down and add up the quantities: the clearing price is the first price at which the cumulative quantity covers all the shares offered. Everyone who bid at or above it wins and pays it; bids below it get nothing. When more shares are bid at or above the clearing price than are offered, bids must be cut back, and the lecture does not fix the rule: one rule fills the higher bids in full and prorates only the bids at the clearing price; the textbook scales every winning bid by shares offered ÷ shares bid at the price or better. Questions on who gets how many shares state the rule. The uniform price protects bidders who bid high, so they bid honestly. Google's 2004 IPO was an auction ($85, the low end of its range) and cut the fees and clout of the big brokerage houses.",
+   "example": "Lecture (XYZ Co floats 1M shares, 45% of the company): Ed 200,000 at $65, Cam 200,000 at $58, Betty 300,000 at $55, Daisy 300,000 at $52, Fiona 200,000 at $52, Alf 500,000 at $50. Cumulative demand is 200k, 400k, 700k, then 1.2M at $52, which covers 1M: every winner pays $52 and Alf gets nothing. Post-auction valuation = 52 × 1M/0.45 = $115.56M.",
+   "contrast": "Dutch auction: price discovered from bids, one price for all winners. Book building (with firm commitment): the underwriter sets the price after the road show and usually leaves some deliberate underpricing. A pay-your-bid (discriminatory) auction is not a Dutch auction.",
+   "trap": "Winners do not pay their own bid, the lowest bid submitted, the average bid or the top of the price range. The valuation uses all the shares after the float (shares floated ÷ fraction floated), not only the shares sold. For allocations, use the rule the question states (higher bids filled first, or every winning bid scaled by shares offered ÷ shares bid at the price or better); a bid below the clearing price gets nothing under either rule.",
+   "mnemonic": "Dutch = one price for all: the price that clears the last share.",
+   "formula": "Clearing price = highest P at which total bids at P or above ≥ shares offered; valuation = P × shares offered / fraction floated",
+   "given": false,
+   "archetypes": [
+    "DUTCH"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Lecture slide 18: XYZ Co bids ranked by price (1M shares offered)",
+    "head": [
+     "Bidder",
+     "Shares bid",
+     "Price",
+     "Cumulative shares",
+     "Outcome"
+    ],
+    "rows": [
+     [
+      "Ed",
+      "200,000",
+      "$65",
+      "200,000",
+      "Wins, pays $52"
+     ],
+     [
+      "Cam",
+      "200,000",
+      "$58",
+      "400,000",
+      "Wins, pays $52"
+     ],
+     [
+      "Betty",
+      "300,000",
+      "$55",
+      "700,000",
+      "Wins, pays $52"
+     ],
+     [
+      "Daisy",
+      "300,000",
+      "$52",
+      "1,000,000",
+      "Wins at the clearing price"
+     ],
+     [
+      "Fiona",
+      "200,000",
+      "$52",
+      "1,200,000",
+      "Wins at the clearing price (bids cut back; the allocation rule decides how far)"
+     ],
+     [
+      "Alf",
+      "500,000",
+      "$50",
+      "1,700,000",
+      "Below the clearing price: no shares"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c15-ipo-underpricing",
+   "topic": "t15-3",
+   "term": "IPO underpricing and why underwriters aim for it",
+   "definition": "An IPO is under-priced when its offer price is below the price at which it trades once the market opens; the first-day return (first close − offer)/offer is usually large and positive. The gap times the shares sold is money left on the table, an indirect cost of going public borne by the firm's pre-IPO owners.",
+   "explain": "The lecture's reasons why underwriters aim to under-price: it reduces the risk of not selling all the issue (important for a 'bad' IPO); it mitigates rationing effects, because good IPOs are oversubscribed so an investor gets only part of the order, while getting the full order of a bad IPO (the winner's curse), so the average investor must still profit on average; and the traded price represents the marginal trader, above most of the purchasers in an IPO. The seminar adds that underwriters could be sued if they consistently overpriced. Underpricing is worst for young, risky, hard-to-value firms and barely matters for bonds, whose price can be read from comparable yields.",
+   "example": "An IPO sells 12M shares at $20.00 and closes the first day at $24.30: first-day return = (24.30 − 20)/20 = 21.5% and money left on the table = 4.30 × 12M = $51.6M. Winner's curse: two $20 IPOs, one worth $7 more and one worth $2 less; you order 1,000 of each but get only half of the good one, so your expected profit is 500 × 7 − 1,000 × 2 = $1,500, not $5,000.",
+   "contrast": "Underpricing (IPO, an indirect cost to the issuer's owners and a gain to allocated buyers) vs the SEO announcement drop (a listed firm's price falls). Direct costs (spread, fees) are cash paid out; underpricing is an opportunity loss.",
+   "trap": "Measure the first-day return from the offer price, not from the opening price. Underpricing hurts the existing owners, not the new buyers who got shares. A broker offering you 'all the shares you want' is a warning (winner's curse), not a bargain.",
+   "mnemonic": "Left on the table = (close − offer) × shares sold.",
+   "formula": "First-day return = (P_close − P_offer)/P_offer; money left on the table = (P_close − P_offer) × shares sold",
+   "given": false,
+   "archetypes": [
+    "UNDERPRICE",
+    "WINCURSE"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "IPO first days in the lecture",
+    "head": [
+     "IPO",
+     "Offer price",
+     "First-day close",
+     "First-day return"
+    ],
+    "rows": [
+     [
+      "Facebook (2012)",
+      "$38.00",
+      "$38.23",
+      "+0.6%"
+     ],
+     [
+      "SpaceX (June 2026)",
+      "$135.00",
+      "$160.95",
+      "+19%"
+     ],
+     [
+      "Anthropic (Nov 2026)",
+      "$83.00",
+      "$97.17",
+      "+17%"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c15-issue-costs",
+   "topic": "t15-3",
+   "term": "Direct and indirect costs of issuing securities",
+   "definition": "Direct (flotation) costs are the cash costs of an issue: the underwriter's spread plus legal, regulatory, listing and other expenses. Indirect costs are not paid in cash: the first-day underpricing of an IPO, management time, and the announcement price drop of an SEO.",
+   "explain": "Lecture: direct costs are typically about 7% of an IPO and underpricing adds 3% to 7%, so the overall cost is 10% to 14% and can be higher. Costs fall as a percentage of larger issues (economies of scale) and are much lower for debt than for equity, because debt is sold in large blocks to a few institutions and is easier to price. To net a target amount after a percentage spread, gross it up: raise (net needed + fixed costs)/(1 − spread %).",
+   "example": "Net $28M needed, offer price $16, spread 7%: gross = 28/0.93 = $30.108M, so the firm sells 30.108M/16 = 1,881,720 shares (1,881,721 rounding up). Flotation cost %: 10M shares sold to the underwriter at $22.32, offered at $24, first-day price $27.60, legal costs $650,000, indirect costs $210,000. Net raised = $222.34M; direct = $16.80M spread + $0.65M = $17.45M; indirect = $36.00M + $0.21M = $36.21M; total $53.66M = 24.13% of the net raised.",
+   "contrast": "Gross proceeds (offer price × shares) vs net proceeds (what the firm keeps). Direct costs (spread and fees, listed in the prospectus) vs indirect costs (underpricing, management time, SEO drop). Debt is cheaper to issue than equity, and investment-grade debt cheaper than junk.",
+   "trap": "Multiplying the target by (1 + spread) instead of dividing by (1 − spread); adding fixed expenses after grossing up instead of before; dividing total costs by the gross instead of the net amount raised when the question asks for a percentage of funds raised; counting a cost the firm pays anyway (an existing annual audit) as an issue cost.",
+   "mnemonic": "Gross up: divide by what you keep, (1 − spread).",
+   "formula": "Gross = (net needed + fixed costs)/(1 − spread %); flotation cost % = total costs / net raised; net bond proceeds = face × (1 − discount %) − fee % × face",
+   "given": false,
+   "archetypes": [
+    "GROSSUP",
+    "FLOTCOST"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Costs of an IPO (lecture slide 30)",
+    "head": [
+     "Type",
+     "What it includes",
+     "Typical size"
+    ],
+    "rows": [
+     [
+      "Direct",
+      "Underwriter spread (firm commitment: sell to the underwriter at a discount); legal, regulatory and underwriter expenses",
+      "About 7%"
+     ],
+     [
+      "Indirect",
+      "First-day under-pricing (also management time; for SEOs the announcement drop)",
+      "3% to 7%"
+     ],
+     [
+      "Total",
+      "Direct + indirect",
+      "10% to 14%, can be higher"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c15-seo-reaction",
+   "topic": "t15-4",
+   "term": "Seasoned equity offerings and the announcement price drop",
+   "definition": "A seasoned equity offering (SEO) is a new issue of shares by a firm that is already public, made as a cash offer to anyone or as a rights offer to existing shareholders. The market usually reacts negatively: typical declines are 1% to 4% on the announcement day.",
+   "explain": "The professor's explanation is adverse selection (the lemons problem): managers know more than outsiders (information asymmetry) and prefer to sell new shares when the market overvalues them, so any decision to issue equity signals overvaluation and the price is marked down; the drop can be argued to be a partial correction. An SEO also signals that the company needs money and that managers may not be acting for existing shareholders. A reputable investment bank's experience and due diligence reduce the problem. Debt announcements barely move the price, so a firm with a good project would rather borrow.",
+   "example": "Prairie Ridge Energy has 40M shares at $25 ($1,000M market value) and announces a $150M SEO. A 3% announcement drop costs existing holders 0.03 × 1,000 = $30M, which is 20% of the new money raised, on top of the direct costs.",
+   "contrast": "SEO (price observable, falls on the announcement) vs IPO (no prior price, first-day jump). Adverse selection and information asymmetry explain the drop, not the efficient markets hypothesis, the CAPM, APT or Modigliani-Miller.",
+   "trap": "Picking 'efficient markets' because prices react quickly: market efficiency describes how fast news is priced, not why SEO news is bad. The drop is an indirect cost (an abnormal return), not a fee. Measure the loss on the market value before the announcement, not on the money raised.",
+   "mnemonic": "Used-car rule: if the seller is keen to sell, ask what they know.",
+   "formula": "Value lost on announcement = drop % × market value of equity before the announcement",
+   "given": false,
+   "archetypes": [
+    "SEODROP"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "list",
+    "title": "Why the market does not like SEOs (lecture slides 36-38)",
+    "items": [
+     "Typical decline: 1% to 4% on the announcement day",
+     "Signals negative news: the company needs money; managers may not be acting for existing shareholders",
+     "Adverse selection (lemons problem): sellers know more than buyers, so issuing equity signals overvaluation",
+     "The drop can be argued to be a partial correction",
+     "Information asymmetry can misprice both IPOs and SEOs; a reputable investment bank helps"
+    ]
+   }
+  },
+  {
+   "id": "c15-rights-terms",
+   "topic": "t15-4",
+   "term": "Rights offering terms: new shares, rights per new share, subscription price",
+   "definition": "A rights offering (rights issue) gives existing shareholders, pro rata, rights to buy new shares at a subscription price below the market price. With one right per existing share, N = existing shares / new shares rights are needed to buy one new share, and the number of new shares = funds needed / subscription price.",
+   "explain": "Renounceable rights can be transferred or sold, perhaps on the market; non-renounceable rights can only be exercised or allowed to lapse, and any shortfall may go to the public as a cash offer. If too few rights are exercised, a (standby) underwriter may take up the rest at a discount. A share bought before the ex-rights date trades cum-rights (the buyer gets the rights); afterwards it trades ex-rights. Rights offers are cheaper than underwritten cash offers and let holders keep their proportionate ownership. The subscription price can be anything above $0 up to the current market price.",
+   "example": "HW 1126 (ABC needs $4M; 2M shares at $10). At a subscription price of $8: new shares = 4M/8 = 500,000 and N = 2M/500,000 = 4, so each share gets one right and 4 rights + $8 buy a new share. At $10: 400,000 new shares and N = 5.",
+   "contrast": "Rights offer (existing holders first, cheaper, no ownership dilution for those who exercise) vs cash offer (anyone can buy). Renounceable (the rights can be sold) vs non-renounceable (use them or lose them). Cum-rights (with the right attached) vs ex-rights (without).",
+   "trap": "N is existing shares ÷ new shares, not the reverse. New shares are found with the subscription price, not the market price. The maximum subscription price is the market price, because above it nobody would subscribe.",
+   "mnemonic": "New shares = funds ÷ S; N = old ÷ new.",
+   "formula": "New shares = funds / S; N = existing shares / new shares",
+   "given": false,
+   "archetypes": [
+    "RIGHTS"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "HW 1126: ABC raises $4M (2M shares at $10)",
+    "head": [
+     "Subscription price",
+     "New shares",
+     "N (rights per new share)",
+     "Ex-rights price",
+     "Value of a right"
+    ],
+    "rows": [
+     [
+      "$10",
+      "400,000",
+      "5",
+      "$10.00",
+      "$0.00"
+     ],
+     [
+      "$8",
+      "500,000",
+      "4",
+      "$9.60",
+      "$0.40"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c15-rights-value",
+   "topic": "t15-4",
+   "term": "Ex-rights price and the value of a right",
+   "definition": "After a rights offer the share price falls to the ex-rights price P_ex = (market value before + funds raised)/(existing + new shares). The value of one right is (P_ex − S)/N, which equals the price drop P_cum − P_ex and the textbook's (P_cum − S)/(N + 1).",
+   "explain": "N rights plus S buy one share worth P_ex, so N rights are worth P_ex − S. A share bought cum-rights is a share that will be worth P_ex plus a right worth (P_ex − S)/N, which is why the price drops by exactly one right's value on the ex-rights date. If the market prices the stock or the rights out of line, there is an arbitrage: buy N rights, pay S and sell the new share.",
+   "example": "HW 1126 at S = $8: P_ex = (20M + 4M)/(2M + 0.5M) = $9.60 and the right = (9.60 − 8)/4 = $0.40; cross-check 10 − 9.60 = $0.40, or (10 − 8)/(4 + 1) = $0.40. Arbitrage: N = 4, S = $25, cum price $40, so P_ex = (4 × 40 + 25)/5 = $37 and a right is worth $3. If ex-rights the stock trades at $36.20 and rights at $2.10, buy 4 rights ($8.40), pay $25 and sell the share for $36.20: profit $2.80.",
+   "contrast": "(P_ex − S)/N uses the ex-rights price and divides by N; (P_cum − S)/(N + 1) uses the cum-rights price and divides by N + 1. Mixing them, (P_cum − S)/N, overstates the right. Issuing new shares at the market price leaves the price unchanged; the lower the subscription price, the bigger the drop.",
+   "trap": "Dividing P_ex − S by N + 1, or P_cum − S by N; forgetting to add the new cash to the market value; forgetting the new shares in the denominator; treating the price drop as a loss to shareholders.",
+   "mnemonic": "Right = (P_ex − S)/N = P_cum − P_ex.",
+   "formula": "P_ex = (P_cum × old shares + funds)/(old + new shares) = (N × P_cum + S)/(N + 1); right = (P_ex − S)/N = P_cum − P_ex = (P_cum − S)/(N + 1)",
+   "given": false,
+   "archetypes": [
+    "RIGHTS"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c15-rights-wealth",
+   "topic": "t15-4",
+   "term": "What a rights offer does to a shareholder's wealth",
+   "definition": "A shareholder who exercises the rights, or sells them at their value, ends with the same wealth as before (allowing for any money paid in); one who lets the rights lapse loses the value of the rights and is diluted. So the subscription price does not change shareholders' wealth: a rights offer cannot be under-priced.",
+   "explain": "Exercise: you pay S for each new share and your holding rises by exactly what you paid. Sell: shares worth P_ex each plus the cash from the rights equal the old holding. Do nothing: you keep shares worth P_ex each, lose P_cum − P_ex per share and own a smaller fraction of the firm. A lower subscription price only means more new shares, a smaller N and a lower ex-rights price.",
+   "example": "HW 1126 (100 shares, S = $8, N = 4, P_ex = $9.60): before, 100 × 10 = $1,000. Exercise: pay 100/4 × 8 = $200 for 25 shares, then hold 125 × 9.60 = $1,200 = $1,000 + $200. Sell the rights: 100 × 9.60 + 100 × 0.40 = $1,000. Do nothing: 100 × 9.60 = $960, a $40 loss, and diluted.",
+   "contrast": "The price drop (every holder sees it) vs a wealth loss (only for holders who let the rights lapse). Seminar: four rights + $8 or five rights + $5 for two shares both raise $200M and leave holders equally well off.",
+   "trap": "Saying the rights offer makes holders poorer because the price falls; forgetting the cash paid in when comparing the exercised holding with the original; forgetting that lapsed rights are worth nothing.",
+   "mnemonic": "Exercise or sell: whole. Ignore: hole.",
+   "formula": "Wealth if exercised = (shares + new shares) × P_ex − cash paid = shares × P_cum; loss if the rights lapse = shares × (P_cum − P_ex)",
+   "given": false,
+   "archetypes": [
+    "RIGHTS"
+   ],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c15-debt-sources",
+   "topic": "t15-5",
+   "term": "Raising debt: loans versus bonds, private versus public debt",
+   "definition": "Private debt is issued privately (like a private placement of shares) and trades in a private market; public debt is issued publicly and trades in a public market. Loans are intermediated (a bank lends); bonds are direct (the firm sells securities to investors).",
+   "explain": "Private debt includes bank loans (overdrafts, term loans), syndicated bank loans, revolving and asset-backed lines of credit, private placements and bankers' acceptances (a negotiable, future-dated bank cheque sold at a discount to its face value). Public debt is unsecured (notes, debentures) or secured (asset-backed bonds). Small firms find intermediated bank finance cheaper; large firms can issue public bonds, which need an indenture with a trust company. Private placements save registration and distribution costs, carry more restrictive covenants and are easier to renegotiate, but usually pay a slightly higher rate. Debt is also classified as sovereign or corporate, money market (under one year) or long-term, fixed or floating, convertible or not, and domestic, foreign, Euro or global.",
+   "example": "A landscaping firm with $5M of revenue borrows on a revolving line of credit from its bank (intermediated private debt). A national railway rated BBB+ sells $400M of 10-year debentures to the public through underwriters under an indenture (public debt). A life insurer buys a $60M private placement directly from a manufacturer (private debt).",
+   "contrast": "Public debt vs sovereign debt: public/private describes how debt is issued and traded; sovereign/corporate describes who borrows. Foreign bond (a foreign issuer sells in the local market and currency, such as a Maple bond in Canada) vs Eurobond (sold outside the home country of its currency).",
+   "trap": "Treating 'public debt' as government debt; assuming private placements pay less interest (they usually pay a little more); forgetting that an aged long-term bond with under a year left is a money-market security.",
+   "mnemonic": "Public/private = how it is sold; sovereign/corporate = who owes.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "International bonds (lecture slide 43)",
+    "head": [
+     "Type",
+     "Issuer located in",
+     "Traded in",
+     "Denominated in"
+    ],
+    "rows": [
+     [
+      "Domestic bond",
+      "Country A",
+      "Country A",
+      "Currency of A"
+     ],
+     [
+      "Foreign bond",
+      "Country B",
+      "Country A",
+      "Currency of A"
+     ],
+     [
+      "Eurobond",
+      "Country B",
+      "Country B",
+      "Currency of A"
+     ],
+     [
+      "Global bond",
+      "Country A",
+      "Countries A, B, C",
+      "Currencies of A, B, C"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c15-indenture-covenants",
+   "topic": "t15-5",
+   "term": "The indenture and protective covenants",
+   "definition": "The indenture (deed of trust) is the legal contract between a bond issuer and a trust company acting for the bondholders. Its protective covenants limit what the firm may do: positive covenants say what the firm must do (such as maintain a level of working capital), negative covenants what it must not do (such as limits on asset sales and dividends).",
+   "explain": "Lecture: the indenture sets out the face value and maturity, the coupon rate and frequency, bondholders' rights in default, any security or collateral, seniority, how creditors can collectively seek remedy, protective covenants, sinking fund provisions, embedded options (calls, puts: dates and prices) and conversion rules. The more restrictive the covenants, the less risk for bondholders, the higher the bond's price, the lower its yield and so the lower the firm's cost of debt. A sinking fund (payments to the trustee to retire bonds over time) also raises the bond's value, by reducing default risk and supporting the secondary market.",
+   "example": "Positive covenants: keep working capital above $25M; provide audited statements every year; keep the pledged rail cars insured and in good repair. Negative covenants: pay dividends of no more than 40% of earnings; sell no major assets without consent; issue no further senior debt; keep debt/equity below 1.5.",
+   "contrast": "Positive = 'thou shalt' (maintain, provide, keep up); negative = 'thou shalt not' (limits, caps, prohibitions). The indenture is the whole contract; covenants are one part of it. Seniority (the priority of claims) is an indenture term but not a covenant.",
+   "trap": "Practice final: 'ensuring debt levels remain below a certain leverage ratio' and 'keeping ownership of a particular asset' are limits (negative-type), and 'defining the priority of claims' is seniority; only 'maintaining a certain level of working capital' is the positive covenant. Tighter covenants lower the yield; they do not raise it.",
+   "mnemonic": "Positive = must do; negative = must not.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Covenant examples",
+    "head": [
+     "Positive (must do)",
+     "Negative (must not / limit)"
+    ],
+    "rows": [
+     [
+      "Maintain working capital at or above a set level",
+      "Limit dividends (e.g. to a share of earnings)"
+     ],
+     [
+      "Provide audited financial statements to the trustee",
+      "No sale or lease of major assets without consent"
+     ],
+     [
+      "Maintain collateral in good condition and insured",
+      "No further senior debt; keep leverage below a cap"
+     ],
+     [
+      "Make sinking fund payments on schedule",
+      "No merger, no pledging assets to other lenders"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c15-credit-quality",
+   "topic": "t15-5",
+   "term": "Security, seniority and credit ratings",
+   "definition": "Secured debt has specific assets pledged as collateral (asset-backed bonds); unsecured debt relies on the full faith and credit of the borrower (notes, and debentures, which claim only assets not already pledged). Seniority is the order of priority of claims in default (senior before subordinated). Credit ratings (S&P, Moody's, Fitch, DBRS) grade default risk: BBB- or higher is investment grade, BB+ or lower is junk.",
+   "explain": "Less protection means more risk and a higher required yield, so a subordinated unsecured note pays more than a senior secured loan of the same firm. Ratings matter because, in the professor's words, a junk rating effectively shuts off bond issuance for the firm, and junk issues also cost much more to float. The lecture's bottom line: improve your interest coverage (EBIT/interest) and you can improve your bond rating, and with it the spread you pay.",
+   "example": "Seminar (Hertz, December 2005): Tranche 1 senior dollar note at 8.875%, Tranche 2 senior euro note at 7.875%, Tranche 3 senior subordinated dollar note at 10.5% (Moody's B3 against B1 for the others). The subordinated tranche has the lowest seniority and the highest yield. A firm upgraded from BB+ to BBB- moves from junk to investment grade.",
+   "contrast": "Security (which assets back the claim) vs seniority (place in the queue). Investment grade (BBB- or Baa3 and above) vs junk (BB+ or Ba1 and below). Ratings measure default risk, not interest rate risk.",
+   "trap": "BBB- is still investment grade and BB+ is junk. A debenture is unsecured in Canadian usage. 'Senior subordinated' debt ranks behind plain senior debt.",
+   "mnemonic": "Last in line, highest yield.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Rating scale (S&P / Moody's)",
+    "head": [
+     "S&P",
+     "Moody's",
+     "Class"
+    ],
+    "rows": [
+     [
+      "AAA, AA, A",
+      "Aaa, Aa, A",
+      "Investment grade (high to upper medium)"
+     ],
+     [
+      "BBB (down to BBB-)",
+      "Baa (down to Baa3)",
+      "Investment grade (lowest tier)"
+     ],
+     [
+      "BB+ and below (BB, B, CCC, CC, C)",
+      "Ba1 and below",
+      "Non-investment grade (junk, speculative)"
+     ],
+     [
+      "D",
+      "C",
+      "In default"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c15-embedded-options",
+   "topic": "t15-5",
+   "term": "Call provisions and other embedded options",
+   "definition": "An embedded option is written into the indenture. A callable bond lets the issuer buy it back at set dates and call prices, so it is worth less than an otherwise identical non-callable bond; a puttable bond lets the holder sell it back, and extendible or retractable bonds let the holder change the maturity at par, so those are worth more.",
+   "explain": "The option belongs to whoever benefits from it. The issuer calls when rates fall or its credit improves (to refinance more cheaply or escape restrictive covenants), so buyers of callable bonds demand a higher coupon or pay a lower price, and the issuer must accept lower proceeds or pay more interest. Seminar: yield to call assumes the bond is called at the earliest call date; yield to worst, which traders quote, is the lower of yield to call and yield to maturity. A Canada (make-whole) call pays holders about what the bond is worth, so it costs them little.",
+   "example": "Two otherwise identical 10-year 6% bonds: the callable one sells for $97 and the straight one for $100, because buyers charge for the issuer's option. If rates fall to 4% the issuer calls at, say, $102 and refinances at 4%.",
+   "contrast": "Callable (issuer's option, lowers the bond's value) vs puttable, extendible and retractable (holder's options, raise its value). Call provision (issuer's choice) vs sinking fund (scheduled retirement that raises the value by lowering default risk).",
+   "trap": "Thinking a call feature helps investors; forgetting that holder options raise the price and issuer options lower it; quoting yield to maturity for a premium callable bond that is likely to be called (yield to worst is the lower one).",
+   "mnemonic": "Whose option? Issuer's: cheaper bond. Holder's: dearer bond.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c15-hybrids",
+   "topic": "t15-5",
+   "term": "Hybrids: convertible bonds and preference shares",
+   "definition": "Hybrids mix debt and equity features. A convertible bond can be exchanged for a fixed number of ordinary shares (conversion ratio = face value / conversion price). Preference (preferred) shares pay a fixed dividend that must be paid before any ordinary dividend and rank ahead of ordinary shares but behind all debt in liquidation; they usually carry no vote.",
+   "explain": "Convertibles pay a lower coupon than straight bonds because the holder also gets an option on the shares. When the share price is well above the conversion price, conversion is very likely and the bond trades close to its conversion value (ratio × share price). They are easier to sell when investors expect the shares to become valuable, but conversion dilutes the other shareholders. Preference shares look like debt (a fixed payment, usually cumulative, often rated) but are legally equity: dividends can be skipped without default and are not tax-deductible to the firm. Venture capitalists often take convertible preferred, and in 2008 Buffett bought $3B of GE perpetual preferred.",
+   "example": "A $1,000 convertible with a conversion price of $80 converts into 1,000/80 = 12.5 shares. With the shares at $96 the conversion value is 12.5 × 96 = $1,200, so the bond trades near $1,200; with the shares at $60 (conversion value $750) it is worth about its straight-bond value instead.",
+   "contrast": "Convertible bond (debt that can become equity; its interest is tax-deductible) vs preference share (equity that behaves like debt; its dividend is not deductible). Conversion price (dollars of face per share) vs conversion ratio (shares per bond).",
+   "trap": "Dividing face value by the current share price to get the conversion ratio (the ratio uses the conversion price); calling preferred dividends interest; ranking preference shares ahead of bonds in liquidation.",
+   "mnemonic": "Ratio = face ÷ conversion price; value = ratio × share price.",
+   "formula": "Conversion ratio = face value / conversion price; conversion value = conversion ratio × share price",
+   "given": false,
+   "archetypes": [
+    "CONVERT"
+   ],
+   "weight": 2,
+   "figure": null
+  }
+ ],
+ "activities": [
+  {
+   "id": "a15-01",
+   "type": "sort",
+   "concept": "c15-indenture-covenants",
+   "title": "Positive or negative covenant?",
+   "prompt": "Sort each indenture clause into the type of protective covenant it is.",
+   "buckets": [
+    "Positive covenant (must do)",
+    "Negative covenant (must not / limit)"
+   ],
+   "items": [
+    {
+     "text": "Maintain working capital of at least $30 million",
+     "bucket": 0
+    },
+    {
+     "text": "Provide audited financial statements to the trustee every year",
+     "bucket": 0
+    },
+    {
+     "text": "Keep the pledged equipment insured and in good repair",
+     "bucket": 0
+    },
+    {
+     "text": "Make the scheduled sinking fund payments to the trustee",
+     "bucket": 0
+    },
+    {
+     "text": "Pay dividends of no more than 40% of net income",
+     "bucket": 1
+    },
+    {
+     "text": "Sell no major assets without the trustee's consent",
+     "bucket": 1
+    },
+    {
+     "text": "Issue no further debt ranking ahead of these bonds",
+     "bucket": 1
+    },
+    {
+     "text": "Keep the debt-to-equity ratio below 1.5",
+     "bucket": 1
+    },
+    {
+     "text": "Do not merge with another firm without bondholder approval",
+     "bucket": 1
+    }
+   ],
+   "explanation": "Positive covenants require an action or a condition the firm must keep up (the lecture's example: maintaining a level of working capital). Negative covenants limit or forbid actions (the lecture's examples: limits on asset sales and dividends). A leverage cap is a limit, so it is negative-type, which is why it was not the answer to the practice final's positive-covenant question."
+  },
+  {
+   "id": "a15-02",
+   "type": "order",
+   "concept": "c15-ipo-process",
+   "title": "Life of an underwritten IPO",
+   "prompt": "Put the steps of a traditional underwritten IPO in order.",
+   "items": [
+    "The board decides to go public and chooses a lead underwriter",
+    "The firm and underwriter value the company (comparables, DCF) and file the preliminary prospectus",
+    "Road show: the underwriter gathers indications of demand from institutions (book building)",
+    "The offer price is set and shares are allocated, the firm selling them to the underwriter at a discount",
+    "The shares begin trading and usually jump on the first day",
+    "Within about 30 days the underwriters may exercise the green shoe",
+    "After about 180 days the insiders' lock-up expires"
+   ],
+   "explanation": "Valuation and the prospectus come before marketing; the price is set only after the road show; trading starts once shares are allocated; the green shoe (about 30 days) and the lock-up (about 180 days) run after the listing."
+  },
+  {
+   "id": "a15-03",
+   "type": "order",
+   "concept": "c15-rights-value",
+   "title": "The professor's rights calculation",
+   "prompt": "Put the steps of HW 1126's rights-offering calculation in the order the professor does them.",
+   "items": [
+    "Number of new shares = funds needed ÷ subscription price",
+    "Subscription ratio N = existing shares ÷ new shares",
+    "Ex-rights value per share = (market value before + funds raised) ÷ (existing + new shares)",
+    "Value per right = (ex-rights price − subscription price) ÷ N",
+    "Cross-check: cum-rights price − ex-rights price = value of a right"
+   ],
+   "explanation": "Each step needs the one before it: N needs the new shares, the ex-rights price needs the new shares and the cash, and the value of a right needs the ex-rights price and N. For ABC at $8: 500,000 new shares, N = 4, $9.60, $0.40, and 10 − 9.60 = 0.40."
+  },
+  {
+   "id": "a15-04",
+   "type": "sort",
+   "concept": "c15-issue-costs",
+   "title": "Direct or indirect cost of issuing?",
+   "prompt": "Sort each cost of a new equity issue as direct (cash costs of the issue) or indirect.",
+   "buckets": [
+    "Direct cost",
+    "Indirect cost"
+   ],
+   "items": [
+    {
+     "text": "Underwriter's gross spread",
+     "bucket": 0
+    },
+    {
+     "text": "Legal fees for the prospectus",
+     "bucket": 0
+    },
+    {
+     "text": "Securities commission filing fees",
+     "bucket": 0
+    },
+    {
+     "text": "Stock exchange listing fee",
+     "bucket": 0
+    },
+    {
+     "text": "Printing and transfer agent costs",
+     "bucket": 0
+    },
+    {
+     "text": "First-day underpricing of an IPO",
+     "bucket": 1
+    },
+    {
+     "text": "Senior management time spent on the issue",
+     "bucket": 1
+    },
+    {
+     "text": "The share price drop when an SEO is announced",
+     "bucket": 1
+    }
+   ],
+   "explanation": "Direct costs are cash paid out for the issue (the lecture's spread plus legal, regulatory and underwriter expenses: about 7% for an IPO). Indirect costs are not invoiced: the money left on the table by underpricing (3% to 7%), management time, and the announcement drop of an SEO."
+  },
+  {
+   "id": "a15-05",
+   "type": "match",
+   "concept": "c15-rights-terms",
+   "title": "Issuing vocabulary",
+   "prompt": "Match each term with its meaning.",
+   "pairs": [
+    {
+     "left": "Renounceable rights",
+     "right": "Can be transferred or sold to others, perhaps on the market"
+    },
+    {
+     "left": "Non-renounceable rights",
+     "right": "Can only be exercised or allowed to lapse"
+    },
+    {
+     "left": "Cum-rights",
+     "right": "The share is sold with the right attached"
+    },
+    {
+     "left": "Ex-rights",
+     "right": "The share trades without the right; its price drops by the value of a right"
+    },
+    {
+     "left": "Subscription price",
+     "right": "The price paid for each new share in a rights offer"
+    },
+    {
+     "left": "Standby underwriting",
+     "right": "The underwriter takes up any shares not subscribed"
+    },
+    {
+     "left": "Green shoe",
+     "right": "Option for underwriters to buy about 15% more shares at the offer price"
+    },
+    {
+     "left": "Lock-up",
+     "right": "Insiders may not sell their shares for about 180 days after the IPO"
+    },
+    {
+     "left": "Firm commitment",
+     "right": "Underwriter buys the whole issue and bears the selling risk"
+    },
+    {
+     "left": "Best efforts",
+     "right": "Underwriter tries to sell the issue; the issuer keeps the risk"
+    }
+   ],
+   "explanation": "The rights terms describe who may use the rights and when; the underwriting terms describe who bears the risk of the issue and the aftermarket arrangements."
+  },
+  {
+   "id": "a15-06",
+   "type": "match",
+   "concept": "c15-debt-sources",
+   "title": "Which kind of debt?",
+   "prompt": "Match each debt instrument or label with its description from the lecture.",
+   "pairs": [
+    {
+     "left": "Debenture",
+     "right": "Unsecured bond: in bankruptcy, claims only assets not already pledged"
+    },
+    {
+     "left": "Asset-backed bond",
+     "right": "Secured bond with specific assets pledged as collateral"
+    },
+    {
+     "left": "Bankers' acceptance",
+     "right": "Negotiable future-dated bank cheque, sold at a discount to face"
+    },
+    {
+     "left": "Syndicated bank loan",
+     "right": "One loan funded by a group of banks: intermediated private debt"
+    },
+    {
+     "left": "Foreign bond",
+     "right": "Issuer from country B sells in country A, in A's currency"
+    },
+    {
+     "left": "Eurobond",
+     "right": "Issued and traded outside the home country of its currency"
+    },
+    {
+     "left": "Sovereign debt",
+     "right": "Borrowed by a government; the alternative is corporate debt"
+    },
+    {
+     "left": "Money market security",
+     "right": "Debt with less than one year to maturity"
+    }
+   ],
+   "explanation": "Security (debenture vs asset-backed), route (bank loan vs securities), issuer (sovereign vs corporate), location and currency (foreign vs Eurobond) and term (money market vs long-term) are separate ways of classifying the same debt."
+  }
+ ],
+ "formulas": [
+  {
+   "id": "f15-post-money",
+   "name": "Post-money valuation",
+   "formula": "Post-money = new investment / fraction acquired = price per new share × shares after the round",
+   "given": false,
+   "concepts": [
+    "c15-pre-post-money"
+   ],
+   "when": "A private placement buys a stated percentage, or new shares are sold at a stated price.",
+   "trap": "The fraction is the stake bought after the money arrives; do not divide by (1 − f)."
+  },
+  {
+   "id": "f15-pre-money",
+   "name": "Pre-money valuation",
+   "formula": "Pre-money = post-money − new investment = price per new share × shares before the round",
+   "given": false,
+   "concepts": [
+    "c15-pre-post-money"
+   ],
+   "when": "The value of the firm before the new cash (practice final: $1M for 25% gives $3M).",
+   "trap": "Pre-money excludes the new cash; post-money includes it."
+  },
+  {
+   "id": "f15-ownership",
+   "name": "Ownership after a round",
+   "formula": "Ownership = shares held / total shares after the round",
+   "given": false,
+   "concepts": [
+    "c15-pre-post-money"
+   ],
+   "when": "Percentage held by a founder, angel or VC after new shares are issued.",
+   "trap": "Use the share count after the round, including the new shares."
+  },
+  {
+   "id": "f15-ipo-comparables",
+   "name": "IPO price from comparables",
+   "formula": "IPO price = peer multiple × earnings (or revenue) / shares outstanding after the IPO",
+   "given": false,
+   "concepts": [
+    "c15-ipo-process"
+   ],
+   "when": "Estimating an offer price from recent IPOs' average P/E or price/revenue (seminar Wagner example).",
+   "trap": "Match the multiple to its base (P/E with earnings, price/revenue with revenue) and use the shares after the IPO."
+  },
+  {
+   "id": "f15-spread",
+   "name": "Underwriter's gross spread",
+   "formula": "Spread = offer price − price paid to the issuer; spread % = spread / offer price",
+   "given": false,
+   "concepts": [
+    "c15-underwriting",
+    "c15-issue-costs"
+   ],
+   "when": "Firm commitment offerings, where the issuer sells the shares to the underwriter at a discount.",
+   "trap": "The percentage is measured against the offer price, not the issuer's price."
+  },
+  {
+   "id": "f15-dutch",
+   "name": "Dutch auction clearing price and valuation",
+   "formula": "Clearing price = highest P with total bids at P or above ≥ shares offered; valuation = P × shares offered / fraction floated",
+   "given": false,
+   "concepts": [
+    "c15-dutch-auction"
+   ],
+   "when": "A uniform price auction IPO: every winner pays the clearing price.",
+   "trap": "Winners do not pay their own bids; value all shares after the float, not just those sold."
+  },
+  {
+   "id": "f15-first-day",
+   "name": "First-day return and money left on the table",
+   "formula": "First-day return = (P_close − P_offer)/P_offer; money left on the table = (P_close − P_offer) × shares sold",
+   "given": false,
+   "concepts": [
+    "c15-ipo-underpricing"
+   ],
+   "when": "Measuring IPO underpricing.",
+   "trap": "Measure from the offer price and multiply only by the shares sold in the IPO."
+  },
+  {
+   "id": "f15-gross-up",
+   "name": "Gross-up for flotation costs",
+   "formula": "Gross amount = (net needed + fixed costs)/(1 − spread %); shares = gross amount / offer price",
+   "given": false,
+   "concepts": [
+    "c15-issue-costs"
+   ],
+   "when": "How much to raise, or how many shares to sell, to net a target after the spread and fixed expenses.",
+   "trap": "Divide by (1 − spread), do not multiply by (1 + spread); add fixed costs before grossing up."
+  },
+  {
+   "id": "f15-flotation",
+   "name": "Flotation cost percentage",
+   "formula": "Flotation cost % = (direct costs + indirect costs) / net amount raised",
+   "given": false,
+   "concepts": [
+    "c15-issue-costs"
+   ],
+   "when": "Total cost of an IPO including the spread, expenses and first-day underpricing (TB Q&P 7).",
+   "trap": "Direct costs include the spread; indirect costs include the first-day rise; divide by the net amount raised."
+  },
+  {
+   "id": "f15-seo-drop",
+   "name": "Value lost on an SEO announcement",
+   "formula": "Value lost = announcement drop % × market value of equity before the announcement",
+   "given": false,
+   "concepts": [
+    "c15-seo-reaction"
+   ],
+   "when": "Comparing the indirect cost of an SEO with the money it raises.",
+   "trap": "Apply the drop to the whole market value, not to the money being raised."
+  },
+  {
+   "id": "f15-rights-shares",
+   "name": "Rights: new shares and rights per new share",
+   "formula": "New shares = funds / subscription price; N = existing shares / new shares",
+   "given": false,
+   "concepts": [
+    "c15-rights-terms"
+   ],
+   "when": "Setting the terms of a rights offering with one right per existing share.",
+   "trap": "Use the subscription price, not the market price, and divide old by new."
+  },
+  {
+   "id": "f15-ex-rights",
+   "name": "Ex-rights price",
+   "formula": "P_ex = (market value before + funds raised)/(existing + new shares) = (N × P_cum + S)/(N + 1)",
+   "given": false,
+   "concepts": [
+    "c15-rights-value",
+    "c15-rights-wealth"
+   ],
+   "when": "Share price once the stock trades without the right.",
+   "trap": "Add both the new cash (numerator) and the new shares (denominator)."
+  },
+  {
+   "id": "f15-right-value",
+   "name": "Value of a right",
+   "formula": "Right = (P_ex − S)/N = P_cum − P_ex = (P_cum − S)/(N + 1)",
+   "given": false,
+   "concepts": [
+    "c15-rights-value",
+    "c15-rights-wealth"
+   ],
+   "when": "Theoretical value of one right; also the price drop on the ex-rights date.",
+   "trap": "Divide (P_ex − S) by N but (P_cum − S) by N + 1; never (P_cum − S)/N."
+  },
+  {
+   "id": "f15-bond-proceeds",
+   "name": "Net proceeds of a bond issue",
+   "formula": "Net proceeds = face × (1 − original issue discount %) − fee % × face",
+   "given": false,
+   "concepts": [
+    "c15-issue-costs"
+   ],
+   "when": "Bonds sold below par with underwriting fees charged on the face value (seminar Example 2).",
+   "trap": "Read what the fee is charged on: the face value, not the discounted price."
+  },
+  {
+   "id": "f15-conversion",
+   "name": "Convertible bond conversion",
+   "formula": "Conversion ratio = face value / conversion price; conversion value = conversion ratio × share price",
+   "given": false,
+   "concepts": [
+    "c15-hybrids"
+   ],
+   "when": "How many shares a convertible becomes, and what those shares are worth.",
+   "trap": "The ratio uses the conversion price, not the current share price."
+  }
+ ]
+}

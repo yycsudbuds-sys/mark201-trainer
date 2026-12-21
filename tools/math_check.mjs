@@ -7,7 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { toLatex, segments } from '../app/math.js';
-import { GENERATORS, rng } from '../app/courses/fin201/generators.js';
+import { GENERATORS as MID_GENERATORS, rng } from '../app/courses/fin201/generators.js';
+import { GENERATORS as FINAL_GENERATORS } from '../app/courses/fin201f/generators.js';
+const GENERATORS = Object.assign({}, MID_GENERATORS, FINAL_GENERATORS);   // the midterm's and the final's
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const katexPath = process.argv[2] || path.join(ROOT, 'app', 'vendor', 'katex', 'katex.min.js');
@@ -17,8 +19,8 @@ else { const { createRequire } = await import('node:module'); katex = createRequ
 
 const strings = []; // { where, text, kind: 'display' | 'inline' }
 const add = (where, text, kind) => { if (text && typeof text === 'string') strings.push({ where, text, kind }); };
-for (const f of fs.readdirSync(path.join(ROOT, 'content', 'fin201')).filter(f => /^ch\d+\.json$/.test(f)).sort()) {
-  const d = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'fin201', f), 'utf8'));
+for (const course of ['fin201', 'fin201f']) for (const f of fs.readdirSync(path.join(ROOT, 'content', course)).filter(f => /^ch\d+\.json$/.test(f)).sort()) {
+  const d = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', course, f), 'utf8'));
   for (const c of d.concepts) {
     add(c.id + '.formula', c.formula, 'display');
     for (const k of ['definition', 'explain', 'example', 'contrast', 'trap', 'mnemonic']) add(c.id + '.' + k, c[k], 'inline');

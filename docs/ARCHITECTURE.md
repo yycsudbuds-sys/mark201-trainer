@@ -586,3 +586,46 @@ back to the synthesised sound of the same name. Every other sound is still synth
 transitions and their skip, Motion off, the ceremony, samples, phone). `tools/contrast_audit.py` audits the shipped
 look by default (`--look classic` for the fallback) and has states for the places and the ceremony.
 `tools/testlib.py` has look-agnostic selectors (`HALL`, `XP_SHOWN`, `is_v3`, `set_look`) used by the older suites. What the first full audit of the new look caught, so the pattern is known: a tag (`.chip`) takes its ground from `--tag-bg`, which follows the theme, so every always-light sheet (parchment, Carrara, feedback) sets the day values itself; anything that sits directly on the world (HUD tools, a bare heading) needs a material of its own, because the world's brightness is not known; and a `color` override for a classic component must live in `v3.components` or later, since `v3.materials` is an earlier layer. The audit's toast state measures the toasts only (`window.__auditScope`): their shadows fall on the page behind, which has its own state.
+
+### 10.8 FIN 201 Final: the fourth course (shipped between Phase 2 and Phase 3)
+
+A cumulative course, `fin201f`, added the same way as the others (`docs/ADD_A_COURSE.md`) with four things no
+earlier pack needed. MARK 201 and FIN 201 are now titled "… Midterm"; their ids, content and saved progress are
+untouched.
+
+**Content.** Sixteen chapters. Chapters 8 to 13 are the Midterm 2 course's own files (`content/fin201/ch08–13.json`),
+bundled a second time under the `fin201f-` prefix by `tools/build_fin201f.py`, so the two courses never share an id
+and never share progress. The ten new chapters (1, 5, 6, 7 and 24, 25, 14, 16, 15, 26) live in
+`content/fin201f/parts/` and follow `kb/FIN201F_SPEC.md`, a delta on the finance content spec: official practice
+questions carry `source: "official"`, textbook look-alikes carry `ref: "TB <chapter> …"` (own wording and numbers,
+never the book's text, because this repo is public), and half the MC has five options, a third of those ending
+"None of the above", as on the real paper. `python tools/validate_fin201.py NN fin201f` validates a chapter
+(`--partial` skips the coverage minimums; `--partial --preview` also writes the chapter file, for looking at an
+unfinished build, never for a release). Generators for the new chapters are in `app/courses/fin201f/gen_part1.js`
+and `gen_part3.js` on the shared `gen_kit.js`; the pack merges them with the Midterm 2 generators.
+`tools/verify_fin201f.py` recomputes every generator and every static `check` in Python.
+
+**Pack keys added (all optional, read with a default everywhere).**
+- `parts`: `[{ key, title, share, chapters }]`, heaviest first. Drives the camp's "Where the marks are" panel
+  (`app/views/parts.js`), the part presets in the drill setup, `#/drill/part/<key>`, and which chapter
+  `nextAction` proposes first. The exam weights in `exam.format.weights` sum to each part's share.
+- `fronts`: chapters that are open from the start (`[1, 8, 24]`, one per part), read by `provinceState` in
+  `app/map.js`. A cumulative course must not make a student conquer four old chapters to reach the new material.
+- `carry`: `{ from: 'fin201', chapters: [8..13] }`. `app/carry.js` offers a one-time, optional copy of the concept and
+  question records for those chapters from the Midterm 2 course, re-keyed to this course's ids, only into concepts
+  with no attempts here. It copies learning records only: no XP, denarii, stats, exams or campaign progress, so
+  nothing is paid twice. `settings.carried` records that it ran.
+
+**Question banks.** `#/drill/bank/official` and `#/drill/bank/textbook[/<chapter>|all|new|missed]` run a fixed list
+through the normal runner (`mode: 'drill'`), so every answer still goes through `app.answer()` once.
+
+**Map capacity.** The data map's blue channel carries `slot × SLOT_STEP`; `SLOT_STEP = 12` and `MAX_SLOTS = 20` in
+`app/geo.js` replace the hard-coded 20 (which overflowed after twelve provinces), and the war table's shader arrays
+are sized from them. A map with more than twelve provinces gets `dense` labels (`app/maplabels.js`): a number chip
+with a short title, a lock icon alone on locked provinces, the number alone on phones. The eastern provinces,
+commanders and enemies moved to `app/courses/fin201/east.js` so both finance packs share one copy; Africa and
+Mauretania are new (`app/courses/fin201f/scenes.js`).
+
+**Tests.** `tools/probe_fin201f.py` (browser: hall, titles, parts panel, fronts, carry-over, banks, exam paper,
+phone, cloud row, no bleed), `tools/exam_format_test.mjs` (60/20/20 by part and the typed share), and the four-course
+counts in the older probes. `tools/release.sh` validates the ten chapters and runs the solver and the probe.

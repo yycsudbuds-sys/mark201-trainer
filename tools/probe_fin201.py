@@ -20,13 +20,13 @@ try:
         gate_create(pg, BASE, name); pg.wait_for_timeout(800)
         shot(pg, "f1_forum")
         if is_v3(pg):   # the Atrium: every course is a banner or a shelf plaque, each one press from play
-            check("the hall shows all three courses, each with a way in", pg.locator(".a-vex, .a-plaque").count() == 3 and pg.locator(".a-vex .a-vex-cloth, .a-plaque .v-btn").count() == 3)
+            check("the hall shows all four courses, each with a way in", pg.locator(".a-vex, .a-plaque").count() == 4 and pg.locator(".a-vex .a-vex-cloth, .a-plaque .v-btn").count() == 4)
             pg.locator("[data-course=fin201] .a-vex-cloth, [data-course=fin201] .v-btn").first.click(force=True)
             pg.wait_for_function("window.__app.course === 'fin201' && !!document.querySelector('.castra')", timeout=20000); pg.wait_for_timeout(900)
             check("FIN 201 opens on its camp", pg.evaluate("window.__app.course") == "fin201" and pg.evaluate("location.hash") == "#/home", pg.evaluate("location.hash"))
         else:
             cards = pg.locator(".course-card")
-            check("the hall shows all three courses, each with a way in", cards.count() == 3 and pg.locator(".course-card button.btn.ch").count() == 3)
+            check("the hall shows all four courses, each with a way in", cards.count() == 4 and pg.locator(".course-card button.btn.ch").count() == 4)
             cards.nth(2).locator("button.btn.ch").click(); pg.wait_for_timeout(1500)
             check("FIN 201 opens on its first chapter", pg.evaluate("window.__app.course") == "fin201" and pg.evaluate("location.hash").startswith("#/campaign/"), pg.evaluate("location.hash"))
         calm(pg)

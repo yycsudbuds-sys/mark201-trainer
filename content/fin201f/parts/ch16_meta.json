@@ -1,0 +1,945 @@
+{
+ "chapter": 16,
+ "title": "Capital structure and leverage",
+ "topics": [
+  {
+   "id": "t16-1",
+   "order": 1,
+   "title": "Capital structure and financial leverage",
+   "summary": "Capital structure is the market-value mix of debt and equity that finances the firm. Debt (financial leverage) magnifies the swings in EPS and return on equity, and the break-even EBIT tells you when levering raises EPS. The goal is the mix that maximises firm value, which is the same as the mix that minimises the WACC.",
+   "concepts": [
+    "c16-capital-structure",
+    "c16-eps-ebit"
+   ]
+  },
+  {
+   "id": "t16-2",
+   "order": 2,
+   "title": "Modigliani and Miller without taxes",
+   "summary": "In a world with no taxes and no costs of distress, Modigliani and Miller (1958) show that firm value does not depend on leverage (Proposition I), because investors can create or undo leverage themselves. The cost of equity rises in a straight line with D/E (Proposition II) and the WACC stays at k_U. The equity beta rises with leverage in the same way.",
+   "concepts": [
+    "c16-mm1-no-tax",
+    "c16-mm2-no-tax",
+    "c16-beta-leverage"
+   ]
+  },
+  {
+   "id": "t16-3",
+   "order": 3,
+   "title": "Modigliani and Miller with corporate taxes",
+   "summary": "Interest is tax deductible, so debt creates an interest tax shield worth D × T_C for permanent debt. With corporate taxes (MM 1963) firm value rises with leverage, V_L = V_U + D T_C, and the cost of equity rises more slowly: k_E = k_U + (D/E)(1 − T_C)(k_U − k_D). The formula sheet also gives the rearranged version for unlevering k_E to k_U.",
+   "concepts": [
+    "c16-interest-tax-shield",
+    "c16-mm1-tax",
+    "c16-mm2-tax"
+   ]
+  },
+  {
+   "id": "t16-4",
+   "order": 4,
+   "title": "Changing the capital structure: WACC and recapitalisation",
+   "summary": "With taxes the WACC falls as leverage rises, from k_U towards k_D(1 − T_C). The professor's method for a debt-financed buyback: find the WACC before, unlever to k_U, add the tax shield ΔD × T to the firm, reweight with the new D and E, then find the new k_E and the new WACC. The practice final asks for the tax shield, the stock's value afterwards and the return on equity afterwards.",
+   "concepts": [
+    "c16-wacc-leverage",
+    "c16-recapitalisation"
+   ]
+  },
+  {
+   "id": "t16-5",
+   "order": 5,
+   "title": "Realities of leverage and the optimal capital structure",
+   "summary": "Debt is not free: at high leverage bankruptcy costs (direct and indirect) and agency costs (bait and switch, gambles, underinvestment, cash-outs) rise and offset the tax shield. The trade-off theory balances the two, giving an optimal leverage where the WACC is lowest and firm value highest. The pecking order theory, driven by asymmetric information, says firms use retained earnings first, then debt, then equity.",
+   "concepts": [
+    "c16-bankruptcy-costs",
+    "c16-agency-costs",
+    "c16-tradeoff-optimal",
+    "c16-pecking-order"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "c16-capital-structure",
+   "topic": "t16-1",
+   "term": "Capital structure, leverage and the goal",
+   "definition": "Capital structure is the mix of debt and equity (and their particulars) that finances the firm, measured at market values: V = D + E, w_D = D/V, w_E = E/V and w_D + w_E = 1. Financial leverage means using debt; more leverage means a higher D/E and a higher D/(D + E).",
+   "explain": "A capital restructuring changes the mix without changing the assets: borrow to buy back shares (more leverage) or issue shares to repay debt (less). Because the assets stay the same, the change in firm value is the NPV of the restructuring to the shareholders, so the best capital structure is the one that maximises V, which is the same as the one that minimises the WACC (the discount rate for the firm's cash flows). Fisher separation: investment decisions are separate from the owners' preferences and hence from the financing decisions.",
+   "example": "Debt $30M and equity $70M at market value: V = $100M, w_D = 30%, w_E = 70%, D/E = 30/70 = 0.4286. Going the other way (Seminar 9, PSP Inc.): D/E = 0.75 gives D/V = 0.75/1.75 = 0.4286 and E/V = 1/1.75 = 0.5714.",
+   "contrast": "Market values (V = D + E) vs book values (A = L + E). D/E (debt per dollar of equity, used in MM Proposition II and the beta formulas) vs D/V (the weight of debt, used in the WACC). Financial leverage (debt in the capital structure) vs operating leverage (fixed costs in the operations, chapter 11).",
+   "trap": "'30% debt' means D/V = 0.30, so D/E = 0.30/0.70 = 0.4286, not 0.30. Weights come from market values, not par or book values. Maximising firm value and minimising the WACC are the same goal, so a question that names one means the other.",
+   "mnemonic": "D/E = (D/V)/(1 − D/V);  E/V = 1/(1 + D/E).",
+   "formula": "V = D + E;  w_D = D/V;  w_E = E/V;  D/V = (D/E)/(1 + D/E);  E/V = 1/(1 + D/E)",
+   "given": false,
+   "archetypes": [
+    "WEIGHTS"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Converting between D/V and D/E",
+    "head": [
+     "Debt weight D/V",
+     "Equity weight E/V",
+     "D/E = (D/V)/(E/V)"
+    ],
+    "rows": [
+     [
+      "20%",
+      "80%",
+      "0.25"
+     ],
+     [
+      "30%",
+      "70%",
+      "0.4286"
+     ],
+     [
+      "40%",
+      "60%",
+      "0.6667"
+     ],
+     [
+      "50%",
+      "50%",
+      "1.00"
+     ],
+     [
+      "60%",
+      "40%",
+      "1.50"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c16-eps-ebit",
+   "topic": "t16-1",
+   "term": "Leverage, EPS and ROE; break-even EBIT",
+   "definition": "Financial leverage magnifies the swings in earnings per share and return on equity: EPS = (EBIT − k_D D)(1 − T_C)/N and ROE = NI/E. The break-even (indifference) EBIT is the EBIT at which two capital structures give the same EPS: (EBIT − k_D D_1)/N_1 = (EBIT − k_D D_2)/N_2.",
+   "explain": "Interest is a fixed charge, so after a debt-financed buyback the same percentage change in EBIT produces a bigger percentage change in EPS and ROE: that is why debt is called leverage (gearing in the UK). Above the break-even EBIT the levered plan gives the higher EPS; below it the all-equity plan does. The tax rate cancels out of the break-even equation, and when the plans buy back shares at the same price the break-even EBIT is where EBIT/V equals the interest rate on the debt.",
+   "example": "Quarry Hill Ltd.: 50,000 shares at $24 (V = $1,200,000, no debt) vs repurchasing 15,000 shares with $360,000 of 8% debt. EPS all-equity = EBIT/50,000; levered = (EBIT − 28,800)/35,000. Setting them equal: 35,000 EBIT = 50,000 EBIT − 1,440,000,000, so EBIT = $96,000 (= 8% × $1,200,000). At EBIT $110,000: EPS $2.20 all-equity vs $2.32 levered (above the break-even, so leverage wins).",
+   "contrast": "Higher expected EPS after levering is not higher value: the EPS also becomes riskier, and under MM (no taxes) the share price does not change. Accounting ROE (NI over book equity) vs the professor's 'return on equity' in the practice final (NPAT over the market value of the equity, which equals k_E).",
+   "trap": "After the buyback divide by the new, smaller share count; shares repurchased = debt raised / share price. Taxes do not move the break-even EBIT, and the percentage changes in EPS between scenarios are the same with or without taxes.",
+   "mnemonic": "At break-even EBIT ÷ V = k_D: the assets just earn the interest rate.",
+   "formula": "EPS = (EBIT − k_D D)(1 − T_C)/N;  ROE = NI/E;  break-even: EBIT/N_1 = (EBIT − k_D D)/N_2",
+   "given": false,
+   "archetypes": [
+    "EPS-ROE",
+    "BE-EBIT"
+   ],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c16-mm1-no-tax",
+   "topic": "t16-2",
+   "term": "MM Proposition I without taxes (and homemade leverage)",
+   "definition": "Modigliani and Miller (1958): with no taxes, no bankruptcy costs and perfect capital markets, the value of a firm is independent of its financial leverage: V_L = V_U. However the pie is sliced (70/30 or 40/60), its size stays the same.",
+   "explain": "The proof is arbitrage. If the levered firm were worth more, investors would borrow on their own account and buy the unlevered firm, getting the same cash flows for less (homemade leverage); if the unlevered firm were worth more, they would buy both the bonds and the shares of the levered firm. Because investors can create or undo leverage themselves, they will not pay extra for the firm's choice. Consequences: a debt-financed buyback leaves the share price unchanged and the WACC is constant.",
+   "example": "Wapiti Tools (no tax): 10,000 shares at $40, EBIT $48,000 forever, all paid out (EPS $4.80). An investor with 100 shares gets $480 a year. The firm borrows $100,000 at 8% and buys back 2,500 shares: EPS rises to (48,000 − 8,000)/7,500 = $5.3333 and the 100 shares pay $533.33. An investor who prefers the old position sells 25 shares ($1,000), lends it at 8% ($80 a year) and collects 75 × $5.3333 = $400: $480 again. Firm value stays $400,000.",
+   "contrast": "MM I without taxes (V_L = V_U, a horizontal line against D) vs MM I with taxes (V_L = V_U + D T_C, a rising line). MM I is about the value of the firm; MM II is about the cost of equity.",
+   "trap": "Under MM I without taxes the share price after a debt-financed buyback is unchanged (price = debt raised / shares repurchased is the same for every plan). Higher EPS after levering does not mean higher value. To unlever, the investor lends (sells shares and buys bonds); to lever, the investor borrows.",
+   "mnemonic": "More slices, not more pizza.",
+   "formula": "V_L = V_U  (no taxes)",
+   "given": false,
+   "archetypes": [
+    "MM1-NT",
+    "HOMEMADE"
+   ],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c16-mm2-no-tax",
+   "topic": "t16-2",
+   "term": "MM Proposition II without taxes; business vs financial risk",
+   "definition": "With no taxes the cost of equity rises in a straight line with leverage, k_E = k_U + (k_U − k_D) D/E, while the WACC = (E/V) k_E + (D/V) k_D = k_A = k_U stays constant.",
+   "explain": "Debt is cheaper than equity, but adding it makes the remaining equity riskier, and the rise in k_E exactly offsets the cheaper debt. Equity risk has two parts: business risk (the risk of the firm's operations, which sets k_U and β_A) and financial risk (the extra risk from the capital structure, the (k_U − k_D) D/E term). The k_E line has intercept k_U and slope (k_U − k_D).",
+   "example": "White Rabbit Inc. (Seminar 9): all-equity, k_U = 14%; it borrows $2M at 10% to buy back stock, leaving D = $2M and E = $3M. k_E = 14% + (14% − 10%)(2/3) = 16.67%. WACC = 0.4 × 10% + 0.6 × 16.67% = 14% = k_U, unchanged.",
+   "contrast": "No-tax version (no (1 − T_C) factor; WACC flat) vs the with-tax version on the formula sheet (k_E rises more slowly and the WACC falls). Business risk depends on the operations; financial risk depends only on D/E.",
+   "trap": "Do not put (1 − T_C) in when the question says there are no taxes (set T_C = 0 in the sheet's formula). Rising k_E and rising k_D do not mean the WACC rises: the weights shift towards the cheaper source. A firm with more business risk need not have the higher k_E if a safer firm uses much more debt.",
+   "mnemonic": "The k_E line: intercept k_U, slope (k_U − k_D).",
+   "formula": "k_E = k_U + (k_U − k_D) D/E;  WACC = k_U (constant)",
+   "given": false,
+   "archetypes": [
+    "MM2-NT"
+   ],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c16-beta-leverage",
+   "topic": "t16-2",
+   "term": "Levered and unlevered beta",
+   "definition": "The asset (unlevered) beta is the value-weighted average of the debt and equity betas: β_A = (D/V) β_D + (E/V) β_E, so β_E = β_A + (β_A − β_D) D/E. With β_D ≈ 0: β_E ≈ β_A (1 + D/E) without taxes and β_E ≈ β_U (1 + (1 − T) D/E) with taxes (the sheet prints the general form, which gives the no-tax shortcut when β_D = 0, and the with-tax form).",
+   "explain": "Business risk sits in β_A; leverage loads it onto fewer equity dollars, so the equity beta rises with D/E. To use a pure-play comparable for a project, unlever the comparable's equity beta with its own D/E, relever at your own D/E, and put the result in the CAPM (the cost-of-capital lecture points ahead to this).",
+   "example": "Comparable: β_E = 1.38, D/E = 0.60, T = 25%. Unlever: β_U = 1.38/(1 + 0.75 × 0.60) = 1.38/1.45 = 0.9517. Relever at our D/E of 0.30: β_E = 0.9517 × (1 + 0.75 × 0.30) = 0.9517 × 1.225 = 1.1659. With R_F = 3% and a market risk premium of 6%: k_E = 3% + 1.1659 × 6% = 9.995%.",
+   "contrast": "β_A (asset, unlevered: business risk only) vs β_E (equity, levered: business plus financial risk). σ measures total risk; β measures systematic risk only.",
+   "trap": "Unlever by dividing, relever by multiplying. Use the (1 − T) version only when taxes are given. If β_D is given, use β_A = (D/V) β_D + (E/V) β_E instead of the β_D ≈ 0 shortcut.",
+   "mnemonic": "Debt piles the same business risk onto less equity.",
+   "formula": "β_A = (D/V) β_D + (E/V) β_E;  β_E = β_A + (β_A − β_D) D/E;  β_E ≈ β_U (1 + (1 − T) D/E)",
+   "given": true,
+   "archetypes": [
+    "BETA-LEVER"
+   ],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c16-interest-tax-shield",
+   "topic": "t16-3",
+   "term": "Interest tax shield",
+   "definition": "Interest is deductible, so debt cuts the tax bill by T_C × interest each year: annual interest tax shield = k_D × D × T_C. For permanent debt the shield is a perpetuity with the risk of the debt, so its present value is (k_D D T_C)/k_D = D × T_C; a change in debt changes the value of the shield by ΔD × T_C.",
+   "explain": "Governments want taxes: an unlevered firm hands the government a bigger slice of its EBIT. With debt, part of EBIT goes to the bondholders as interest before tax, so the total paid to investors (debt plus equity) rises by the tax saved. This is why many firms like getting into debt (practice final question 5) and why the WACC uses the after-tax cost of debt k_D (1 − T).",
+   "example": "Great Prospects (practice final question 14): borrows $20M at 4% with T = 30%. Annual shield = 0.04 × 20 × 0.30 = $0.24M; value of the change in the shield = ΔD × T = $20M × 30% = $6M.",
+   "contrast": "The PV of the shield (D T_C, a stock of value) vs the annual tax saving (k_D D T_C, a yearly flow). The interest tax shield (from debt) vs the CCA tax shield (from depreciation, chapter 10). Interest paid (k_D D) vs the tax saved on it (k_D D T_C).",
+   "trap": "'What is the change in interest tax shield worth?' asks for the present value: ΔD × T, not the annual saving and not the interest. The k_D cancels, so the interest rate does not matter for the PV. Multiply by T, not by (1 − T).",
+   "mnemonic": "The shield is worth Debt × Tax.",
+   "formula": "Annual ITS = k_D × D × T_C;  PV(ITS) = D × T_C;  ΔPV(ITS) = ΔD × T_C",
+   "given": false,
+   "archetypes": [
+    "ITS"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Where the tax saving comes from (EBIT $1,000; $1,000 of debt at 8%; T = 25%)",
+    "head": [
+     "",
+     "Unlevered",
+     "Levered"
+    ],
+    "rows": [
+     [
+      "EBIT",
+      "$1,000",
+      "$1,000"
+     ],
+     [
+      "Interest",
+      "$0",
+      "$80"
+     ],
+     [
+      "Taxable income",
+      "$1,000",
+      "$920"
+     ],
+     [
+      "Tax at 25%",
+      "$250",
+      "$230"
+     ],
+     [
+      "Net income to shareholders",
+      "$750",
+      "$690"
+     ],
+     [
+      "Total to shareholders + bondholders",
+      "$750",
+      "$770"
+     ],
+     [
+      "Interest tax shield",
+      "",
+      "$80 × 25% = $20 a year; PV = $20/0.08 = $250 = D × T"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c16-mm1-tax",
+   "topic": "t16-3",
+   "term": "MM Proposition I with corporate taxes",
+   "definition": "Modigliani and Miller (1963): with corporate taxes the value of a firm rises with leverage by the present value of the interest tax shield: V_L = V_U + D T_C, where V_U = EBIT (1 − T_C)/k_U for a perpetual EBIT with all earnings paid out.",
+   "explain": "Each dollar of permanent debt adds T_C dollars of value, so V_L plotted against D is a straight line with slope T_C. Taken alone this says 100% debt is optimal, which no healthy firm does: bankruptcy and agency costs (the realities) eventually offset the shield. The equity is worth E = V_L − D after the borrowing.",
+   "example": "Larch Point Outfitters: EBIT $72,000 a year forever, T = 25%, k_U = 9%. V_U = 72,000 × 0.75/0.09 = $600,000. Borrowing $160,000 to buy back shares: V_L = 600,000 + 0.25 × 160,000 = $640,000, so E = 640,000 − 160,000 = $480,000.",
+   "contrast": "With taxes V_L rises with D; without taxes V_L = V_U. V_U is after-tax EBIT discounted at k_U; V_L can also be found as EBIT (1 − T_C)/WACC using the levered WACC.",
+   "trap": "Do not value the unlevered firm with pre-tax EBIT when there is a tax. The gain is T_C × D (the debt), not T_C × V or T_C × E. 'Debt equal to 50% of the levered value' needs V_L = V_U/(1 − 0.5 T_C), not V_U + 0.5 T_C V_U.",
+   "mnemonic": "Every $1 of debt adds T_C dollars of value.",
+   "formula": "V_L = V_U + D T_C;  V_U = EBIT (1 − T_C)/k_U",
+   "given": false,
+   "archetypes": [
+    "MM1-T"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c16-mm2-tax",
+   "topic": "t16-3",
+   "term": "MM Proposition II with corporate taxes (and unlevering k_E)",
+   "definition": "With corporate taxes the cost of equity is k_E = k_U + (D/E)(1 − T_C)(k_U − k_D) (formula sheet). Rearranged, the unlevered cost of capital is k_U = [k_E + k_D (D/E)(1 − T_C)]/[1 + (D/E)(1 − T_C)] (also on the sheet).",
+   "explain": "k_E still rises with D/E, but more slowly than without taxes because the government shares the risk through the tax shield. The professor's derivation assumes the amount of debt D stays constant (equity gets the growth). If instead D/E is held constant as the firm grows, k_E = k_U + (k_U − k_D) D/E, which is why equity holders would like debt to grow with the firm. To move a firm to a new D/E, first unlever its current k_E to k_U, then relever at the new D/E.",
+   "example": "Lecture example: D = $30M, E = $70M, k_D = 5%, k_E = 11%, T = 35%. k_U = [0.11 + 0.05 × (30/70)(0.65)]/[1 + (30/70)(0.65)] = 0.1239286/1.2785714 = 9.692737%. Check: 9.692737% + (30/70)(0.65)(9.692737% − 5%) = 11%.",
+   "contrast": "With-tax MM II (factor (1 − T_C), D held constant) vs no-tax MM II (no factor) vs the D/E-constant variant (no factor even with taxes). k_U (business risk only) vs k_E (business plus financial risk) vs the WACC (the after-tax blend, below k_U whenever there is debt and tax).",
+   "trap": "k_U is neither the current WACC nor the current k_E: unlever with the formula. Use the pre-tax k_D inside (k_U − k_D), and D/E, not D/V. Keep every rate in the same units (all in % or all in decimals).",
+   "mnemonic": "Unlever: k_U = (k_E + k_D·x)/(1 + x) with x = (D/E)(1 − T).",
+   "formula": "k_E = k_U + (D/E)(1 − T_C)(k_U − k_D);  k_U = [k_E + k_D (D/E)(1 − T_C)]/[1 + (D/E)(1 − T_C)]",
+   "given": true,
+   "archetypes": [
+    "MM2-T",
+    "UNLEVER-K"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c16-wacc-leverage",
+   "topic": "t16-4",
+   "term": "WACC as leverage changes",
+   "definition": "With corporate taxes, WACC = w_D k_D (1 − T) + w_E k_E = k_U (1 − T_C × D/V): it falls as leverage rises, from k_U at zero debt, in the lecture's words \"towards the after-tax debt rate\" k_D (1 − T_C). Without taxes it stays at k_U. With bankruptcy and agency costs it falls, reaches a minimum at the optimal leverage, then rises.",
+   "explain": "Plot the costs of capital against D/E: k_D (1 − T_C) is a low flat line, k_E rises, and the WACC with taxes curves down from k_U (against D/(D + E) it is a straight line). Because the WACC is the discount rate for the firm's cash flows, a lower WACC means a higher firm value: V_L = EBIT (1 − T_C)/WACC. The professor's common-sense check for a debt-financed buyback: D↑ E↓ w_D↑ w_E↓ WACC↓ k_E↑. The sheet prints the WACC formula; the k_U (1 − T_C D/V) shortcut must be memorised.",
+   "example": "Review lecture prompt: D = $30M, E = $70M, k_D = 4%, k_E = 10%, T = 30%. WACC = 0.3 × 4% × 0.7 + 0.7 × 10% = 7.84%; k_U = 8.615385% and 8.615385% × (1 − 0.3 × 0.3) = 7.84% checks. After $10M more debt (V = $103M): WACC = 8.615385% × (1 − 0.3 × 40/103) = 7.6117%.",
+   "contrast": "Three worlds: no taxes (WACC flat at k_U), MM with taxes (WACC falls all the way), taxes plus bankruptcy and agency costs (a U-shaped WACC with its minimum at the optimal leverage). The WACC vs k_U: k_U is the WACC only of the unlevered firm.",
+   "trap": "Use the after-tax k_D in the WACC and the new market weights (the new V includes the tax shield). Do not keep the old k_E with the new weights. A higher k_E does not mean a higher WACC. \"Falls towards the after-tax debt rate\" describes the direction on the lecture's graph; the formula k_U (1 − T_C D/V) itself would only reach k_U (1 − T_C) at 100% debt, so never set the WACC equal to k_D (1 − T_C) in a calculation.",
+   "mnemonic": "D↑ E↓ w_D↑ w_E↓ WACC↓ k_E↑.",
+   "formula": "WACC = w_D k_D (1 − T) + w_E k_E (on the sheet);  shortcut WACC = k_U (1 − T_C D/V) (memorise)",
+   "given": true,
+   "archetypes": [
+    "WACC-LEV"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "What leverage does in each world",
+    "head": [
+     "",
+     "No taxes (MM 1958)",
+     "Corporate taxes (MM 1963)",
+     "Taxes + bankruptcy + agency"
+    ],
+    "rows": [
+     [
+      "Firm value as D rises",
+      "Constant: V_L = V_U",
+      "Rises: V_L = V_U + D T_C",
+      "Rises, peaks at the optimal leverage, then falls"
+     ],
+     [
+      "k_E as D/E rises",
+      "k_U + (k_U − k_D) D/E",
+      "k_U + (D/E)(1 − T_C)(k_U − k_D)",
+      "Rises faster once debt becomes risky"
+     ],
+     [
+      "WACC as D/E rises",
+      "Constant at k_U",
+      "Falls towards k_D (1 − T_C)",
+      "Falls, minimum at the optimal leverage, then rises"
+     ],
+     [
+      "Best capital structure",
+      "Irrelevant",
+      "100% debt",
+      "Interior optimum (trade-off theory)"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c16-recapitalisation",
+   "topic": "t16-4",
+   "term": "Recapitalisation arithmetic (the professor's method)",
+   "definition": "When a firm issues ΔD of new permanent debt and uses it to buy back equity, with corporate tax: firm value rises by the tax shield, V_after = V_before + ΔD T_C; the gain goes to the equity because the debt stays fixed at D + ΔD, so E_after = E_before − buyback + ΔD T_C. k_U is unchanged, and the new k_E and WACC follow from MM II and the new weights.",
+   "explain": "The professor's six steps (19 November example): (1) WACC before; (2) unlever k_E to k_U with the sheet's formula; (3) relever: interest tax shield gained = ΔD × T, giving the new V; (4) new D and E and new weights; (5) new k_E = k_U + (D/E)(1 − T)(k_U − k_D); (6) new WACC. For a perpetual firm paying out all earnings, the 'return on equity afterwards' = NPAT/E_after, which equals the new k_E.",
+   "example": "Practice final question 14: no debt, stock $50M, EBIT $5M, T = 30%; borrow $20M at 4% to buy back 40%. ΔITS = 20 × 0.3 = $6M; stock afterwards = 50 − 20 + 6 = $36M; NPAT = (5 − 0.8)(0.7) = $2.94M; return on equity = 2.94/36 = 8.1667% (the same as 7% + (7% − 4%)(0.7)(20/36) by MM II, with k_U = 3.5/50 = 7%).",
+   "contrast": "With taxes the buyback raises firm value by ΔD T_C; without taxes (MM I) V and the share price are unchanged and only k_E changes. The stock's value afterwards (E) vs the firm's value afterwards (V = D + E).",
+   "trap": "Forgetting the ΔD T_C gain (E = 50 − 20 = 30) or reporting V_L (56) instead of E (36). The new weights use the new V (103.5 in the lecture example, not 100). NPAT subtracts the interest before tax. Divide by the new equity value, not the old one.",
+   "mnemonic": "Before → unlever → +ΔD·T → reweight → new k_E → new WACC.",
+   "formula": "V_after = V_before + ΔD T_C;  E_after = E_before − buyback + ΔD T_C;  return on equity = (EBIT − k_D D)(1 − T_C)/E_after",
+   "given": false,
+   "archetypes": [
+    "RECAP"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Lecture worked exercise: $10M of new debt buys back $10M of equity (k_D 5%, T 35%)",
+    "head": [
+     "",
+     "Before",
+     "After"
+    ],
+    "rows": [
+     [
+      "Value of firm V",
+      "$100M",
+      "$103.5M"
+     ],
+     [
+      "Weight of debt w_D",
+      "0.3",
+      "0.3864734"
+     ],
+     [
+      "Weight of equity w_E",
+      "0.7",
+      "0.6135266"
+     ],
+     [
+      "Unlevered cost of capital k_U",
+      "9.692737%",
+      "9.692737%"
+     ],
+     [
+      "Cost of equity k_E",
+      "11%",
+      "11.61417%"
+     ],
+     [
+      "WACC",
+      "8.675%",
+      "8.381643%"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c16-bankruptcy-costs",
+   "topic": "t16-5",
+   "term": "Bankruptcy and financial distress costs",
+   "definition": "Financial distress costs are the costs of going bankrupt or of trying to avoid it. Direct costs arise in the bankruptcy itself (lawyers, administrators, court costs); indirect costs arise from the threat of it (lost customers, suppliers, employees and receivables, disrupted operations, investments forgone). Both grow with leverage.",
+   "explain": "Debtholders are paid after other creditors and before shareholders, and they lose money if the assets fall short. As leverage rises, debt goes from safe to risky to very risky, so lenders demand a higher k_D and the advantage of cheap debt starts to shrink. These expected costs reduce firm value and are one of the two realities (with agency costs) that offset the interest tax shield.",
+   "example": "A retailer rumoured to be near bankruptcy finds customers no longer buy its extended warranties, suppliers demand cash on delivery and key managers leave: these are indirect costs, incurred even if it never files. The legal and accounting fees if it does file are the direct costs.",
+   "contrast": "Direct (paid in the bankruptcy process: lawyers, administrators) vs indirect (business lost while distressed). Bankruptcy costs vs agency costs: bankruptcy costs are losses from distress itself; agency costs come from conflicts of interest that change managers' decisions.",
+   "trap": "Indirect costs do not need a bankruptcy filing. Bankruptcy costs raise the cost of debt at high leverage, not at low leverage. They do not exist in the MM world, which is why MM with taxes alone points to 100% debt.",
+   "mnemonic": "Direct = during the court case; indirect = in the shadow of it.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c16-agency-costs",
+   "topic": "t16-5",
+   "term": "Agency costs of debt and the discipline of debt",
+   "definition": "Agency costs of debt arise from conflicts between shareholders (and the managers who act for them) and bondholders, especially in financial distress: bait and switch, gambles on high-risk projects, underinvestment in positive-NPV projects, and paying cash out to shareholders. Debt also has an agency benefit: fixed interest payments discipline managers who would otherwise waste free cash.",
+   "explain": "Near bankruptcy, shareholders keep the upside of a gamble while bondholders bear most of the downside, so a risky negative-NPV project can look attractive to the equity (lecture example 1). Projects whose gains would mostly go to bondholders get passed up (example 2). Paying out the cash before the loan is due moves value to shareholders (example 3). An equity issue in distress helps bondholders and dilutes existing shareholders (example 4). With too little debt, managers waste money: wasteful investment, empire building, excessive perks.",
+   "example": "Lecture example 1: a $40M loan is due next year; the assets are worth $30M including $10M of cash. Gambling the $10M on a 10% chance of $60M has an expected payoff of 0.1 × 60 = $6M, an NPV of −$4M, yet it gives the equity an expected 0.1 × (20 + 60 − 40) = $4M instead of nothing, while the bondholders' expected recovery falls from $30M to $22M.",
+   "contrast": "Agency costs of debt (shareholder vs bondholder conflicts, rising with leverage) vs the agency costs of too little debt (manager vs shareholder conflicts such as perks and empire building, which debt reduces). Bait and switch (switch to high risk after borrowing) vs underinvestment (refuse good projects).",
+   "trap": "Gambles and cash-outs move value from bondholders to shareholders; an equity issue in distress moves value from shareholders to bondholders. Underinvestment means rejecting positive-NPV projects, not overinvesting.",
+   "mnemonic": "Bait, Gamble, Under-invest, Cash out.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": {
+    "type": "list",
+    "title": "The lecture's four agency-cost examples (loan of $40M due next year, assets $30M)",
+    "items": [
+     "1. Gamble: $10M of cash bet on a 10% chance of $60M. NPV negative, but a manager who wins keeps the job.",
+     "2. Underinvestment: no cash, so a $10M project with a certain NPV of $20M is passed up, although borrowing to do it would help both shareholders and bondholders.",
+     "3. Cash out: $20M of cash paid as dividends before the bondholders' lawyers catch up.",
+     "4. Equity issue in distress: bondholders gain (safer debt), existing shareholders lose through dilution."
+    ]
+   }
+  },
+  {
+   "id": "c16-tradeoff-optimal",
+   "topic": "t16-5",
+   "term": "Trade-off theory and the optimal leverage",
+   "definition": "The trade-off (static) theory says a firm chooses its leverage by balancing the costs and benefits of debt: V_L = V_U + D T_C − PV(financial distress and agency costs). The optimal leverage is where an extra dollar of debt adds as much tax shield as it costs in distress and agency costs; there firm value is highest and the WACC lowest.",
+   "explain": "The lecture's 'putting everything together' graph: against D/E the WACC first falls (the tax shield on cheap debt), reaches a minimum at the optimal leverage, then rises as k_D and k_E climb with bankruptcy and agency costs; in parallel the firm value V_U + D T_C − agency − bankruptcy peaks at the same point. Too much leverage: excess interest, distress costs, excessive risk taking, underinvestment. Too little: lost tax benefits, wasteful investment, empire building, excessive perks. Steadier cash flows and tangible assets support more debt; risky cash flows, high R&D and high warranty costs support less.",
+   "example": "V_U = $500M and T = 25%. At D = $200M, PV(distress and agency costs) = $20M: V_L = 500 + 50 − 20 = $530M. At D = $300M the costs are $55M: V_L = 500 + 75 − 55 = $520M. The $200M level is better: the extra $100M of debt adds $25M of shield but $35M of costs.",
+   "contrast": "Trade-off theory (a target D/E exists; profitable taxpayers should borrow to use the shield) vs pecking order (no target; profitable firms use less debt because they have internal funds). MM with taxes alone (100% debt) vs trade-off (an optimum in between).",
+   "trap": "The lowest WACC and the highest firm value occur at the same leverage, not at two different points. Nobody can pin the optimum down precisely because the costs are hard to measure, but a sudden jump in the cost of new debt suggests the firm is over-levered. Past profitability leads to lower D/E, not higher.",
+   "mnemonic": "Shield up, distress down: stop where they balance.",
+   "formula": "V_L = V_U + D T_C − PV(financial distress and agency costs)",
+   "given": false,
+   "archetypes": [
+    "TRADEOFF"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Finding the optimal D/E (lecture slides 49 and 53)",
+    "head": [
+     "Too much leverage",
+     "Too little leverage",
+     "Supports higher D/E",
+     "Supports lower D/E"
+    ],
+    "rows": [
+     [
+      "Excess interest",
+      "Lost tax benefits",
+      "More (steady) cash flows",
+      "High-risk cash flows"
+     ],
+     [
+      "Financial distress costs",
+      "Wasteful investment",
+      "Tangible assets that hold their value",
+      "High R&D spending"
+     ],
+     [
+      "Excessive risk taking",
+      "Empire building",
+      "Taxable profits to shield",
+      "High warranty costs"
+     ],
+     [
+      "Underinvestment",
+      "Excessive perks",
+      "",
+      "Past profitability (debt not needed)"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c16-pecking-order",
+   "topic": "t16-5",
+   "term": "Asymmetric information and the pecking order",
+   "definition": "Managers know more about the firm than outside investors (asymmetric information) and prefer to limit what they disclose, so firms follow a pecking order: use retained earnings first; if more is needed, issue debt first and equity last; with excess cash, repay debt first and then repay equity (buy back shares).",
+   "explain": "Raising equity means giving out more information than raising debt, and a share issue signals that managers think the stock is overvalued (adverse selection), so the share price tends to fall when a seasoned equity offering is announced. Implications: no target capital structure (D/E just reflects past financing needs), more profitable firms use less debt, and firms keep financial slack (cash reserves) to avoid issuing equity.",
+   "example": "Lakehead Pharma earns enough each year to fund its R&D and carries almost no debt although it pays plenty of tax. The trade-off theory says it should borrow to use the tax shield; the pecking order explains its low D/E: internal funds come first, so it never needs to borrow.",
+   "contrast": "Pecking order (an order of preference, no optimal D/E, short-run and tactical) vs trade-off theory (a target D/E from balancing the tax shield against distress and agency costs, long-run and strategic).",
+   "trap": "Debt comes before equity, but retained earnings come before both. With surplus cash the order reverses: repay debt before buying back shares. The pecking order predicts that more profitable firms have lower leverage.",
+   "mnemonic": "Inside money, then borrowed money, then new owners.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": null
+  }
+ ],
+ "activities": [
+  {
+   "id": "a16-01",
+   "type": "order",
+   "concept": "c16-recapitalisation",
+   "title": "The professor's recapitalisation steps",
+   "prompt": "A firm issues new debt to buy back equity. Put the professor's steps in order.",
+   "items": [
+    "Compute the WACC before the change from the current weights",
+    "Unlever the current k_E to find k_U with the sheet's formula",
+    "Add the interest tax shield gained, ΔD × T, to the firm's value",
+    "Set the new D (fixed) and E (old E − buyback + ΔD × T) and the new weights",
+    "Relever: new k_E = k_U + (D/E)(1 − T)(k_U − k_D)",
+    "Compute the new WACC with the new weights and the new k_E"
+   ],
+   "explanation": "Before → unlever → relever (tax shield to equity) → new weights → new k_E → new WACC. k_U and k_D stay the same throughout because the business risk does not change."
+  },
+  {
+   "id": "a16-02",
+   "type": "sort",
+   "concept": "c16-mm1-tax",
+   "title": "Which Modigliani-Miller world?",
+   "prompt": "Sort each statement into the world where it holds.",
+   "buckets": [
+    "MM 1958: no taxes",
+    "MM 1963: corporate taxes",
+    "Both worlds"
+   ],
+   "items": [
+    {
+     "text": "The WACC stays at k_U whatever the D/E",
+     "bucket": 0
+    },
+    {
+     "text": "Firm value does not depend on leverage",
+     "bucket": 0
+    },
+    {
+     "text": "k_E = k_U + (k_U − k_D) D/E",
+     "bucket": 0
+    },
+    {
+     "text": "Firm value rises by D × T_C",
+     "bucket": 1
+    },
+    {
+     "text": "The WACC falls towards k_D (1 − T_C)",
+     "bucket": 1
+    },
+    {
+     "text": "Taken alone, 100% debt would be optimal",
+     "bucket": 1
+    },
+    {
+     "text": "k_E = k_U + (D/E)(1 − T_C)(k_U − k_D)",
+     "bucket": 1
+    },
+    {
+     "text": "The cost of equity rises as D/E rises",
+     "bucket": 2
+    },
+    {
+     "text": "There are no bankruptcy or agency costs",
+     "bucket": 2
+    },
+    {
+     "text": "Debt is cheaper than equity",
+     "bucket": 2
+    }
+   ],
+   "explanation": "Without taxes value and WACC are unaffected by leverage; with taxes the interest tax shield raises value and lowers the WACC. In both worlds k_E rises with D/E, debt is cheaper than equity, and there are no costs of distress."
+  },
+  {
+   "id": "a16-03",
+   "type": "sort",
+   "concept": "c16-tradeoff-optimal",
+   "title": "Too much or too little leverage?",
+   "prompt": "Sort each cost by whether it comes from too much debt or too little debt (lecture slide 49).",
+   "buckets": [
+    "Cost of too much leverage",
+    "Cost of too little leverage"
+   ],
+   "items": [
+    {
+     "text": "Excess interest",
+     "bucket": 0
+    },
+    {
+     "text": "Financial distress costs",
+     "bucket": 0
+    },
+    {
+     "text": "Excessive risk taking",
+     "bucket": 0
+    },
+    {
+     "text": "Underinvestment in good projects",
+     "bucket": 0
+    },
+    {
+     "text": "Lost tax benefits",
+     "bucket": 1
+    },
+    {
+     "text": "Wasteful investment",
+     "bucket": 1
+    },
+    {
+     "text": "Empire building",
+     "bucket": 1
+    },
+    {
+     "text": "Excessive perks",
+     "bucket": 1
+    }
+   ],
+   "explanation": "Too much debt brings distress and the agency problems of debt (gambles, underinvestment). Too little debt wastes the tax shield and leaves managers free cash to spend on empires and perks. The optimal leverage balances the two."
+  },
+  {
+   "id": "a16-04",
+   "type": "sort",
+   "concept": "c16-tradeoff-optimal",
+   "title": "Higher or lower D/E?",
+   "prompt": "Sort each firm characteristic by whether it supports a higher or a lower debt-equity ratio.",
+   "buckets": [
+    "Supports a higher D/E",
+    "Supports a lower D/E"
+   ],
+   "items": [
+    {
+     "text": "Large, steady operating cash flows",
+     "bucket": 0
+    },
+    {
+     "text": "Mostly tangible assets that hold their value",
+     "bucket": 0
+    },
+    {
+     "text": "A regulated utility with predictable earnings",
+     "bucket": 0
+    },
+    {
+     "text": "Large taxable profits to shield",
+     "bucket": 0
+    },
+    {
+     "text": "High-risk, volatile cash flows",
+     "bucket": 1
+    },
+    {
+     "text": "Heavy R&D spending",
+     "bucket": 1
+    },
+    {
+     "text": "High warranty costs",
+     "bucket": 1
+    },
+    {
+     "text": "Strong past profitability, so debt is not needed",
+     "bucket": 1
+    }
+   ],
+   "explanation": "Safe, steady cash flows and saleable assets lower the expected cost of distress, so the firm can carry more debt. Risky cash flows, R&D and warranty obligations raise the cost of distress. Past profitability lowers D/E because internal funds replace borrowing (pecking-order logic)."
+  },
+  {
+   "id": "a16-05",
+   "type": "match",
+   "concept": "c16-mm2-tax",
+   "title": "Symbol and meaning",
+   "prompt": "Match each symbol or expression with its meaning in the capital structure formulas.",
+   "pairs": [
+    {
+     "left": "k_U",
+     "right": "Cost of capital of the firm with no debt (business risk only)"
+    },
+    {
+     "left": "k_E",
+     "right": "Cost of equity of the levered firm"
+    },
+    {
+     "left": "k_D (1 − T_C)",
+     "right": "After-tax cost of debt used in the WACC"
+    },
+    {
+     "left": "β_A",
+     "right": "Asset (unlevered) beta"
+    },
+    {
+     "left": "β_E",
+     "right": "Equity (levered) beta"
+    },
+    {
+     "left": "D × T_C",
+     "right": "Present value of the interest tax shield on permanent debt"
+    },
+    {
+     "left": "k_D × D × T_C",
+     "right": "Tax saved on interest each year"
+    },
+    {
+     "left": "EBIT (1 − T_C)/k_U",
+     "right": "Value of the unlevered firm V_U"
+    }
+   ],
+   "explanation": "k_U and β_A carry business risk only; k_E and β_E add financial risk. The annual tax saving k_D D T_C discounted at k_D gives the PV D T_C, which is the gap between V_L and V_U."
+  },
+  {
+   "id": "a16-06",
+   "type": "match",
+   "concept": "c16-agency-costs",
+   "title": "Name the agency problem",
+   "prompt": "Match each situation with the agency problem or theory it illustrates.",
+   "pairs": [
+    {
+     "left": "Borrow claiming the money is for low-risk projects, then invest in high-risk ones",
+     "right": "Bait and switch"
+    },
+    {
+     "left": "Near default, bet the remaining cash on a long shot with negative NPV",
+     "right": "Gamble (risk shifting)"
+    },
+    {
+     "left": "Near default, pass up a sure positive-NPV project that would mainly repay lenders",
+     "right": "Underinvestment"
+    },
+    {
+     "left": "Pay out the firm's cash as dividends just before a loan falls due",
+     "right": "Cash out to shareholders"
+    },
+    {
+     "left": "A cash-rich firm with little debt spends on perks and prestige acquisitions",
+     "right": "Too little leverage: wasteful spending"
+    },
+    {
+     "left": "Fund projects from retained earnings, then debt, and equity only as a last resort",
+     "right": "Pecking order"
+    }
+   ],
+   "explanation": "The first four are the agency costs of debt from the lecture: each benefits shareholders (or managers) at the bondholders' expense. Free cash with little debt invites managerial waste, which debt's fixed payments discipline. The pecking order comes from asymmetric information."
+  }
+ ],
+ "formulas": [
+  {
+   "id": "f16-weights",
+   "name": "Market-value weights and D/E",
+   "formula": "w_D = D/V, w_E = E/V, V = D + E;  D/V = (D/E)/(1 + D/E);  E/V = 1/(1 + D/E)",
+   "given": false,
+   "concepts": [
+    "c16-capital-structure"
+   ],
+   "when": "Turning a D/E ratio into WACC weights, or a debt weight into the D/E needed for MM II and beta.",
+   "trap": "30% debt means D/E = 0.3/0.7, not 0.3."
+  },
+  {
+   "id": "f16-wacc",
+   "name": "Weighted average cost of capital",
+   "formula": "WACC = w_D k_D (1 − T) + w_E k_E",
+   "given": true,
+   "concepts": [
+    "c16-wacc-leverage",
+    "c16-recapitalisation",
+    "c16-capital-structure"
+   ],
+   "when": "Before and after any change in capital structure, with market-value weights.",
+   "trap": "After-tax k_D; the new weights after a recapitalisation use the new V that includes the tax shield."
+  },
+  {
+   "id": "f16-eps",
+   "name": "EPS and ROE under leverage",
+   "formula": "EPS = (EBIT − k_D D)(1 − T_C)/N;  ROE = NI/E",
+   "given": false,
+   "concepts": [
+    "c16-eps-ebit"
+   ],
+   "when": "Comparing capital structures scenario by scenario (recession, normal, expansion).",
+   "trap": "Divide by the shares left after the buyback; subtract interest before tax."
+  },
+  {
+   "id": "f16-be-ebit",
+   "name": "Break-even (indifference) EBIT",
+   "formula": "EBIT/N_1 = (EBIT − k_D D)/N_2;  with consistent pricing EBIT* = k_D × V",
+   "given": false,
+   "concepts": [
+    "c16-eps-ebit"
+   ],
+   "when": "Finding the EBIT above which the more levered plan gives the higher EPS.",
+   "trap": "The tax rate cancels: the break-even EBIT is the same with or without taxes."
+  },
+  {
+   "id": "f16-mm1-nt",
+   "name": "MM Proposition I, no taxes",
+   "formula": "V_L = V_U",
+   "given": false,
+   "concepts": [
+    "c16-mm1-no-tax"
+   ],
+   "when": "No taxes and no costs of distress: a debt-financed buyback leaves firm value and the share price unchanged.",
+   "trap": "Higher EPS after levering is not higher value."
+  },
+  {
+   "id": "f16-mm2-nt",
+   "name": "MM Proposition II, no taxes",
+   "formula": "k_E = k_U + (k_U − k_D) D/E;  WACC = k_U",
+   "given": false,
+   "concepts": [
+    "c16-mm2-no-tax"
+   ],
+   "when": "Cost of equity at any D/E when there are no taxes (set T_C = 0 in the sheet's formula).",
+   "trap": "No (1 − T_C) factor; the WACC does not change."
+  },
+  {
+   "id": "f16-beta-asset",
+   "name": "Asset beta as a weighted average",
+   "formula": "β_A = (D/V) β_D + (E/V) β_E",
+   "given": true,
+   "concepts": [
+    "c16-beta-leverage"
+   ],
+   "when": "Unlevering an equity beta when the debt beta is known.",
+   "trap": "Weights are D/V and E/V here, not D/E."
+  },
+  {
+   "id": "f16-beta-equity",
+   "name": "Equity beta from the asset beta",
+   "formula": "β_E = β_A + (β_A − β_D) D/E;  β_D ≈ 0: β_E ≈ β_A (1 + D/E)",
+   "given": true,
+   "concepts": [
+    "c16-beta-leverage"
+   ],
+   "when": "Relevering in the no-tax world.",
+   "trap": "Relever by multiplying, unlever by dividing."
+  },
+  {
+   "id": "f16-beta-tax",
+   "name": "Levered beta with taxes",
+   "formula": "β_E ≈ β_U (1 + (1 − T) D/E)",
+   "given": true,
+   "concepts": [
+    "c16-beta-leverage"
+   ],
+   "when": "Unlevering a comparable's beta and relevering at your own D/E when taxes are given.",
+   "trap": "Use the comparable's own D/E to unlever and yours to relever."
+  },
+  {
+   "id": "f16-its",
+   "name": "Interest tax shield",
+   "formula": "Annual ITS = k_D × D × T_C;  PV(ITS) = D × T_C;  ΔPV = ΔD × T_C",
+   "given": false,
+   "concepts": [
+    "c16-interest-tax-shield"
+   ],
+   "when": "Valuing the tax benefit of permanent debt, or of a change in debt.",
+   "trap": "'What is it worth' means the PV (D × T), not the annual saving."
+  },
+  {
+   "id": "f16-mm1-tax",
+   "name": "MM Proposition I with corporate taxes",
+   "formula": "V_L = V_U + D T_C",
+   "given": false,
+   "concepts": [
+    "c16-mm1-tax",
+    "c16-recapitalisation"
+   ],
+   "when": "Firm value after borrowing with corporate taxes and no costs of distress.",
+   "trap": "The gain is T_C × D, the debt, not T_C × V."
+  },
+  {
+   "id": "f16-vu",
+   "name": "Value of the unlevered firm",
+   "formula": "V_U = EBIT (1 − T_C)/k_U",
+   "given": false,
+   "concepts": [
+    "c16-mm1-tax"
+   ],
+   "when": "Perpetual, level EBIT with all earnings paid out.",
+   "trap": "Use after-tax EBIT and k_U, not the levered WACC or k_D."
+  },
+  {
+   "id": "f16-mm2-tax",
+   "name": "MM Proposition II with corporate taxes",
+   "formula": "k_E = k_U + (D/E)(1 − T_C)(k_U − k_D)",
+   "given": true,
+   "concepts": [
+    "c16-mm2-tax",
+    "c16-recapitalisation"
+   ],
+   "when": "Cost of equity at a new D/E when debt is held constant and there is corporate tax.",
+   "trap": "Pre-tax k_D inside the bracket; D/E, not D/V."
+  },
+  {
+   "id": "f16-unlever-k",
+   "name": "Unlevering the cost of equity",
+   "formula": "k_U = [k_E + k_D (D/E)(1 − T_C)]/[1 + (D/E)(1 − T_C)]",
+   "given": true,
+   "concepts": [
+    "c16-mm2-tax",
+    "c16-recapitalisation"
+   ],
+   "when": "Step 2 of every recapitalisation: from today's k_E and D/E back to k_U.",
+   "trap": "k_U is not today's WACC (with tax the WACC is below k_U)."
+  },
+  {
+   "id": "f16-wacc-ku",
+   "name": "WACC with taxes from k_U",
+   "formula": "WACC = k_U (1 − T_C × D/V)",
+   "given": false,
+   "concepts": [
+    "c16-wacc-leverage"
+   ],
+   "when": "A quick check of a WACC after a recapitalisation (MM with taxes).",
+   "trap": "D/V, not D/E, inside the bracket."
+  },
+  {
+   "id": "f16-recap",
+   "name": "Equity after a debt-financed buyback",
+   "formula": "V_after = V_before + ΔD T_C;  E_after = E_before − buyback + ΔD T_C",
+   "given": false,
+   "concepts": [
+    "c16-recapitalisation"
+   ],
+   "when": "Market value of the stock after borrowing to repurchase shares, with corporate tax.",
+   "trap": "Do not forget the tax shield, and do not report V instead of E."
+  },
+  {
+   "id": "f16-tradeoff",
+   "name": "Trade-off theory value",
+   "formula": "V_L = V_U + D T_C − PV(financial distress and agency costs)",
+   "given": false,
+   "concepts": [
+    "c16-tradeoff-optimal"
+   ],
+   "when": "Comparing debt levels when the costs of distress are estimated.",
+   "trap": "The best debt level maximises this value; it is also where the WACC is lowest."
+  }
+ ]
+}

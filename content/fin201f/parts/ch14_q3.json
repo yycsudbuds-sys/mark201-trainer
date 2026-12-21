@@ -1,0 +1,884 @@
+[
+ {
+  "id": "q14-081",
+  "concept": "c14-wacc-npv",
+  "also": [
+   "c14-pure-play-subjective"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Kestrel Energy is considering a project that will produce after-tax cost savings of $1.8 million at the end of the first year, growing at 2.5% a year forever. Kestrel has a target debt-equity ratio of 0.5, a cost of equity of 12% and an after-tax cost of debt of 4.9%. The project is riskier than Kestrel's usual projects, so management adds 2% to the cost of capital. What is the most the project can cost for Kestrel to take it? Answer in $ million to 2 decimals.",
+  "answer": 19.71,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "1.8/(((1/1.5)*12+(0.5/1.5)*4.9+2)/100-0.025)",
+  "steps": [
+   {
+    "label": "WACC = (1/1.5) × 12% + (0.5/1.5) × 4.9%",
+    "value": 9.6333,
+    "check": "(1/1.5)*12+(0.5/1.5)*4.9",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Project rate = WACC + 2%",
+    "value": 11.6333,
+    "check": "(1/1.5)*12+(0.5/1.5)*4.9+2",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "PV of savings = 1.8/(rate − 0.025)",
+    "value": 19.71,
+    "check": "1.8/(((1/1.5)*12+(0.5/1.5)*4.9+2)/100-0.025)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.02
+    }
+   }
+  ],
+  "solution": [
+   "D/E = 0.5 ⇒ w_E = 2/3, w_D = 1/3. WACC = 2/3 × 12% + 1/3 × 4.9% = 9.6333% (4.9% is already after tax).",
+   "Subjective adjustment: project rate = 9.6333% + 2% = 11.6333%.",
+   "Growing perpetuity: PV = 1.8/(0.116333 − 0.025) = $19.71M. Take the project only if it costs less than this."
+  ],
+  "keystrokes": [
+   "2 ÷ 3 × 12 = 8; 1 ÷ 3 × 4.9 = 1.6333; + 2 = 11.6333",
+   "1.8 ÷ (0.116333 − 0.025) = 19.708"
+  ],
+  "errors": [
+   {
+    "id": "no-adjustment",
+    "label": "Used the WACC without the +2%",
+    "value": 25.2336,
+    "check": "1.8/(((1/1.5)*12+(0.5/1.5)*4.9)/100-0.025)",
+    "explain": "The project is riskier: discount at WACC + 2%."
+   },
+   {
+    "id": "d-e-for-weight",
+    "label": "Used 0.5 as the debt weight",
+    "value": 22.6415,
+    "check": "1.8/((0.5*12+0.5*4.9+2)/100-0.025)",
+    "explain": "D/E = 0.5 means w_D = 1/3."
+   },
+   {
+    "id": "forgot-g",
+    "label": "Ignored the growth",
+    "value": 15.4728,
+    "check": "1.8/(((1/1.5)*12+(0.5/1.5)*4.9+2)/100)",
+    "explain": "The savings grow at 2.5% forever: divide by (r − g)."
+   }
+  ],
+  "explanation": "Discount the growing savings at the risk-adjusted rate, 9.6333% + 2% = 11.6333%: PV = $19.71M, the break-even cost.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 20"
+ },
+ {
+  "id": "q14-082",
+  "concept": "c14-wacc-npv",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "Under what condition is it correct to use a firm's WACC to find a project's NPV?",
+  "options": [
+   "When the project's risk matches the firm's overall risk",
+   "When the project will be financed entirely with new debt",
+   "When the project's IRR is higher than the firm's WACC",
+   "When the project lasts as long as the firm's bonds",
+   "When the project is small next to the firm's other assets"
+  ],
+  "answer": 0,
+  "explanation": "The WACC reflects the risk and target capital structure of the firm's existing assets, so it is the right rate only for projects in the same risk class (for example expansions of existing operations). How this project is financed, its IRR and its life do not make the WACC appropriate.",
+  "source": "generated",
+  "ref": "TB 14.4c; L08 s29"
+ },
+ {
+  "id": "q14-083",
+  "concept": "c14-wacc-npv",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Rosedale Bakeries (WACC 10%) can automate a line for $2.4 million, saving $650,000 a year after tax for 5 years. The project has the same risk as the firm. What is its NPV?",
+  "options": [
+   "$850,000",
+   "−$339,587",
+   "−$56,895",
+   "$64,011",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "PV of savings = 650,000 × [1 − 1.10^−5]/0.10 = 650,000 × 3.790787 = $2,464,011, so NPV = $64,011: accept. $850,000 ignores discounting, −$339,587 uses only four years of savings, and −$56,895 discounts at 12% as though a risk premium were needed.",
+  "source": "generated",
+  "ref": "L08 s28 variant"
+ },
+ {
+  "id": "q14-084",
+  "concept": "c14-wacc-npv",
+  "also": [],
+  "type": "tf",
+  "angle": "interpret",
+  "difficulty": 1,
+  "stem": "A firm's WACC is 9.02%. A project with the same risk as the firm and conventional cash flows (an outlay, then inflows) has an IRR of 9.5%. Its NPV at 9.02% is positive.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explanation": "True. With conventional cash flows NPV falls as the discount rate rises and is zero at the IRR; at 9.02%, below the 9.5% IRR, NPV is positive, so the project should be accepted.",
+  "source": "generated",
+  "ref": "L08 s29"
+ },
+ {
+  "id": "q14-085",
+  "concept": "c14-wacc-npv",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Beaver Creek Cement has a debt-equity ratio of 0.5, a cost of equity of 18% and a pre-tax cost of debt of 8%; the tax rate is 25%. A cost-saving proposal in its core business will save $3 million after tax next year, and the savings will grow at 3.5% a year forever. What is the most Beaver Creek should pay for it? Answer in $ million to 2 decimals.",
+  "answer": 28.57,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "3/(((2/3)*18+(1/3)*8*0.75)/100-0.035)",
+  "steps": [
+   {
+    "label": "WACC = 2/3 × 18% + 1/3 × 8% × 0.75",
+    "value": 14.0,
+    "check": "(2/3)*18+(1/3)*8*0.75",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "PV = 3/(WACC − 0.035)",
+    "value": 28.57,
+    "check": "3/(((2/3)*18+(1/3)*8*0.75)/100-0.035)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.02
+    }
+   }
+  ],
+  "solution": [
+   "Same risk as the firm, so use the WACC: w_E = 2/3, w_D = 1/3.",
+   "WACC = 12% + 2% = 14%.",
+   "PV of growing savings = 3/(0.14 − 0.035) = $28.57M: the maximum cost for NPV ≥ 0."
+  ],
+  "keystrokes": [
+   "2 ÷ 3 × 18 = 12; 1 ÷ 3 × 8 × 0.75 = 2; WACC 14",
+   "3 ÷ 0.105 = 28.571"
+  ],
+  "errors": [
+   {
+    "id": "forgot-tax",
+    "label": "Left out (1 − T)",
+    "value": 26.8657,
+    "check": "3/(((2/3)*18+(1/3)*8)/100-0.035)",
+    "explain": "The debt cost enters after tax."
+   },
+   {
+    "id": "d-e-for-weight",
+    "label": "Used 0.5 as the debt weight",
+    "value": 35.2941,
+    "check": "3/((0.5*18+0.5*8*0.75)/100-0.035)",
+    "explain": "D/E = 0.5 means w_D = 1/3."
+   },
+   {
+    "id": "forgot-g",
+    "label": "Ignored the growth",
+    "value": 21.4286,
+    "check": "3/(((2/3)*18+(1/3)*8*0.75)/100)",
+    "explain": "Growing perpetuity: divide by WACC − g."
+   }
+  ],
+  "explanation": "A core-business project is in the firm's risk class, so discount the growing savings at the 14% WACC: PV = 3/(0.14 − 0.035) = $28.57M.",
+  "source": "generated",
+  "ref": "TB 14.5 Example 14.5"
+ },
+ {
+  "id": "q14-086",
+  "concept": "c14-project-risk-sml",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "Kinnear Analytics, an all-equity firm, has an overall cost of capital of 11.5%. It is considering four projects: W (β = 0.75, IRR 8.6%), X (β = 0.90, IRR 10.8%), Y (β = 1.10, IRR 12.4%) and Z (β = 1.45, IRR 13.2%). T-bills yield 3.5% and the expected return on the market is 10.5%. Which projects have an expected return above the firm's overall cost of capital?",
+  "options": [
+   "X, Y and Z",
+   "Y and Z",
+   "W and X",
+   "Z only",
+   "All four projects"
+  ],
+  "answer": 1,
+  "explanation": "Compare each IRR with 11.5%: Y (12.4%) and Z (13.2%) exceed it; W (8.6%) and X (10.8%) do not. This is the comparison a single hurdle rate makes, which is not yet the right decision rule.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 17a"
+ },
+ {
+  "id": "q14-087",
+  "concept": "c14-project-risk-sml",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Kinnear Analytics, an all-equity firm, has an overall cost of capital of 11.5%. It is considering four projects: W (β = 0.75, IRR 8.6%), X (β = 0.90, IRR 10.8%), Y (β = 1.10, IRR 12.4%) and Z (β = 1.45, IRR 13.2%). T-bills yield 3.5% and the expected return on the market is 10.5%. What is the required return on Project Z given its risk? Answer in % per annum.",
+  "answer": 13.65,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "3.5+1.45*(10.5-3.5)",
+  "steps": [
+   {
+    "label": "Market risk premium",
+    "value": 7.0,
+    "check": "10.5-3.5",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Required return on Z",
+    "value": 13.65,
+    "check": "3.5+1.45*(10.5-3.5)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Premium = 10.5% − 3.5% = 7%.",
+   "k_Z = 3.5% + 1.45 × 7% = 13.65%, above Z's 13.2% IRR."
+  ],
+  "keystrokes": [
+   "10.5 − 3.5 = 7; × 1.45 = 10.15; + 3.5 = 13.65"
+  ],
+  "errors": [
+   {
+    "id": "forgot-minus-rf",
+    "label": "Multiplied β by the market return",
+    "value": 18.725,
+    "check": "3.5+1.45*10.5",
+    "explain": "β multiplies the premium, 10.5% − 3.5%."
+   },
+   {
+    "id": "firm-rate",
+    "label": "Used the firm's 11.5%",
+    "value": 11.5,
+    "check": "11.5",
+    "explain": "Each project's rate comes from its own β on the SML."
+   },
+   {
+    "id": "forgot-rf-term",
+    "label": "Left out R_F",
+    "value": 10.15,
+    "check": "1.45*7",
+    "explain": "Add the risk-free rate."
+   }
+  ],
+  "explanation": "Project Z's own required return is 3.5% + 1.45 × 7% = 13.65%; its 13.2% IRR falls short, so it plots below the SML.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 17b"
+ },
+ {
+  "id": "q14-088",
+  "concept": "c14-project-risk-sml",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Kinnear Analytics, an all-equity firm, has an overall cost of capital of 11.5%. It is considering four projects: W (β = 0.75, IRR 8.6%), X (β = 0.90, IRR 10.8%), Y (β = 1.10, IRR 12.4%) and Z (β = 1.45, IRR 13.2%). T-bills yield 3.5% and the expected return on the market is 10.5%. Using the CAPM to set each project's required return, which projects should be accepted?",
+  "options": [
+   "X and Y",
+   "Y and Z",
+   "W, X and Y",
+   "Y only",
+   "X only"
+  ],
+  "answer": 0,
+  "explanation": "Required returns: W 3.5 + 0.75 × 7 = 8.75% (IRR 8.6%, reject); X 9.8% (IRR 10.8%, accept); Y 11.2% (IRR 12.4%, accept); Z 13.65% (IRR 13.2%, reject). Accept the projects that plot above the SML: X and Y.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 17b"
+ },
+ {
+  "id": "q14-089",
+  "concept": "c14-project-risk-sml",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "Kinnear Analytics, an all-equity firm, has an overall cost of capital of 11.5%. It is considering four projects: W (β = 0.75, IRR 8.6%), X (β = 0.90, IRR 10.8%), Y (β = 1.10, IRR 12.4%) and Z (β = 1.45, IRR 13.2%). T-bills yield 3.5% and the expected return on the market is 10.5%. If Kinnear used its 11.5% overall cost of capital as the hurdle for all four projects, which decisions would be wrong?",
+  "options": [
+   "W would be wrongly rejected and Y wrongly accepted",
+   "Z would be wrongly rejected and X wrongly accepted",
+   "No project would be misjudged by the single hurdle",
+   "X would be wrongly rejected and Z wrongly accepted"
+  ],
+  "answer": 3,
+  "explanation": "The single hurdle accepts Y and Z and rejects W and X. Against the SML, W is correctly rejected, Y correctly accepted, X (low β, IRR above its 9.8% requirement) incorrectly rejected, and Z (high β, IRR below its 13.65% requirement) incorrectly accepted. (The solutions manual's printed answer to this part swaps X and Z; its own required returns in the previous part show X plotting above the SML and Z below it, as here.)",
+  "source": "generated",
+  "ref": "TB 14 Q&P 17c"
+ },
+ {
+  "id": "q14-090",
+  "concept": "c14-project-risk-sml",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A firm with a safe utility division and a risky technology division uses its overall WACC as the hurdle rate for both. Which division tends to win most of the investment funds?",
+  "options": [
+   "The safer one, as its projects are more certain",
+   "The larger one, as it has more assets in place",
+   "The riskier one, as its projects show higher returns",
+   "Neither: funds follow each division's share of sales",
+   "The one with more debt, as debt is the cheaper source"
+  ],
+  "answer": 2,
+  "explanation": "Risky projects promise higher returns, so they clear a single hurdle more often even when they plot below the SML; the safe division's good projects are rejected. Over time the firm takes on unprofitable risk and becomes riskier.",
+  "source": "generated",
+  "ref": "TB 14 CTQ 10"
+ },
+ {
+  "id": "q14-091",
+  "concept": "c14-project-risk-sml",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Bow River Holdings has a firm-wide cost of capital of 11%. Its utility division has a beta of 0.85 and its software division a beta of 1.45. T-bills yield 4.5% and the market risk premium is 6%. What required return should the software division use? Answer in % per annum.",
+  "answer": 13.2,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "4.5+1.45*6",
+  "steps": [
+   {
+    "label": "Software division: 4.5% + 1.45 × 6%",
+    "value": 13.2,
+    "check": "4.5+1.45*6",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Divisional cost of capital from the SML: k = R_F + β_division × premium.",
+   "Software: 4.5% + 1.45 × 6% = 13.2% (utility: 4.5% + 0.85 × 6% = 9.6%)."
+  ],
+  "keystrokes": [
+   "1.45 × 6 = 8.7; + 4.5 = 13.2"
+  ],
+  "errors": [
+   {
+    "id": "firm-rate",
+    "label": "Used the firm-wide 11%",
+    "value": 11.0,
+    "check": "11",
+    "explain": "The software division is riskier than the firm: use its own β."
+   },
+   {
+    "id": "wrong-division",
+    "label": "Used the utility division's β",
+    "value": 9.6,
+    "check": "4.5+0.85*6",
+    "explain": "That is the utility division's rate, 9.6%."
+   },
+   {
+    "id": "forgot-rf-term",
+    "label": "Left out R_F",
+    "value": 8.7,
+    "check": "1.45*6",
+    "explain": "Add the 4.5% risk-free rate."
+   }
+  ],
+  "explanation": "Each division gets its own SML rate: software 4.5% + 1.45 × 6% = 13.2%, well above the firm-wide 11%.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 22"
+ },
+ {
+  "id": "q14-092",
+  "concept": "c14-project-risk-sml",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A conglomerate's utility division has a required return of 9.6% and its software division 13.2%, but head office applies its firm-wide 11% to both. Which mistake is most likely?",
+  "options": [
+   "Accepting software projects that return 12%",
+   "Rejecting software projects that return 14%",
+   "Accepting utility projects that return 12%",
+   "Rejecting utility projects that return 8%"
+  ],
+  "answer": 0,
+  "explanation": "A 12% software project clears the 11% hurdle but falls short of its own 13.2% requirement: an incorrect acceptance. A 14% software project is correctly accepted, a 12% utility project correctly accepted, and an 8% utility project correctly rejected.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 22; CTQ 10"
+ },
+ {
+  "id": "q14-093",
+  "concept": "c14-project-risk-sml",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "On the lecture's SML diagram, a project with a higher beta than the firm plots above the horizontal WACC line but below the SML. If the firm uses its WACC as the hurdle, this project is:",
+  "options": [
+   "Correctly accepted",
+   "Incorrectly accepted",
+   "Incorrectly rejected",
+   "Correctly rejected"
+  ],
+  "answer": 1,
+  "explanation": "It beats the WACC, so the single hurdle accepts it, but it earns less than the SML requires for its higher beta: an incorrect acceptance. The mirror case, a low-beta project below the WACC but above the SML, is an incorrect rejection.",
+  "source": "generated",
+  "ref": "L08 s31"
+ },
+ {
+  "id": "q14-094",
+  "concept": "c14-project-risk-sml",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Inuvik Labs has a WACC of 10.5%. It is evaluating a project with β = 0.70 and an IRR of 9.2%. The risk-free rate is 3.8% and the market risk premium is 6.5%. What is the project's required return, and what should Inuvik do?",
+  "options": [
+   "10.50%, so reject",
+   "4.55%, so accept",
+   "8.35%, so accept",
+   "5.69%, so accept",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Required return = 3.8% + 0.70 × 6.5% = 8.35%. The 9.2% IRR beats it, so accept, even though 9.2% is below the 10.5% WACC (using the WACC would be an incorrect rejection). 4.55% leaves out R_F; 5.69% treats the premium as the market return.",
+  "source": "generated",
+  "ref": "L08 s30-31"
+ },
+ {
+  "id": "q14-095",
+  "concept": "c14-project-risk-sml",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Pembina Foods is all-equity with a beta of 1.0 and a cost of capital of 13%. The risk-free rate is 5% and the market risk premium is 8%. A proposed cost-saving project has a beta of 0.55. What is the project's required return? Answer in % per annum.",
+  "answer": 9.4,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "5+0.55*8",
+  "steps": [
+   {
+    "label": "Required return = 5% + 0.55 × 8%",
+    "value": 9.4,
+    "check": "5+0.55*8",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "The project is less risky than the firm, so its rate comes from the SML at β = 0.55.",
+   "k = 5% + 0.55 × 8% = 9.4%."
+  ],
+  "keystrokes": [
+   "0.55 × 8 = 4.4; + 5 = 9.4"
+  ],
+  "errors": [
+   {
+    "id": "firm-rate",
+    "label": "Used the firm's 13%",
+    "value": 13.0,
+    "check": "13",
+    "explain": "The project's β is 0.55, not 1.0."
+   },
+   {
+    "id": "forgot-rf-term",
+    "label": "Left out R_F",
+    "value": 4.4,
+    "check": "0.55*8",
+    "explain": "Add the 5% risk-free rate."
+   },
+   {
+    "id": "mrp-as-market",
+    "label": "Treated 8% as the market return",
+    "value": 6.65,
+    "check": "5+0.55*(8-5)",
+    "explain": "8% is already the premium."
+   }
+  ],
+  "explanation": "A low-β project needs only 5% + 0.55 × 8% = 9.4%; judging it against 13% risks an incorrect rejection.",
+  "source": "generated",
+  "ref": "TB 14.5 Figure 14.1"
+ },
+ {
+  "id": "q14-096",
+  "concept": "c14-pure-play-subjective",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Westbank Instruments has a cost of capital of 10% and uses the subjective approach: riskier projects get +3% and safer projects −3%. Two mutually exclusive projects each cost $250,000. Project A (riskier) returns $92,000 a year for 4 years. Project B (safer) returns $178,000 in each of years 3 and 4 only. What is the NPV of Project A? Answer in $ to the nearest dollar.",
+  "answer": 23651.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "-250000+92000*(1-1.13**-4)/0.13",
+  "steps": [
+   {
+    "label": "Project A rate = 10% + 3%",
+    "value": 13.0,
+    "check": "10+3",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Annuity factor at 13%, 4 years",
+    "value": 2.9745,
+    "check": "(1-1.13**-4)/0.13",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "NPV of A",
+    "value": 23651.0,
+    "check": "-250000+92000*(1-1.13**-4)/0.13",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "A is riskier: discount at 10% + 3% = 13%.",
+   "NPV_A = −250,000 + 92,000 × [1 − 1.13^−4]/0.13 = −250,000 + 92,000 × 2.974471 = $23,651."
+  ],
+  "keystrokes": [
+   "N = 4, I/Y = 13, PMT = 92,000, CPT PV = −273,651",
+   "− 250,000 → 23,651"
+  ],
+  "errors": [
+   {
+    "id": "firm-rate",
+    "label": "Discounted at 10%",
+    "value": 41627.6211,
+    "check": "-250000+92000*(1-1.10**-4)/0.10",
+    "explain": "A is riskier than average: use 13%."
+   },
+   {
+    "id": "adjust-wrong-way",
+    "label": "Discounted at 7%",
+    "value": 61623.4356,
+    "check": "-250000+92000*(1-1.07**-4)/0.07",
+    "explain": "Riskier projects get +3%, not −3%."
+   },
+   {
+    "id": "sum-undiscounted",
+    "label": "Did not discount",
+    "value": 118000.0,
+    "check": "-250000+4*92000",
+    "explain": "Discount the cash flows at the project's rate."
+   }
+  ],
+  "explanation": "Project A is riskier, so its rate is 13%: NPV = 92,000 × 2.974471 − 250,000.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 23"
+ },
+ {
+  "id": "q14-097",
+  "concept": "c14-pure-play-subjective",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Westbank Instruments has a cost of capital of 10% and uses the subjective approach: riskier projects get +3% and safer projects −3%. Two mutually exclusive projects each cost $250,000. Project A (riskier) returns $92,000 a year for 4 years. Project B (safer) returns $178,000 in each of years 3 and 4 only. What is the NPV of Project B? Answer in $ to the nearest dollar.",
+  "answer": 31096.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "-250000+178000*(1.07**-3+1.07**-4)",
+  "steps": [
+   {
+    "label": "Project B rate = 10% − 3%",
+    "value": 7.0,
+    "check": "10-3",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "PV of year 3 and 4 cash flows",
+    "value": 281096.0,
+    "check": "178000*(1.07**-3+1.07**-4)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "NPV of B",
+    "value": 31096.0,
+    "check": "-250000+178000*(1.07**-3+1.07**-4)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "B is safer: discount at 10% − 3% = 7%.",
+   "PV = 178,000/1.07³ + 178,000/1.07⁴ = 178,000 × (0.816298 + 0.762895) = $281,096.",
+   "NPV_B = PV − 250,000 = $31,096."
+  ],
+  "keystrokes": [
+   "CF0 = −250,000, C01 = 0, C02 = 0, C03 = 178,000, C04 = 178,000; NPV I = 7, CPT"
+  ],
+  "errors": [
+   {
+    "id": "firm-rate",
+    "label": "Discounted at 10%",
+    "value": 5310.4296,
+    "check": "-250000+178000*(1.10**-3+1.10**-4)",
+    "explain": "B is safer than average: use 7%."
+   },
+   {
+    "id": "adjust-wrong-way",
+    "label": "Discounted at 13%",
+    "value": -17466.3376,
+    "check": "-250000+178000*(1.13**-3+1.13**-4)",
+    "explain": "Safer projects get −3%."
+   },
+   {
+    "id": "wrong-timing",
+    "label": "Put the flows in years 1 and 2",
+    "value": 71827.2338,
+    "check": "-250000+178000*(1.07**-1+1.07**-2)",
+    "explain": "The cash flows arrive in years 3 and 4 only."
+   }
+  ],
+  "explanation": "Project B is safer, so its rate is 7%; discount the two late cash flows from years 3 and 4.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 23"
+ },
+ {
+  "id": "q14-098",
+  "concept": "c14-pure-play-subjective",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "Westbank Instruments has a cost of capital of 10% and uses the subjective approach: riskier projects get +3% and safer projects −3%. Two mutually exclusive projects each cost $250,000. Project A (riskier) returns $92,000 a year for 4 years. Project B (safer) returns $178,000 in each of years 3 and 4 only. After computing both NPVs with the risk-adjusted rates, which project should Westbank choose?",
+  "options": [
+   "A, and a single 10% rate would also have favoured A",
+   "B, and a single 10% rate would also have favoured B",
+   "A, although a single 10% rate would have favoured B",
+   "B, although a single 10% rate would have favoured A"
+  ],
+  "answer": 3,
+  "explanation": "At the adjusted rates NPV_A = $23,651 (13%) and NPV_B = $31,096 (7%), so choose B. At a single 10% rate NPV_A = $41,628 and NPV_B = $5,310, which would wrongly favour the riskier project A. Risk adjustment changes the ranking.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 23"
+ },
+ {
+  "id": "q14-099",
+  "concept": "c14-pure-play-subjective",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "A natural gas producer (β = 0.75) and a large gas user, an all-equity fertiliser maker (β = 1.25), are each considering identical gas-well projects. The risk-free rate is 4% and the market risk premium is 8%. Each project has an NPV of +$1.2 million at 10% and −$0.9 million at 14%. What should they do?",
+  "options": [
+   "Only the producer proceeds: the user's 14% gives a negative NPV",
+   "Both proceed: discount at the producer's 10% rate",
+   "Only the user proceeds: its higher rate makes it more cautious",
+   "Neither proceeds: the average rate of 12% is too high"
+  ],
+  "answer": 1,
+  "explanation": "The discount rate depends on the project's risk, not on who invests. The producer (4% + 0.75 × 8% = 10%) is close to a pure play on gas wells; the user's 14% (4% + 1.25 × 8%) reflects its own business. At 10% the project's NPV is +$1.2M whoever takes it, so both should proceed.",
+  "source": "generated",
+  "ref": "TB 14 CTQ 9"
+ },
+ {
+  "id": "q14-100",
+  "concept": "c14-pure-play-subjective",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Glacier Bay Power, an electric utility with a WACC of 7.9%, is starting a bottled-water division. A company that only sells bottled water, and has no debt, has a beta of 1.05. The risk-free rate is 3.5% and the market risk premium is 6.5%. What discount rate should the new division use? Answer in % per annum to 3 decimals.",
+  "answer": 10.325,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "3.5+1.05*6.5",
+  "steps": [
+   {
+    "label": "Pure-play rate = 3.5% + 1.05 × 6.5%",
+    "value": 10.325,
+    "check": "3.5+1.05*6.5",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "The bottled-water firm is a pure play, and with no debt its equity beta is its asset (unlevered) beta.",
+   "k = 3.5% + 1.05 × 6.5% = 10.325%, not the utility's 7.9%."
+  ],
+  "keystrokes": [
+   "1.05 × 6.5 = 6.825; + 3.5 = 10.325"
+  ],
+  "errors": [
+   {
+    "id": "firm-rate",
+    "label": "Used the utility's WACC",
+    "value": 7.9,
+    "check": "7.9",
+    "explain": "The division's risk is that of bottled water, not electricity."
+   },
+   {
+    "id": "forgot-rf-term",
+    "label": "Left out R_F",
+    "value": 6.825,
+    "check": "1.05*6.5",
+    "explain": "Add the risk-free rate."
+   },
+   {
+    "id": "mrp-as-market",
+    "label": "Treated 6.5% as the market return",
+    "value": 6.65,
+    "check": "3.5+1.05*(6.5-3.5)",
+    "explain": "6.5% is already the premium."
+   }
+  ],
+  "explanation": "Borrow the risk of a focused bottled-water firm: 3.5% + 1.05 × 6.5% = 10.325%.",
+  "source": "generated",
+  "ref": "L08 s32; TB 14.5"
+ },
+ {
+  "id": "q14-101",
+  "concept": "c14-pure-play-subjective",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "In the cost-of-capital lecture, what is a 'pure play' company?",
+  "options": [
+   "A firm that has no debt in its capital structure",
+   "A firm whose shares trade on only one stock exchange",
+   "A firm that pays out all of its earnings as dividends",
+   "A firm focused solely on that one type of business",
+   "A firm that has only just completed its IPO"
+  ],
+  "answer": 3,
+  "explanation": "Pure plays are companies that focus solely on the particular type of project being evaluated. Their (unlevered) beta is used as the project's beta. Having no debt, a single listing or a 100% payout is not what defines them.",
+  "source": "generated",
+  "ref": "L08 s32"
+ },
+ {
+  "id": "q14-102",
+  "concept": "c14-pure-play-subjective",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A division has no traded securities of its own. Which two techniques give a rough estimate of its cost of capital?",
+  "options": [
+   "A pure play proxy, or a subjective adjustment to the WACC",
+   "The division's coupon rate, or its book return on its equity",
+   "The firm's own beta, or the market's expected return",
+   "Its dividend growth rate, or its dividend payout ratio",
+   "The industry P/E ratio, or the firm's return on assets"
+  ],
+  "answer": 0,
+  "explanation": "Because the division's risk cannot be observed in the market, use a pure play (firms in that line of business) or adjust the firm's WACC up or down by judgement according to the division's perceived risk. The firm's own beta describes the average of all divisions.",
+  "source": "generated",
+  "ref": "TB 14 CTQ 10"
+ },
+ {
+  "id": "q14-103",
+  "concept": "c14-pure-play-subjective",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A firm with a WACC of 12% uses the subjective approach. A machine replacement is classed as low risk (−3%) and a new product as high risk (+5%). At what rates are they discounted?",
+  "options": [
+   "12% for both",
+   "15% and 7%",
+   "9% and 17%",
+   "9% and 12%",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Low risk: 12% − 3% = 9%. High risk: 12% + 5% = 17%. Using 12% for both ignores the risk classes, and 15%/7% applies the adjustments in the wrong direction.",
+  "source": "generated",
+  "ref": "TB 14.5 subjective approach"
+ },
+ {
+  "id": "q14-104",
+  "concept": "c14-pure-play-subjective",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Compared with the pure play approach, the subjective approach to project discount rates:",
+  "options": [
+   "Adjusts the firm's WACC by judgement for broad risk classes",
+   "Uses the market-required return of focused firms in the industry",
+   "Removes all risk of incorrect accept or reject decisions",
+   "Always produces a lower discount rate than the firm's WACC"
+  ],
+  "answer": 0,
+  "explanation": "The subjective approach sorts projects into a few risk classes and adds or subtracts a premium from the WACC. It still misclassifies some projects, but makes fewer errors than one rate for all. Using focused firms' required returns is the pure play approach.",
+  "source": "generated",
+  "ref": "TB 14.5"
+ },
+ {
+  "id": "q14-105",
+  "concept": "c14-pure-play-subjective",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why would a large diversified electronics conglomerate be a poor pure play for a firm entering the smartphone business?",
+  "options": [
+   "Its share price is far too high to compare with a new entrant",
+   "It probably pays no dividends at all",
+   "Its other product lines carry different levels of risk",
+   "Its bonds are rated too highly to be useful"
+  ],
+  "answer": 2,
+  "explanation": "A pure play should focus as exclusively as possible on the line of business being evaluated. A conglomerate also sells televisions, appliances and more, whose risks differ, so its beta mixes several businesses. Share price level, dividends and bond ratings are beside the point.",
+  "source": "generated",
+  "ref": "TB 14.5"
+ }
+]

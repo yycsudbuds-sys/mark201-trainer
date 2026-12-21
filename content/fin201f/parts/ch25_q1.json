@@ -1,0 +1,2442 @@
+[
+ {
+  "id": "q25-001",
+  "concept": "c25-profit",
+  "also": [
+   "c25-payoffs"
+  ],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "If you exercise a $50 call option on one share of a stock that is trading at $55, and you had previously bought the option for $1, then:",
+  "options": [
+   "You make a loss",
+   "You make a profit of $1",
+   "You make a profit of $5",
+   "You make a profit of $4",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Exercising lets you buy for $50 a share worth $55, so the payoff is $55 − $50 = $5. The $1 premium was already paid, so the profit is $5 − $1 = $4. $5 is the payoff, not the profit, and $1 is only the premium.",
+  "source": "official",
+  "ref": "PRAC q2"
+ },
+ {
+  "id": "q25-002",
+  "concept": "c25-volatility-value",
+  "also": [
+   "c25-determinants"
+  ],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "All else being equal, an increase in volatility of the underlying will:",
+  "options": [
+   "make calls more valuable and puts less valuable",
+   "make puts and calls both less valuable",
+   "make puts more valuable and calls less valuable",
+   "make puts and calls both more valuable",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "An option holder keeps favourable outcomes and walks away from unfavourable ones, so losses stop at zero. Higher volatility raises the chance of a large favourable move for a call (far above K) and for a put (far below K) without adding downside, so both become more valuable. Volatility is unlike the share price, which moves calls and puts in opposite directions.",
+  "source": "official",
+  "ref": "PRAC q3"
+ },
+ {
+  "id": "q25-003",
+  "concept": "c25-binomial-two-step",
+  "also": [
+   "c25-binomial-setup"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Brent crude oil is trading at $80.00 per barrel, spot price, and we are considering an $85.00 European call expiring in eight months on 1,000 barrels of Brent crude. The risk-free rate is 4% per annum EAR. We estimate the volatility of crude oil to be 30% per annum with continuous compounding. Determine a price for this option using a two-step binomial model.",
+  "answer": 6701.25,
+  "unit": "$",
+  "tolerance": {
+   "abs": 3.0
+  },
+  "check": "1000*((((1.04**(1/3))-(exp(-0.3*sqrt(1/3))))/((exp(0.3*sqrt(1/3)))-(exp(-0.3*sqrt(1/3)))))*(((((1.04**(1/3))-(exp(-0.3*sqrt(1/3))))/((exp(0.3*sqrt(1/3)))-(exp(-0.3*sqrt(1/3)))))*((80*(exp(0.3*sqrt(1/3)))**2-85)))/(1.04**(1/3))))/(1.04**(1/3))",
+  "steps": [
+   {
+    "label": "Time step ΔT = T/N (years)",
+    "value": 0.333333,
+    "check": "(8/12)/2",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Up factor u = e^(σ√ΔT)",
+    "value": 1.1891099,
+    "check": "exp(0.3*sqrt(1/3))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "Down factor d = 1/u",
+    "value": 0.8409651,
+    "check": "exp(-0.3*sqrt(1/3))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "Growth factor per step a = (1 + EAR)^ΔT",
+    "value": 1.0131594,
+    "check": "1.04**(1/3)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "Risk-neutral probability p = (a − d)/(u − d)",
+    "value": 0.494605,
+    "check": "((1.04**(1/3))-(exp(-0.3*sqrt(1/3))))/((exp(0.3*sqrt(1/3)))-(exp(-0.3*sqrt(1/3))))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0002
+    }
+   },
+   {
+    "label": "Top terminal price S_uu = S·u²",
+    "value": 113.1186,
+    "check": "80*(exp(0.3*sqrt(1/3)))**2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Terminal payoff C_uu = S_uu − K (C_ud = C_dd = 0)",
+    "value": 28.1186,
+    "check": "(80*(exp(0.3*sqrt(1/3)))**2-85)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Up node C_u = [p·C_uu + (1 − p)·C_ud]/a",
+    "value": 13.72697,
+    "check": "((((1.04**(1/3))-(exp(-0.3*sqrt(1/3))))/((exp(0.3*sqrt(1/3)))-(exp(-0.3*sqrt(1/3)))))*((80*(exp(0.3*sqrt(1/3)))**2-85)))/(1.04**(1/3))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Price per barrel C0 = [p·C_u + (1 − p)·C_d]/a (C_d = 0)",
+    "value": 6.701247,
+    "check": "((((1.04**(1/3))-(exp(-0.3*sqrt(1/3))))/((exp(0.3*sqrt(1/3)))-(exp(-0.3*sqrt(1/3)))))*(((((1.04**(1/3))-(exp(-0.3*sqrt(1/3))))/((exp(0.3*sqrt(1/3)))-(exp(-0.3*sqrt(1/3)))))*((80*(exp(0.3*sqrt(1/3)))**2-85)))/(1.04**(1/3))))/(1.04**(1/3))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.004
+    }
+   },
+   {
+    "label": "Price for 1,000 barrels",
+    "value": 6701.25,
+    "check": "1000*((((1.04**(1/3))-(exp(-0.3*sqrt(1/3))))/((exp(0.3*sqrt(1/3)))-(exp(-0.3*sqrt(1/3)))))*(((((1.04**(1/3))-(exp(-0.3*sqrt(1/3))))/((exp(0.3*sqrt(1/3)))-(exp(-0.3*sqrt(1/3)))))*((80*(exp(0.3*sqrt(1/3)))**2-85)))/(1.04**(1/3))))/(1.04**(1/3))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 3.0
+    }
+   }
+  ],
+  "solution": [
+   "T = 8/12 = 2/3 year; with 2 steps, ΔT = T/N = 1/3 year",
+   "u = e^(σ√ΔT) = e^(0.3√(1/3)) = 1.1891099; d = 1/u = e^(−0.3√(1/3)) = 0.8409651",
+   "a = (1 + EAR)^ΔT = 1.04^(1/3) = 1.0131594 (or r = ln 1.04, a = e^(r/3))",
+   "p = (a − d)/(u − d) = (1.0131594 − 0.8409651)/(1.1891099 − 0.8409651) = 0.494605",
+   "Price tree: S_u = 95.1288, S_d = 67.2772; S_uu = 113.1186, S_ud = 80, S_dd = 56.5778",
+   "Call payoffs at expiry: C_uu = 113.1186 − 85 = 28.1186; C_ud = 0; C_dd = 0",
+   "C_u = (0.494605 × 28.1186 + 0)/1.0131594 = 13.72697; C_d = (p × 0 + (1 − p) × 0)/a = 0",
+   "C0 = (0.494605 × 13.72697 + 0)/1.0131594 = 6.701247 per barrel",
+   "× 1,000 barrels = $6,701.25"
+  ],
+  "keystrokes": [
+   "8 ÷ 12 ÷ 2 = 0.333333 (ΔT)",
+   "0.333333 √x × 0.3 = 0.173205; 2nd e^x → 1.1891099 (u); 1/x → 0.8409651 (d)",
+   "1.04 y^x 0.333333 = 1.0131594 (a)",
+   "(1.0131594 − 0.8409651) ÷ (1.1891099 − 0.8409651) = 0.494605 (p)",
+   "1.1891099 x² × 80 = 113.1186; − 85 = 28.1186 (C_uu)",
+   "× 0.494605 ÷ 1.0131594 = 13.72697 (C_u)",
+   "× 0.494605 ÷ 1.0131594 = 6.701247; × 1000 = 6701.25"
+  ],
+  "errors": [
+   {
+    "id": "ear-as-continuous",
+    "label": "Put the EAR in the exponent: a = e^(0.04/3)",
+    "value": 6718.26,
+    "check": "1000*((((exp(0.04/3))-(exp(-0.3*sqrt(1/3))))/((exp(0.3*sqrt(1/3)))-(exp(-0.3*sqrt(1/3)))))*(((((exp(0.04/3))-(exp(-0.3*sqrt(1/3))))/((exp(0.3*sqrt(1/3)))-(exp(-0.3*sqrt(1/3)))))*((80*(exp(0.3*sqrt(1/3)))**2-85)))/(exp(0.04/3))))/(exp(0.04/3))",
+    "explain": "4% is an effective annual rate, so a = 1.04^(1/3); only a continuously compounded rate belongs in e^(rΔT)."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Used a = 1.04 for each four-month step",
+    "value": 8497.0,
+    "check": "1000*((((1.04)-(exp(-0.3*sqrt(1/3))))/((exp(0.3*sqrt(1/3)))-(exp(-0.3*sqrt(1/3)))))*(((((1.04)-(exp(-0.3*sqrt(1/3))))/((exp(0.3*sqrt(1/3)))-(exp(-0.3*sqrt(1/3)))))*((80*(exp(0.3*sqrt(1/3)))**2-85)))/(1.04)))/(1.04)",
+    "explain": "The growth factor must cover one step of ΔT = 1/3 year, not a whole year."
+   },
+   {
+    "id": "full-t-in-u",
+    "label": "Used the whole T = 2/3 inside u and d",
+    "value": 9626.84,
+    "check": "1000*((((1.04**(1/3))-(exp(-0.3*sqrt(2/3))))/((exp(0.3*sqrt(2/3)))-(exp(-0.3*sqrt(2/3)))))*(((((1.04**(1/3))-(exp(-0.3*sqrt(2/3))))/((exp(0.3*sqrt(2/3)))-(exp(-0.3*sqrt(2/3)))))*((80*(exp(0.3*sqrt(2/3)))**2-85)))/(1.04**(1/3))))/(1.04**(1/3))",
+    "explain": "Each step lasts ΔT = T/N = 1/3 year, so u = e^(0.3√(1/3))."
+   },
+   {
+    "id": "forgot-discount",
+    "label": "Did not divide by a at each step",
+    "value": 6878.78,
+    "check": "1000*(((1.04**(1/3))-(exp(-0.3*sqrt(1/3))))/((exp(0.3*sqrt(1/3)))-(exp(-0.3*sqrt(1/3)))))**2*((80*(exp(0.3*sqrt(1/3)))**2-85))",
+    "explain": "Each back-step is a risk-neutral expectation discounted by a = 1.0131594."
+   },
+   {
+    "id": "forgot-contract-size",
+    "label": "Gave the price per barrel",
+    "value": 6.7,
+    "check": "((((1.04**(1/3))-(exp(-0.3*sqrt(1/3))))/((exp(0.3*sqrt(1/3)))-(exp(-0.3*sqrt(1/3)))))*(((((1.04**(1/3))-(exp(-0.3*sqrt(1/3))))/((exp(0.3*sqrt(1/3)))-(exp(-0.3*sqrt(1/3)))))*((80*(exp(0.3*sqrt(1/3)))**2-85)))/(1.04**(1/3))))/(1.04**(1/3))",
+    "explain": "The call is on 1,000 barrels: multiply the per-barrel value by 1,000."
+   }
+  ],
+  "explanation": "Two-step binomial in the professor's convention: ΔT = 1/3, u = e^(σ√ΔT), d = 1/u, a = (1 + EAR)^ΔT, p = (a − d)/(u − d); payoffs at expiry, discount back twice with p and a, then multiply by the 1,000-barrel contract size.",
+  "source": "official",
+  "ref": "PRAC q15"
+ },
+ {
+  "id": "q25-004",
+  "concept": "c25-hedging-insurance",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "An investor buys a share for $50 and sells (writes) a call option on it with a strike price of $55 for a $2 premium. What is the maximum profit the investor can earn if the position is held to expiration? Answer in $ per share.",
+  "answer": 7.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "55-50+2",
+  "steps": [
+   {
+    "label": "Gain on the share if it is called away at K: K − S0",
+    "value": 5.0,
+    "check": "55-50",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Add the premium kept: K − S0 + C0",
+    "value": 7.0,
+    "check": "55-50+2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "If S_T ≥ 55 the call is exercised: profit = S_T − 50 − (S_T − 55) + 2 = 55 − 50 + 2 = $7",
+   "If S_T < 55 the call expires: profit = S_T − 50 + 2 = S_T − 48, which is below $7"
+  ],
+  "keystrokes": [
+   "55 − 50 + 2 = 7"
+  ],
+  "errors": [
+   {
+    "id": "forgot-premium",
+    "label": "Left out the premium received",
+    "value": 5.0,
+    "check": "55-50",
+    "explain": "The writer keeps the $2 premium whatever happens, so add it."
+   },
+   {
+    "id": "premium-sign",
+    "label": "Subtracted the premium",
+    "value": 3.0,
+    "check": "55-50-2",
+    "explain": "The investor received the premium (sold the call), so it adds to profit."
+   },
+   {
+    "id": "premium-only",
+    "label": "Counted only the premium",
+    "value": 2.0,
+    "check": "2",
+    "explain": "When the share rises above $55 the investor also gains the $5 from $50 to $55 before the call caps the profit."
+   }
+  ],
+  "explanation": "Covered call: above the strike the share is called away at $55, so the best case is the $5 gain from $50 to $55 plus the $2 premium kept.",
+  "source": "official",
+  "ref": "S8 ex1"
+ },
+ {
+  "id": "q25-005",
+  "concept": "c25-hedging-insurance",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You buy a share at $50 and write a call on it with a $55 strike for a $2 premium, holding both to expiry. Below what share price at expiry does this covered call position make a loss? Answer in $.",
+  "answer": 48.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "50-2",
+  "steps": [
+   {
+    "label": "Break-even S_T = S0 − premium received",
+    "value": 48.0,
+    "check": "50-2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Below the strike the call expires worthless: profit = S_T − 50 + 2 = S_T − 48",
+   "Profit is negative when S_T < $48"
+  ],
+  "keystrokes": [
+   "50 − 2 = 48"
+  ],
+  "errors": [
+   {
+    "id": "premium-sign",
+    "label": "Added the premium to the purchase price",
+    "value": 52.0,
+    "check": "50+2",
+    "explain": "The premium received cushions the fall, lowering the break-even to $48."
+   },
+   {
+    "id": "used-strike",
+    "label": "Used the strike instead of the purchase price",
+    "value": 53.0,
+    "check": "55-2",
+    "explain": "The loss is measured from the $50 paid for the share, not from the $55 strike."
+   },
+   {
+    "id": "strike-plus-premium",
+    "label": "Added the premium to the strike",
+    "value": 57.0,
+    "check": "55+2",
+    "explain": "K + premium is a long call's break-even, not a covered call's."
+   }
+  ],
+  "explanation": "The covered call's profit below the strike is S_T − S0 + C0 = S_T − 48, so it loses money below $48 and the worst case (share worthless) is −$48.",
+  "source": "official",
+  "ref": "S8 ex1"
+ },
+ {
+  "id": "q25-006",
+  "concept": "c25-hedge-ratio",
+  "also": [
+   "c25-binomial-one-step"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A share trades at $20 today and will be worth either $22 or $18 in one year. A one-year European call on the share has an exercise price of $21, and the one-year risk-free rate is 10%. Using a replicating portfolio of shares and risk-free borrowing, find the hedge ratio, the amount borrowed and the call price. Answer in $.",
+  "answer": 0.91,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(22-21)/(22-18)*20+(1-(22-21)/(22-18)*22)/1.10",
+  "steps": [
+   {
+    "label": "Call payoff if up, C_u = 22 − 21",
+    "value": 1.0,
+    "check": "22-21",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Call payoff if down, C_d",
+    "value": 0.0,
+    "check": "18-18",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Hedge ratio Δ = (C_u − C_d)/(S_u − S_d)",
+    "value": 0.25,
+    "check": "(22-21)/(22-18)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Risk-free position B = (C_u − Δ·S_u)/(1 + r) (negative = borrowing)",
+    "value": -4.0909,
+    "check": "(1-(22-21)/(22-18)*22)/1.10",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Call price C0 = Δ·S0 + B",
+    "value": 0.9091,
+    "check": "(22-21)/(22-18)*20+(1-(22-21)/(22-18)*22)/1.10",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "C_u = max(22 − 21, 0) = 1; C_d = max(18 − 21, 0) = 0",
+   "Δ = (1 − 0)/(22 − 18) = 0.25 shares per call",
+   "B = (C_u − Δ·S_u)/(1 + r) = (1 − 0.25 × 22)/1.10 = −4.5/1.10 = −$4.09 (borrow $4.09)",
+   "C0 = Δ·S0 + B = 0.25 × 20 − 4.09 = $0.91",
+   "Check with risk-neutral pricing: u = 1.1, d = 0.9, a = 1.1, p = (1.1 − 0.9)/(1.1 − 0.9) = 1, C0 = 1/1.1 = $0.91"
+  ],
+  "keystrokes": [
+   "1 ÷ 4 = 0.25 (Δ)",
+   "0.25 × 22 = 5.5; 1 − 5.5 = −4.5; ÷ 1.10 = −4.0909 (B)",
+   "0.25 × 20 = 5; + (−4.0909) = 0.9091"
+  ],
+  "errors": [
+   {
+    "id": "b-not-discounted",
+    "label": "Did not discount the borrowing",
+    "value": 0.5,
+    "check": "(22-21)/(22-18)*20+(1-(22-21)/(22-18)*22)",
+    "explain": "The $4.50 repaid in a year is worth only 4.50/1.10 = $4.09 today."
+   },
+   {
+    "id": "half-probability",
+    "label": "Weighted the outcomes 50/50 and discounted",
+    "value": 0.45,
+    "check": "0.5*1/1.10",
+    "explain": "Real-world or equal probabilities are not used; the replicating portfolio (or p from a, u, d) sets the price."
+   },
+   {
+    "id": "intrinsic-as-price",
+    "label": "Gave today's intrinsic value",
+    "value": 0.0,
+    "check": "20-20",
+    "explain": "The call is out of the money today, but it still has value because the share may rise to $22."
+   }
+  ],
+  "explanation": "Replicate the call with Δ = 0.25 shares and borrowing of $4.09: same payoffs, so same cost, $0.91.",
+  "source": "official",
+  "ref": "S8 ex2"
+ },
+ {
+  "id": "q25-007",
+  "concept": "c25-binomial-one-step",
+  "also": [
+   "c25-hedge-ratio"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A share is currently $20. In three months it will be either $30 or $10. A three-month European call has a strike price of $25, and the risk-free rate for the three months is 25% (for the period, not per annum). Using a one-step binomial model, what is the call price? Answer in $.",
+  "answer": 3.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((1.25-0.5)/(1.5-0.5))*(30-25)/1.25",
+  "steps": [
+   {
+    "label": "Up factor u = S_u/S0",
+    "value": 1.5,
+    "check": "30/20",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Down factor d = S_d/S0",
+    "value": 0.5,
+    "check": "10/20",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Growth factor for the step a",
+    "value": 1.25,
+    "check": "1.25",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Risk-neutral probability p = (a − d)/(u − d)",
+    "value": 0.75,
+    "check": "(1.25-0.5)/(1.5-0.5)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Call payoff if up, C_u",
+    "value": 5.0,
+    "check": "30-25",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "C0 = [p·C_u + (1 − p)·C_d]/a",
+    "value": 3.0,
+    "check": "((1.25-0.5)/(1.5-0.5))*(30-25)/1.25",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "u = 30/20 = 1.5; d = 10/20 = 0.5; a = 1.25 (the rate is already for the three-month step)",
+   "p = (1.25 − 0.5)/(1.5 − 0.5) = 0.75",
+   "C_u = 30 − 25 = 5; C_d = 0",
+   "C0 = (0.75 × 5 + 0.25 × 0)/1.25 = $3.00",
+   "Replicating check (Seminar 8): Δ = 5/20 = 0.25; borrow PV of $2.50 = $2.00; C0 = 0.25 × 20 − 2 = $3.00"
+  ],
+  "keystrokes": [
+   "(1.25 − 0.5) ÷ (1.5 − 0.5) = 0.75 (p)",
+   "0.75 × 5 = 3.75; ÷ 1.25 = 3.00"
+  ],
+  "errors": [
+   {
+    "id": "half-probability",
+    "label": "Used p = 0.5",
+    "value": 2.0,
+    "check": "0.5*5/1.25",
+    "explain": "p comes from (a − d)/(u − d) = 0.75, not an even split."
+   },
+   {
+    "id": "forgot-discount",
+    "label": "Did not divide by a",
+    "value": 3.75,
+    "check": "0.75*5",
+    "explain": "The expected payoff arrives in three months; discount it by a = 1.25."
+   },
+   {
+    "id": "p-swapped",
+    "label": "Attached p to the down state",
+    "value": 1.0,
+    "check": "0.25*5/1.25",
+    "explain": "p is the probability of the UP move, where the call pays $5."
+   }
+  ],
+  "explanation": "One-step binomial: p = (a − d)/(u − d) = 0.75, so C0 = 0.75 × 5/1.25 = $3, the same as the replicating portfolio's cost.",
+  "source": "official",
+  "ref": "S8 s23-25"
+ },
+ {
+  "id": "q25-008",
+  "concept": "c25-black-scholes",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "What is the value of a European call option on a share if the current share price is $70, the strike price is $80, the time to expiration is 9 months, the volatility of the share is 0.0693 per year (continuous compounding) and the risk-free rate is 11.94% per year, continuously compounded? Use the Black–Scholes formula and the N(x) table. Answer in $.",
+  "answer": 0.58,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "70*(1-0.7580)-80*exp(-0.1194*0.75)*(1-0.7764)",
+  "steps": [
+   {
+    "label": "Time to expiry T (years)",
+    "value": 0.75,
+    "check": "9/12",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "σ√T",
+    "value": 0.060016,
+    "check": "0.0693*sqrt(0.75)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "d1 = [ln(S/K) + (r + σ²/2)T]/(σ√T)",
+    "value": -0.7028,
+    "check": "(ln(70/80)+(0.1194+0.0693**2/2)*0.75)/(0.0693*sqrt(0.75))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "d2 = d1 − σ√T",
+    "value": -0.7628,
+    "check": "((ln(70/80)+(0.1194+0.0693**2/2)*0.75)/(0.0693*sqrt(0.75))-0.0693*sqrt(0.75))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "N(d1) from the table (N(−x) = 1 − N(x)), d1 ≈ −0.70",
+    "value": 0.242,
+    "check": "1-0.7580",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0015
+    }
+   },
+   {
+    "label": "N(d2) from the table, d2 ≈ −0.76",
+    "value": 0.2236,
+    "check": "1-0.7764",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0015
+    }
+   },
+   {
+    "label": "C = S·N(d1) − K·e^(−rT)·N(d2)",
+    "value": 0.5842,
+    "check": "70*(1-0.7580)-80*exp(-0.1194*0.75)*(1-0.7764)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "T = 9/12 = 0.75; σ√T = 0.0693 × √0.75 = 0.060016",
+   "d1 = [ln(70/80) + (0.1194 + 0.0693²/2)(0.75)]/0.060016 = (−0.133531 + 0.091351)/0.060016 = −0.7028 ≈ −0.70",
+   "d2 = d1 − 0.060016 = −0.7628 ≈ −0.76",
+   "N(d1) = 1 − N(0.70) = 1 − 0.7580 = 0.2420 (interpolating at 0.7028 gives 0.2411; either is accepted)",
+   "N(d2) = 1 − N(0.76) = 1 − 0.7764 = 0.2236 (interpolating: 0.2227)",
+   "C = 70 × 0.2420 − 80 × e^(−0.1194 × 0.75) × 0.2236 = 16.940 − 80 × 0.914343 × 0.2236 = $0.5842 ≈ $0.58",
+   "Same answer the Ross way: Rf = e^0.1194 − 1 = 12.68206%, C = 70 × 0.2420 − 80/1.1268206^0.75 × 0.2236"
+  ],
+  "keystrokes": [
+   "70 ÷ 80 = 0.875, LN → −0.133531",
+   "0.0693 x² ÷ 2 + 0.1194 = 0.121801; × 0.75 = 0.091351; + (−0.133531) = −0.042180",
+   "0.75 √x × 0.0693 = 0.060016; −0.042180 ÷ 0.060016 = −0.7028 (d1); − 0.060016 = −0.7628 (d2)",
+   "0.1194 × 0.75 = 0.08955, +/− 2nd e^x → 0.914343; × 80 × 0.2236 = 16.3557",
+   "70 × 0.2420 = 16.94; − 16.3557 = 0.584"
+  ],
+  "errors": [
+   {
+    "id": "pv-k-discrete",
+    "label": "Discounted K with (1 + r)^T using the continuous r",
+    "value": 0.5,
+    "check": "70*(1-(0.7580+0.2825*(0.7611-0.7580)))-80/1.1194**0.75*(1-(0.7764+0.2841*(0.7794-0.7764)))",
+    "explain": "0.1194 is continuously compounded, so the present value factor is e^(−0.1194 × 0.75)."
+   },
+   {
+    "id": "no-sqrt-t",
+    "label": "Used σT instead of σ√T",
+    "value": 0.41,
+    "check": "70*(1-(0.7910+0.1553*(0.7939-0.7910)))-80*exp(-0.1194*0.75)*(1-(0.8051+0.3528*(0.8078-0.8051)))",
+    "explain": "Volatility scales with the square root of time: σ√T = 0.0693 × √0.75."
+   },
+   {
+    "id": "sigma-not-squared",
+    "label": "Used σ/2 instead of σ²/2 in d1",
+    "value": 0.46,
+    "check": "70*(1-(0.6141+0.982*(0.6179-0.6141)))-80*exp(-0.1194*0.75)*(1-(0.6368+0.9836*(0.6406-0.6368)))",
+    "explain": "The drift term in d1 is r + σ²/2 = 0.1194 + 0.0693²/2."
+   }
+  ],
+  "explanation": "Black–Scholes: compute d1 and d2, read N(d1) = 0.2420 and N(d2) = 0.2236 from the table (both d's are negative, so use 1 − N(−d)), then C = S·N(d1) − Ke^(−rT)·N(d2) ≈ $0.58: a deep out-of-the-money call on a low-volatility share is cheap.",
+  "source": "official",
+  "ref": "S8 ex3"
+ },
+ {
+  "id": "q25-009",
+  "concept": "c25-hedge-ratio",
+  "also": [
+   "c25-binomial-one-step"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Swenson Software has debt with a face value of $100 due in one year. Its assets are worth $110 today and will be worth either $160 or $55 in one year. The risk-free rate is 10%. Treating the equity as a call option on the firm's assets with a strike equal to the face value of the debt, find the value of the equity today. Answer in $.",
+  "answer": 34.29,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "60/105*110+(60-60/105*160)/1.10",
+  "steps": [
+   {
+    "label": "Equity (call) if assets are $160: C_u = 160 − 100",
+    "value": 60.0,
+    "check": "160-100",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Equity if assets are $55: C_d",
+    "value": 0.0,
+    "check": "100-100",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Hedge ratio Δ = (C_u − C_d)/(V_u − V_d)",
+    "value": 0.5714,
+    "check": "60/105",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "B = (C_u − Δ·V_u)/(1 + r)",
+    "value": -28.5714,
+    "check": "(60-60/105*160)/1.10",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.02
+    }
+   },
+   {
+    "label": "Equity E = Δ·V0 + B",
+    "value": 34.2857,
+    "check": "60/105*110+(60-60/105*160)/1.10",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.02
+    }
+   }
+  ],
+  "solution": [
+   "At the debt's maturity shareholders pay $100 only if assets exceed $100: E = max(V − 100, 0)",
+   "C_u = 160 − 100 = 60; C_d = max(55 − 100, 0) = 0",
+   "Δ = (60 − 0)/(160 − 55) = 0.5714",
+   "B = (60 − 0.5714 × 160)/1.10 = (60 − 91.43)/1.10 = −$28.57",
+   "E = 0.5714 × 110 − 28.57 = $34.29; debt D = V0 − E = 110 − 34.29 = $75.71"
+  ],
+  "keystrokes": [
+   "60 ÷ 105 = 0.571429 (Δ)",
+   "0.571429 × 160 = 91.4286; 60 − 91.4286 = −31.4286; ÷ 1.10 = −28.5714 (B)",
+   "0.571429 × 110 = 62.8571; − 28.5714 = 34.2857"
+  ],
+  "errors": [
+   {
+    "id": "b-not-discounted",
+    "label": "Did not discount the borrowing",
+    "value": 31.43,
+    "check": "60/105*110+(60-60/105*160)",
+    "explain": "B is the present value of the amount owed in a year: divide by 1.10."
+   },
+   {
+    "id": "debt-for-equity",
+    "label": "Reported the value of the debt",
+    "value": 75.71,
+    "check": "110-(60/105*110+(60-60/105*160)/1.10)",
+    "explain": "$75.71 is the debt (assets minus equity); the question asks for the equity."
+   },
+   {
+    "id": "certain-itm-formula",
+    "label": "Used V0 − Face/(1 + r) as if the debt were risk-free",
+    "value": 19.09,
+    "check": "110-100/1.10",
+    "explain": "Assets may fall to $55, below the face value, so the equity call can finish out of the money; the zero-volatility shortcut does not apply."
+   },
+   {
+    "id": "half-probability",
+    "label": "Weighted the outcomes 50/50",
+    "value": 27.27,
+    "check": "0.5*60/1.10",
+    "explain": "Use the hedge ratio (or p = (a − d)/(u − d) = 0.5714), not an even split."
+   }
+  ],
+  "explanation": "Equity is a call on the firm's assets with strike $100. Replicating with Δ = 0.5714 units of assets and borrowing $28.57 gives E = $34.29 (and debt worth $75.71). This is Seminar 8's extra material.",
+  "source": "official",
+  "ref": "S8 s27-29"
+ },
+ {
+  "id": "q25-010",
+  "concept": "c25-payoffs",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "An investor holds a European call option with a strike price of $64. At maturity the share price is $70. What is the payoff of the option per share? Answer in $.",
+  "answer": 6.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "70-64",
+  "steps": [
+   {
+    "label": "Call payoff = max(S_T − K, 0)",
+    "value": 6.0,
+    "check": "70-64",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Payoff = max(S_T − E, 0) = max(70 − 64, 0) = $6: buy at $64, sell at $70"
+  ],
+  "keystrokes": [
+   "70 − 64 = 6"
+  ],
+  "errors": [
+   {
+    "id": "call-put-swap",
+    "label": "Used the put payoff max(K − S_T, 0)",
+    "value": 0.0,
+    "check": "64-64",
+    "explain": "A call pays when the share ends above the strike: S_T − K."
+   },
+   {
+    "id": "writer-sign",
+    "label": "Gave the writer's payoff",
+    "value": -6.0,
+    "check": "64-70",
+    "explain": "The holder's payoff is never negative; −$6 is what the writer pays."
+   }
+  ],
+  "explanation": "The call holder exercises, buys at $64 and can sell at $70, a payoff of $6 per share (before subtracting any premium).",
+  "source": "official",
+  "ref": "S8 s5"
+ },
+ {
+  "id": "q25-011",
+  "concept": "c25-payoffs",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "An investor holds a European put option with a strike price of $58. At maturity the share price is $50. What is the payoff of the option per share? Answer in $.",
+  "answer": 8.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "58-50",
+  "steps": [
+   {
+    "label": "Put payoff = max(K − S_T, 0)",
+    "value": 8.0,
+    "check": "58-50",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Payoff = max(E − S_T, 0) = max(58 − 50, 0) = $8: buy at $50, sell to the writer at $58"
+  ],
+  "keystrokes": [
+   "58 − 50 = 8"
+  ],
+  "errors": [
+   {
+    "id": "call-put-swap",
+    "label": "Used the call payoff max(S_T − K, 0)",
+    "value": 0.0,
+    "check": "50-50",
+    "explain": "A put pays when the share ends below the strike: K − S_T."
+   },
+   {
+    "id": "writer-sign",
+    "label": "Gave the writer's payoff",
+    "value": -8.0,
+    "check": "50-58",
+    "explain": "The holder's payoff is never negative; −$8 is the writer's."
+   }
+  ],
+  "explanation": "The put holder buys the share at $50 and sells it to the writer at $58: a payoff of $8 per share.",
+  "source": "official",
+  "ref": "S8 s7"
+ },
+ {
+  "id": "q25-012",
+  "concept": "c25-binomial-two-step",
+  "also": [
+   "c25-binomial-setup"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Aurora Lithium shares trade at $36.00. A European put with a strike of $38.00 expires in six months, and each contract covers 100 shares. The risk-free rate is 5% per annum EAR and the volatility of the shares is 40% per annum with continuous compounding. Using a two-step binomial model, what is the price of one put contract? Answer in $.",
+  "answer": 462.51,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.3
+  },
+  "check": "100*((((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25)))))*(((1-(((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25))))))*((38-36)))/(1.05**0.25))+(1-(((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25))))))*(((((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25)))))*((38-36))+(1-(((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25))))))*((38-36*(exp(-0.4*sqrt(0.25)))**2)))/(1.05**0.25)))/(1.05**0.25)",
+  "steps": [
+   {
+    "label": "ΔT = T/N (years)",
+    "value": 0.25,
+    "check": "0.5/2",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "u = e^(σ√ΔT)",
+    "value": 1.221403,
+    "check": "exp(0.4*sqrt(0.25))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "d = 1/u",
+    "value": 0.818731,
+    "check": "exp(-0.4*sqrt(0.25))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "a = (1 + EAR)^ΔT",
+    "value": 1.012272,
+    "check": "1.05**0.25",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "p = (a − d)/(u − d)",
+    "value": 0.480643,
+    "check": "((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25))))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Bottom terminal price S_dd = S·d²",
+    "value": 24.1315,
+    "check": "36*(exp(-0.4*sqrt(0.25)))**2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Put payoffs: P_dd = K − S_dd",
+    "value": 13.8685,
+    "check": "(38-36*(exp(-0.4*sqrt(0.25)))**2)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Middle payoff P_ud = K − S0 (P_uu = 0)",
+    "value": 2.0,
+    "check": "(38-36)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Up node P_u = [p·0 + (1 − p)·P_ud]/a",
+    "value": 1.0261,
+    "check": "((1-(((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25))))))*((38-36)))/(1.05**0.25)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Down node P_d = [p·P_ud + (1 − p)·P_dd]/a",
+    "value": 8.065,
+    "check": "((((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25)))))*((38-36))+(1-(((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25))))))*((38-36*(exp(-0.4*sqrt(0.25)))**2)))/(1.05**0.25)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "P0 per share = [p·P_u + (1 − p)·P_d]/a",
+    "value": 4.6251,
+    "check": "((((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25)))))*(((1-(((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25))))))*((38-36)))/(1.05**0.25))+(1-(((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25))))))*(((((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25)))))*((38-36))+(1-(((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25))))))*((38-36*(exp(-0.4*sqrt(0.25)))**2)))/(1.05**0.25)))/(1.05**0.25)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "One contract (× 100)",
+    "value": 462.51,
+    "check": "100*((((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25)))))*(((1-(((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25))))))*((38-36)))/(1.05**0.25))+(1-(((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25))))))*(((((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25)))))*((38-36))+(1-(((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25))))))*((38-36*(exp(-0.4*sqrt(0.25)))**2)))/(1.05**0.25)))/(1.05**0.25)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.3
+    }
+   }
+  ],
+  "solution": [
+   "ΔT = 0.5/2 = 0.25; u = e^(0.4 × 0.5) = e^0.2 = 1.221403; d = 0.818731",
+   "a = 1.05^0.25 = 1.012272; p = (a − d)/(u − d) = 0.480643",
+   "Terminal prices: S_uu = 53.7057, S_ud = 36, S_dd = 24.1315",
+   "Put payoffs: P_uu = 0, P_ud = 38 − 36 = 2, P_dd = 38 − 24.1315 = 13.8685",
+   "P_u = (1 − p) × 2/a = 1.0261; P_d = [p × 2 + (1 − p) × 13.8685]/a = 8.0650",
+   "P0 = [p × 1.0261 + (1 − p) × 8.0650]/a = 4.6251 per share; × 100 = $462.51"
+  ],
+  "keystrokes": [
+   "0.25 √x × 0.4 = 0.2; 2nd e^x → 1.221403 (u); 1/x → 0.818731 (d)",
+   "1.05 y^x 0.25 = 1.012272 (a)",
+   "(a − d) ÷ (u − d) → p",
+   "0.818731 x² × 36 = 24.1315; 38 − 24.1315 = 13.8685 (P_dd)",
+   "Work back each node: (p × up + (1 − p) × down) ÷ a"
+  ],
+  "errors": [
+   {
+    "id": "one-step-for-two",
+    "label": "Used a single six-month step",
+    "value": 559.17,
+    "check": "100*((1-(((1.05**0.5)-(exp(-0.4*sqrt(0.5))))/((exp(0.4*sqrt(0.5)))-(exp(-0.4*sqrt(0.5))))))*((38-36*(exp(-0.4*sqrt(0.5))))))/(1.05**0.5)",
+    "explain": "The question asks for two steps of three months each: ΔT = 0.25."
+   },
+   {
+    "id": "call-put-swap",
+    "label": "Priced the call instead of the put",
+    "value": 354.09,
+    "check": "100*((((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25)))))*(((((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25)))))*((36*(exp(0.4*sqrt(0.25)))**2-38)))/(1.05**0.25)))/(1.05**0.25)",
+    "explain": "A put pays K − S at the low nodes, not S − K at the high node."
+   },
+   {
+    "id": "forgot-contract-size",
+    "label": "Gave the price per share",
+    "value": 4.63,
+    "check": "((((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25)))))*(((1-(((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25))))))*((38-36)))/(1.05**0.25))+(1-(((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25))))))*(((((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25)))))*((38-36))+(1-(((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25))))))*((38-36*(exp(-0.4*sqrt(0.25)))**2)))/(1.05**0.25)))/(1.05**0.25)",
+    "explain": "One contract covers 100 shares."
+   },
+   {
+    "id": "forgot-discount",
+    "label": "Did not discount by a at each step",
+    "value": 473.93,
+    "check": "100*((1-(((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25))))))**2*((38-36*(exp(-0.4*sqrt(0.25)))**2))+2*(((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25)))))*(1-(((1.05**0.25)-(exp(-0.4*sqrt(0.25))))/((exp(0.4*sqrt(0.25)))-(exp(-0.4*sqrt(0.25))))))*2)",
+    "explain": "Each back-step must be divided by a = 1.012272."
+   }
+  ],
+  "explanation": "A two-step put works exactly like a call, but the payoffs K − S sit at the lower nodes. Two of the three terminal nodes pay here, so both intermediate nodes have value.",
+  "source": "generated",
+  "ref": "PRAC q15 style"
+ },
+ {
+  "id": "q25-013",
+  "concept": "c25-binomial-two-step",
+  "also": [
+   "c25-binomial-setup"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Copper trades at $4.20 per pound. A European call with a strike of $4.40 per pound expires in one year and covers 25,000 pounds. The risk-free rate is 3% per annum with continuous compounding and copper's volatility is 25% per annum. Using a two-step binomial model, what is the price of one contract? Answer in $.",
+  "answer": 9531.47,
+  "unit": "$",
+  "tolerance": {
+   "abs": 6.0
+  },
+  "check": "25000*((((exp(0.03*0.5))-(exp(-0.25*sqrt(0.5))))/((exp(0.25*sqrt(0.5)))-(exp(-0.25*sqrt(0.5)))))*(((((exp(0.03*0.5))-(exp(-0.25*sqrt(0.5))))/((exp(0.25*sqrt(0.5)))-(exp(-0.25*sqrt(0.5)))))*((4.2*(exp(0.25*sqrt(0.5)))**2-4.4)))/(exp(0.03*0.5))))/(exp(0.03*0.5))",
+  "steps": [
+   {
+    "label": "ΔT = T/N (years)",
+    "value": 0.5,
+    "check": "1/2",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "u = e^(σ√ΔT)",
+    "value": 1.193365,
+    "check": "exp(0.25*sqrt(0.5))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "d = 1/u",
+    "value": 0.837967,
+    "check": "exp(-0.25*sqrt(0.5))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "a = e^(rΔT) (continuous rate)",
+    "value": 1.015113,
+    "check": "exp(0.03*0.5)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "p = (a − d)/(u − d)",
+    "value": 0.498445,
+    "check": "((exp(0.03*0.5))-(exp(-0.25*sqrt(0.5))))/((exp(0.25*sqrt(0.5)))-(exp(-0.25*sqrt(0.5))))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Top terminal price S_uu = S·u²",
+    "value": 5.9813,
+    "check": "4.2*(exp(0.25*sqrt(0.5)))**2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "C_uu = S_uu − K (C_ud = C_dd = 0)",
+    "value": 1.5813,
+    "check": "(4.2*(exp(0.25*sqrt(0.5)))**2-4.4)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "C_u = p·C_uu/a",
+    "value": 0.7765,
+    "check": "((((exp(0.03*0.5))-(exp(-0.25*sqrt(0.5))))/((exp(0.25*sqrt(0.5)))-(exp(-0.25*sqrt(0.5)))))*((4.2*(exp(0.25*sqrt(0.5)))**2-4.4)))/(exp(0.03*0.5))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "C0 per pound = p·C_u/a",
+    "value": 0.38126,
+    "check": "((((exp(0.03*0.5))-(exp(-0.25*sqrt(0.5))))/((exp(0.25*sqrt(0.5)))-(exp(-0.25*sqrt(0.5)))))*(((((exp(0.03*0.5))-(exp(-0.25*sqrt(0.5))))/((exp(0.25*sqrt(0.5)))-(exp(-0.25*sqrt(0.5)))))*((4.2*(exp(0.25*sqrt(0.5)))**2-4.4)))/(exp(0.03*0.5))))/(exp(0.03*0.5))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0003
+    }
+   },
+   {
+    "label": "One contract (× 25,000 pounds)",
+    "value": 9531.47,
+    "check": "25000*((((exp(0.03*0.5))-(exp(-0.25*sqrt(0.5))))/((exp(0.25*sqrt(0.5)))-(exp(-0.25*sqrt(0.5)))))*(((((exp(0.03*0.5))-(exp(-0.25*sqrt(0.5))))/((exp(0.25*sqrt(0.5)))-(exp(-0.25*sqrt(0.5)))))*((4.2*(exp(0.25*sqrt(0.5)))**2-4.4)))/(exp(0.03*0.5))))/(exp(0.03*0.5))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 6.0
+    }
+   }
+  ],
+  "solution": [
+   "ΔT = 0.5; u = e^(0.25√0.5) = e^0.176777 = 1.193365; d = 0.837967",
+   "a = e^(0.03 × 0.5) = 1.015113 (the rate is continuous, so it goes in the exponent)",
+   "p = (a − d)/(u − d) = 0.498445",
+   "S_uu = 4.20 × u² = 5.9813; C_uu = 1.5813; S_ud = 4.20, so C_ud = 0 and C_dd = 0",
+   "C_u = p × 1.5813/a = 0.7765; C_d = 0",
+   "C0 = p × 0.7765/a = 0.38126 per pound; × 25,000 = $9,531.47"
+  ],
+  "keystrokes": [
+   "0.5 √x × 0.25 = 0.176777; 2nd e^x → u; 1/x → d",
+   "0.03 × 0.5 = 0.015; 2nd e^x → 1.015113 (a)",
+   "u x² × 4.20 − 4.40 = C_uu",
+   "C_uu × p ÷ a = C_u; × p ÷ a = C0; × 25000"
+  ],
+  "errors": [
+   {
+    "id": "ear-for-continuous",
+    "label": "Compounded the continuous rate as an EAR: a = 1.03^0.5",
+    "value": 9511.58,
+    "check": "25000*((((1.03**0.5)-(exp(-0.25*sqrt(0.5))))/((exp(0.25*sqrt(0.5)))-(exp(-0.25*sqrt(0.5)))))*(((((1.03**0.5)-(exp(-0.25*sqrt(0.5))))/((exp(0.25*sqrt(0.5)))-(exp(-0.25*sqrt(0.5)))))*((4.2*(exp(0.25*sqrt(0.5)))**2-4.4)))/(1.03**0.5)))/(1.03**0.5)",
+    "explain": "A continuously compounded rate gives a = e^(rΔT); (1 + r)^ΔT is for an EAR."
+   },
+   {
+    "id": "forgot-contract-size",
+    "label": "Gave the price per pound",
+    "value": 0.38,
+    "check": "((((exp(0.03*0.5))-(exp(-0.25*sqrt(0.5))))/((exp(0.25*sqrt(0.5)))-(exp(-0.25*sqrt(0.5)))))*(((((exp(0.03*0.5))-(exp(-0.25*sqrt(0.5))))/((exp(0.25*sqrt(0.5)))-(exp(-0.25*sqrt(0.5)))))*((4.2*(exp(0.25*sqrt(0.5)))**2-4.4)))/(exp(0.03*0.5))))/(exp(0.03*0.5))",
+    "explain": "The contract covers 25,000 pounds."
+   },
+   {
+    "id": "discounted-once",
+    "label": "Discounted the two-step expectation only once",
+    "value": 9675.52,
+    "check": "25000*(((exp(0.03*0.5))-(exp(-0.25*sqrt(0.5))))/((exp(0.25*sqrt(0.5)))-(exp(-0.25*sqrt(0.5)))))**2*((4.2*(exp(0.25*sqrt(0.5)))**2-4.4))/(exp(0.03*0.5))",
+    "explain": "Each of the two steps is discounted by a."
+   }
+  ],
+  "explanation": "With a continuously compounded rate the growth factor is a = e^(rΔT). Only the top terminal node pays, so only the up path carries value back to today.",
+  "source": "generated",
+  "ref": "PRAC q15 style"
+ },
+ {
+  "id": "q25-014",
+  "concept": "c25-binomial-two-step",
+  "also": [
+   "c25-moneyness"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Gold trades at $2,400 per troy ounce. A European call with a strike of $2,350 expires in four months and covers 100 ounces. The risk-free rate is 4.5% per annum EAR and gold's volatility is 18% per annum with continuous compounding. Using a two-step binomial model, price one contract. Answer in $.",
+  "answer": 14431.58,
+  "unit": "$",
+  "tolerance": {
+   "abs": 22.0
+  },
+  "check": "100*((((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*(((((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*((2400*(exp(0.18*sqrt(1/6)))**2-2350))+(1-(((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6))))))*((2400-2350)))/(1.045**(1/6)))+(1-(((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6))))))*(((((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*((2400-2350)))/(1.045**(1/6))))/(1.045**(1/6))",
+  "steps": [
+   {
+    "label": "ΔT = T/N (years)",
+    "value": 0.166667,
+    "check": "(4/12)/2",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "u = e^(σ√ΔT)",
+    "value": 1.076252,
+    "check": "exp(0.18*sqrt(1/6))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "d = 1/u",
+    "value": 0.92915,
+    "check": "exp(-0.18*sqrt(1/6))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "a = (1 + EAR)^ΔT",
+    "value": 1.007363,
+    "check": "1.045**(1/6)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "p = (a − d)/(u − d)",
+    "value": 0.531692,
+    "check": "((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6))))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "C_uu = S·u² − K",
+    "value": 429.96,
+    "check": "(2400*(exp(0.18*sqrt(1/6)))**2-2350)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.35
+    }
+   },
+   {
+    "label": "C_ud = S − K (the middle node is in the money)",
+    "value": 50.0,
+    "check": "(2400-2350)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   },
+   {
+    "label": "C_u = [p·C_uu + (1 − p)·C_ud]/a",
+    "value": 250.18,
+    "check": "((((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*((2400*(exp(0.18*sqrt(1/6)))**2-2350))+(1-(((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6))))))*((2400-2350)))/(1.045**(1/6))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.3
+    }
+   },
+   {
+    "label": "C_d = [p·C_ud + (1 − p)·0]/a",
+    "value": 26.39,
+    "check": "((((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*((2400-2350)))/(1.045**(1/6))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   },
+   {
+    "label": "C0 per ounce",
+    "value": 144.32,
+    "check": "((((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*(((((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*((2400*(exp(0.18*sqrt(1/6)))**2-2350))+(1-(((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6))))))*((2400-2350)))/(1.045**(1/6)))+(1-(((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6))))))*(((((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*((2400-2350)))/(1.045**(1/6))))/(1.045**(1/6))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.22
+    }
+   },
+   {
+    "label": "One contract (× 100 ounces)",
+    "value": 14431.58,
+    "check": "100*((((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*(((((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*((2400*(exp(0.18*sqrt(1/6)))**2-2350))+(1-(((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6))))))*((2400-2350)))/(1.045**(1/6)))+(1-(((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6))))))*(((((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*((2400-2350)))/(1.045**(1/6))))/(1.045**(1/6))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 22.0
+    }
+   }
+  ],
+  "solution": [
+   "ΔT = (4/12)/2 = 1/6; u = e^(0.18√(1/6)) = 1.076252; d = 0.929150",
+   "a = 1.045^(1/6) = 1.007363; p = 0.531692",
+   "S_uu = 2,779.96 → C_uu = 429.96; S_ud = 2,400 → C_ud = 50; S_dd = 2,071.97 → C_dd = 0",
+   "C_u = [p × 429.96 + (1 − p) × 50]/a = 250.18",
+   "C_d = [p × 50 + (1 − p) × 0]/a = 26.39",
+   "C0 = [p × C_u + (1 − p) × C_d]/a = 144.32 per ounce; × 100 = $14,431.58"
+  ],
+  "keystrokes": [
+   "4 ÷ 12 ÷ 2 = 0.166667; √x × 0.18; 2nd e^x → u; 1/x → d",
+   "1.045 y^x 0.166667 = a",
+   "Work back: (p × up + (1 − p) × down) ÷ a"
+  ],
+  "errors": [
+   {
+    "id": "middle-node-zero",
+    "label": "Treated the middle node as worthless",
+    "value": 11977.89,
+    "check": "100*((((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*(((((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*((2400*(exp(0.18*sqrt(1/6)))**2-2350)))/(1.045**(1/6))))/(1.045**(1/6))",
+    "explain": "S_ud = S0 = $2,400 is above the $2,350 strike, so C_ud = $50."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Used a = 1.045 for each two-month step",
+    "value": 25952.63,
+    "check": "100*((((1.045)-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*(((((1.045)-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*((2400*(exp(0.18*sqrt(1/6)))**2-2350))+(1-(((1.045)-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6))))))*((2400-2350)))/(1.045))+(1-(((1.045)-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6))))))*(((((1.045)-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*((2400-2350)))/(1.045)))/(1.045)",
+    "explain": "Each step is 1/6 of a year, so a = 1.045^(1/6)."
+   },
+   {
+    "id": "forgot-contract-size",
+    "label": "Gave the price per ounce",
+    "value": 144.32,
+    "check": "((((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*(((((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*((2400*(exp(0.18*sqrt(1/6)))**2-2350))+(1-(((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6))))))*((2400-2350)))/(1.045**(1/6)))+(1-(((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6))))))*(((((1.045**(1/6))-(exp(-0.18*sqrt(1/6))))/((exp(0.18*sqrt(1/6)))-(exp(-0.18*sqrt(1/6)))))*((2400-2350)))/(1.045**(1/6))))/(1.045**(1/6))",
+    "explain": "The contract is on 100 ounces."
+   }
+  ],
+  "explanation": "When the strike is below today's price, the middle terminal node (S·u·d = S) is in the money too, so the down node C_d is not zero and both branches feed the price.",
+  "source": "generated",
+  "ref": "PRAC q15 style"
+ },
+ {
+  "id": "q25-015",
+  "concept": "c25-binomial-one-step",
+  "also": [
+   "c25-binomial-setup"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Maple Bancorp shares are $64. A European put with a strike of $60 expires in three months, and one contract covers 100 shares. The risk-free rate is 4% per annum EAR and the volatility is 32% per annum (continuous compounding). Using a one-step binomial model, what is one put contract worth? Answer in $.",
+  "answer": 275.48,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.3
+  },
+  "check": "100*((1-(((1.04**0.25)-(exp(-0.32*sqrt(0.25))))/((exp(0.32*sqrt(0.25)))-(exp(-0.32*sqrt(0.25))))))*((60-64*(exp(-0.32*sqrt(0.25))))))/(1.04**0.25)",
+  "steps": [
+   {
+    "label": "u = e^(σ√ΔT), ΔT = 0.25",
+    "value": 1.173511,
+    "check": "exp(0.32*sqrt(0.25))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "d = 1/u",
+    "value": 0.852144,
+    "check": "exp(-0.32*sqrt(0.25))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "a = 1.04^0.25",
+    "value": 1.009853,
+    "check": "1.04**0.25",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "p = (a − d)/(u − d)",
+    "value": 0.490746,
+    "check": "((1.04**0.25)-(exp(-0.32*sqrt(0.25))))/((exp(0.32*sqrt(0.25)))-(exp(-0.32*sqrt(0.25))))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Down price S_d = S·d",
+    "value": 54.5372,
+    "check": "64*(exp(-0.32*sqrt(0.25)))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Put payoff P_d = K − S_d (P_u = 0)",
+    "value": 5.4628,
+    "check": "(60-64*(exp(-0.32*sqrt(0.25))))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "P0 per share = (1 − p)·P_d/a",
+    "value": 2.7548,
+    "check": "((1-(((1.04**0.25)-(exp(-0.32*sqrt(0.25))))/((exp(0.32*sqrt(0.25)))-(exp(-0.32*sqrt(0.25))))))*((60-64*(exp(-0.32*sqrt(0.25))))))/(1.04**0.25)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "One contract",
+    "value": 275.48,
+    "check": "100*((1-(((1.04**0.25)-(exp(-0.32*sqrt(0.25))))/((exp(0.32*sqrt(0.25)))-(exp(-0.32*sqrt(0.25))))))*((60-64*(exp(-0.32*sqrt(0.25))))))/(1.04**0.25)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.3
+    }
+   }
+  ],
+  "solution": [
+   "u = e^(0.32 × 0.5) = e^0.16 = 1.173511; d = 0.852144; a = 1.04^0.25 = 1.009853",
+   "p = (a − d)/(u − d) = 0.490746",
+   "S_u = 75.1047 → P_u = 0; S_d = 54.5372 → P_d = 5.4628",
+   "P0 = (1 − p) × 5.4628/a = 2.7548; × 100 = $275.48"
+  ],
+  "keystrokes": [
+   "0.25 √x × 0.32 = 0.16; 2nd e^x → u; 1/x → d",
+   "1.04 y^x 0.25 = a",
+   "(1 − p) × P_d ÷ a × 100"
+  ],
+  "errors": [
+   {
+    "id": "p-swapped",
+    "label": "Weighted the down payoff by p",
+    "value": 265.47,
+    "check": "100*(((1.04**0.25)-(exp(-0.32*sqrt(0.25))))/((exp(0.32*sqrt(0.25)))-(exp(-0.32*sqrt(0.25)))))*((60-64*(exp(-0.32*sqrt(0.25)))))/(1.04**0.25)",
+    "explain": "The put pays in the DOWN state, whose risk-neutral probability is 1 − p."
+   },
+   {
+    "id": "forgot-discount",
+    "label": "Did not divide by a",
+    "value": 278.2,
+    "check": "100*(1-(((1.04**0.25)-(exp(-0.32*sqrt(0.25))))/((exp(0.32*sqrt(0.25)))-(exp(-0.32*sqrt(0.25))))))*((60-64*(exp(-0.32*sqrt(0.25)))))",
+    "explain": "The expected payoff arrives in three months; discount it by a."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Used a = 1.04 for the three-month step",
+    "value": 218.22,
+    "check": "100*((1-(((1.04)-(exp(-0.32*sqrt(0.25))))/((exp(0.32*sqrt(0.25)))-(exp(-0.32*sqrt(0.25))))))*((60-64*(exp(-0.32*sqrt(0.25))))))/(1.04)",
+    "explain": "The step is a quarter of a year, so a = 1.04^0.25."
+   }
+  ],
+  "explanation": "One-step put: only the down state pays, so P0 = (1 − p)·P_d/a, then scale up to 100 shares.",
+  "source": "generated",
+  "ref": "L07 s58"
+ },
+ {
+  "id": "q25-016",
+  "concept": "c25-binomial-one-step",
+  "also": [
+   "c25-binomial-setup"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Lakeshore Foods shares are $45 today and will be either $54 or $38 in one year. A one-year European call has a strike of $48. The risk-free rate is 5% per annum EAR. Using the one-step binomial model with u and d taken from the two prices, what is the call worth per share? Answer in $.",
+  "answer": 3.3,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((1.05-38/45)/(54/45-38/45))*(54-48)/1.05",
+  "steps": [
+   {
+    "label": "u = S_u/S0",
+    "value": 1.2,
+    "check": "54/45",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "d = S_d/S0",
+    "value": 0.844444,
+    "check": "38/45",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "p = (a − d)/(u − d), a = 1.05",
+    "value": 0.578125,
+    "check": "(1.05-38/45)/(54/45-38/45)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "C_u = 54 − 48",
+    "value": 6.0,
+    "check": "54-48",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "C0 = p·C_u/a",
+    "value": 3.3036,
+    "check": "((1.05-38/45)/(54/45-38/45))*(54-48)/1.05",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "u = 54/45 = 1.2; d = 38/45 = 0.844444; a = 1.05",
+   "p = (1.05 − 0.844444)/(1.2 − 0.844444) = 0.578125",
+   "C_u = 54 − 48 = 6; C_d = 0",
+   "C0 = 0.578125 × 6/1.05 = $3.30"
+  ],
+  "keystrokes": [
+   "38 ÷ 45 = 0.844444 (d)",
+   "(1.05 − 0.844444) ÷ (1.2 − 0.844444) = 0.578125",
+   "× 6 ÷ 1.05 = 3.3036"
+  ],
+  "errors": [
+   {
+    "id": "half-probability",
+    "label": "Used p = 0.5",
+    "value": 2.86,
+    "check": "0.5*6/1.05",
+    "explain": "p comes from a, u and d: (1.05 − 0.8444)/(1.2 − 0.8444) = 0.578."
+   },
+   {
+    "id": "forgot-discount",
+    "label": "Did not discount",
+    "value": 3.47,
+    "check": "0.578125*6",
+    "explain": "Divide the expected payoff by a = 1.05."
+   },
+   {
+    "id": "intrinsic-as-price",
+    "label": "Used today's intrinsic value",
+    "value": 0.0,
+    "check": "45-45",
+    "explain": "The call is out of the money today but can pay $6 if the share rises."
+   }
+  ],
+  "explanation": "When the two future prices are given, u and d come straight from them; the rest of the one-step method is unchanged.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 4 style"
+ },
+ {
+  "id": "q25-017",
+  "concept": "c25-binomial-setup",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You will price a nine-month option on Westmount Grain shares with a three-step binomial tree. The volatility is 20% per annum (continuous compounding) and the risk-free rate is 6% per annum EAR. What is the risk-neutral probability of an up move? Answer in % to two decimals.",
+  "answer": 54.83,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "100*((1.06**0.25)-(exp(-0.2*sqrt(0.25))))/((exp(0.2*sqrt(0.25)))-(exp(-0.2*sqrt(0.25))))",
+  "steps": [
+   {
+    "label": "ΔT = (9/12)/3 (years)",
+    "value": 0.25,
+    "check": "(9/12)/3",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "u = e^(σ√ΔT)",
+    "value": 1.105171,
+    "check": "exp(0.2*sqrt(0.25))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "d = 1/u",
+    "value": 0.904837,
+    "check": "exp(-0.2*sqrt(0.25))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "a = (1 + EAR)^ΔT",
+    "value": 1.014674,
+    "check": "1.06**0.25",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "p = (a − d)/(u − d) in %",
+    "value": 54.83,
+    "check": "100*((1.06**0.25)-(exp(-0.2*sqrt(0.25))))/((exp(0.2*sqrt(0.25)))-(exp(-0.2*sqrt(0.25))))",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.02
+    }
+   }
+  ],
+  "solution": [
+   "ΔT = 0.75/3 = 0.25",
+   "u = e^(0.2 × 0.5) = e^0.1 = 1.105171; d = 0.904837",
+   "a = 1.06^0.25 = 1.014674",
+   "p = (1.014674 − 0.904837)/(1.105171 − 0.904837) = 0.548268 = 54.83%"
+  ],
+  "keystrokes": [
+   "0.25 √x × 0.2 = 0.1; 2nd e^x → u; 1/x → d",
+   "1.06 y^x 0.25 = a",
+   "(a − d) ÷ (u − d) × 100"
+  ],
+  "errors": [
+   {
+    "id": "annual-periodic",
+    "label": "Used a = 1.06",
+    "value": 77.45,
+    "check": "100*(1.06-(exp(-0.2*sqrt(0.25))))/((exp(0.2*sqrt(0.25)))-(exp(-0.2*sqrt(0.25))))",
+    "explain": "a must cover one step of a quarter year: 1.06^0.25."
+   },
+   {
+    "id": "full-t-in-u",
+    "label": "Used T = 0.75 inside u",
+    "value": 49.9,
+    "check": "100*((1.06**0.25)-(exp(-0.2*sqrt(0.75))))/((exp(0.2*sqrt(0.75)))-(exp(-0.2*sqrt(0.75))))",
+    "explain": "u uses the step length ΔT = 0.25, not the whole nine months."
+   },
+   {
+    "id": "half-probability",
+    "label": "Assumed p = 50%",
+    "value": 50.0,
+    "check": "50",
+    "explain": "p is not an even split; it is (a − d)/(u − d)."
+   }
+  ],
+  "explanation": "Three steps over nine months give ΔT = 0.25; then u = e^(σ√ΔT), d = 1/u, a = (1 + EAR)^ΔT and p = (a − d)/(u − d).",
+  "source": "generated",
+  "ref": "L07 s58"
+ },
+ {
+  "id": "q25-018",
+  "concept": "c25-binomial-setup",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A one-year option on Brandon Fertilizer shares will be priced with four binomial steps. Volatility is 35% per annum and the risk-free rate is 5% per annum with continuous compounding. What is p, the risk-neutral probability of an up move? Answer in % to two decimals.",
+  "answer": 49.21,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "100*((exp(0.05*0.25))-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))",
+  "steps": [
+   {
+    "label": "ΔT = 1/4 (years)",
+    "value": 0.25,
+    "check": "1/4",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "u = e^(σ√ΔT)",
+    "value": 1.191246,
+    "check": "exp(0.35*sqrt(0.25))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "d = 1/u",
+    "value": 0.839457,
+    "check": "exp(-0.35*sqrt(0.25))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "a = e^(rΔT)",
+    "value": 1.012578,
+    "check": "exp(0.05*0.25)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "p in %",
+    "value": 49.21,
+    "check": "100*((exp(0.05*0.25))-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.02
+    }
+   }
+  ],
+  "solution": [
+   "ΔT = 0.25",
+   "u = e^(0.35 × 0.5) = e^0.175 = 1.191246; d = 0.839457",
+   "a = e^(0.05 × 0.25) = e^0.0125 = 1.012578 (continuous rate in the exponent)",
+   "p = (a − d)/(u − d) = 0.492117 = 49.21%"
+  ],
+  "keystrokes": [
+   "0.25 √x × 0.35 = 0.175; 2nd e^x → u; 1/x → d",
+   "0.05 × 0.25 = 0.0125; 2nd e^x → a",
+   "(a − d) ÷ (u − d) × 100"
+  ],
+  "errors": [
+   {
+    "id": "ear-for-continuous",
+    "label": "Used a = 1.05^0.25",
+    "value": 49.12,
+    "check": "100*((1.05**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))",
+    "explain": "5% is continuously compounded, so a = e^(0.05 × 0.25)."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Used a = e^0.05 for a quarter-year step",
+    "value": 60.21,
+    "check": "100*((exp(0.05))-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))",
+    "explain": "a covers one step: e^(rΔT) with ΔT = 0.25."
+   },
+   {
+    "id": "d-not-reciprocal",
+    "label": "Set d = 2 − u",
+    "value": 53.29,
+    "check": "100*(exp(0.0125)-(2-(exp(0.35*sqrt(0.25)))))/((exp(0.35*sqrt(0.25)))-(2-(exp(0.35*sqrt(0.25)))))",
+    "explain": "In the professor's model d = 1/u = e^(−σ√ΔT)."
+   }
+  ],
+  "explanation": "Quarterly steps: ΔT = 0.25; with a continuously compounded rate the growth factor is e^(rΔT).",
+  "source": "generated",
+  "ref": "L07 s58"
+ },
+ {
+  "id": "q25-019",
+  "concept": "c25-binomial-setup",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A one-year option will be priced with a two-step binomial tree. The underlying's volatility is 28% per annum with continuous compounding. What is the up factor u?",
+  "options": [
+   "1.323130",
+   "1.197990",
+   "1.150274",
+   "1.218923",
+   "0.820396"
+  ],
+  "answer": 3,
+  "explanation": "Each step is ΔT = 0.5 year, so u = e^(σ√ΔT) = e^(0.28 × √0.5) = e^0.197990 = 1.218923. Using the whole year gives e^0.28 = 1.323130; forgetting the exponential gives 1 + 0.197990; using σΔT instead of σ√ΔT gives e^0.14 = 1.150274; 0.820396 is d = 1/u.",
+  "source": "generated",
+  "ref": "L07 s58"
+ },
+ {
+  "id": "q25-020",
+  "concept": "c25-binomial-setup",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A one-step binomial model covers six months. Volatility is 30% per annum (continuous compounding) and the risk-free rate is 4% per annum EAR. What is the risk-neutral probability p of an up move?",
+  "options": [
+   "0.5407",
+   "0.5000",
+   "0.4935",
+   "0.5419",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "ΔT = 0.5: u = e^(0.3√0.5) = 1.236311, d = 1/u = 0.808858, a = 1.04^0.5 = 1.019804, so p = (1.019804 − 0.808858)/(1.236311 − 0.808858) = 0.4935. Using a = 1.04 for the half-year gives 0.5407; setting d = 2 − u gives 0.5419; 0.5 is a guess, not the risk-neutral probability.",
+  "source": "generated",
+  "ref": "L07 s58"
+ },
+ {
+  "id": "q25-021",
+  "concept": "c25-binomial-two-step",
+  "also": [
+   "c25-binomial-setup"
+  ],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Kestrel Air shares trade at $25. A one-year European call has a strike of $26. Volatility is 30% per annum (continuous compounding) and the risk-free rate is 5% per annum EAR. Using a two-step binomial model, what is the call worth per share?",
+  "options": [
+   "$3.75",
+   "$3.53",
+   "$3.11",
+   "$2.97",
+   "$4.05"
+  ],
+  "answer": 3,
+  "explanation": "ΔT = 0.5: u = e^(0.3√0.5) = 1.236311, d = 0.808858, a = 1.05^0.5 = 1.024695, p = 0.504937. Only S_uu = 25u² = 38.2116 pays: C_uu = 12.2116; C_u = p × C_uu/a = 6.0175; C0 = p × C_u/a = $2.97. One step over the year gives $3.75; a = 1.05 per half-year step gives $3.53; skipping the discounting gives $3.11; using T = 1 inside u gives $4.05.",
+  "source": "generated",
+  "ref": "PRAC q15 style"
+ },
+ {
+  "id": "q25-022",
+  "concept": "c25-binomial-one-step",
+  "also": [
+   "c25-binomial-setup"
+  ],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Canola trades at $650 per tonne. A European put with a strike of $640 per tonne expires in two months. Volatility is 22% per annum (continuous compounding) and the risk-free rate is 4.5% per annum EAR. Using a one-step binomial model, what is the put worth per tonne?",
+  "options": [
+   "$23.59",
+   "$21.91",
+   "$36.59",
+   "$22.07",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "ΔT = 2/12: u = e^(0.22√(1/6)) = 1.093971, d = 0.914101, a = 1.045^(1/6) = 1.007363, p = 0.518497. S_d = 594.17, so P_d = 45.83 and P_u = 0. P0 = (1 − p) × P_d/a = $21.91. Weighting the down payoff by p gives $23.59; not discounting gives $22.07; $36.59 is the call with the same strike.",
+  "source": "generated",
+  "ref": "L07 s58"
+ },
+ {
+  "id": "q25-023",
+  "concept": "c25-binomial-two-step",
+  "also": [
+   "c25-binomial-setup"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Timberline Forest Products shares are $30. A European call with a strike of $30 expires in nine months and covers 100 shares. Volatility is 35% per annum (continuous compounding) and the risk-free rate is 6% per annum EAR. Extend the binomial method to three steps: what is one contract worth? Answer in $.",
+  "answer": 450.15,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.35
+  },
+  "check": "100*((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**3-30))+(1-(((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25))+(1-(((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25)))/(1.06**0.25))+(1-(((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25)))/(1.06**0.25)))/(1.06**0.25)",
+  "steps": [
+   {
+    "label": "ΔT = (9/12)/3",
+    "value": 0.25,
+    "check": "(9/12)/3",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "u = e^(σ√ΔT)",
+    "value": 1.191246,
+    "check": "exp(0.35*sqrt(0.25))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "d = 1/u",
+    "value": 0.839457,
+    "check": "exp(-0.35*sqrt(0.25))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "a = 1.06^ΔT",
+    "value": 1.014674,
+    "check": "1.06**0.25",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "p = (a − d)/(u − d)",
+    "value": 0.498073,
+    "check": "((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "C_uuu = S·u³ − K",
+    "value": 20.7138,
+    "check": "(30*(exp(0.35*sqrt(0.25)))**3-30)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "C_uud = S·u − K",
+    "value": 5.7374,
+    "check": "(30*(exp(0.35*sqrt(0.25)))**1-30)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "C_uu = [p·C_uuu + (1 − p)·C_uud]/a",
+    "value": 13.0059,
+    "check": "((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**3-30))+(1-(((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "C_ud = p·C_uud/a",
+    "value": 2.8163,
+    "check": "((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "C_u = [p·C_uu + (1 − p)·C_ud]/a",
+    "value": 7.7773,
+    "check": "((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**3-30))+(1-(((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25))+(1-(((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25)))/(1.06**0.25)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "C_d = p·C_ud/a",
+    "value": 1.3824,
+    "check": "((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25)))/(1.06**0.25)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "C0 per share",
+    "value": 4.5015,
+    "check": "((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**3-30))+(1-(((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25))+(1-(((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25)))/(1.06**0.25))+(1-(((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25)))/(1.06**0.25)))/(1.06**0.25)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "One contract (× 100)",
+    "value": 450.15,
+    "check": "100*((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**3-30))+(1-(((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25))+(1-(((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25)))/(1.06**0.25))+(1-(((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25)))/(1.06**0.25)))/(1.06**0.25)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.35
+    }
+   }
+  ],
+  "solution": [
+   "ΔT = 0.25; u = e^(0.35 × 0.5) = 1.191246; d = 0.839457; a = 1.06^0.25 = 1.014674; p = 0.498073",
+   "Terminal prices: 30u³ = 50.7138, 30u = 35.7374, 30d = 25.1837, 30d³ = 17.7467",
+   "Payoffs: C_uuu = 20.7138, C_uud = 5.7374, C_udd = 0, C_ddd = 0",
+   "Step back: C_uu = 13.0059, C_ud = 2.8163, C_dd = 0",
+   "Step back: C_u = 7.7773, C_d = 1.3824",
+   "C0 = 4.5015 per share; × 100 = $450.15"
+  ],
+  "keystrokes": [
+   "0.25 √x × 0.35 = 0.175; 2nd e^x → u; 1/x → d",
+   "1.06 y^x 0.25 = a; p = (a − d) ÷ (u − d)",
+   "Terminal payoffs, then three rounds of (p × up + (1 − p) × down) ÷ a"
+  ],
+  "errors": [
+   {
+    "id": "two-steps-not-three",
+    "label": "Used two steps of 4.5 months",
+    "value": 380.81,
+    "check": "100*((((1.06**0.375)-(exp(-0.35*sqrt(0.375))))/((exp(0.35*sqrt(0.375)))-(exp(-0.35*sqrt(0.375)))))*(((((1.06**0.375)-(exp(-0.35*sqrt(0.375))))/((exp(0.35*sqrt(0.375)))-(exp(-0.35*sqrt(0.375)))))*((30*(exp(0.35*sqrt(0.375)))**2-30)))/(1.06**0.375)))/(1.06**0.375)",
+    "explain": "The question asks for three steps, so ΔT = 0.25."
+   },
+   {
+    "id": "forgot-contract-size",
+    "label": "Gave the price per share",
+    "value": 4.5,
+    "check": "((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**3-30))+(1-(((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25))+(1-(((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25)))/(1.06**0.25))+(1-(((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25)))/(1.06**0.25)))/(1.06**0.25)",
+    "explain": "Multiply by the 100 shares in one contract."
+   },
+   {
+    "id": "discounted-once",
+    "label": "Discounted once instead of at each step",
+    "value": 463.46,
+    "check": "100*((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**3-30))+(1-(((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25))+(1-(((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25)))/(1.06**0.25))+(1-(((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25))))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*(((((1.06**0.25)-(exp(-0.35*sqrt(0.25))))/((exp(0.35*sqrt(0.25)))-(exp(-0.35*sqrt(0.25)))))*((30*(exp(0.35*sqrt(0.25)))**1-30)))/(1.06**0.25)))/(1.06**0.25)))/(1.06**0.25)*(1.06**0.25)**2",
+    "explain": "There are three steps, so the payoffs are discounted three times by a."
+   }
+  ],
+  "explanation": "A three-step tree has four terminal nodes; the logic is identical to two steps: payoffs at the end, then one back-step per period with p and a. More steps give a more precise price.",
+  "source": "generated",
+  "ref": "L07 s49"
+ },
+ {
+  "id": "q25-024",
+  "concept": "c25-binomial-two-step",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Prairie Pulse shares are $50. A European put with a strike of $52 expires in one year. Volatility is 30% per annum (continuous compounding) and the risk-free rate is 5% per annum EAR. Using a two-step binomial tree, what is the put worth per share? Answer in $.",
+  "answer": 5.45,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "(((((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5))))*((1-(((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5)))))*2/(1.05**0.5))+(1-(((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5)))))*(((((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5))))*2+(1-(((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5)))))*(52-50*exp(-0.3*sqrt(0.5))**2))/(1.05**0.5)))/(1.05**0.5))",
+  "steps": [
+   {
+    "label": "u = e^(σ√0.5)",
+    "value": 1.236311,
+    "check": "exp(0.3*sqrt(0.5))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "d = 1/u",
+    "value": 0.808858,
+    "check": "exp(-0.3*sqrt(0.5))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "a = 1.05^0.5",
+    "value": 1.024695,
+    "check": "1.05**0.5",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "p = (a − d)/(u − d)",
+    "value": 0.504938,
+    "check": "(((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5))))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Terminal payoff P_dd = K − S·d² (P_ud = 2, P_uu = 0)",
+    "value": 19.2874,
+    "check": "(52-50*exp(-0.3*sqrt(0.5))**2)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Up node P_u = [p·0 + (1 − p)·P_ud]/a",
+    "value": 0.9663,
+    "check": "((1-(((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5)))))*2/(1.05**0.5))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Down node P_d = [p·P_ud + (1 − p)·P_dd]/a",
+    "value": 10.3039,
+    "check": "(((((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5))))*2+(1-(((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5)))))*(52-50*exp(-0.3*sqrt(0.5))**2))/(1.05**0.5))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "P0 = [p·P_u + (1 − p)·P_d]/a",
+    "value": 5.4543,
+    "check": "(((((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5))))*((1-(((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5)))))*2/(1.05**0.5))+(1-(((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5)))))*(((((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5))))*2+(1-(((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5)))))*(52-50*exp(-0.3*sqrt(0.5))**2))/(1.05**0.5)))/(1.05**0.5))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.02
+    }
+   }
+  ],
+  "solution": [
+   "ΔT = 1/2 = 0.5; u = e^(0.3 × √0.5) = 1.236311, d = 1/u = 0.808858, a = 1.05^0.5 = 1.024695, p = (a − d)/(u − d) = 0.504938",
+   "Price tree: 61.8156 and 40.4429 after one step; 76.4233, 50 and 32.7126 at expiry",
+   "Put payoffs at expiry: P_uu = 0, P_ud = 52 − 50 = 2, P_dd = 52 − 32.7126 = 19.2874",
+   "Up node: P_u = (1 − p) × 2/a = 0.9663; down node: P_d = [p × 2 + (1 − p) × 19.2874]/a = 10.3039",
+   "Today: P0 = [p × 0.9663 + (1 − p) × 10.3039]/a = $5.45"
+  ],
+  "keystrokes": [
+   "0.5 √x × 0.3 = 2nd e^x → u (1.236311); 1/x → d (0.808858); 1.05 √x → a (1.024695)",
+   "(a − d) ÷ (u − d) → p (0.504938)",
+   "50 × d × d = 32.7126; 52 − 32.7126 = 19.2874 (P_dd)",
+   "(1 − p) × 2 ÷ a = 0.9663; (p × 2 + (1 − p) × 19.2874) ÷ a = 10.3039",
+   "(p × 0.9663 + (1 − p) × 10.3039) ÷ a = 5.4543"
+  ],
+  "errors": [
+   {
+    "id": "forgot-discount",
+    "label": "Did not discount the last back-step",
+    "value": 5.59,
+    "check": "((((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5))))*((1-(((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5)))))*2/(1.05**0.5))+(1-(((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5)))))*(((((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5))))*2+(1-(((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5)))))*(52-50*exp(-0.3*sqrt(0.5))**2))/(1.05**0.5)))",
+    "explain": "The step-1 values are one step away from today, so divide by a again."
+   },
+   {
+    "id": "call-put-swap",
+    "label": "Valued the call instead of the put",
+    "value": 5.93,
+    "check": "((((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5))))*(((1.05**0.5)-exp(-0.3*sqrt(0.5)))/(exp(0.3*sqrt(0.5))-exp(-0.3*sqrt(0.5))))*(50*exp(0.3*sqrt(0.5))**2-52)/(1.05**0.5)**2)",
+    "explain": "A put pays K − S when the share ends below the strike, so the payoffs sit at the bottom of the tree."
+   },
+   {
+    "id": "one-step-for-two",
+    "label": "Used one step of a year",
+    "value": 7.01,
+    "check": "((1-((1.05-exp(-0.3))/(exp(0.3)-exp(-0.3))))*(52-50*exp(-0.3))/1.05)",
+    "explain": "The question asks for two six-month steps: ΔT = 0.5 in u, d and a."
+   },
+   {
+    "id": "full-t-in-u",
+    "label": "Put the whole year into u and d",
+    "value": 7.62,
+    "check": "(((((1.05**0.5)-exp(-0.3))/(exp(0.3)-exp(-0.3)))*((1-(((1.05**0.5)-exp(-0.3))/(exp(0.3)-exp(-0.3))))*2/(1.05**0.5))+(1-(((1.05**0.5)-exp(-0.3))/(exp(0.3)-exp(-0.3))))*(((((1.05**0.5)-exp(-0.3))/(exp(0.3)-exp(-0.3)))*2+(1-(((1.05**0.5)-exp(-0.3))/(exp(0.3)-exp(-0.3))))*(52-50*exp(-0.6)))/(1.05**0.5)))/(1.05**0.5))",
+    "explain": "u = e^(σ√ΔT) uses the step length (0.5 years), not the full year."
+   },
+   {
+    "id": "intrinsic-as-price",
+    "label": "Gave today's exercise value",
+    "value": 2.0,
+    "check": "52-50",
+    "explain": "K − S today is only the intrinsic value; the put is also worth its time value."
+   }
+  ],
+  "explanation": "Build the tree with ΔT = 0.5, find the put payoffs at expiry and work back twice, discounting by a at each step. The put is European, so exercise is checked only at expiry. It is worth $5.45, more than its $2 intrinsic value, because of the time left and the volatility.",
+  "source": "generated",
+  "ref": "L07 binomial"
+ },
+ {
+  "id": "q25-025",
+  "concept": "c25-hedge-ratio",
+  "also": [
+   "c25-binomial-one-step"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Redwater Pipelines shares are $75 and will be either $90 or $62 in one year. A one-year European call has a strike of $80, and the risk-free rate is 4% per annum EAR. Build the replicating portfolio: find Δ, the risk-free position B and the call price. Answer the call price in $.",
+  "answer": 5.49,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(90-80)/(90-62)*75+((90-80)-(90-80)/(90-62)*90)/1.04",
+  "steps": [
+   {
+    "label": "C_u = 90 − 80 (C_d = 0)",
+    "value": 10.0,
+    "check": "90-80",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Δ = (C_u − C_d)/(S_u − S_d)",
+    "value": 0.357143,
+    "check": "(90-80)/(90-62)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "B = (C_u − Δ·S_u)/a",
+    "value": -21.2912,
+    "check": "((90-80)-(90-80)/(90-62)*90)/1.04",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "C0 = Δ·S0 + B",
+    "value": 5.4945,
+    "check": "(90-80)/(90-62)*75+((90-80)-(90-80)/(90-62)*90)/1.04",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "C_u = 90 − 80 = 10; C_d = max(62 − 80, 0) = 0",
+   "Δ = 10/(90 − 62) = 10/28 = 0.357143",
+   "B = (10 − 0.357143 × 90)/1.04 = (10 − 32.142857)/1.04 = −21.2912 (borrow)",
+   "C0 = 0.357143 × 75 + (−21.2912) = $5.49",
+   "Risk-neutral check: u = 1.2, d = 0.826667, p = (1.04 − 0.826667)/(1.2 − 0.826667) = 0.571429; C0 = 0.571429 × 10/1.04 = $5.49"
+  ],
+  "keystrokes": [
+   "10 ÷ 28 = 0.357143 (Δ)",
+   "0.357143 × 90 = 32.142857; 10 − 32.142857 = −22.142857; ÷ 1.04 = −21.291209 (B)",
+   "0.357143 × 75 = 26.785714; + B = 5.4945"
+  ],
+  "errors": [
+   {
+    "id": "omitted-borrowing",
+    "label": "Left out the borrowing B",
+    "value": 26.79,
+    "check": "(90-80)/(90-62)*75",
+    "explain": "Δ shares alone pay more than the call in both states; the borrowing B (repaid from the share) is part of the replica."
+   },
+   {
+    "id": "b-not-discounted",
+    "label": "Did not discount B",
+    "value": 4.64,
+    "check": "(90-80)/(90-62)*75+((90-80)-(90-80)/(90-62)*90)",
+    "explain": "The borrowing is repaid in a year: its value today is the amount divided by 1.04."
+   },
+   {
+    "id": "half-probability",
+    "label": "Used p = 0.5",
+    "value": 4.81,
+    "check": "0.5*10/1.04",
+    "explain": "The replicating portfolio needs no probabilities; p = 0.5714 if you go the risk-neutral way."
+   }
+  ],
+  "explanation": "Δ = 10/28 shares plus borrowing of $21.29 reproduce the call's payoffs ($10 or $0), so the call costs Δ·S0 + B = $5.49.",
+  "source": "generated",
+  "ref": "S8 ex2 style"
+ },
+ {
+  "id": "q25-026",
+  "concept": "c25-hedge-ratio",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A trader holds call options over $40,000 worth of an index's underlying units. The delta of these calls is +0.55. How many dollars of the underlying must the trader short to be delta neutral? Answer in $.",
+  "answer": 22000.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1.0
+  },
+  "check": "40000*0.55",
+  "steps": [
+   {
+    "label": "Dollar delta = Δ × underlying covered",
+    "value": 22000.0,
+    "check": "40000*0.55",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1.0
+    }
+   }
+  ],
+  "solution": [
+   "Options over $1 of underlying hedge $Δ of it, so the calls behave like 0.55 × $40,000 = $22,000 of the underlying",
+   "Short $22,000 of the underlying to offset them"
+  ],
+  "keystrokes": [
+   "40,000 × 0.55 = 22,000"
+  ],
+  "errors": [
+   {
+    "id": "delta-inverted",
+    "label": "Divided by delta",
+    "value": 72727.27,
+    "check": "40000/0.55",
+    "explain": "Dividing by Δ answers the reverse question: how much underlying the options would need to cover to hedge $40,000."
+   },
+   {
+    "id": "one-minus-delta",
+    "label": "Used 1 − Δ",
+    "value": 18000.0,
+    "check": "40000*0.45",
+    "explain": "The hedge is Δ times the underlying covered, not (1 − Δ) times."
+   },
+   {
+    "id": "full-amount",
+    "label": "Shorted the full $40,000",
+    "value": 40000.0,
+    "check": "40000",
+    "explain": "A call with Δ = 0.55 moves only 55 cents per $1 of underlying."
+   }
+  ],
+  "explanation": "Lecture 07: if you hold calls on $25 of underlying with Δ = 0.4, short $10 to be delta neutral. Here 0.55 × $40,000 = $22,000. The hedge must be rebalanced as delta changes.",
+  "source": "generated",
+  "ref": "L07 s66"
+ },
+ {
+  "id": "q25-027",
+  "concept": "c25-hedge-ratio",
+  "also": [
+   "c25-binomial-one-step"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Redwater Pipelines shares are $75 and will be either $90 or $62 in one year; the risk-free rate is 4% per annum EAR. A one-year European put has a strike of $80. Find the put's hedge ratio, the risk-free position in its replicating portfolio and the put price. Answer the put price in $.",
+  "answer": 7.42,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(0-(80-62))/(90-62)*75+(0-(0-(80-62))/(90-62)*90)/1.04",
+  "steps": [
+   {
+    "label": "P_u = 0; P_d = 80 − 62",
+    "value": 18.0,
+    "check": "80-62",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Δ = (P_u − P_d)/(S_u − S_d)",
+    "value": -0.642857,
+    "check": "(0-(80-62))/(90-62)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "B = (P_u − Δ·S_u)/a (positive = lending)",
+    "value": 55.6319,
+    "check": "(0-(0-(80-62))/(90-62)*90)/1.04",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "P0 = Δ·S0 + B",
+    "value": 7.4176,
+    "check": "(0-(80-62))/(90-62)*75+(0-(0-(80-62))/(90-62)*90)/1.04",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "P_u = max(80 − 90, 0) = 0; P_d = 80 − 62 = 18",
+   "Δ = (0 − 18)/(90 − 62) = −0.642857: short 0.642857 shares per put",
+   "B = (0 − (−0.642857) × 90)/1.04 = 57.857143/1.04 = 55.6319 (lend)",
+   "P0 = −0.642857 × 75 + 55.6319 = $7.42",
+   "Risk-neutral check: p = 0.571429, P0 = (1 − p) × 18/1.04 = $7.42"
+  ],
+  "keystrokes": [
+   "−18 ÷ 28 = −0.642857 (Δ)",
+   "0.642857 × 90 = 57.857143; ÷ 1.04 = 55.631868 (B)",
+   "−0.642857 × 75 = −48.214286; + B = 7.4176"
+  ],
+  "errors": [
+   {
+    "id": "half-probability",
+    "label": "Used p = 0.5",
+    "value": 8.65,
+    "check": "0.5*18/1.04",
+    "explain": "No real-world or even-split probability is needed; the replica (or p = 0.5714) prices the put."
+   },
+   {
+    "id": "b-not-discounted",
+    "label": "Did not discount B",
+    "value": 9.64,
+    "check": "(0-(80-62))/(90-62)*75+(0-(0-(80-62))/(90-62)*90)",
+    "explain": "B is a present value: divide by 1.04."
+   },
+   {
+    "id": "call-put-swap",
+    "label": "Priced the call instead",
+    "value": 5.49,
+    "check": "(10/28)*75+(10-(10/28)*90)/1.04",
+    "explain": "$5.49 is the $80 call; the put pays at the down node."
+   }
+  ],
+  "explanation": "A put replicates with a short position in the share (negative Δ) and risk-free lending. Its price, $7.42, matches the risk-neutral value (1 − p) × 18/1.04.",
+  "source": "generated",
+  "ref": "S8 ex2 style"
+ }
+]

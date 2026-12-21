@@ -14,6 +14,7 @@ export function chapterPicker(app, selected, onChange) {
     }
   };
   render();
+  el.redraw = render;
   return el;
 }
 
@@ -68,13 +69,15 @@ export function shelfMap(app, { chapters = null, onTile = null, legend = true } 
 /** Decide what the learner should do next. ctx may name another course's { content, state, pack } (the Forum cards). */
 export function nextAction(app, ctx = {}) {
   const content = ctx.content || app.content; const st = ctx.state || app.state; const pack = ctx.pack || app.pack; const now = Date.now();
-  const first = pack && pack.order ? pack.order[0] : content.chapters[0].chapter;
+  // a pack whose exam is weighted by part (pack.parts, heaviest first) starts and continues where the marks are
+  const byWeight = pack && pack.parts ? pack.parts.flatMap(p => p.chapters).map(n => content.chapters.find(c => c.chapter === n)).filter(Boolean) : content.chapters;
+  const first = pack && pack.parts && byWeight.length ? byWeight[0].chapter : pack && pack.order ? pack.order[0] : content.chapters[0].chapter;
   let pursuits = 0; let started = 0; let total = 0;
   for (const ch of content.chapters) for (const c of ch.concepts) { total++; const cs = st.concepts[c.id]; if (cs && cs.a?.length) started++; if (cs && cs.pursuit) pursuits++; }
   const due = dueCount(content, st, now);
   const r = readiness(content, st);
   // find first chapter whose campaign is incomplete
-  const unfinished = content.chapters.find(ch => !st.campaign.bosses?.[ch.chapter]?.cleared);
+  const unfinished = byWeight.find(ch => !st.campaign.bosses?.[ch.chapter]?.cleared);
   if (started === 0) return { title: `Start with Chapter ${first}`, desc: `Read the Chapter ${first} lessons, then pass its checkpoint quizzes. Reading first, then immediate retrieval, is the fastest way in.`, href: `#/campaign/${first}`, cta: 'Start the campaign' };
   if (pursuits >= 4) return { title: `${pursuits} pursuits are open`, desc: 'Concepts you missed recently. Smart Drill asks about them from new angles until they hold.', href: '#/drill', cta: 'Smart Drill' };
   if (due >= 8) return { title: `${due} concepts are due for review`, desc: 'Spaced review is where memory becomes durable. A 20-question drill clears most of these.', href: '#/drill', cta: 'Review now' };

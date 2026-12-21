@@ -1,0 +1,905 @@
+{
+ "chapter": 7,
+ "title": "Bonds",
+ "topics": [
+  {
+   "id": "t07-1",
+   "order": 1,
+   "title": "Bond markets and vocabulary",
+   "summary": "A bond is a contract: the issuer promises coupons and the face value on fixed dates, and the market sets the price. This topic covers who issues and trades bonds (governments and corporations, money market and long term), the words on a bond (face, coupon rate, coupon payment, maturity, yield), what the indenture can add (security, covenants, sinking funds, embedded options), and how credit ratings grade default risk.",
+   "concepts": [
+    "c07-bond-markets",
+    "c07-bond-terminology",
+    "c07-bond-features",
+    "c07-credit-ratings"
+   ]
+  },
+  {
+   "id": "t07-2",
+   "order": 2,
+   "title": "Valuing a bond",
+   "summary": "A bond's price is the present value of its coupons and face value, discounted at the rate similar bonds yield. You learn the formula exactly as the formula sheet writes it, with semi-annual coupons, how to convert an APR or an effective annual discount rate into the six-month rate R, how zeros and T-bills fit in, and how to run the formula backwards to find the yield to maturity.",
+   "concepts": [
+    "c07-zero-coupon",
+    "c07-bond-pricing",
+    "c07-discount-rate",
+    "c07-ytm"
+   ]
+  },
+  {
+   "id": "t07-3",
+   "order": 3,
+   "title": "Price, coupon and yield relations",
+   "summary": "Compare the coupon with the yield and you know at once whether a bond trades at par, at a premium or at a discount. This topic draws the price-yield curve, follows prices as bonds age towards maturity, handles buying between coupon dates (accrued interest, clean and dirty prices) and explains why long bonds carry the most interest-rate risk.",
+   "concepts": [
+    "c07-premium-par-discount",
+    "c07-accrued-interest",
+    "c07-interest-rate-risk"
+   ]
+  },
+  {
+   "id": "t07-4",
+   "order": 4,
+   "title": "Duration and convexity",
+   "summary": "Duration turns interest-rate risk into a number. Macaulay duration is the PV-weighted time to the cash flows; modified duration D* = D/(1 + y/2) is the slope of the price-yield curve and gives the estimate ΔB ≈ −D* × B × Δy. Convexity is the curvature that the straight-line estimate misses, and it works in the bondholder's favour.",
+   "concepts": [
+    "c07-macaulay-duration",
+    "c07-modified-duration",
+    "c07-convexity"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "c07-bond-markets",
+   "topic": "t07-1",
+   "term": "Bond markets: government versus corporate issues, participants and quotes",
+   "definition": "Bonds are issued by governments (sovereign issues: Treasury bills, notes and bonds) and by corporations (commercial bonds, debentures, commercial paper, bankers' acceptances). Money-market instruments have under a year to run and pay face only; long-term bonds have over a year to run and pay face plus coupons. Bonds trade over the counter through dealers who quote a bid (the price they pay) and an ask (the price they sell at).",
+   "explain": "Debt markets are bigger than equity markets: a $10M trade is small in bonds but large in stocks, yet bond markets get little news coverage even though rate changes can move your wealth more (mortgage payments). Issuers are governments and corporations; holders include central banks, pension funds and individuals; market makers and traders earn the bid-ask spread. Bonds differ from shares: the cash flows are contracted (sizes and dates), interest is tax-deductible to the firm, and debt holders have a priority claim if the firm goes bankrupt. Prices are quoted as a percentage of face value (clean); T-bill quotes are discount yields, not prices.",
+   "example": "A Government of Canada 3.25% bond is quoted bid 97.8450, ask 97.9120. Buying $10,000 face you pay the ask: 0.979120 × 10,000 = $9,791.20 (plus accrued interest); selling to the dealer you get the bid, $9,784.50. The $6.70 spread is the dealer's gross profit. A price below 100 marks a discount bond, so its yield is above 3.25%.",
+   "contrast": "Sovereign vs corporate: a government borrowing in its own currency carries negligible default risk; corporations carry default risk. Money market (< 1 year, face only: T-bills, commercial paper, BAs, and aged notes and bonds) vs long term (> 1 year, face + coupons: T-notes 2-10 years, T-bonds 20-30 years, debentures, commercial bonds). Bid (dealer buys, lower price) vs ask (dealer sells, higher price).",
+   "trap": "You buy at the ask and sell at the bid, never the reverse. A bid price above the ask would give traders a free profit, so it does not happen; but in yield quotes (T-bills) the bid yield is above the ask yield, because a lower price means a higher yield. A Treasury bond with only months left now trades in the money market.",
+   "mnemonic": "Dealers buy low (bid) and sell high (ask).",
+   "formula": "Dollar price = quote/100 × face value;  spread = (ask − bid)/100 × face value",
+   "given": false,
+   "archetypes": [
+    "QUOTE"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Who issues what (the lecture's bond capital markets table)",
+    "head": [
+     "",
+     "Corporate issue",
+     "Sovereign (government) issue"
+    ],
+    "rows": [
+     [
+      "Long term (> 1 year): face + coupons",
+      "Commercial bonds (usually secured by assets); debentures (unsecured, faith in the issuer)",
+      "Treasury bonds (20-30 years); Treasury notes (2-10 years)"
+     ],
+     [
+      "Money market (< 1 year): face only",
+      "Bankers' acceptances (BA); commercial paper (CP); aged bonds and debentures",
+      "Treasury bills; aged Treasury notes and bonds"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c07-bond-terminology",
+   "topic": "t07-1",
+   "term": "Bond vocabulary: face value, coupon rate, coupon payment, maturity, yield",
+   "definition": "A bond is a debt security: the issuer promises coupon payments and the face value (also called par, principal or residual) on the maturity date. The coupon rate, a % of face quoted per annum, fixes the coupon payment PMT; the yield is the market's rate of return on the bond and changes with market conditions.",
+   "explain": "The contract fixes FV, the coupon rate and the maturity; the market sets the price (PV) and the yield. Bond quantity is measured in face value: 'buying $1M of a bond' means $1M of face, not $1M paid. Canadian and US bonds usually pay coupons semi-annually, so a 6% bond pays 3% of face every six months. Today prices are quoted per $100 of face (historically per $1,000). The issuer is the borrower, the holder the lender.",
+   "example": "You buy $1M of a 6% bond: FV = $1,000,000 and PMT = 6%/2 × $1,000,000 = $30,000 every six months. With 4 years to run, N = 4 × 2 = 8 coupons remain. Nothing here tells you the price or the yield.",
+   "contrast": "Coupon rate (fixed in the contract, gives PMT) vs yield (set by the market, gives R). Face value (repaid at maturity, fixed unless the issuer defaults) vs price (PV, moves every day). Maturity (the date face is repaid) vs tenor (the time left to that date).",
+   "trap": "Never put the coupon rate into I/Y (R): it belongs in PMT. Halve the annual coupon for semi-annual payments and double the years for N. '$X of a bond' is face value. A quote of 98.5 means 98.5% of face.",
+   "mnemonic": "Coupon goes to PMT, yield goes to R, face goes to FV.",
+   "formula": "PMT = (coupon rate/2) × FV for semi-annual coupons;  N = 2 × years to maturity",
+   "given": false,
+   "archetypes": [
+    "BONDCF"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "list",
+    "title": "The five words and where they go in the formula",
+    "items": [
+     "Face value (par, principal): FV, repaid at maturity",
+     "Coupon rate: % of face per annum, used only to work out PMT",
+     "Coupon payment: PMT = coupon rate/2 × FV every six months",
+     "Maturity: the date face is repaid; N = coupons left",
+     "Yield: the market's rate, used (per six months) as R"
+    ]
+   }
+  },
+  {
+   "id": "c07-bond-features",
+   "topic": "t07-1",
+   "term": "Indenture, covenants, security and embedded options",
+   "definition": "The indenture (trust deed) is the legal contract of a bond issue: it sets the coupon rate, maturity, security, sinking fund, covenants (negative: things the firm must not do; positive: things it must do) and any embedded options. Bonds can be secured by assets or unsecured (debentures); fixed-rate, floating-rate or inverse floaters; and may carry options: callable or puttable (maturity and price schedule) or extendible or retractable (maturity only).",
+   "explain": "A trustee represents the bondholders and enforces the indenture, which also sets out how creditors collect in an orderly way after a default. A sinking fund lets the trustee buy back bonds in the market over time, which reduces the risk of default. Covenants protect lenders. Options decide who gains when rates move: a call lets the issuer buy the bonds back early (useful to the issuer when rates fall); a put lets the holder sell them back (useful to the holder when rates rise). Convertible bonds are hybrids that can be swapped for shares. Stripping splits a bond into separate zeros.",
+   "example": "A Manitoba utility issues 20-year bonds secured by its generating plant, callable after year 10 at 102, with a covenant to keep debt below 60% of assets and a sinking fund retiring 5% of the issue each year. A Halifax software firm issues 5-year unsecured debentures that are retractable: holders may shorten them to 3 years.",
+   "contrast": "Callable and puttable change both maturity and price (a call or put price schedule); extendible and retractable change the maturity only. A call is the issuer's option (holders demand a higher coupon); a put, conversion or retraction right is the holder's option (holders accept a lower coupon). Debenture (unsecured) vs a bond secured by assets. Negative covenant ('must not') vs positive covenant ('must').",
+   "trap": "An option that favours the issuer makes the bond worth less to holders, so it needs a higher coupon; an option that favours the holder lets the issuer pay a lower coupon. 'Maintain working capital above a minimum' is a positive covenant; 'do not sell the main plant' is negative. In Canada and the US a debenture is unsecured.",
+   "mnemonic": "Call = company's choice; put = purchaser's choice.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 1,
+   "figure": {
+    "type": "table",
+    "title": "Embedded options",
+    "head": [
+     "Option",
+     "Who holds it",
+     "What it changes",
+     "Effect on the coupon needed"
+    ],
+    "rows": [
+     [
+      "Callable",
+      "Issuer",
+      "Maturity and price (call schedule)",
+      "Higher"
+     ],
+     [
+      "Puttable",
+      "Holder",
+      "Maturity and price (put schedule)",
+      "Lower"
+     ],
+     [
+      "Extendible",
+      "Holder",
+      "Maturity only (longer)",
+      "Lower"
+     ],
+     [
+      "Retractable",
+      "Holder",
+      "Maturity only (shorter)",
+      "Lower"
+     ],
+     [
+      "Convertible",
+      "Holder",
+      "Swap into shares (hybrid)",
+      "Lower"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c07-credit-ratings",
+   "topic": "t07-1",
+   "term": "Credit ratings and default risk",
+   "definition": "Rating agencies (DBRS, S&P, Moody's, Fitch) grade an issuer's ability to pay coupons and face on time. Investment grade is BBB (Moody's Baa) or better; BB (Ba) and below is speculative grade, or 'junk', down to D for debt in default. Ratings measure default (credit) risk only, not interest-rate risk.",
+   "explain": "Lower-rated bonds must offer a higher yield, a default premium, so a downgrade raises the yield and lowers the price. Issuers pay to be rated because a rating lowers what they pay to borrow, and many investors may hold only investment-grade debt. A bond cut from investment grade to junk is a 'fallen angel'; one rated BBB by one agency and BB by another has a split rating. Government of Canada bonds in Canadian dollars are treated as free of default risk, yet even a AAA bond still has interest-rate risk.",
+   "example": "Two 10-year bonds: a Government of Canada bond yields 3.2% and a BB-rated Alberta oil-services firm's bond yields 7.0%. Most of the 3.8-point gap is a default premium. If another issuer's rating is cut from BBB− to BB+, its bonds become fallen angels: their yield rises and their price falls.",
+   "contrast": "Default risk (will they pay? graded by ratings) vs interest-rate risk (prices move as yields move, measured by duration). Investment grade (BBB−/Baa3 and above) vs speculative or junk (BB+/Ba1 and below). A higher rating means a lower yield, not a higher one.",
+   "trap": "A AAA rating does not protect a 30-year bond from price swings when rates change: ratings ignore interest-rate risk. More default risk raises the required yield and lowers the price. 'Junk' is a rating grade, not a price.",
+   "mnemonic": "Ratings answer 'will they pay?', not 'will the price move?'.",
+   "formula": "Yield on a risky bond = yield on a default-free bond of the same maturity + default premium",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "The rating scale (S&P / Moody's)",
+    "head": [
+     "Grade",
+     "S&P",
+     "Moody's",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "High grade",
+      "AAA, AA",
+      "Aaa, Aa",
+      "Very strong capacity to pay"
+     ],
+     [
+      "Medium grade",
+      "A, BBB",
+      "A, Baa",
+      "Adequate to strong; BBB/Baa is the lowest investment grade"
+     ],
+     [
+      "Speculative (junk)",
+      "BB, B, CCC, CC, C",
+      "Ba, B, Caa, Ca, C",
+      "Capacity to pay uncertain"
+     ],
+     [
+      "Default",
+      "D",
+      "(C)",
+      "Payments in arrears"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c07-zero-coupon",
+   "topic": "t07-2",
+   "term": "Zero-coupon bonds, T-bills and stripping",
+   "definition": "A zero-coupon bond ('zero') pays only its face value at maturity, so its price is B = FV/(1 + R)^N, below face whenever yields are positive. Money-market instruments that pay face only, such as Treasury bills, can be treated like zeros. Stripping separates a coupon bond's payments into individual zeros (US Treasury STRIPS); reconstituting reassembles them.",
+   "explain": "A zero has a single cash flow, so its whole return is the gap between price and face. By convention zero calculations still use semi-annual periods (R = APR/2, N = 2 × years) to match coupon bonds. A zero's Macaulay duration equals its maturity, so it is the most rate-sensitive bond for its maturity. A 120-day T-bill pays only face, so it is a zero; a debenture with 9 months left still owes a coupon plus face, so it is not.",
+   "example": "A 12-year Government of Canada strip with $10,000 face, yielding 3.6% APR with semi-annual compounding: R = 3.6%/2 = 1.8%, N = 24, B = 10,000/1.018^24 = $6,517.08.",
+   "contrast": "Zero (face only) vs coupon bond (coupons plus face) vs amortizing loan (level payments that repay principal as they go). A coupon bond with one coupon left is not a zero: it pays coupon plus face. T-bills (< 1 year, face only) vs T-notes and T-bonds (coupons).",
+   "trap": "Using N = years with R = APR/2 (or annual compounding) when the question says semi-annual compounding; calling any short-dated instrument a zero (only face-only instruments qualify); quoting a zero's price above face at a positive yield.",
+   "mnemonic": "Zero coupons, one cash flow, duration = maturity.",
+   "formula": "B = FV/(1 + R)^N  (R per six months, N = 2 × years)",
+   "given": true,
+   "archetypes": [
+    "ZERO"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c07-bond-pricing",
+   "topic": "t07-2",
+   "term": "Pricing a coupon bond with semi-annual coupons",
+   "definition": "With a whole number of coupon periods to go, B = PV = PMT/R × [1 − 1/(1 + R)^N] + FV/(1 + R)^N: the coupons valued as an annuity plus the face value as a lump sum, where PMT = coupon rate/2 × FV, N = the number of coupons left and R = the effective discount rate per six months.",
+   "explain": "Price = PV of what you will receive, discounted at the rate similar bonds yield. Steps: FV from the face you hold; PMT from the coupon rate (halved); N = 2 × years left; R from the market yield (APR ÷ 2, or convert an EAR). On the BA II Plus: N, I/Y (per six months), PMT (+), FV (+), CPT PV (shown negative). The answer is per the face you entered; per $100 of par is the modern quote.",
+   "example": "The lecture's XYZ 8% 2032 bond with exactly 4 years left, similar bonds yielding 6% PA (APR): FV = 100, PMT = 8%/2 × 100 = 4, N = 8, R = 3%. B = 4/0.03 × (1 − 1/1.03^8) + 100/1.03^8 = 28.0788 + 78.9409 = $107.019692 per 100 par.",
+   "contrast": "Coupon rate (8%, drives PMT) vs yield (6%, drives R). Annual-pay bonds (some textbook problems) use the full coupon, the annual yield and N = years; Canadian and US bonds are semi-annual. Price per $100 of par vs price of the whole holding (scale by face/100).",
+   "trap": "Discounting at the coupon rate (that always returns par); using the annual rate with semi-annual coupons; setting N = years instead of the number of coupons; dropping the face-value term; giving PV and FV the same sign on the calculator.",
+   "mnemonic": "Annuity of coupons + lump sum of face.",
+   "formula": "B = PV = PMT/R × [1 − 1/(1 + R)^N] + FV/(1 + R)^N",
+   "given": true,
+   "archetypes": [
+    "BONDPV"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "list",
+    "title": "Four inputs, in the order you find them",
+    "items": [
+     "FV: the face value held (per 100 par, or the whole holding)",
+     "PMT: coupon rate/2 × FV",
+     "N: 2 × years to maturity (coupons left)",
+     "R: the yield on similar bonds per six months (APR/2, or (1 + EAR)^0.5 − 1)"
+    ]
+   }
+  },
+  {
+   "id": "c07-discount-rate",
+   "topic": "t07-2",
+   "term": "The discount rate for a bond, converted to six months",
+   "definition": "The rate used to value a bond from its future coupons and face value is its discount rate (the yield on bonds of similar risk), entered as R, the effective rate per coupon period. A yield quoted as an APR with semi-annual compounding gives R = APR/2; a rate quoted 'per annum effective' (an EAR) gives R = (1 + EAR)^(1/2) − 1.",
+   "explain": "The professor's practice question asks which word best describes the variable that turns future coupons and face into today's value: the discount rate (not the coupon rate, not the cost of capital). Coupons arrive every six months, so the discount rate must be effective per six months. Halving works only for an APR with semi-annual compounding; an EAR needs a square root. The review lecture asks exactly this: a 4% APR semi-annual bond discounted at 8% PA effective.",
+   "example": "$10M of a 4% APR semi-annual bond with 3 years to run, discount rate 8% PA effective: R = 1.08^0.5 − 1 = 3.923048% per six months, PMT = 2% × $10M = $200,000, N = 6. B = 200,000/0.03923048 × (1 − 1/1.08^3) + 10,000,000/1.08^3 = 1,051,058.95 + 7,938,322.41 = $8,989,381.36.",
+   "contrast": "Discount rate (what you require; used to value) vs coupon rate (what the bond pays; sets PMT). R = APR/2 (APR with semi-annual compounding) vs R = (1 + EAR)^(1/2) − 1 (EAR). Cost of capital is the firm's required return on a source of funds: related, but not the word for the rate inside a valuation; rate of return and interest rate are too vague.",
+   "trap": "Halving an EAR (8%/2 = 4% per six months gives $8,951,572.63, about $37,800 too low); discounting annually at 8% while coupons come every six months; using the 4% coupon as the discount rate (that just returns par, $10M).",
+   "mnemonic": "APR? halve it. EAR? root it.",
+   "formula": "R = APR/M;  APR = M[(1 + EAR)^(1/M) − 1], so with M = 2: R = (1 + EAR)^(1/2) − 1",
+   "given": true,
+   "archetypes": [
+    "BONDEAR"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "From the quoted rate to R per six months",
+    "head": [
+     "Rate as quoted",
+     "R per six months",
+     "Example"
+    ],
+    "rows": [
+     [
+      "APR with semi-annual compounding (bond yields)",
+      "APR/2",
+      "6% APR → 3%"
+     ],
+     [
+      "Per annum effective (EAR)",
+      "(1 + EAR)^(1/2) − 1",
+      "8% EAR → 3.923048%"
+     ],
+     [
+      "APR with monthly compounding",
+      "(1 + APR/12)^6 − 1",
+      "6% APR monthly → 3.0378%"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c07-ytm",
+   "topic": "t07-2",
+   "term": "Yield to maturity",
+   "definition": "The yield to maturity (YTM) is the R that makes the bond formula equal the observed market price, annualized: usually quoted as an APR with semi-annual compounding (y = 2R), and convertible to an EAR = (1 + R)^2 − 1. It is the bond's internal rate of return if held to maturity.",
+   "explain": "Observe PV in the market and solve for R (trial and error, or CPT I/Y on the calculator), then annualize. Yield is the same idea as IRR, but yields are usually quoted as an APR with semi-annual compounding while IRRs are usually quoted as EARs. The YTM is the market's required return on that bond; to issue a new bond at par, a firm sets the coupon rate equal to the YTM on its existing bonds of similar risk and maturity.",
+   "example": "A 4.8% semi-annual bond with 17 years left trades at 96.50 per 100 par. Solve 96.50 = 2.4/R × (1 − 1/(1 + R)^34) + 100/(1 + R)^34: R = 2.5553% per six months, so the YTM = 2 × 2.5553 = 5.11% APR and the EAR = 1.025553^2 − 1 = 5.18%.",
+   "contrast": "YTM (market rate, changes every day) vs coupon rate (fixed in the indenture). YTM as an APR (double R) vs as an EAR (compound R). YTM vs IRR: the same calculation with different quoting conventions. The textbook's current yield (annual coupon ÷ price) ignores the gain or loss as the price is pulled to par; the lectures do not use it.",
+   "trap": "Reporting the calculator's six-month I/Y as the annual yield; doubling R when the question asks for an EAR (compound it instead); a discount bond must have a YTM above its coupon rate and a premium bond below it, so check the direction.",
+   "mnemonic": "Price known, rate unknown: solve, then double (APR) or compound (EAR).",
+   "formula": "Solve B = PMT/R × [1 − 1/(1 + R)^N] + FV/(1 + R)^N for R;  y = 2R;  EAR = (1 + y/2)^2 − 1",
+   "given": true,
+   "archetypes": [
+    "YTM"
+   ],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c07-premium-par-discount",
+   "topic": "t07-3",
+   "term": "Premium, par and discount bonds; the price-yield curve",
+   "definition": "A bond trades at par (B = FV) when its yield equals its coupon rate (both stated the same way, for example as APRs), at a premium (B > FV) when the yield is below the coupon rate, and at a discount (B < FV) when the yield is above the coupon rate. The price-yield curve slopes down and is convex: at a 0% yield the price is the sum of all the cash flows (N × PMT + FV), and it falls towards zero as yields grow very large.",
+   "explain": "A premium bond pays a coupon above what the market requires, so buyers pay extra for it; a discount bond pays too little, so it sells below face and gains towards face as it ages. If yields stay put, a premium bond's price drifts down and a discount bond's drifts up until both equal face at maturity (the pull to par). To issue at (or close to) par, set the coupon rate equal to the yield on similar bonds.",
+   "example": "Two 5% semi-annual bonds per $100 par: the 4-year bond is worth 100 + 8 × 2.5 = $120 at a 0% yield and the 10-year bond 100 + 20 × 2.5 = $150; both are worth exactly $100 at a 5% yield; at any yield above 5% both trade below 100, the 10-year one further below.",
+   "contrast": "Premium = a coupon above the yield (not 'a high price because the issuer is safe'); discount = a coupon below the yield. A par bond has yield = coupon at that moment and can become a premium or discount bond the next day. Price-yield curve (price against yield, sloping down) vs price over time (pulled to par).",
+   "trap": "Saying a premium bond's yield is above its coupon (it is below); comparing a semi-annual APR coupon with an EAR yield (state both the same way); thinking a par bond must have some particular maturity (any maturity sells at par when yield = coupon).",
+   "mnemonic": "Coupon beats yield: premium. Yield beats coupon: discount.",
+   "formula": "B = FV if y = coupon rate;  B > FV if y < coupon rate;  B < FV if y > coupon rate;  B(at y = 0) = N × PMT + FV",
+   "given": false,
+   "archetypes": [
+    "PRICEREL"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Reading a bond from coupon vs yield",
+    "head": [
+     "Yield vs coupon rate",
+     "Price vs face",
+     "Name",
+     "Price as it ages (yield unchanged)"
+    ],
+    "rows": [
+     [
+      "Yield = coupon",
+      "B = FV",
+      "Par bond",
+      "Stays at par"
+     ],
+     [
+      "Yield < coupon",
+      "B > FV",
+      "Premium bond",
+      "Falls towards par"
+     ],
+     [
+      "Yield > coupon",
+      "B < FV",
+      "Discount bond",
+      "Rises towards par"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c07-accrued-interest",
+   "topic": "t07-3",
+   "term": "Accrued interest, clean price and dirty price",
+   "definition": "Between coupon dates the buyer owes the seller the part of the next coupon earned so far: accrued interest = (time elapsed since the last coupon ÷ length of the coupon period) × PMT. The quoted clean price values the bond as if on a coupon date; the dirty (full, invoice) price actually paid = clean price + accrued interest.",
+   "explain": "The whole next coupon goes to whoever holds the bond on the coupon date, so the buyer compensates the previous owner for the part of the period already elapsed. Quotes are clean so that prices do not jump on every coupon date. Day counts: US corporate bonds use 30/360 (every month counts as 30 days); Treasuries use actual days. Count the time elapsed, not the time remaining.",
+   "example": "Lecture example: on 1 October 2026 you buy a 6% corporate bond maturing 1 December 2028 at a clean price of $101 per 100 par. Coupons fall on 1 June and 1 December, so 4 of the 6 months have elapsed (30/360). PMT = 6%/2 × 100 = $3, AI = (4 × 30)/(6 × 30) × 3 = $2, dirty price = 101 + 2 = $103 per 100 par.",
+   "contrast": "Clean price (quoted) vs dirty price (paid). Elapsed fraction (since the last coupon) vs remaining fraction (to the next coupon). Six-month coupon PMT vs the annual coupon.",
+   "trap": "Using the months to the next coupon instead of the months elapsed; using the annual coupon instead of the semi-annual PMT; subtracting AI from the clean price to get the price paid; forgetting to scale to the face amount you are buying.",
+   "mnemonic": "Dirty = clean + what the seller already earned.",
+   "formula": "Dirty price = clean price + accrued interest;  AI = (days elapsed/days in coupon period) × PMT",
+   "given": false,
+   "archetypes": [
+    "ACCRUED"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c07-interest-rate-risk",
+   "topic": "t07-3",
+   "term": "Interest-rate risk",
+   "definition": "Interest-rate risk is the risk that a bond's value changes because market yields change. Bond prices move in the opposite direction to yields, and, all else equal, longer tenors are affected more by yield changes; the textbook adds that lower coupons are affected more too.",
+   "explain": "A bond's cash flows are fixed, so a higher discount rate lowers the PV of every one of them. The further away a cash flow, the more compounding magnifies a rate change, so long bonds swing more than short ones. Rates are measured in percentage points and changes in basis points (1 bp = 0.01% = 0.0001). Yields fell from 1981 to the 2020 low, so bond prices rose for 40 years (a bull market); rising yields mean a bond bear market.",
+   "example": "Two 6.4% semi-annual bonds trade at par. If yields jump to 8.4%, the 2-year bond falls to $963.87 (−3.61%) but the 25-year bond falls to $792.34 (−20.77%). If yields drop to 4.4% instead, they rise to $1,037.89 (+3.79%) and $1,301.43 (+30.14%).",
+   "contrast": "Interest-rate risk (price sensitivity to yields, measured by duration) vs default risk (graded by ratings). For the same size of move, the gain when yields fall is larger than the loss when yields rise (convexity).",
+   "trap": "Thinking a Government of Canada bond is riskless (it has no default risk but full interest-rate risk); thinking price and yield move together; confusing 2 percentage points (0.02) with 2 basis points (0.0002).",
+   "mnemonic": "Yields up, prices down; longer is louder.",
+   "formula": "% price change = B_new/B_old − 1, with each price from the bond formula at the old and the new yield",
+   "given": false,
+   "archetypes": [
+    "RATESHOCK"
+   ],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c07-macaulay-duration",
+   "topic": "t07-4",
+   "term": "Macaulay duration",
+   "definition": "Macaulay duration D = Σ (years to payment × PV of payment)/Σ (PV of payment): the PV-weighted average time until the cash flows arrive. For a semi-annual bond, D = Σ_{i=1}^{2n} (i/2) × CF_i/(1 + y/2)^i ÷ Σ_{i=1}^{2n} CF_i/(1 + y/2)^i, with y the APR yield.",
+   "explain": "Each payment's time is weighted by its share of the bond's price. A zero's duration equals its maturity; a coupon bond's duration is shorter than its maturity because some money arrives earlier; an amortizing bond's is shorter still. Higher coupons and higher yields shorten duration (more weight on the early flows). It is the 'centre of gravity' of the discounted cash flows, measured in years.",
+   "example": "Two years left, $100,000 face, 8% semi-annual coupons ($4,000), yield 5% APR (2.5% per six months). PVs: 3,902.44, 3,807.26, 3,714.40 and 94,218.87; B = $105,642.96. D = (0.5 × 3,902.44 + 1 × 3,807.26 + 1.5 × 3,714.40 + 2 × 94,218.87)/105,642.96 = 1.89 years.",
+   "contrast": "Macaulay D (a time, in years) vs modified D* (a sensitivity, D/(1 + y/2)). Duration vs maturity: equal only for a zero. The weights are PVs, not the raw cash flows (they would only be the raw flows at a 0% yield).",
+   "trap": "Weighting by undiscounted cash flows; forgetting to divide the period numbers by 2 to get years; giving a coupon bond's maturity as its duration; putting Macaulay D straight into ΔB ≈ −D* × B × Δy.",
+   "mnemonic": "Duration = when, on average, the value arrives.",
+   "formula": "D = Σ (years to payment × PV of payment)/Σ (PV of payment)",
+   "given": true,
+   "archetypes": [
+    "MACD"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "The lecture's three 5-year bonds",
+    "head": [
+     "Bond",
+     "Cash flows",
+     "Macaulay duration"
+    ],
+    "rows": [
+     [
+      "5-year zero",
+      "Face only, at year 5",
+      "Exactly 5 years"
+     ],
+     [
+      "5-year coupon bond",
+      "Coupons every six months + face at year 5",
+      "Less than 5 years"
+     ],
+     [
+      "5-year amortizing bond",
+      "Level payments that repay principal",
+      "Shortest of the three"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c07-modified-duration",
+   "topic": "t07-4",
+   "term": "Modified duration and the price-change estimate",
+   "definition": "Modified duration D* = −(1/B)(dB/dy) is the slope of the price-yield curve, made positive and divided by the price. For semi-annual bonds D* = D/(1 + y/2), with y the APR yield and y/2 the effective six-month rate, and for small yield changes ΔB ≈ −D* × B × Δy.",
+   "explain": "D* is the % price change for a 1-point change in yield: a duration of 3 means a 1 bp rise costs about 0.03% of value. When people say 'duration' they almost always mean modified duration. Duration is to bonds what beta is to stocks: a duration of zero means no interest-rate risk. A portfolio's duration is the PV-weighted average of its bonds' durations, which lets pension funds and banks match (immunize) assets against liabilities.",
+   "example": "Lecture: a $20M bond portfolio with duration 6.78 and an unexpected 25 bp rise in rates: ΔB ≈ −6.78 × $20,000,000 × 0.0025 = −$339,000. A bond with Macaulay D = 1.89 years at a 5% APR yield has D* = 1.89/1.025 = 1.84.",
+   "contrast": "D* (sensitivity) vs D (time); D* < D whenever y > 0. Δy in decimals (25 bp = 0.0025), not in percent. ΔB is a straight-line (first-order) estimate; convexity is the second-order correction.",
+   "trap": "Using 0.25 or 25 for 25 bp instead of 0.0025; dropping the minus sign (yields up means value down); dividing by (1 + y) instead of (1 + y/2); using Macaulay D directly in ΔB.",
+   "mnemonic": "ΔB ≈ −D* × B × Δy: minus, duration, value, change in decimals.",
+   "formula": "D* = −(1/B)(dB/dy) = D/(1 + y/2);  ΔB ≈ −D* × B × Δy",
+   "given": true,
+   "archetypes": [
+    "DSTAR"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "list",
+    "title": "Basis points and duration, as on the lecture slide",
+    "items": [
+     "1 point = 1% = 0.01; 1 basis point (bp) = 0.01% = 0.0001",
+     "Duration 1, yields +1 bp: value falls about 0.01% ($100 on $1,000,000)",
+     "Duration 3, yields +1 bp: value falls about 0.03% ($300 on $1,000,000)",
+     "Duration 6.78, $20M, yields +25 bp: ΔB ≈ −6.78 × 20M × 0.0025 = −$339,000"
+    ]
+   }
+  },
+  {
+   "id": "c07-convexity",
+   "topic": "t07-4",
+   "term": "Convexity",
+   "definition": "Convexity C = (1/B)(d²B/dy²) is the second derivative of the price-yield curve scaled by the price: it measures the curvature that the straight-line duration estimate misses. Bonds without embedded options have positive convexity.",
+   "explain": "Duration slides along the tangent line, but the true price-yield curve bends above it. So when yields fall the price rises by more than duration predicts, and when yields rise it falls by less: positive convexity is good for bondholders. For large yield changes you need convexity as well as duration. Like duration, convexity combines linearly (PV-weighted) across a portfolio, so a fund can match both to immunize, choosing assets with at least as much convexity as its liabilities.",
+   "example": "A 25-year 6.4% semi-annual bond at par has D* = 12.39. For a 2-point rise in yields duration predicts about −24.78%, but the actual fall is only −20.77%; for a 2-point drop duration predicts +24.78%, but the actual rise is +30.14%. The actual price sits above the duration estimate both ways: that gap is convexity.",
+   "contrast": "Duration (slope, first derivative) vs convexity (curvature, second derivative). The lecture says convexity is positive 'when there are no embedded options': a callable bond is the case to watch, because the issuer calls it when yields fall, which limits how far its price can rise. Duration estimate (straight line) vs actual price (curve).",
+   "trap": "Thinking convexity hurts holders; treating the duration estimate as exact for big moves; believing duration overstates the gain when yields fall (it understates gains and overstates losses).",
+   "mnemonic": "The curve smiles above the tangent: convexity is your friend.",
+   "formula": "C = (1/B)(d²B/dy²)",
+   "given": true,
+   "archetypes": [],
+   "weight": 1,
+   "figure": null
+  }
+ ],
+ "activities": [
+  {
+   "id": "a07-01",
+   "type": "order",
+   "concept": "c07-discount-rate",
+   "title": "Price a bond from an effective annual discount rate",
+   "prompt": "Put the steps for pricing $10M of a 4% APR semi-annual bond with 3 years to run at an 8% PA effective discount rate in order.",
+   "items": [
+    "Set FV = the face value held ($10,000,000)",
+    "Work out PMT = coupon rate/2 × FV ($200,000 every six months)",
+    "Count the coupons left: N = 2 × 3 = 6",
+    "Convert the discount rate to six months: R = 1.08^0.5 − 1 = 3.923048%",
+    "Apply B = PMT/R × [1 − 1/(1 + R)^N] + FV/(1 + R)^N ($8,989,381.36)"
+   ],
+   "explanation": "The cash flows (FV, PMT, N) come from the contract; only R comes from the market, and it must be the effective six-month rate. Halving an EAR is the classic slip."
+  },
+  {
+   "id": "a07-02",
+   "type": "sort",
+   "concept": "c07-premium-par-discount",
+   "title": "Premium, par or discount?",
+   "prompt": "Each bond pays semi-annual coupons and its yield is an APR with semi-annual compounding. Sort each one by how it trades.",
+   "buckets": [
+    "Premium (price above face)",
+    "Par (price = face)",
+    "Discount (price below face)"
+   ],
+   "items": [
+    {
+     "text": "6% coupon, yield 4.5%",
+     "bucket": 0
+    },
+    {
+     "text": "8% coupon bond, similar bonds yield 6% (the lecture's XYZ bond)",
+     "bucket": 0
+    },
+    {
+     "text": "Quoted at 104.25",
+     "bucket": 0
+    },
+    {
+     "text": "5% coupon, yield 5%",
+     "bucket": 1
+    },
+    {
+     "text": "A new issue whose coupon was set equal to the yield on similar bonds",
+     "bucket": 1
+    },
+    {
+     "text": "A 7% coupon bond whose yield has just risen from 6% to 7%",
+     "bucket": 1
+    },
+    {
+     "text": "4% coupon, yield 6.2%",
+     "bucket": 2
+    },
+    {
+     "text": "A zero-coupon bond at a positive yield",
+     "bucket": 2
+    },
+    {
+     "text": "Quoted at 96.875",
+     "bucket": 2
+    }
+   ],
+   "explanation": "Compare the coupon with the yield: coupon above yield means premium, equal means par, below means discount. A zero has no coupon, so it always trades below face at a positive yield; every bond is worth face at maturity."
+  },
+  {
+   "id": "a07-03",
+   "type": "match",
+   "concept": "c07-bond-terminology",
+   "title": "Bond words and what they mean",
+   "prompt": "Match each term with its meaning.",
+   "pairs": [
+    {
+     "left": "Face value (par)",
+     "right": "Amount repaid at maturity; how bond quantity is measured"
+    },
+    {
+     "left": "Coupon rate",
+     "right": "% of face paid each year; sets PMT, not R"
+    },
+    {
+     "left": "Coupon payment (PMT)",
+     "right": "Coupon rate/2 × face, every six months"
+    },
+    {
+     "left": "Yield to maturity",
+     "right": "Market rate that discounts the cash flows to the price"
+    },
+    {
+     "left": "Discount rate",
+     "right": "The rate used to value the coupons and face today"
+    },
+    {
+     "left": "Clean price",
+     "right": "Quoted price, net of accrued interest"
+    },
+    {
+     "left": "Dirty price",
+     "right": "Price actually paid: clean + accrued interest"
+    },
+    {
+     "left": "Zero",
+     "right": "Pays face only, no coupons (a T-bill, for example)"
+    }
+   ],
+   "explanation": "The contract fixes face, coupon rate and maturity; the market sets the yield (the discount rate) and so the price. Quotes are clean; you pay dirty."
+  },
+  {
+   "id": "a07-04",
+   "type": "sort",
+   "concept": "c07-bond-markets",
+   "title": "Issuer and term",
+   "prompt": "Sort each instrument into the lecture's bond capital markets table.",
+   "buckets": [
+    "Sovereign, long term",
+    "Sovereign, money market",
+    "Corporate, long term",
+    "Corporate, money market"
+   ],
+   "items": [
+    {
+     "text": "A 30-year Government of Canada bond",
+     "bucket": 0
+    },
+    {
+     "text": "A 5-year US Treasury note",
+     "bucket": 0
+    },
+    {
+     "text": "A 91-day Government of Canada T-bill",
+     "bucket": 1
+    },
+    {
+     "text": "A Treasury bond issued 20 years ago with 4 months left",
+     "bucket": 1
+    },
+    {
+     "text": "A 15-year debenture of a Calgary pipeline company",
+     "bucket": 2
+    },
+    {
+     "text": "A 10-year commercial bond secured by a railway's rolling stock",
+     "bucket": 2
+    },
+    {
+     "text": "60-day commercial paper of a Toronto retailer",
+     "bucket": 3
+    },
+    {
+     "text": "A bankers' acceptance for a Winnipeg importer",
+     "bucket": 3
+    },
+    {
+     "text": "A corporate debenture issued long ago with 6 months left",
+     "bucket": 3
+    }
+   ],
+   "explanation": "Issuer: governments (sovereign) or corporations. Term: over a year to run (face plus coupons) is long term; under a year is the money market, which also holds old (aged) bonds near maturity."
+  },
+  {
+   "id": "a07-05",
+   "type": "sort",
+   "concept": "c07-interest-rate-risk",
+   "title": "More or less interest-rate risk?",
+   "prompt": "For each pair, the bond described has more or less interest-rate risk than an otherwise identical 10-year 5% semi-annual bond. Sort them.",
+   "buckets": [
+    "More interest-rate risk",
+    "Less interest-rate risk"
+   ],
+   "items": [
+    {
+     "text": "Same coupon, 25 years to maturity",
+     "bucket": 0
+    },
+    {
+     "text": "10-year zero-coupon bond",
+     "bucket": 0
+    },
+    {
+     "text": "Same maturity, 2% coupon",
+     "bucket": 0
+    },
+    {
+     "text": "Higher modified duration",
+     "bucket": 0
+    },
+    {
+     "text": "Same coupon, 3 years to maturity",
+     "bucket": 1
+    },
+    {
+     "text": "Same maturity, 9% coupon",
+     "bucket": 1
+    },
+    {
+     "text": "A 10-year amortizing bond",
+     "bucket": 1
+    },
+    {
+     "text": "A 120-day T-bill",
+     "bucket": 1
+    }
+   ],
+   "explanation": "Interest-rate risk grows with duration: longer maturities and lower coupons put more of the value far away, so they swing more. Amortizing bonds and short bills return money early, so they swing less."
+  },
+  {
+   "id": "a07-06",
+   "type": "match",
+   "concept": "c07-modified-duration",
+   "title": "Formula-sheet symbols",
+   "prompt": "Match each symbol from the bond section of the formula sheet with its meaning.",
+   "pairs": [
+    {
+     "left": "B",
+     "right": "Bond price (present value of coupons and face)"
+    },
+    {
+     "left": "R",
+     "right": "Effective discount rate per coupon period"
+    },
+    {
+     "left": "N",
+     "right": "Number of coupon payments remaining"
+    },
+    {
+     "left": "D",
+     "right": "Macaulay duration: PV-weighted years to payment"
+    },
+    {
+     "left": "D*",
+     "right": "Modified duration: −(1/B) dB/dy"
+    },
+    {
+     "left": "y/2",
+     "right": "Effective six-month rate when y is the APR yield"
+    },
+    {
+     "left": "Δy",
+     "right": "Change in yield, in decimals (25 bp = 0.0025)"
+    },
+    {
+     "left": "C",
+     "right": "Convexity: (1/B) d²B/dy²"
+    }
+   ],
+   "explanation": "The sheet gives B, D, D*, the link D* = D/(1 + y/2), ΔB ≈ −D* × B × Δy and C; you must know what each symbol stands for and that rates per period are effective."
+  }
+ ],
+ "formulas": [
+  {
+   "id": "f07-bond-price",
+   "name": "Bond price (whole number of coupon periods)",
+   "formula": "B = PV = PMT/R × [1 − 1/(1 + R)^N] + FV/(1 + R)^N",
+   "given": true,
+   "concepts": [
+    "c07-bond-pricing",
+    "c07-discount-rate",
+    "c07-ytm"
+   ],
+   "when": "Price any coupon bond from its coupon, face, coupons left and the yield on similar bonds.",
+   "trap": "R is the effective rate per coupon period and N the number of coupons, not years."
+  },
+  {
+   "id": "f07-coupon",
+   "name": "Semi-annual coupon payment",
+   "formula": "PMT = (coupon rate/2) × FV",
+   "given": false,
+   "concepts": [
+    "c07-bond-terminology",
+    "c07-bond-pricing"
+   ],
+   "when": "Turn the quoted coupon rate into the cash amount paid every six months on the face held.",
+   "trap": "The coupon rate gives PMT; it never goes into I/Y."
+  },
+  {
+   "id": "f07-rate-convert",
+   "name": "Rate conversions for the six-month R",
+   "formula": "R = APR/M;  APR = M[(1 + EAR)^(1/M) − 1]  (M = 2: R = (1 + EAR)^(1/2) − 1)",
+   "given": true,
+   "concepts": [
+    "c07-discount-rate",
+    "c07-ytm"
+   ],
+   "when": "The discount rate is quoted as an APR (halve it) or per annum effective (take the square root).",
+   "trap": "Halving an EAR gives too high a six-month rate and so too low a price; only an APR with semi-annual compounding is halved."
+  },
+  {
+   "id": "f07-ear",
+   "name": "Effective annual yield from an APR yield",
+   "formula": "EAR = (1 + APR/M)^M − 1  (bonds: M = 2)",
+   "given": true,
+   "concepts": [
+    "c07-ytm",
+    "c07-discount-rate"
+   ],
+   "when": "Report a bond's yield as an EAR, or compare it with an IRR quoted as an EAR.",
+   "trap": "Compound the six-month rate; do not just double it when an EAR is asked."
+  },
+  {
+   "id": "f07-zero",
+   "name": "Zero-coupon bond price",
+   "formula": "B = FV/(1 + R)^N",
+   "given": true,
+   "concepts": [
+    "c07-zero-coupon"
+   ],
+   "when": "Price a zero, a strip or a T-bill treated as a zero (semi-annual periods by convention).",
+   "trap": "With semi-annual compounding N is twice the years and R half the APR."
+  },
+  {
+   "id": "f07-price-at-zero-yield",
+   "name": "Price at a 0% yield",
+   "formula": "B(y = 0) = N × PMT + FV",
+   "given": false,
+   "concepts": [
+    "c07-premium-par-discount"
+   ],
+   "when": "Mark the vertical intercept when sketching a price-yield curve.",
+   "trap": "Longer bonds start higher at y = 0 but fall more steeply."
+  },
+  {
+   "id": "f07-dirty",
+   "name": "Dirty price and accrued interest",
+   "formula": "Dirty price = clean price + accrued interest;  AI = (days elapsed/days in coupon period) × PMT",
+   "given": false,
+   "concepts": [
+    "c07-accrued-interest"
+   ],
+   "when": "Buying or selling between coupon dates.",
+   "trap": "Use the time elapsed since the last coupon and the six-month coupon."
+  },
+  {
+   "id": "f07-macaulay",
+   "name": "Macaulay duration",
+   "formula": "D = Σ (years to payment × PV of payment)/Σ (PV of payment)",
+   "given": true,
+   "concepts": [
+    "c07-macaulay-duration"
+   ],
+   "when": "PV-weighted average time to the cash flows of a bond or portfolio.",
+   "trap": "Weights are discounted cash flows; semi-annual period numbers are halved to get years."
+  },
+  {
+   "id": "f07-dstar-def",
+   "name": "Modified duration (definition)",
+   "formula": "D* = −(1/B)(dB/dy)",
+   "given": true,
+   "concepts": [
+    "c07-modified-duration"
+   ],
+   "when": "Interpret duration as the slope of the price-yield curve, made positive and scaled by price.",
+   "trap": "The minus sign makes D* positive because dB/dy is negative."
+  },
+  {
+   "id": "f07-dstar-mac",
+   "name": "Modified from Macaulay duration",
+   "formula": "D* = D/(1 + y/2)",
+   "given": true,
+   "concepts": [
+    "c07-modified-duration",
+    "c07-macaulay-duration"
+   ],
+   "when": "Convert a Macaulay duration (years) into the sensitivity used in ΔB.",
+   "trap": "y is the APR yield, so divide by 1 + y/2, not 1 + y."
+  },
+  {
+   "id": "f07-delta-b",
+   "name": "Duration price-change estimate",
+   "formula": "ΔB ≈ −D* × B × Δy",
+   "given": true,
+   "concepts": [
+    "c07-modified-duration",
+    "c07-interest-rate-risk"
+   ],
+   "when": "Estimate the dollar change in a bond or portfolio for a small change in yields.",
+   "trap": "Δy in decimals (1 bp = 0.0001) and keep the minus sign."
+  },
+  {
+   "id": "f07-portfolio-duration",
+   "name": "Portfolio duration",
+   "formula": "D = (D1 × PV1 + D2 × PV2 + … + DN × PVN)/(PV1 + PV2 + … + PVN)",
+   "given": false,
+   "concepts": [
+    "c07-modified-duration"
+   ],
+   "when": "Duration of a portfolio or of liabilities; match it to immunize.",
+   "trap": "Weight by present values (market values), not face values."
+  },
+  {
+   "id": "f07-convexity",
+   "name": "Convexity",
+   "formula": "C = (1/B)(d²B/dy²)",
+   "given": true,
+   "concepts": [
+    "c07-convexity"
+   ],
+   "when": "Second-order correction to the duration estimate for large yield changes.",
+   "trap": "Positive convexity means the actual price beats the duration estimate both ways."
+  }
+ ]
+}

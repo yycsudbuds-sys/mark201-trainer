@@ -1,0 +1,770 @@
+[
+ {
+  "id": "q01-1001",
+  "concept": "c01-goal-of-firm",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Hartley Brewing Ltd. turns down a plan that would raise next year's accounting profit but would lower the market value of its existing shares, because the plan's later cash flows are small and risky. Which goal is the board following?",
+  "options": [
+   "Maximize annual accounting profit",
+   "Maximize market share",
+   "Maximize shareholders' wealth",
+   "Maximize the number of projects undertaken",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The board is choosing the market value of the owners' equity over one year's profit, which is exactly the professor's goal of maximizing shareholders' wealth. Profit is a one-period accounting number that ignores timing and risk, so a plan can raise it while destroying value.",
+  "source": "generated",
+  "ref": "L01 s31-32"
+ },
+ {
+  "id": "q01-1002",
+  "concept": "c01-goal-of-firm",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How does maximizing shareholders' wealth differ from maximizing this year's profit?",
+  "options": [
+   "Wealth counts only dividends paid during the coming year",
+   "Wealth prices all future cash flows, timing and risk",
+   "Wealth is measured at book value and profit at market value",
+   "Wealth ignores risk, whereas profit has risk built in"
+  ],
+  "answer": 1,
+  "explanation": "Share value is the market's price for all future cash flows, adjusted for when they arrive and how risky they are. Profit is an accounting figure for a single period with no adjustment for timing or risk. The distractors reverse the roles: it is wealth that is a market value and that prices risk.",
+  "source": "generated",
+  "ref": "L01 s31"
+ },
+ {
+  "id": "q01-1003",
+  "concept": "c01-goal-of-firm",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following is NOT consistent with maximizing shareholders' wealth?",
+  "options": [
+   "Maximizing the market value of the owners' equity",
+   "Maximizing the current share price of a listed company",
+   "Accepting all projects with a positive NPV",
+   "Maximizing this year's accounting profit",
+   "Maximizing the present value of all future cash flows to owners"
+  ],
+  "answer": 3,
+  "explanation": "The professor says explicitly that maximizing wealth is not maximizing annual profit, market share, the number of projects or perks: profit looks at one period and ignores timing and risk, so chasing it can destroy value. The other four are consistent with the goal: the market value of the equity, the share price, accepting positive-NPV projects (NPV from DCF analysis is aligned with shareholder wealth) and the present value of all future cash flows to owners.",
+  "source": "generated",
+  "ref": "L01 s31-32"
+ },
+ {
+  "id": "q01-1004",
+  "concept": "c01-goal-of-firm",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Gitxsan Rail Ltd. can lift this year's profit by $3.0 million by dropping a safety program. Expected lawsuits and fines of $7.0 million would then arrive in three years. The discount rate is 8% per annum. Ignoring taxes, what is the change in shareholders' wealth?",
+  "options": [
+   "Rises by about $3.00 million",
+   "Falls by about $4.00 million",
+   "Falls by about $3.48 million",
+   "Falls by about $2.56 million",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Wealth is the present value of the changes: 3.0 − 7.0/1.08^3 = 3.0 − 5.557 = −2.56, a fall of $2.56 million. Counting only the profit gain ignores the later cost; netting 3 − 7 without discounting gives −4.00; discounting the fines for just one year gives −3.48. All three misprice the timing.",
+  "source": "generated",
+  "ref": "L01 s31-32"
+ },
+ {
+  "id": "q01-1005",
+  "concept": "c01-goal-of-firm",
+  "also": [],
+  "type": "tf",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "True or false: for a listed company, maximizing shareholders' wealth means maximizing the current share price of the existing shares.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explanation": "The professor defines the goal as the current market value of the existing owners' equity, which for a listed company is the share price. It is a long-term, risk-adjusted value, not this year's profit.",
+  "source": "generated",
+  "ref": "L01 s4-5"
+ },
+ {
+  "id": "q01-1006",
+  "concept": "c01-goal-of-firm",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why is it reasonable for the financial manager to aim at the shareholders' wealth rather than at one of the other claimants' interests?",
+  "options": [
+   "Shareholders are paid last, so a bigger residual means all others are paid",
+   "Shareholders are the only group that has any legal claim on the firm's assets",
+   "Lenders and employees have no real stake in the firm's long-term success",
+   "Government rules forbid managers from ever helping any other group"
+  ],
+  "answer": 0,
+  "explanation": "Shareholders are residual owners: they receive what is left after employees, suppliers, lenders and taxes. A claim that grows means all the earlier claims were covered. The other claims are real and enforceable, and nothing forbids benefiting other groups; the point is where the residual comes from.",
+  "source": "generated",
+  "ref": "L01 s4-5; TB US 1 CTQ 5"
+ },
+ {
+  "id": "q01-1007",
+  "concept": "c01-goal-of-firm",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "A project has an NPV of +$4.0 million at the firm's cost of capital. In the lecture's language, what does accepting it do?",
+  "options": [
+   "Raises next year's accounting profit by $4.0 million",
+   "Raises the firm's cash balance by $4.0 million today",
+   "Raises shareholders' wealth by about $4.0 million",
+   "Guarantees a $4.0 million gain in the first year",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "NPV from discounted cash flow analysis is aligned with shareholder wealth: it is the change in value to the owners from taking the project, in today's dollars. It is not a profit forecast for any particular year, not cash received today, and not a guarantee.",
+  "source": "generated",
+  "ref": "L01 s31-32"
+ },
+ {
+  "id": "q01-1008",
+  "concept": "c01-financial-decisions",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Nechako Steel Ltd. decides to pay out 40% of its earnings as dividends instead of 25%. Which type of decision is this?",
+  "options": [
+   "Investing decision",
+   "Financing decision",
+   "Cash (treasury) management decision",
+   "Accounting decision",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "How much dividend to pay is how the firm splits its financing between retained earnings and outside capital, so the lecture counts it as a financing decision. It does not choose which assets to own (investing) and it is not about day-to-day cash and working capital (treasury).",
+  "source": "generated",
+  "ref": "L01 s33"
+ },
+ {
+  "id": "q01-1009",
+  "concept": "c01-financial-decisions",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Stikine Foods Ltd. shortens the credit period it gives its customers from 45 days to 30 days. This is a:",
+  "options": [
+   "capital budgeting decision",
+   "financing decision about capital structure",
+   "treasury (working capital) decision",
+   "dividend decision",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Credit terms, cash levels and inventory are managed in the short-term treasury, so shortening the credit period is a working-capital (cash management) decision. It does not commit long-term money to an asset and it does not change how the firm is financed in the long run.",
+  "source": "generated",
+  "ref": "L01 s33; TB 1 CTQ 1"
+ },
+ {
+  "id": "q01-1010",
+  "concept": "c01-financial-decisions",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly links the three types of decision to the balance sheet?",
+  "options": [
+   "Investing picks the debt and equity, and financing picks the assets they buy",
+   "Treasury decisions set long-term debt, and investing decisions set short-term assets",
+   "Financing picks the assets, and treasury picks the debt that pays for them",
+   "Investing picks the assets; financing picks the debt and equity paying for them"
+  ],
+  "answer": 3,
+  "explanation": "Investing decisions are the left side of the balance sheet (what to own) and financing decisions the right side (how to pay), including dividends; treasury decisions manage the short-term current assets and liabilities. The distractors swap the sides or hand long-term items to the treasury.",
+  "source": "generated",
+  "ref": "L01 s33"
+ },
+ {
+  "id": "q01-1011",
+  "concept": "c01-financial-decisions",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following is NOT a financing decision?",
+  "options": [
+   "Choosing whether to add a production line",
+   "Choosing how much debt the firm should carry",
+   "Setting the dividend per share for the year",
+   "Choosing between a bond issue and a share issue",
+   "Choosing a target mix of debt and equity"
+  ],
+  "answer": 0,
+  "explanation": "Deciding which asset to buy is an investing (capital budgeting) decision. How much debt, how much dividend and which security to issue all concern how the firm pays for its assets, so they are financing decisions.",
+  "source": "generated",
+  "ref": "L01 s33"
+ },
+ {
+  "id": "q01-1012",
+  "concept": "c01-financial-decisions",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does the lecture treat investing, financing and treasury decisions as parts of one subject rather than as separate goals?",
+  "options": [
+   "Each must raise accounting profit in the same year",
+   "Each is carried out by the same person in every firm",
+   "Each is judged by its effect on shareholders' wealth",
+   "Each affects only the left side of the balance sheet",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "All three types of decision serve the single goal of maximizing shareholders' wealth, so the test for each is the effect on value. They do not need to lift annual profit, they are often split across a treasurer, controller and others, and financing sits on the right side of the balance sheet.",
+  "source": "generated",
+  "ref": "L01 s4-5, s33"
+ },
+ {
+  "id": "q01-1013",
+  "concept": "c01-financial-decisions",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Kinbasket Packaging Ltd. pays cash it already holds to buy a 30% long-term stake in one of its suppliers. Which statement is correct?",
+  "options": [
+   "It is a financing decision because shares are involved",
+   "It is a treasury decision because cash is used",
+   "It is a financing decision because it raises capital",
+   "It is an investing decision only if the shares are newly issued",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "Buying a long-term stake in another company is an investing decision for the buyer: the professor lists 'Should we invest in this company?' with projects and acquisitions as investment decisions, and it does not matter whether the shares are new or existing. Paying with cash on hand does not make it a treasury decision (that would be parking surplus cash short term, for example in treasury bills), and buying shares raises no capital, so it is not financing. Each listed statement attaches a wrong label, so the correct statement is not among them.",
+  "source": "generated",
+  "ref": "L01 s33"
+ },
+ {
+  "id": "q01-1014",
+  "concept": "c01-financial-decisions",
+  "also": [],
+  "type": "tf",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "True or false: deciding how much cash and inventory to hold is a capital budgeting decision.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "Cash and inventory are short-term current assets managed day to day, so these are treasury (working capital) decisions. Capital budgeting means choosing long-term investments such as machines, projects or acquisitions.",
+  "source": "generated",
+  "ref": "L01 s33; TB US 1 CTQ 5"
+ },
+ {
+  "id": "q01-1015",
+  "concept": "c01-financial-decisions",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "Birchwood Furniture Ltd. (1) negotiates 60-day payment terms with its lumber suppliers, (2) sells $8 million of preferred shares to pay for new equipment, and (3) opens a second factory. In that order, which classification is correct?",
+  "options": [
+   "Financing, treasury, investing",
+   "Treasury, financing, investing",
+   "Treasury, investing, financing",
+   "Investing, financing, treasury",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Supplier payment terms are working capital (treasury). Selling preferred shares is how the equipment is paid for (financing), and opening the factory is the choice of an asset (investing). Each wrong row mislabels at least one of these.",
+  "source": "generated",
+  "ref": "L01 s33; TB 1 CTQ 1"
+ },
+ {
+  "id": "q01-1016",
+  "concept": "c01-business-structures",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which comparison of liability is correct?",
+  "options": [
+   "A shareholder has unlimited liability, and a general partner has limited liability",
+   "A general partner has unlimited liability; a shareholder has limited liability",
+   "Both a sole trader and a shareholder have unlimited liability",
+   "Both a general partner and a shareholder have limited liability"
+  ],
+  "answer": 1,
+  "explanation": "A sole trader or general partner is personally liable for the business's debts, while a shareholder of a company can lose only what was invested, because the company is a separate legal entity. The distractors swap or merge the two.",
+  "source": "generated",
+  "ref": "L01 s13-24"
+ },
+ {
+  "id": "q01-1017",
+  "concept": "c01-business-structures",
+  "also": [],
+  "type": "tf",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "True or false: a company is a separate legal entity from its owners.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explanation": "A company has its own legal personality: it can own assets, borrow and be sued in its own name, which is why its shareholders have limited liability. A sole trader and the business are the same legal person.",
+  "source": "generated",
+  "ref": "L01 s22-24"
+ },
+ {
+  "id": "q01-1018",
+  "concept": "c01-business-structures",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "Three partners each invest $40,000 in a general partnership. It fails, owing creditors $250,000 more than its assets are worth. One partner has personal assets of $500,000. How much can creditors collect from that partner?",
+  "options": [
+   "$40,000, the amount invested",
+   "About $83,333, one third",
+   "$125,000, one half",
+   "The full $250,000",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "General partners are liable for all of the partnership's debts, including those caused by the other partners, so creditors can go after the one partner with assets for the whole $250,000 shortfall. Losing only the $40,000 invested describes limited liability; splitting the debt equally is not how joint liability works.",
+  "source": "generated",
+  "ref": "L01 s13-24"
+ },
+ {
+  "id": "q01-1019",
+  "concept": "c01-business-structures",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A business is owned by one person, who keeps all the profit, has complete control and is personally liable for its debts. Which structure is it?",
+  "options": [
+   "Partnership",
+   "Private company",
+   "Sole trader",
+   "Public listed company"
+  ],
+  "answer": 2,
+  "explanation": "One owner with unlimited personal liability is a sole trader (sole proprietorship). A partnership has two or more owners, and companies are separate legal entities whose shareholders have limited liability.",
+  "source": "generated",
+  "ref": "L01 s13-24"
+ },
+ {
+  "id": "q01-1020",
+  "concept": "c01-business-structures",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Which statement about types of company is correct?",
+  "options": [
+   "Every public company is listed on a stock exchange",
+   "Only listed companies have limited liability",
+   "A private company is not a separate legal entity",
+   "Shareholders of a listed company cannot sell their shares to others",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "A public company need not be listed, every company (private or public) is a separate legal entity with limited liability for its shareholders, and the shares of a listed company are freely traded on an exchange. All four statements are false, so none of them is correct.",
+  "source": "generated",
+  "ref": "L01 s22-24"
+ },
+ {
+  "id": "q01-1021",
+  "concept": "c01-business-structures",
+  "also": [],
+  "type": "tf",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "True or false: limited liability means creditors can never pursue a company's shareholders or directors personally.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "Limited liability protects owners who behave correctly. If shareholders or directors act improperly, creditors may ask a court to lift the corporate veil and pursue them personally.",
+  "source": "generated",
+  "ref": "L01 s24"
+ },
+ {
+  "id": "q01-1022",
+  "concept": "c01-business-structures",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why is selling out usually easier for a shareholder of a listed company than for a sole trader?",
+  "options": [
+   "A sole trader is legally forbidden from selling any part of the business",
+   "Shares trade on an exchange; a sole trader sells the whole business",
+   "Listed companies guarantee every owner a buyer at the last traded price",
+   "A sole trader's creditors must approve every sale of the business"
+  ],
+  "answer": 1,
+  "explanation": "A company's ownership is divided into shares that trade on an exchange to many buyers, so an owner can exit in part or in full. A sole trader's business is the owner, so exit means selling or closing the whole thing. Nothing forbids a sale and no buyer is guaranteed.",
+  "source": "generated",
+  "ref": "L01 s13-24"
+ },
+ {
+  "id": "q01-1023",
+  "concept": "c01-agency",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "In the lecture's terms, the agency problem is the:",
+  "options": [
+   "conflict between owners' and agents' goals",
+   "separation of ownership and control itself",
+   "gap between the share price and the book value",
+   "cost of paying managers any salary at all",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Agency is the separation of ownership and control; the agency problem is that the agents' goals may differ from the principals', so agents may not maximize shareholders' wealth. The separation alone is the relationship, not the problem, and salary or book-value gaps are unrelated.",
+  "source": "generated",
+  "ref": "L01 s25-30"
+ },
+ {
+  "id": "q01-1024",
+  "concept": "c01-agency",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A firm gives the manager of its best-performing region control of a larger region the next year. Which of the lecture's three remedies is this?",
+  "options": [
+   "Monitoring",
+   "Competition",
+   "Compensation",
+   "A takeover"
+  ],
+  "answer": 1,
+  "explanation": "Rewarding the best performers with larger divisions or regions is the competition remedy: managers compete for bigger responsibility. Monitoring is watching value-linked KPIs and compensation is paying in shares and options.",
+  "source": "generated",
+  "ref": "L01 s29"
+ },
+ {
+  "id": "q01-1025",
+  "concept": "c01-agency",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "A CEO rejects a positive-NPV expansion because it would put her job at risk, and later the same board pays a firm of auditors to review her spending. How are the two costs classified?",
+  "options": [
+   "Lost opportunity is direct, and audit fees are indirect",
+   "Both are indirect agency costs",
+   "Lost opportunity is indirect; audit fees are direct",
+   "Neither is an agency cost",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Indirect agency costs are valuable actions not taken; direct agency costs are perks and the cost of monitoring such as audits. The costs arise because the agent's goals differ from the owners', and they are both agency costs.",
+  "source": "generated",
+  "ref": "L01 s27-29; TB US 1 CTQ 16"
+ },
+ {
+  "id": "q01-1026",
+  "concept": "c01-agency",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Which of the following is a direct agency cost?",
+  "options": [
+   "A positive-NPV project the CEO decides not to take",
+   "A dividend paid to shareholders",
+   "A takeover premium paid to shareholders",
+   "Fees paid to auditors checking management",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "A direct agency cost is a cost paid to guard against, or caused by, agents pursuing their own interests: perks or monitoring such as audit fees. A project not taken is an indirect cost; dividends and interest are payments to owners and lenders, and a takeover premium goes to shareholders.",
+  "source": "generated",
+  "ref": "L01 s29"
+ },
+ {
+  "id": "q01-1027",
+  "concept": "c01-agency",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "Why does a sole trader who runs her own business have no agency problem with herself, while a listed company does?",
+  "options": [
+   "Sole traders are not allowed to pay themselves a salary",
+   "Owner and manager are the same person, so goals match",
+   "Listed companies are always run by people who own no shares",
+   "Sole traders have limited liability, which removes the conflict"
+  ],
+  "answer": 1,
+  "explanation": "Agency needs a separation of ownership and control. When the owner is also the manager the goals coincide, but in a listed company many owners hire agents whose interests can differ. Limited liability is irrelevant to this, and a sole trader does not have it.",
+  "source": "generated",
+  "ref": "L01 s25-30"
+ },
+ {
+  "id": "q01-1028",
+  "concept": "c01-agency",
+  "also": [],
+  "type": "tf",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "True or false: in the lecture, shareholders are the principals and managers, directors and employees are the agents.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explanation": "Principals (owners, members, shareholders) delegate the running of the firm to agents (managers, directors, employees) who are accountable to them. Reversing the labels is a common slip.",
+  "source": "generated",
+  "ref": "L01 s25-30"
+ },
+ {
+  "id": "q01-1029",
+  "concept": "c01-direct-indirect-finance",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "A company's new bond issue is arranged by a bank that structures the deal, places the bonds with investors and then steps away. Why is this an example of direct finance?",
+  "options": [
+   "The bank keeps the investors' money on its own books afterwards",
+   "The bank guarantees investors that the borrower will repay in full",
+   "Afterwards, investors hold the borrower's securities themselves",
+   "The bank lends its own deposit money to the borrower directly",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The arranging bank (an investment bank) introduces investors and borrowers, structures the deal and then is no longer involved, so the investors end up with a claim on the borrower itself, which is direct finance. Holding deposits and loans on its own books is the commercial bank's role in indirect finance, and the bank does not guarantee repayment.",
+  "source": "generated",
+  "ref": "L01 s43-45"
+ },
+ {
+  "id": "q01-1030",
+  "concept": "c01-direct-indirect-finance",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "Pinecrest Energy Ltd. raises $120 million. Afterwards, pension funds hold Pinecrest bonds in their accounts, and the bank that arranged the issue holds none. What does this show?",
+  "options": [
+   "Indirect finance, carried out by a commercial bank",
+   "Direct finance, set up by an investment bank",
+   "A secondary market trade between two investors",
+   "Financial intermediation by the arranging bank",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "The investors hold the borrower's own bonds, with no institution standing between them and the borrower, which is direct finance. If the bank had kept the loan and funded it with deposits, that would be indirect finance. New bonds sold to investors are also a primary, not a secondary, transaction.",
+  "source": "generated",
+  "ref": "L01 s34-45"
+ },
+ {
+  "id": "q01-1031",
+  "concept": "c01-direct-indirect-finance",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following is NOT a feature of a commercial bank's role in indirect finance?",
+  "options": [
+   "Introducing investors to borrowers, then exiting",
+   "Taking in deposits from investors and savers",
+   "Lending the money out to businesses and households",
+   "Keeping the loans on its own books as assets",
+   "Standing between savers and the final borrowers"
+  ],
+  "answer": 0,
+  "explanation": "Introducing the two sides and then stepping away is what an investment bank does in direct finance. A commercial bank deals with depositors and borrowers, keeps the loans on its books and stands between them: financial intermediation.",
+  "source": "generated",
+  "ref": "L01 s43-45"
+ },
+ {
+  "id": "q01-1032",
+  "concept": "c01-direct-indirect-finance",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Whitecourt Sawmills Ltd. wants to sell $60 million of new shares to the public. It needs a firm to structure the deal, find investors and then step away. Which institution does this?",
+  "options": [
+   "A deposit-taking commercial bank",
+   "A neighbourhood credit union",
+   "A large pension fund",
+   "An investment bank",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Structuring a securities issue, matching it with investors and leaving is the investment bank's role in direct finance. A commercial bank or credit union would take deposits and lend on its own books; a pension fund is an investor, not an arranger.",
+  "source": "generated",
+  "ref": "L01 s43-45"
+ },
+ {
+  "id": "q01-1033",
+  "concept": "c01-direct-indirect-finance",
+  "also": [],
+  "type": "tf",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "True or false: when a bank lends money that depositors placed with it, depositors are providing indirect finance to the borrower.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explanation": "The depositors hold claims on the bank and the bank holds the loan, so funds flow through an intermediary: indirect (intermediated) finance. In direct finance the investor holds the borrower's own security.",
+  "source": "generated",
+  "ref": "L01 s34-45"
+ },
+ {
+  "id": "q01-1034",
+  "concept": "c01-direct-indirect-finance",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly contrasts the claims investors hold in direct and indirect finance?",
+  "options": [
+   "Direct: a claim on the bank; indirect: a claim on the borrower's securities",
+   "In both cases, investors hold a claim on the bank only",
+   "Direct: a claim on the borrower; indirect: a claim on the intermediary",
+   "In both cases, investors hold the borrower's securities directly"
+  ],
+  "answer": 2,
+  "explanation": "Direct finance gives the investor a claim on the borrower (a share or a bond), whereas in indirect finance depositors' claim is on the bank, which separately holds the loan to the borrower. The distractors swap or merge the two.",
+  "source": "generated",
+  "ref": "L01 s34-45"
+ },
+ {
+  "id": "q01-1035",
+  "concept": "c01-direct-indirect-finance",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Which term describes a financial institution taking funds from investors and lending them to borrowers while keeping both claims on its books?",
+  "options": [
+   "Underwriting",
+   "Financial intermediation",
+   "Arbitrage",
+   "A secondary market trade",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "That is financial intermediation, the commercial bank's role in indirect finance. Arbitrage is a riskless profit from a price gap, and a secondary trade moves existing securities between investors.",
+  "source": "generated",
+  "ref": "L01 s43-45"
+ },
+ {
+  "id": "q01-1036",
+  "concept": "c01-direct-indirect-finance",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "Why is the phrase 'intermediate between lenders and borrowers in direct finance' self-contradicting?",
+  "options": [
+   "Direct finance has no intermediary between the two sides",
+   "Direct finance never involves lenders or investors at all",
+   "Intermediation is carried out only by government agencies",
+   "Direct finance can only be used for short-term lending"
+  ],
+  "answer": 0,
+  "explanation": "In direct finance the investor lends straight to the borrower through markets, so no institution stands between them; an intermediary standing between them is by definition indirect finance. The phrase appeared as a distractor on the practice paper.",
+  "source": "generated",
+  "ref": "L01 s34-45; M1 PRAC q4"
+ },
+ {
+  "id": "q01-1037",
+  "concept": "c01-primary-secondary",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly contrasts an IPO with an SEO?",
+  "options": [
+   "An IPO is a first listing; an SEO is a new issue by a listed company",
+   "An IPO is a secondary transaction, but an SEO is a primary transaction",
+   "An IPO is sold to investors, but an SEO is sold only to the company's employees",
+   "An IPO raises money for the investors, but an SEO raises money for the company"
+  ],
+  "answer": 0,
+  "explanation": "Both are primary transactions where the company receives the money. The difference is that an IPO floats the company (first listing) while an SEO adds shares of a company already listed. The distractors mislabel one as secondary or misstate who gets the cash.",
+  "source": "generated",
+  "ref": "L01 s35-40"
+ },
+ {
+  "id": "q01-1038",
+  "concept": "c01-primary-secondary",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following is NOT a primary market transaction?",
+  "options": [
+   "One investor sells existing shares to another investor",
+   "A company floats its shares for the first time in an IPO",
+   "A listed company sells additional new shares to build a plant",
+   "A corporation issues new bonds to investors for expansion",
+   "A company sells new shares directly to a private investor"
+  ],
+  "answer": 0,
+  "explanation": "In a primary transaction the issuer sells newly created securities and receives the money. One investor selling existing shares to another is secondary: the firm gets nothing. An IPO, an SEO, a new bond issue and a private sale of new shares are all primary.",
+  "source": "generated",
+  "ref": "L01 s35-40"
+ },
+ {
+  "id": "q01-1039",
+  "concept": "c01-primary-secondary",
+  "also": [],
+  "type": "tf",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "True or false: in a secondary market transaction, the company that issued the shares receives the money.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "In a secondary transaction one investor sells existing securities to another, so the money goes to the selling investor and the issuer receives nothing. Only in a primary transaction does the issuer receive the proceeds.",
+  "source": "generated",
+  "ref": "L01 s35-40"
+ },
+ {
+  "id": "q01-1040",
+  "concept": "c01-primary-secondary",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Dunmore Cycles Inc. sells 4 million new shares at $15 in its IPO. A month later, investors trade 1 million of those shares at $18 on the exchange. Ignoring fees, how much cash does Dunmore receive from these transactions in total?",
+  "options": [
+   "$78 million",
+   "$60 million",
+   "$72 million",
+   "$18 million",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Only the primary sale pays the company: 4 million × $15 = $60 million. Adding the secondary trade ($78 million) or pricing the issue at the later trading price ($72 million) counts money that went to the selling investors, and $18 million is that trade alone.",
+  "source": "generated",
+  "ref": "L01 s35-40"
+ }
+]

@@ -1,0 +1,450 @@
+[
+ {
+  "id": "q25-1041",
+  "concept": "c25-payoffs",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about option payoffs at expiry (before premiums) is NOT correct?",
+  "options": [
+   "A long call's payoff is never negative at expiry",
+   "A long put's payoff can never exceed the strike price at expiry",
+   "A short put's payoff is never positive at any expiry price",
+   "A short call's payoff is positive when the share price is high"
+  ],
+  "answer": 3,
+  "explanation": "A short call pays −max(S_T − K, 0), which is negative when the share price is high: the writer's payoff is never positive. The other three statements are true, because holders get max(…, 0) and a share price cannot fall below zero.",
+  "source": "generated",
+  "ref": "L07 s26"
+ },
+ {
+  "id": "q25-1042",
+  "concept": "c25-payoffs",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does a long put's largest possible payoff equal the strike price, while a long call's payoff has no upper limit?",
+  "options": [
+   "Exchanges cap put payoffs at the strike but do not cap call payoffs",
+   "The share price cannot fall below zero but can rise without limit",
+   "Put writers must post margin equal to the strike price of the put",
+   "A put's strike is always set below the current share price"
+  ],
+  "answer": 1,
+  "explanation": "The put pays K − S_T, which is largest (K) when S_T = 0, because a price cannot be negative. The call pays S_T − K, and S_T has no ceiling.",
+  "source": "generated",
+  "ref": "L07 s26"
+ },
+ {
+  "id": "q25-1043",
+  "concept": "c25-payoffs",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You hold 3 contracts of a put with K = $48 (100 shares each). At expiry the share trades at $41. What is the payoff of your position, before the premium?",
+  "options": [
+   "$0",
+   "$21",
+   "$2,100",
+   "$7",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Each put pays 48 − 41 = $7 per share, so the position pays 3 × 100 × 7 = $2,100. $0 comes from applying the call formula (41 − 48 < 0), $7 is a single share and $21 forgets the 100 shares per contract.",
+  "source": "generated",
+  "ref": "L07 s26"
+ },
+ {
+  "id": "q25-1044",
+  "concept": "c25-payoffs",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "You wrote a put with K = $40. At expiry the share trades at $33. What is your payoff per share, before the premium?",
+  "options": [
+   "+$7",
+   "−$33",
+   "$0",
+   "−$7"
+  ],
+  "answer": 3,
+  "explanation": "The holder exercises and sells at $40 something worth $33, so the writer's payoff is −max(40 − 33, 0) = −$7. Calling it +$7 confuses the writer with the holder, and $0 is the call formula applied to a put.",
+  "source": "generated",
+  "ref": "L07 s26"
+ },
+ {
+  "id": "q25-1045",
+  "concept": "c25-payoffs",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Northwind Grain shares trade at $29 at expiry. You hold 3 contracts of a call with K = $35 and have written 2 contracts of a put with K = $35 (100 shares per contract). What is the total payoff of the position, before premiums? Answer in $ (a loss is negative).",
+  "answer": -1200.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "-2*100*(35-29)",
+  "steps": [
+   {
+    "label": "Payoff of the 3 long calls (out of the money)",
+    "value": 0.0,
+    "check": "3*100*0",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Payoff of the 2 short puts: −2 × 100 × (35 − 29)",
+    "value": -1200.0,
+    "check": "-2*100*(35-29)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Total payoff",
+    "value": -1200.0,
+    "check": "-2*100*(35-29)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Calls: S_T = 29 < K = 35, so the long calls pay 0",
+   "Short puts: −max(35 − 29, 0) = −$6 per share, × 2 × 100 = −$1,200",
+   "Total payoff = 0 − 1,200 = −$1,200"
+  ],
+  "keystrokes": [
+   "35 − 29 = 6",
+   "6 × 200 = 1200, written puts so −1200"
+  ],
+  "errors": [
+   {
+    "id": "sign-reversed",
+    "label": "Gave the writer a positive payoff",
+    "value": 1200.0,
+    "check": "2*100*(35-29)",
+    "explain": "A written put pays −max(K − S_T, 0); the writer's payoff is never positive."
+   },
+   {
+    "id": "wrong-contract-count",
+    "label": "Used 3 contracts for the puts",
+    "value": -1800.0,
+    "check": "-3*100*(35-29)",
+    "explain": "You wrote 2 put contracts; the 3 contracts are the long calls."
+   },
+   {
+    "id": "forgot-contract-size",
+    "label": "Per-share payoff of 2 contracts",
+    "value": -12.0,
+    "check": "-2*(35-29)",
+    "explain": "Each contract covers 100 shares."
+   }
+  ],
+  "explanation": "The long calls expire worthless, while the writer of the puts pays 2 × 100 × (35 − 29) = $1,200. The total payoff is −$1,200; premiums are not part of the payoff.",
+  "source": "generated",
+  "ref": "L07 s26"
+ },
+ {
+  "id": "q25-1046",
+  "concept": "c25-payoffs",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "At expiry the holder of a call has a payoff of $430. What is the writer's payoff, and what is the sum of the two payoffs?",
+  "options": [
+   "$0, and the sum is $430",
+   "−$430, and the sum is zero",
+   "+$430, and the sum is $860",
+   "−$430, and the sum is −$430"
+  ],
+  "answer": 1,
+  "explanation": "The writer's payoff is the negative of the holder's, so options are a zero-sum game between holder and writer: −$430 and a sum of zero. The writer's profit also adds the premium received, but the payoff does not.",
+  "source": "generated",
+  "ref": "L07 s26"
+ },
+ {
+  "id": "q25-1047",
+  "concept": "c25-profit",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "The payoff of an option at expiry minus the premium the holder paid is called the:",
+  "options": [
+   "Intrinsic value",
+   "Time value",
+   "Profit",
+   "Break-even price",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Profit = payoff − premium for a holder. Intrinsic value is what exercise pays now, time value is the premium less intrinsic value, and the break-even price is the share price at which this profit is zero.",
+  "source": "generated",
+  "ref": "L07 s26"
+ },
+ {
+  "id": "q25-1048",
+  "concept": "c25-profit",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "A $40 call and a $40 put are each bought for a $2.50 premium. What are their break-even share prices at expiry?",
+  "options": [
+   "Call $37.50; put $42.50",
+   "Both $40, since the premium is sunk",
+   "Both $42.50",
+   "Call $42.50; put $37.50"
+  ],
+  "answer": 3,
+  "explanation": "A call must finish above K by the premium to pay for itself: K + C = $42.50. A put must finish below K by the premium: K − P = $37.50. Reversing the two applies each formula to the wrong option.",
+  "source": "generated",
+  "ref": "L07 s26"
+ },
+ {
+  "id": "q25-1049",
+  "concept": "c25-profit",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about the writer of a call is NOT correct?",
+  "options": [
+   "The maximum gain equals the premium received",
+   "The loss grows without limit as the share price rises",
+   "The writer's profit is the holder's profit with the sign reversed",
+   "The writer cannot lose more than the premium received"
+  ],
+  "answer": 3,
+  "explanation": "A call writer's loss is unlimited, because the writer must sell at K whatever the share price is. The best case is keeping the premium, and the writer's profit mirrors the holder's (zero-sum).",
+  "source": "generated",
+  "ref": "L07 s26"
+ },
+ {
+  "id": "q25-1050",
+  "concept": "c25-profit",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why can a call that is exercised in the money still end in a loss for the holder?",
+  "options": [
+   "The writer is allowed to charge a commission on exercise",
+   "The payoff can be smaller than the premium paid",
+   "Calls in the money are exercised at the expiry price",
+   "The premium is paid again when the call is exercised"
+  ],
+  "answer": 1,
+  "explanation": "Profit = payoff − premium. If the payoff (S_T − K) is less than the premium, the position loses money even though exercising is better than letting the call lapse, since the premium is already sunk.",
+  "source": "generated",
+  "ref": "L07 s26"
+ },
+ {
+  "id": "q25-1051",
+  "concept": "c25-profit",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You wrote a $50 call for $3.10 per share. At what share price at expiry do you break even?",
+  "options": [
+   "$46.90",
+   "$50.00",
+   "$53.10",
+   "$3.10",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The writer keeps $3.10 and pays S_T − 50 once the call is exercised, so the profit is zero at S_T = 50 + 3.10 = $53.10. Below $46.90 would be the break-even for a put, and $50 ignores the premium.",
+  "source": "generated",
+  "ref": "L07 s26"
+ },
+ {
+  "id": "q25-1052",
+  "concept": "c25-profit",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "You bought 6 contracts of a $25 call (100 shares each) for $1.40 per share. At expiry the share trades at $27.10. What is your profit?",
+  "options": [
+   "$2,100",
+   "$1,260",
+   "$0.70",
+   "$420"
+  ],
+  "answer": 3,
+  "explanation": "Payoff per share = 27.10 − 25 = $2.10, profit per share = 2.10 − 1.40 = $0.70, and 6 × 100 × 0.70 = $420. $1,260 is the payoff, not the profit; $2,100 adds the premium; $0.70 forgets the 600 shares.",
+  "source": "generated",
+  "ref": "L07 s26"
+ },
+ {
+  "id": "q25-1053",
+  "concept": "c25-profit",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You wrote 3 contracts of a $40 put (100 shares each) for $2.20 per share. At expiry the share trades at $36. What is your profit? Answer in $ (a loss is negative).",
+  "answer": -540.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "300*(2.20-(40-36))",
+  "steps": [
+   {
+    "label": "Payoff owed per share: 40 − 36",
+    "value": 4.0,
+    "check": "40-36",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Profit per share: premium − payoff",
+    "value": -1.8,
+    "check": "2.20-(40-36)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Profit of 3 contracts",
+    "value": -540.0,
+    "check": "300*(2.20-(40-36))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "The holder exercises: the writer pays 40 − 36 = $4 per share",
+   "Profit per share = premium received − payoff = 2.20 − 4 = −$1.80",
+   "3 × 100 × (−1.80) = −$540"
+  ],
+  "keystrokes": [
+   "40 − 36 = 4",
+   "2.20 − 4 = −1.80",
+   "× 300 = −540"
+  ],
+  "errors": [
+   {
+    "id": "payoff-not-profit",
+    "label": "Reported the payoff",
+    "value": -1200.0,
+    "check": "-300*(40-36)",
+    "explain": "That ignores the $2.20 premium the writer received."
+   },
+   {
+    "id": "premium-sign-reversed",
+    "label": "Subtracted the premium for the writer",
+    "value": -1860.0,
+    "check": "300*(-2.20-(40-36))",
+    "explain": "The writer receives the premium, so it is added to (not subtracted from) the result."
+   },
+   {
+    "id": "forgot-contract-size",
+    "label": "Per-share profit",
+    "value": -1.8,
+    "check": "2.20-(40-36)",
+    "explain": "The position is 3 contracts of 100 shares."
+   }
+  ],
+  "explanation": "Writer: profit = premium received − payoff = 2.20 − 4.00 = −$1.80 per share, × 300 shares = −$540.",
+  "source": "generated",
+  "ref": "L07 s26"
+ },
+ {
+  "id": "q25-1054",
+  "concept": "c25-profit",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "You buy a call with a $52 strike for $3.45 per share. What share price at expiry gives you exactly zero profit? Answer in $.",
+  "answer": 55.45,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "52+3.45",
+  "steps": [
+   {
+    "label": "Break-even: K + premium",
+    "value": 55.45,
+    "check": "52+3.45",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Profit = (S_T − 52) − 3.45 = 0 gives S_T = 52 + 3.45 = $55.45"
+  ],
+  "keystrokes": [
+   "52 + 3.45 = 55.45"
+  ],
+  "errors": [
+   {
+    "id": "put-formula",
+    "label": "Subtracted the premium",
+    "value": 48.55,
+    "check": "52-3.45",
+    "explain": "K − premium is the break-even of a put; a call must finish above K by the premium."
+   },
+   {
+    "id": "forgot-premium",
+    "label": "Gave the strike",
+    "value": 52.0,
+    "check": "52",
+    "explain": "At S_T = 52 the payoff is zero, so you lose the whole $3.45."
+   },
+   {
+    "id": "premium-only",
+    "label": "Gave the premium",
+    "value": 3.45,
+    "check": "3.45",
+    "explain": "The break-even is a share price, not the premium."
+   }
+  ],
+  "explanation": "A call holder breaks even when the payoff equals the premium: S_T − 52 = 3.45, so S_T = $55.45.",
+  "source": "generated",
+  "ref": "L07 s26"
+ },
+ {
+  "id": "q25-1055",
+  "concept": "c25-profit",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A put bought for $1.35 per share pays $0.60 per share at expiry. Which statement is correct?",
+  "options": [
+   "Profit is $0.60 per share, because the put is in the money at expiry",
+   "Profit is −$1.35 per share, so the put should be allowed to lapse unused",
+   "Profit is −$0.75 per share, and exercising cut the loss from $1.35",
+   "Profit is $0.75 per share, because 1.35 minus 0.60 is a positive number"
+  ],
+  "answer": 2,
+  "explanation": "Profit = payoff − premium = 0.60 − 1.35 = −$0.75 per share. The premium is sunk, so exercising (payoff $0.60) beats lapsing (loss $1.35); the net result is still a loss.",
+  "source": "generated",
+  "ref": "L07 s26"
+ }
+]

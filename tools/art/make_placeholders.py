@@ -408,6 +408,34 @@ def banner_harbour():
         yy = H * (0.72 + i * 0.05); d.line([(W * (0.05 + (i % 3) * 0.3), yy), (W * (0.2 + (i % 3) * 0.3), yy)], fill=(150, 176, 176), width=3)
     save("banner-fin201.webp", finish(to_arr(im), 83, wobble=3.0, vignette=0.42, crackle=0.1), q=82, kind="banner")
 
+def banner_treasury():
+    """FIN 201 Final: the treasury in the Temple of Saturn at the head of the Forum, where every account is settled."""
+    W, H = 960, 640
+    a = banner_base(W, H, [(0, (78, 96, 108)), (0.38, (206, 168, 112)), (0.6, (246, 220, 150)), (1, (246, 220, 150))], (0.5, 0.44))
+    im = to_img(a); d = ImageDraw.Draw(im)
+    hills(im, ridge_line(W, H * 0.64, H * 0.1, 5, 91), (148, 146, 122))
+    # the paved way and the steps
+    d.polygon([(W * 0.36, H * 0.74), (W * 0.64, H * 0.74), (W * 0.98, H), (W * 0.02, H)], fill=(190, 172, 132))
+    for i in range(8): d.line([(W * (0.36 - i * 0.043), H * (0.74 + i * 0.033)), (W * (0.64 + i * 0.043), H * (0.74 + i * 0.033))], fill=(154, 136, 100), width=3)
+    d.rectangle([W * 0.2, H * 0.66, W * 0.8, H * 0.74], fill=(214, 196, 160)); d.rectangle([W * 0.2, H * 0.7, W * 0.8, H * 0.74], fill=(176, 156, 122))
+    # eight tall columns under a deep entablature
+    d.rectangle([W * 0.21, H * 0.2, W * 0.79, H * 0.27], fill=(238, 224, 190)); d.rectangle([W * 0.21, H * 0.255, W * 0.79, H * 0.27], fill=(170, 146, 112))
+    d.polygon([(W * 0.2, H * 0.2), (W * 0.5, H * 0.07), (W * 0.8, H * 0.2)], fill=(226, 208, 172)); d.polygon([(W * 0.27, H * 0.19), (W * 0.5, H * 0.095), (W * 0.73, H * 0.19)], fill=(150, 118, 92))
+    d.rectangle([W * 0.25, H * 0.27, W * 0.75, H * 0.66], fill=(66, 54, 44))
+    for i in range(8):
+        x = W * (0.235 + i * 0.0757); d.rectangle([x - 14, H * 0.27, x + 14, H * 0.66], fill=(242, 230, 200)); d.rectangle([x + 4, H * 0.27, x + 14, H * 0.66], fill=(192, 172, 142))
+        d.rectangle([x - 19, H * 0.27, x + 19, H * 0.286], fill=(226, 208, 172)); d.rectangle([x - 19, H * 0.644, x + 19, H * 0.66], fill=(226, 208, 172))
+    # the bronze door, ajar, and the strongboxes on the steps
+    d.rectangle([W * 0.46, H * 0.42, W * 0.54, H * 0.66], fill=(130, 96, 44)); d.rectangle([W * 0.5, H * 0.42, W * 0.54, H * 0.66], fill=(236, 190, 96))
+    for x, wd, col in ((0.33, 58, (106, 74, 46)), (0.4, 44, (124, 88, 52)), (0.63, 62, (106, 74, 46))):
+        bx = W * x; by = H * 0.79
+        d.rectangle([bx - wd, by - 44, bx + wd, by], fill=col); d.rectangle([bx - wd, by - 52, bx + wd, by - 40], fill=(86, 58, 36))
+        d.rectangle([bx - 7, by - 34, bx + 7, by - 16], fill=(214, 172, 86))
+    for i in range(9): d.ellipse([W * 0.36 + i * 13, H * 0.728 - (i % 3) * 5, W * 0.36 + i * 13 + 15, H * 0.742 - (i % 3) * 5], fill=(226, 186, 92))
+    for x, hh in ((0.07, 240), (0.14, 190), (0.88, 210), (0.95, 250)): cypress(d, W * x, H * 0.88, hh, (60, 76, 50))
+    hills(im, ridge_line(W, H * 0.98, H * 0.04, 14, 93), (64, 58, 40))
+    save("banner-fin201f.webp", finish(to_arr(im), 91, wobble=3.0, vignette=0.42, crackle=0.1), q=82, kind="banner")
+
 
 # ---------------------------------------------------------------- the other places (stand-ins, same hand as the camp)
 def columns(d, xs, y0, y1, w, colour, shade):
@@ -534,7 +562,7 @@ JOBS = [
     ("tex-cloth.webp", lambda: save("tex-cloth.webp", cloth(256, 9), 86, "texture")),
     ("scene-atrium.webp", atrium), ("scene-camp.webp", camp), ("scene-triumph.webp", triumph),
     ("scene-wartable.webp", wartable), ("scene-library.webp", library), ("scene-colosseum.webp", colosseum), ("scene-market.webp", market), ("scene-curia.webp", curia), ("scene-gate.webp", gate),
-    ("banner-mark201.webp", banner_forum), ("banner-mark201f.webp", banner_capitol), ("banner-fin201.webp", banner_harbour),
+    ("banner-mark201.webp", banner_forum), ("banner-mark201f.webp", banner_capitol), ("banner-fin201.webp", banner_harbour), ("banner-fin201f.webp", banner_treasury),
 ]
 
 made = {}

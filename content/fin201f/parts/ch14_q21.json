@@ -1,0 +1,653 @@
+[
+ {
+  "id": "q14-2021",
+  "concept": "c14-wacc-with-preferred",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "In a WACC table with a loan, bonds, preferred shares and ordinary shares, which rows are multiplied by (1 − T) before weighting?",
+  "options": [
+   "Only the loan and the bonds",
+   "The loan, bonds and preferred shares",
+   "The bonds and the preferred shares",
+   "All four rows",
+   "Only the ordinary shares"
+  ],
+  "answer": 0,
+  "explanation": "Interest-paying debt (loans and bonds) earns the tax deduction. Preferred and ordinary dividends come out of after-tax profit, so their costs go in as they are. The professor adds one exception: a preferred issue set up to pay interest would also get (1 − T).",
+  "source": "generated",
+  "ref": "L08 s27-28"
+ },
+ {
+  "id": "q14-2022",
+  "concept": "c14-wacc-with-preferred",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "A firm's preferred shares have a fixed dividend and rank ahead of ordinary shares, much like debt. How does the WACC treat the two differently?",
+  "options": [
+   "Preferred costs get (1 − T) because the dividend is fixed, and debt costs do not",
+   "Both get (1 − T) because both are fixed payments to investors",
+   "Preferred is left out of V because it is not debt",
+   "Preferred is costed with CAPM, since it is a share",
+   "Preferred costs go in without (1 − T), while debt costs get (1 − T)"
+  ],
+  "answer": 4,
+  "explanation": "Fixed payments do not decide the tax treatment: interest is deductible, dividends are not. So preferred is costed as D/P0 with no (1 − T), but it still belongs in V. A preferred share is a perpetuity, so D/P0 rather than CAPM is the lecture's method.",
+  "source": "generated",
+  "ref": "L08 s23"
+ },
+ {
+  "id": "q14-2023",
+  "concept": "c14-wacc-with-preferred",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "A firm's bonds yield 6.0% before tax and its preferred shares yield 6.5%, with a 30% tax rate. Why is the preferred shares' cost to the firm higher than the bonds' cost?",
+  "options": [
+   "Preferred shares are riskier, so the firm must pay them the full 6.5% plus a premium",
+   "The firm pays tax on the bond interest but not on the preferred dividends",
+   "Bondholders accept 6.0% because they are first in line in a takeover",
+   "The bonds cost 4.2% after tax, but preferred dividends get no tax shield"
+  ],
+  "answer": 3,
+  "explanation": "The after-tax cost of the debt is 6.0% × 0.70 = 4.2% while the preferred stays at 6.5%, a gap created by the interest tax shield. Preferred's higher before-tax yield reflects its lower ranking, but the tax treatment widens the gap.",
+  "source": "generated",
+  "ref": "L08 s23; TB 14 Q&P 9"
+ },
+ {
+  "id": "q14-2024",
+  "concept": "c14-wacc-with-preferred",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Alder Foods has, at market value, 20% debt costing 5.6% EAR before tax, 10% preferred shares costing 7.2%, and 70% ordinary shares costing 11.0%. The tax rate is 25%. What is its WACC?",
+  "options": [
+   "9.54%",
+   "9.08%",
+   "9.26%",
+   "8.54%",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "WACC = 0.20 × 5.6% × 0.75 + 0.10 × 7.2% + 0.70 × 11.0% = 0.84% + 0.72% + 7.70% = 9.26%. Forgetting the tax shield gives 9.54%, taxing the preferred too gives 9.08%, and dropping the preferred term gives 8.54%.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 9 variant"
+ },
+ {
+  "id": "q14-2025",
+  "concept": "c14-wacc-with-preferred",
+  "also": [
+   "c14-market-value-weights",
+   "c14-cost-of-preferred"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Prairie Telecom has 25,000 bonds ($1,000 face) quoted at 98.4 and yielding 5.3% EAR; 1.2 million preferred shares with a $25 par value, a 5.5% dividend rate and a market price of $24.50; and 4.0 million ordinary shares at $31 with a beta of 0.9. T-bills yield 3.2%, the market risk premium is 6.1% and the tax rate is 28%. What is its WACC? Answer in % per annum to 2 decimals.",
+  "answer": 7.51,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "(24.6*5.3*0.72+29.4*(1.375/24.5*100)+124.0*(3.2+0.9*6.1))/178.0",
+  "steps": [
+   {
+    "label": "Total market value V ($M)",
+    "value": 178.0,
+    "check": "178.0",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "k_P = (0.055 × 25)/24.50",
+    "value": 5.6122,
+    "check": "1.375/24.5*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "k_E = 3.2% + 0.9 × 6.1%",
+    "value": 8.69,
+    "check": "3.2+0.9*6.1",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "WACC",
+    "value": 7.5081,
+    "check": "(24.6*5.3*0.72+29.4*(1.375/24.5*100)+124.0*(3.2+0.9*6.1))/178.0",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "D = 25,000 × 1,000 × 0.984 = $24.6M; P = 1.2M × 24.50 = $29.4M; E = 4.0M × 31 = $124M; V = $178.0M.",
+   "k_P = 1.375/24.50 = 5.6122% (today's price, not par); k_E = 3.2% + 0.9 × 6.1% = 8.69%; after-tax k_D = 5.3% × 0.72 = 3.816%.",
+   "WACC = (24.6 × 3.816% + 29.4 × 5.6122% + 124 × 8.69%)/178.0 = 7.51%."
+  ],
+  "keystrokes": [
+   "25000 × 1000 × 0.984 = 24,600,000",
+   "1.375 ÷ 24.5 = 0.056122",
+   "3.2 + 0.9 × 6.1 = 8.69",
+   "Weighted sum ÷ 178.0"
+  ],
+  "errors": [
+   {
+    "id": "taxed-preferred",
+    "label": "Applied (1 − T) to the preferred",
+    "value": 7.2485,
+    "check": "(24.6*5.3*0.72+29.4*(1.375/24.5*100)*0.72+124.0*(3.2+0.9*6.1))/178.0",
+    "explain": "Preferred dividends are paid from after-tax profit."
+   },
+   {
+    "id": "left-out-preferred",
+    "label": "Left the preferred out of V",
+    "value": 7.8831,
+    "check": "(24.6*5.3*0.72+124.0*(3.2+0.9*6.1))/(24.6+124.0)",
+    "explain": "Preferred shares belong in V; their market value is $29.4M."
+   },
+   {
+    "id": "forgot-tax",
+    "label": "Left out (1 − T)",
+    "value": 7.7131,
+    "check": "(24.6*5.3+29.4*(1.375/24.5*100)+124.0*(3.2+0.9*6.1))/178.0",
+    "explain": "The bond term needs (1 − 0.28)."
+   }
+  ],
+  "explanation": "Weights 13.8%, 16.5% and 69.7%; costs 3.816%, 5.612% and 8.69%; WACC = 7.51% per annum.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 9 variant"
+ },
+ {
+  "id": "q14-2026",
+  "concept": "c14-wacc-with-preferred",
+  "also": [
+   "c14-flotation-costs",
+   "c14-cost-of-preferred"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Tamarack Foods plans a new issue of preferred shares at their current market price. The preferred issue is $20M (800,000 shares at $25 paying $1.60), and issue costs are 6% of the price. Its debt is $40M costing 6.0% EAR before tax, and ordinary shares are $90M with a cost of 10.5%. The tax rate is 30%. Using the lecture's method for the new preferred, what is the WACC? Answer in % per annum to 2 decimals.",
+  "answer": 8.33,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "(40*6*0.7+20*(1.6/(25*0.94)*100)+90*10.5)/150",
+  "steps": [
+   {
+    "label": "k_P = 1.60/(25 × 0.94)",
+    "value": 6.8085,
+    "check": "1.6/(25*0.94)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "After-tax k_D",
+    "value": 4.2,
+    "check": "6*0.7",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "WACC",
+    "value": 8.3278,
+    "check": "(40*6*0.7+20*(1.6/(25*0.94)*100)+90*10.5)/150",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "k_P = 1.60/(25 × 0.94) = 1.60/23.50 = 6.8085% (net price); the weight uses the full $20M.",
+   "After-tax k_D = 6.0% × 0.70 = 4.2%.",
+   "V = 40 + 20 + 90 = $150M; WACC = (40 × 4.2% + 20 × 6.8085% + 90 × 10.5%)/150 = 8.33%."
+  ],
+  "keystrokes": [
+   "1.6 ÷ (25 × 0.94) = 0.068085",
+   "(40 × 4.2 + 20 × 6.8085 + 90 × 10.5) ÷ 150"
+  ],
+  "errors": [
+   {
+    "id": "ignored-flotation",
+    "label": "Ignored the issue costs",
+    "value": 8.2733,
+    "check": "(40*6*0.7+20*(1.6/25*100)+90*10.5)/150",
+    "explain": "The lecture divides the dividend by the net price P0(1 − F)."
+   },
+   {
+    "id": "taxed-preferred",
+    "label": "Applied (1 − T) to the preferred",
+    "value": 8.0555,
+    "check": "(40*6*0.7+20*(1.6/(25*0.94)*100)*0.7+90*10.5)/150",
+    "explain": "Preferred dividends get no tax shield."
+   }
+  ],
+  "explanation": "k_P with issue costs is 6.8085%; weights stay at full market value; WACC = 8.33% per annum.",
+  "source": "generated",
+  "ref": "L08 s23, s27"
+ },
+ {
+  "id": "q14-2027",
+  "concept": "c14-wacc-npv",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Which project can be evaluated using the firm's WACC as the discount rate?",
+  "options": [
+   "A first venture into a different industry with a higher beta",
+   "A cost-saving machine in the firm's existing core business",
+   "A division with a much lower beta than the rest of the firm",
+   "A project financed entirely by one new bond issue at 5%",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "The WACC is the right rate for projects with the same risk as the firm's existing activities, such as cost savings or expansion in the core business. Different-risk projects need their own rate, and the source of the funding does not set the rate.",
+  "source": "generated",
+  "ref": "L08 s28"
+ },
+ {
+  "id": "q14-2028",
+  "concept": "c14-wacc-npv",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "A firm discounts the after-tax cash flows of a core-business expansion at its WACC. Which step would be a MISTAKE?",
+  "options": [
+   "Using the after-tax cost of debt for the debt term inside the WACC",
+   "Weighting each source by its market value in the WACC",
+   "Also subtracting interest expense from the project's cash flows",
+   "Accepting the project when its NPV at the WACC is positive"
+  ],
+  "answer": 2,
+  "explanation": "Financing costs are already in the WACC, so deducting interest from the cash flows counts them twice and biases NPV down. The other three steps are correct.",
+  "source": "generated",
+  "ref": "L08 s28; TB 14.5"
+ },
+ {
+  "id": "q14-2029",
+  "concept": "c14-wacc-npv",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why is the WACC a suitable discount rate only for projects whose risk matches the firm's?",
+  "options": [
+   "It is the lowest rate the firm can borrow at, so it suits every kind of project",
+   "It already includes the project's own cash flows in its weights",
+   "It measures the firm's profit margin, so it applies to any project at all",
+   "It reflects the firm's overall business risk, not the project's own risk"
+  ],
+  "answer": 3,
+  "explanation": "The cost of capital depends on the risk of the use of funds. The WACC is an average over the firm's existing activities, so a project with different systematic risk needs its own required return.",
+  "source": "generated",
+  "ref": "L08 s28-29"
+ },
+ {
+  "id": "q14-2030",
+  "concept": "c14-wacc-npv",
+  "also": [
+   "c14-wacc-debt-equity"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Sterling Bakeries has a target debt-equity ratio of 0.4, a before-tax cost of debt of 6.2%, a cost of equity of 11.4% and a tax rate of 30%. A new line in its core business costs $8.0M and brings after-tax cash flows of $2.2M a year for 5 years. What is the project's NPV? Answer in $ million to 2 decimals.",
+  "answer": 0.47,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "-8+2.2*(1-(1+(0.4/1.4*6.2*0.7+1/1.4*11.4)/100)**-5)/((0.4/1.4*6.2*0.7+1/1.4*11.4)/100)",
+  "steps": [
+   {
+    "label": "WACC with w_D = 0.4/1.4",
+    "value": 9.3829,
+    "check": "(0.4/1.4*6.2*0.7+1/1.4*11.4)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "PV of the five inflows ($M)",
+    "value": 8.4729,
+    "check": "2.2*(1-(1+(0.4/1.4*6.2*0.7+1/1.4*11.4)/100)**-5)/((0.4/1.4*6.2*0.7+1/1.4*11.4)/100)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.02
+    }
+   },
+   {
+    "label": "NPV",
+    "value": 0.4729,
+    "check": "-8+2.2*(1-(1+(0.4/1.4*6.2*0.7+1/1.4*11.4)/100)**-5)/((0.4/1.4*6.2*0.7+1/1.4*11.4)/100)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.02
+    }
+   }
+  ],
+  "solution": [
+   "w_D = 0.4/1.4 = 28.57%, w_E = 71.43%. WACC = 0.2857 × 6.2% × 0.70 + 0.7143 × 11.4% = 1.240% + 8.143% = 9.383%.",
+   "PV of the inflows = 2.2 × [1 − 1.09383^−5]/0.09383 = $8.47M.",
+   "NPV = −8.0 + 8.47 = $0.47M: accept (same risk as the firm)."
+  ],
+  "keystrokes": [
+   "WACC = 9.383%",
+   "N = 5, I/Y = 9.383, PMT = 2.2, FV = 0, CPT PV = 8.47",
+   "NPV = PV − 8.0"
+  ],
+  "errors": [
+   {
+    "id": "forgot-tax",
+    "label": "Used a WACC with no (1 − T)",
+    "value": 0.358,
+    "check": "-8+2.2*(1-(1+(0.4/1.4*6.2+1/1.4*11.4)/100)**-5)/((0.4/1.4*6.2+1/1.4*11.4)/100)",
+    "explain": "The debt term needs (1 − 0.30) in the discount rate."
+   },
+   {
+    "id": "equity-rate",
+    "label": "Discounted at the cost of equity only",
+    "value": 0.0498,
+    "check": "-8+2.2*(1-(1.114)**-5)/0.114",
+    "explain": "The firm's overall rate is the WACC, not k_E."
+   },
+   {
+    "id": "interest-deducted",
+    "label": "Subtracted the interest from the cash flows too",
+    "value": -0.0729,
+    "check": "-8+(2.2-0.4/1.4*6.2/100*8)*(1-(1+(0.4/1.4*6.2*0.7+1/1.4*11.4)/100)**-5)/((0.4/1.4*6.2*0.7+1/1.4*11.4)/100)",
+    "explain": "Financing costs are already in the WACC; deducting interest counts them twice."
+   }
+  ],
+  "explanation": "WACC 9.383%; PV of inflows $8.47M; NPV = +$0.47M, so accept.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 32 variant"
+ },
+ {
+  "id": "q14-2031",
+  "concept": "c14-wacc-npv",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Delta Grain can invest $15.0M in a project whose after-tax cash flow was $0.90M in its first test year and is expected to grow at 3% a year for ever, starting next year (so next year's cash flow is $0.927M). The project has the firm's risk and the WACC is 8.5%. What is its NPV, in $ million?",
+  "options": [
+   "−$4.41M",
+   "−$6.94M",
+   "+$16.85M",
+   "+$1.85M",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "CF1 = 0.927, so PV = 0.927/(0.085 − 0.03) = $16.85M and NPV = 16.85 − 15.0 = +$1.85M. Treating the cash flow as a no-growth perpetuity gives −$4.41M, adding g to the rate gives −$6.94M, and $16.85M is the PV before subtracting the cost.",
+  "source": "generated",
+  "ref": "L08 s28; TB 14 Q&P 32"
+ },
+ {
+  "id": "q14-2032",
+  "concept": "c14-wacc-npv",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A borderline project has an NPV of exactly zero at the firm's current WACC. If market rates fall and the WACC drops, what happens to the project's NPV and decision?",
+  "options": [
+   "The NPV stays at zero, because the IRR has not changed",
+   "NPV turns positive, because the cash flows are discounted at a lower rate",
+   "The NPV becomes negative, because the project's IRR falls along with the WACC",
+   "The project's IRR rises above the new WACC, so NPV falls"
+  ],
+  "answer": 1,
+  "explanation": "At NPV = 0 the IRR equals the WACC. The IRR depends on the cash flows alone and does not move, so a lower WACC puts the IRR above the hurdle and NPV turns positive: accept.",
+  "source": "generated",
+  "ref": "L08 s28"
+ },
+ {
+  "id": "q14-2033",
+  "concept": "c14-wacc-npv",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 3,
+  "stem": "Hawthorne Dairy can borrow exactly $10M at 5.5% to fund a core-business expansion. Its WACC is 8.9%. Which discount rate is correct for the project's NPV?",
+  "options": [
+   "5.5%, because that is what this project's funding costs",
+   "The WACC of 8.9%, because the project has the firm's risk",
+   "The after-tax 5.5% × (1 − T), because the loan pays for it",
+   "The cost of equity, because the project adds to the firm's shares"
+  ],
+  "answer": 1,
+  "explanation": "The use, not the source, sets the cost of capital (Fisher separation). The core expansion carries the firm's risk, so the WACC applies whichever source pays for it.",
+  "source": "generated",
+  "ref": "L08 s5, s28; TB 14 CTQ 3"
+ },
+ {
+  "id": "q14-2034",
+  "concept": "c14-project-risk-sml",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "On the SML diagram with a horizontal WACC line, how does an incorrectly rejected project differ from an incorrectly accepted one?",
+  "options": [
+   "It lies above the WACC line but below the SML, and it has higher beta than the firm",
+   "It lies below both the WACC line and the SML, and it has lower beta",
+   "It lies above both the WACC line and the SML, and it has higher beta",
+   "It lies below the WACC line but above the SML, and it has lower beta than the firm",
+   "It lies below the WACC line but above the SML, and it has higher beta than the firm"
+  ],
+  "answer": 3,
+  "explanation": "A low-beta project can have a return under the firm's WACC yet above the SML rate for its own beta: the WACC rule rejects a value-creating project. A high-beta project above the WACC but below the SML is the incorrect acceptance.",
+  "source": "generated",
+  "ref": "L08 s30-31"
+ },
+ {
+  "id": "q14-2035",
+  "concept": "c14-project-risk-sml",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "Why does using one firm-wide WACC for every division tend to make a firm riskier over time?",
+  "options": [
+   "Safe divisions are always forced to use a higher beta",
+   "The WACC rises every time a risky project is accepted",
+   "Risky divisions clear a hurdle that is too low for them and win more funding",
+   "Lenders refuse to finance low-risk divisions once the firm becomes more diversified"
+  ],
+  "answer": 2,
+  "explanation": "A single hurdle sits too low for high-beta divisions (incorrect acceptance) and too high for low-beta ones (incorrect rejection), so capital drifts toward risk. Divisional costs of capital avoid this.",
+  "source": "generated",
+  "ref": "L08 s31"
+ },
+ {
+  "id": "q14-2036",
+  "concept": "c14-project-risk-sml",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A project has β = 1.35 and an IRR of 11.3%. The firm's WACC is 9.8%, T-bills yield 3.2% and the market is expected to return 9.6%. What is the project's required return and the correct decision?",
+  "options": [
+   "11.84%; accept, because the IRR beats the WACC",
+   "9.80%; accept, because the IRR beats the WACC",
+   "8.64%; accept, because the IRR beats the required return",
+   "16.16%; reject, because the IRR is below the required return",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "Required return = 3.2% + 1.35 × (9.6% − 3.2%) = 11.84%. The IRR of 11.3% is below it, so reject; the correct pair '11.84%; reject' is not listed. Using the WACC would wrongly accept. 8.64% is 1.35 × 6.4%, leaving out R_F, and 16.16% multiplies β by the market return.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 17 variant"
+ },
+ {
+  "id": "q14-2037",
+  "concept": "c14-project-risk-sml",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A project has an expected return (IRR) of 13.5%. The risk-free rate is 4.0% and the market risk premium is 7.5%. What is the highest project beta at which the project is still acceptable on the SML? Answer as a number to 2 decimals.",
+  "answer": 1.27,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(13.5-4)/7.5",
+  "steps": [
+   {
+    "label": "IRR − R_F",
+    "value": 9.5,
+    "check": "13.5-4",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Break-even beta",
+    "value": 1.2667,
+    "check": "(13.5-4)/7.5",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Accept if IRR ≥ R_F + β × MRP, so 13.5 ≥ 4 + 7.5β.",
+   "β ≤ (13.5 − 4)/7.5 = 1.27.",
+   "Above β ≈ 1.27 the required return exceeds 13.5% and the project should be rejected."
+  ],
+  "keystrokes": [
+   "(13.5 − 4) ÷ 7.5 = 1.2667"
+  ],
+  "errors": [
+   {
+    "id": "forgot-rf",
+    "label": "Divided the IRR by the premium without subtracting R_F",
+    "value": 1.8,
+    "check": "13.5/7.5",
+    "explain": "The SML starts at R_F: IRR = R_F + β × premium."
+   },
+   {
+    "id": "market-return",
+    "label": "Divided by the market return (4 + 7.5 = 11.5)",
+    "value": 0.8261,
+    "check": "(13.5-4)/11.5",
+    "explain": "β multiplies the premium E[R_M] − R_F, not the market return."
+   },
+   {
+    "id": "wrong-direction",
+    "label": "Added R_F instead of subtracting",
+    "value": 2.3333,
+    "check": "(13.5+4)/7.5",
+    "explain": "Move R_F to the other side with a minus sign."
+   }
+  ],
+  "explanation": "Solve 13.5 = 4 + β × 7.5: β = 1.27. Projects with a higher beta than that fail the SML test, whatever the firm's own WACC is.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 17 variant"
+ },
+ {
+  "id": "q14-2038",
+  "concept": "c14-pure-play-subjective",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Cobalt Mining (WACC 8.8%) will enter lithium production. A company that does only lithium production has an unlevered beta of 1.2. T-bills yield 3.0% and the market risk premium is 5.5%. Using the pure play approach, what discount rate fits the project?",
+  "options": [
+   "8.80%",
+   "6.60%",
+   "12.10%",
+   "9.60%",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "k_project = R_F + β_pure play × MRP = 3.0% + 1.2 × 5.5% = 9.60%. Using the firm's own WACC (8.80%) ignores the project's different risk, 6.60% leaves out R_F, and 12.10% adds the premium to R_F and then adds β times R_F.",
+  "source": "generated",
+  "ref": "L08 s32; TB 14 Q&P 22 variant"
+ },
+ {
+  "id": "q14-2039",
+  "concept": "c14-pure-play-subjective",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Management of a trucking company adds 2% to its WACC for new-technology projects and subtracts 1% for routine truck replacements. This is an example of:",
+  "options": [
+   "The pure play approach",
+   "The SML approach",
+   "The subjective approach",
+   "The weighted average flotation cost method",
+   "Fisher's separation theorem"
+  ],
+  "answer": 2,
+  "explanation": "Adjusting the firm's WACC up or down by project class, by judgement, is the subjective approach. A pure play would take the rate from firms focused on the same business. Fisher's theorem is about separating financing from investing.",
+  "source": "generated",
+  "ref": "L08 s32"
+ },
+ {
+  "id": "q14-2040",
+  "concept": "c14-pure-play-subjective",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "A bank's division wants to price a project in a new industry. Which would NOT be a reasonable way to set its discount rate?",
+  "options": [
+   "Use the beta of a company that only operates in that industry",
+   "Add a risk premium to the bank's WACC for new-industry projects",
+   "Use the SML with a beta estimated from focused comparables",
+   "Use a beta of 1.0, the market's average, for every industry"
+  ],
+  "answer": 3,
+  "explanation": "Market beta is 1.0 by definition and says nothing about the project's risk. A pure play, a subjective premium on the WACC, or the SML at a pure play beta each tries to measure the project's own risk.",
+  "source": "generated",
+  "ref": "L08 s32"
+ },
+ {
+  "id": "q14-2041",
+  "concept": "c14-pure-play-subjective",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "Why does the subjective approach usually beat using one WACC for every project, even though it can misclassify some projects?",
+  "options": [
+   "It removes the need to estimate the market risk premium or any project betas at all",
+   "It guarantees that no safe project is ever rejected and no risky one accepted",
+   "Most projects end up nearer their true risk level, so there are fewer errors",
+   "It uses market data, so the adjustment is objective rather than judgemental"
+  ],
+  "answer": 2,
+  "explanation": "A rough class-by-class adjustment still raises the hurdle for risky projects and lowers it for safe ones, so there are fewer wrong decisions than with one rate. It is judgement, so some projects are still misclassified.",
+  "source": "generated",
+  "ref": "L08 s32"
+ }
+]

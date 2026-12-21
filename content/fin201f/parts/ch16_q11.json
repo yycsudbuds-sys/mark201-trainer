@@ -1,0 +1,196 @@
+[
+ {
+  "id": "q16-1041",
+  "concept": "c16-interest-tax-shield",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does the interest rate not affect the present value of the shield on permanent debt?",
+  "options": [
+   "The yearly shield rises with k_D but is discounted at k_D too, so the rate cancels",
+   "Interest is not tax deductible when the rate is above the market rate for the firm",
+   "The shield is paid only when the debt matures, so the rate does not matter",
+   "Debt is always issued at a rate equal to the tax rate, so it cancels"
+  ],
+  "answer": 0,
+  "explanation": "PV = (k_D D T_C)/k_D = D T_C, because the shield has the same risk as the debt and is discounted at k_D. A higher rate means more shield each year, but each dollar is worth less today by the same factor.",
+  "source": "generated",
+  "ref": "L09 s22-25"
+ },
+ {
+  "id": "q16-1042",
+  "concept": "c16-interest-tax-shield",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "Rainier Ltd. has large tax-loss carry-forwards and expects to pay no corporate tax for many years. What is the value of the interest tax shield on new debt?",
+  "options": [
+   "Little or none, because there is no tax bill for interest to reduce",
+   "D x T_C using the statutory rate, whatever the firm's income",
+   "Larger than usual, because losses make debt riskier",
+   "The same as for any taxpaying firm, because interest is always deductible"
+  ],
+  "answer": 0,
+  "explanation": "The shield exists only to the extent that interest reduces the tax actually paid. A firm that pays no tax gets no benefit, which is why large, profitable taxpayers are the natural borrowers in the trade-off theory.",
+  "source": "generated",
+  "ref": "L09 s21-24"
+ },
+ {
+  "id": "q16-1043",
+  "concept": "c16-interest-tax-shield",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Firms X and Y each plan to borrow $10 million of permanent debt. X pays tax at 35% and Y at 15%. Which statement is correct?",
+  "options": [
+   "X gains $1.5 million of shield value and Y gains $3.5 million",
+   "Both gain $2.5 million",
+   "X gains $3.5 million of shield value and Y gains $1.5 million",
+   "X gains $6.5 million and Y gains $8.5 million"
+  ],
+  "answer": 2,
+  "explanation": "The shield's present value is D x T_C: 10 x 35% = $3.5M for X and 10 x 15% = $1.5M for Y. The higher-taxed firm gains more. The $6.5M and $8.5M figures use (1 - T_C) instead of T_C.",
+  "source": "generated",
+  "ref": "L09 s22-25"
+ },
+ {
+  "id": "q16-1044",
+  "concept": "c16-interest-tax-shield",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly contrasts the interest tax shield with the CCA tax shield of chapter 10?",
+  "options": [
+   "The interest shield comes from deductible depreciation; the CCA shield comes from deductible interest",
+   "Both come from deductible interest, but CCA applies to bonds",
+   "Interest shield: deductible interest on financing; CCA shield: deductible depreciation on assets",
+   "Neither lowers the firm's tax bill"
+  ],
+  "answer": 2,
+  "explanation": "Both reduce taxable income. The interest tax shield is a financing effect (interest on debt is deductible), while the CCA shield is an investment effect (depreciation on assets is deductible). Saying the interest shield comes from depreciation and the CCA shield from interest swaps the two.",
+  "source": "generated",
+  "ref": "L09 s22-25; TB 10"
+ },
+ {
+  "id": "q16-1045",
+  "concept": "c16-mm1-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A theory says a firm's value rises with leverage by the present value of the interest tax shield, V_L = V_U + D x T_C. Which theory is this?",
+  "options": [
+   "MM Proposition I without taxes (1958)",
+   "MM Proposition II without taxes",
+   "MM Proposition I with corporate taxes (1963)",
+   "The static trade-off theory with distress costs",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "V_L = V_U + D T_C is Modigliani and Miller's 1963 proposition I with corporate taxes. The static trade-off theory subtracts the present value of financial distress and agency costs from this expression.",
+  "source": "generated",
+  "ref": "L09 s22-31"
+ },
+ {
+  "id": "q16-1046",
+  "concept": "c16-mm1-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why is a levered firm worth more than an otherwise identical unlevered firm when there is a corporate tax?",
+  "options": [
+   "Debt is always cheaper than equity, so the firm's cash flows are discounted at a lower rate",
+   "The tax paid shrinks by T_C times interest, so more of the cash flow goes to investors",
+   "Investors can borrow more cheaply than the firm",
+   "Debt reduces the firm's business risk"
+  ],
+  "answer": 1,
+  "explanation": "Interest is paid out before tax, so the government's slice of the same EBIT falls by T_C x interest and the total going to debt and equity investors rises. The value gain is the present value of that tax saving. Cheaper debt alone does not raise value (MM II offsets it), and debt does not change business risk.",
+  "source": "generated",
+  "ref": "L09 s22-25"
+ },
+ {
+  "id": "q16-1047",
+  "concept": "c16-mm1-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 3,
+  "stem": "Which statement about V_L = V_U + D x T_C is NOT correct?",
+  "options": [
+   "It assumes permanent debt",
+   "Plotted against D, V_L is a straight line with slope T_C",
+   "The gain is T_C times the firm's value",
+   "Taken alone, it implies that 100% debt is optimal",
+   "It ignores bankruptcy and agency costs"
+  ],
+  "answer": 2,
+  "explanation": "The gain is T_C times the debt, not the firm's total value. The line has slope T_C, taken alone it points to maximum debt, and it leaves out the distress and agency costs that stop firms doing that.",
+  "source": "generated",
+  "ref": "L09 s22-31"
+ },
+ {
+  "id": "q16-1048",
+  "concept": "c16-mm1-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Orchard Ltd. expects EBIT of $60,000 a year forever, pays tax at 30%, has no debt and an unlevered cost of capital of 10%. It borrows $100,000 permanently and uses it to repurchase shares. What is the market value of its equity afterwards?",
+  "options": [
+   "$450,000",
+   "$320,000",
+   "$530,000",
+   "$350,000",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "V_U = 60,000 x 0.70/0.10 = $420,000. V_L = 420,000 + 0.30 x 100,000 = $450,000, so E = 450,000 - 100,000 = $350,000. $450,000 is V_L, not E; $320,000 forgets the tax shield; $530,000 values V_U with pre-tax EBIT.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 14"
+ },
+ {
+  "id": "q16-1049",
+  "concept": "c16-mm1-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Fletcher Ltd. has V_U = $800,000 and a tax rate of 30%. It borrows so that its permanent debt is 50% of its levered value. What is V_L?",
+  "options": [
+   "$800,000",
+   "$920,000",
+   "$941,176",
+   "$1,040,000",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "D = 0.5 V_L, so V_L = 800,000 + 0.30 x 0.5 V_L, which gives V_L = 800,000/(1 - 0.15) = $941,176. $920,000 takes the debt as 50% of V_U; $1,040,000 uses T x V_U as the gain; $800,000 ignores the shield.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 17"
+ },
+ {
+  "id": "q16-1050",
+  "concept": "c16-mm1-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "A consultant plots Slate Ltd.'s value against its debt and finds a straight line with slope 0.28, and concludes that Slate should borrow as much as it possibly can. What is the best response?",
+  "options": [
+   "T_C = 28% fits MM with taxes, but distress and agency costs bend the line down",
+   "The slope should equal the interest rate on the debt, so the data must be wrong",
+   "The line proves that the optimal capital structure is 100% debt financing for Slate",
+   "The slope should be zero because capital structure is irrelevant to value"
+  ],
+  "answer": 0,
+  "explanation": "A slope equal to the tax rate is what V_L = V_U + D T_C produces, but the formula leaves out the costs of bankruptcy and agency conflicts. Those grow with leverage, which is why the trade-off theory has an interior optimum rather than 100% debt.",
+  "source": "generated",
+  "ref": "L09 s22-34"
+ }
+]

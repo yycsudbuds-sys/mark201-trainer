@@ -32,5 +32,24 @@ check('single-chapter paper fills from that chapter', one.length === 10 && one.e
 // without a format: unchanged behaviour (proportional to concepts, any type)
 const plain = buildExam(CONTENT, state, { n: 19, chapters: new Set([8, 9, 10, 11, 12, 13]), rng });
 check('no format: still 19 distinct questions', plain.length === 19 && new Set(plain.map(q => q.id)).size === 19);
+// ---- the cumulative final: 60% final part, 20% each midterm part, about 11 typed answers in 36 ----
+{
+  const { PACK } = await import('../app/courses/fin201f/pack.js');
+  const C = PACK.content; const chOf = new Map(); for (const ch of C.chapters) for (const c of ch.concepts) chOf.set(c.id, ch.chapter);
+  const partOf = new Map(); for (const part of PACK.parts) for (const n of part.chapters) partOf.set(n, part.key);
+  const w = PACK.exam.format.weights; const sum = Object.values(w).reduce((a, b) => a + b, 0);
+  check('final: weights cover every chapter and sum to 1', C.chapters.every(ch => w[ch.chapter] > 0) && Math.abs(sum - 1) < 1e-9, sum.toFixed(4));
+  for (const part of PACK.parts) { const share = part.chapters.reduce((a, n) => a + (w[n] || 0), 0); check(`final: ${part.key} chapters carry ${Math.round(part.share * 100)}% of the weights`, Math.abs(share - part.share) < 0.011, share.toFixed(3)); }
+  for (const n of PACK.exam.sizes) {
+    const qs = buildExam(C, { questions: {}, concepts: {} }, { n, chapters: new Set(PACK.order), rng, format: PACK.exam.format });
+    const per = { final: 0, mid2: 0, mid1: 0 }; for (const q of qs) per[partOf.get(chOf.get(q.concept))]++;
+    const numeric = qs.filter(isNumeric).length; const want = n * 11 / 36;
+    check(`final: ${n} Q paper has ${n} distinct questions`, qs.length === n && new Set(qs.map(q => q.id)).size === n, qs.length);
+    check(`final: ${n} Q paper is about 60/20/20 by part`, Math.abs(per.final - n * 0.6) <= Math.max(2, n * 0.06) && Math.abs(per.mid2 - n * 0.2) <= Math.max(2, n * 0.06) && Math.abs(per.mid1 - n * 0.2) <= Math.max(2, n * 0.06), JSON.stringify(per));
+    check(`final: ${n} Q paper carries the typed share (about ${want.toFixed(1)})`, Math.abs(numeric - want) <= 2, `numeric ${numeric}`);
+  }
+  const part = PACK.parts[0]; const only = buildExam(C, { questions: {}, concepts: {} }, { n: 18, chapters: new Set(part.chapters), rng, format: PACK.exam.format });
+  check('final: a paper on the final part alone stays inside it', only.length === 18 && only.every(q => partOf.get(chOf.get(q.concept)) === 'final'), only.length);
+}
 console.log(fails ? `${fails} check(s) failed` : 'exam format test passed');
 process.exit(fails ? 1 : 0);

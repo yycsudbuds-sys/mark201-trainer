@@ -1,0 +1,859 @@
+[
+ {
+  "id": "q24-1041",
+  "concept": "c24-forwards-vs-futures",
+  "also": [],
+  "type": "tf",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Because futures are traded on an exchange, neither side faces any counterparty risk.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "The risk is not removed; it is borne by the clearing house, which protects itself with margin and daily settlement. Each trader's risk is that the clearing house fails, not that the other trader does.",
+  "source": "generated",
+  "ref": "L07 s6"
+ },
+ {
+  "id": "q24-1042",
+  "concept": "c24-forwards-vs-futures",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A firm holds a forward contract and wants to leave the position well before termination. What must it normally do?",
+  "options": [
+   "Sell the contract on the exchange at the posted price",
+   "Ask the clearing house to close its position",
+   "Make a new, offsetting forward contract",
+   "Wait for termination, since nothing else is possible",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "A forward has no easy exit, so the usual route is to enter a new contract that offsets the old one. There is no exchange or clearing house behind a forward, and waiting is not the only option, only the simplest one.",
+  "source": "generated",
+  "ref": "L07 s6"
+ },
+ {
+  "id": "q24-1043",
+  "concept": "c24-forwards-vs-futures",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement about security (collateral) is correct?",
+  "options": [
+   "Forwards need a margin account, while futures need none at all",
+   "Futures need margin; a forward needs none unless agreed",
+   "Both need margin amounts fixed by the clearing house",
+   "Neither needs any security, since neither one charges a premium"
+  ],
+  "answer": 1,
+  "explanation": "The table shows that a forward has no security, or collateral if the parties agree, while a futures trader must keep a margin account. The absence of a premium does not remove the need for margin, because margin is collateral and not a price.",
+  "source": "generated",
+  "ref": "L07 s6"
+ },
+ {
+  "id": "q24-1044",
+  "concept": "c24-forwards-vs-futures",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A grower's private forward with a local crusher is sometimes called 'flexible but fragile'. Which pair of features explains the label?",
+  "options": [
+   "Standardised terms, but with daily settlement through margin",
+   "Customised terms, but counterparty risk and no easy exit",
+   "An easy exit, but a margin account must be maintained daily",
+   "Clearing house cover, though terms are set by the exchange",
+   "Private terms, but protection from the clearing house"
+  ],
+  "answer": 1,
+  "explanation": "Flexibility comes from negotiating quantity, grade and date; fragility comes from counterparty risk borne by the two parties and no easy way out. The other pairs describe futures features.",
+  "source": "generated",
+  "ref": "L07 s6"
+ },
+ {
+  "id": "q24-1045",
+  "concept": "c24-forwards-vs-futures",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "A trader holds one futures contract through several days of price changes, and another trader holds an identical forward. Ignoring interest on the daily cash flows, how do their total gains over the life of the position compare?",
+  "options": [
+   "Same total; futures pay daily, the forward pays at the end",
+   "The futures total is larger, since each day brings a new gain",
+   "The forward total is larger, since no margin account is posted",
+   "They differ by the premium paid on the futures contract itself"
+  ],
+  "answer": 0,
+  "explanation": "Marking to market changes the timing of gains and losses, not the total: the daily settlements add up to (final price - opening price) x size, the same as the forward pays at termination. A futures contract has no premium, and margin is collateral, not a cost.",
+  "source": "generated",
+  "ref": "L07 s6; REV s22"
+ },
+ {
+  "id": "q24-1046",
+  "concept": "c24-forwards-vs-futures",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why do exchanges standardise futures contracts?",
+  "options": [
+   "It lets each hedger match its exact quantity and date",
+   "It removes the need for any margin account",
+   "It leaves counterparty risk with the two traders",
+   "Identical contracts make trading liquid",
+   "It makes delivery compulsory for every holder"
+  ],
+  "answer": 3,
+  "explanation": "When every contract has the same size, grade and delivery terms, buyers and sellers can trade and close out easily, which creates liquidity. Matching an exact quantity is the forward's advantage, margin remains necessary, and the clearing house, not the traders, bears counterparty risk.",
+  "source": "generated",
+  "ref": "L07 s6"
+ },
+ {
+  "id": "q24-1047",
+  "concept": "c24-margin-marking-to-market",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A trader goes long 4 WTI crude futures contracts (1,000 barrels each) at $70.50 per barrel and posts margin of $20,000. The contract settles at $71.20 at the end of day 1 and at $70.35 at the end of day 2. What is her margin balance after day 2, assuming no withdrawals or deposits?",
+  "options": [
+   "$22,200",
+   "$19,400",
+   "$20,600",
+   "$16,600",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Day 1 gain = (71.20 - 70.50) x 4,000 = +$2,800, so the balance is $22,800. Day 2 loss = (70.35 - 71.20) x 4,000 = -$3,400, so the balance is $19,400; equivalently 20,000 + (70.35 - 70.50) x 4,000. $22,200 measures day 2 from the opening price instead of yesterday's settlement, $20,600 reverses the sign (the short's view), and $16,600 uses only day 2's move.",
+  "source": "generated",
+  "ref": "L07 s6; HW 1020"
+ },
+ {
+  "id": "q24-1048",
+  "concept": "c24-margin-marking-to-market",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A trader sells 5 gold futures contracts (100 troy ounces each) at $2,410 per ounce and posts margin of $40,000. The contract settles at $2,398.50 at the end of day 1 and at $2,421.00 at the end of day 2. What is her margin balance after day 2?",
+  "options": [
+   "$45,500",
+   "$40,250",
+   "$28,750",
+   "$38,900",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "She is short, so day 1 gives +(2,410 - 2,398.50) x 500 = +$5,750 (balance $45,750) and day 2 gives -(2,421 - 2,398.50) x 500 = -$11,250, so the balance is $34,500 (equivalently 40,000 + (2,410 - 2,421) x 500), which is not listed. $45,500 reverses the sign and treats her as long. $40,250 measures day 2 from the opening price instead of yesterday's settlement. $28,750 uses only day 2's loss and leaves out day 1's gain. $38,900 forgets that she sold five contracts.",
+  "source": "generated",
+  "ref": "L07 s6; HW 1020"
+ },
+ {
+  "id": "q24-1049",
+  "concept": "c24-margin-marking-to-market",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A trader goes long one WTI futures contract (1,000 barrels) at $66.40 per barrel. It settles at $67.10, $66.25, $68.05 and $67.60 over four days. What is the total gain credited to her margin account over the four days?",
+  "options": [
+   "A loss of $450",
+   "A gain of $3,800",
+   "A gain of $1,200",
+   "A gain of $1,650",
+   "A loss of $1,200"
+  ],
+  "answer": 2,
+  "explanation": "The daily settlements add up to (final settlement - opening price) x size = (67.60 - 66.40) x 1,000 = $1,200: 700 - 850 + 1,800 - 450. A loss of $450 reports only the last day's move. $3,800 adds the sizes of the moves without their signs, $1,650 uses the highest settlement and not the last, and a loss of $1,200 reverses the sign.",
+  "source": "generated",
+  "ref": "L07 s6; REV s22"
+ },
+ {
+  "id": "q24-1050",
+  "concept": "c24-margin-marking-to-market",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A trader is long 10 Brent crude futures contracts (1,000 barrels each). The settlement price moves from $82.10 to $83.35 per barrel at the end of the day. How much is credited to her margin account for the day? Answer in $.",
+  "answer": 12500.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(83.35-82.10)*10*1000",
+  "steps": [
+   {
+    "label": "Price change per barrel",
+    "value": 1.25,
+    "check": "83.35-82.10",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Credit to the margin account",
+    "value": 12500.0,
+    "check": "(83.35-82.10)*10*1000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Daily gain (long) = (F_t - F_(t-1)) x contract size x N",
+   "= (83.35 - 82.10) x 1,000 x 10 = 1.25 x 10,000 = $12,500"
+  ],
+  "keystrokes": [
+   "83.35 - 82.10 = 1.25",
+   "1.25 x 10000 = 12,500"
+  ],
+  "errors": [
+   {
+    "id": "forgot-n",
+    "label": "Used one contract only",
+    "value": 1250.0,
+    "check": "(83.35-82.10)*1000",
+    "explain": "She holds 10 contracts, so the quantity is 10,000 barrels."
+   },
+   {
+    "id": "sign-reversed",
+    "label": "Debited the long",
+    "value": -12500.0,
+    "check": "(82.10-83.35)*10*1000",
+    "explain": "A rising price is a gain for the long, so the margin account is credited."
+   },
+   {
+    "id": "per-barrel",
+    "label": "Multiplied by 10 contracts but not by 1,000 barrels",
+    "value": 12.5,
+    "check": "(83.35-82.10)*10",
+    "explain": "Each contract covers 1,000 barrels, so the move must be multiplied by the contract size too."
+   }
+  ],
+  "explanation": "At each settlement the long is credited with the price change times the contract size times the number of contracts.",
+  "source": "generated",
+  "ref": "L07 s6"
+ },
+ {
+  "id": "q24-1051",
+  "concept": "c24-margin-marking-to-market",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A farm cooperative sells 6 corn futures contracts (5,000 bushels each) at $4.52 per bushel and posts margin of $9,000. The contract settles at $4.60, $4.48 and $4.41 at the ends of days 1, 2 and 3. Find the margin balance after each day. Answer with the balance after day 3 in $, assuming no withdrawals or deposits.",
+  "answer": 12300.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "9000+(4.52-4.60)*30000+(4.60-4.48)*30000+(4.48-4.41)*30000",
+  "steps": [
+   {
+    "label": "Balance after day 1",
+    "value": 6600.0,
+    "check": "9000+(4.52-4.60)*30000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Balance after day 2",
+    "value": 10200.0,
+    "check": "9000+(4.52-4.60)*30000+(4.60-4.48)*30000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Balance after day 3",
+    "value": 12300.0,
+    "check": "9000+(4.52-4.60)*30000+(4.60-4.48)*30000+(4.48-4.41)*30000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Short: daily gain = (F_(t-1) - F_t) x 5,000 x 6 = (F_(t-1) - F_t) x 30,000",
+   "Day 1: (4.52 - 4.60) x 30,000 = -$2,400, balance $6,600",
+   "Day 2: (4.60 - 4.48) x 30,000 = +$3,600, balance $10,200",
+   "Day 3: (4.48 - 4.41) x 30,000 = +$2,100, balance $12,300",
+   "Check: 9,000 + (4.52 - 4.41) x 30,000 = 9,000 + 3,300 = $12,300"
+  ],
+  "keystrokes": [
+   "4.52 - 4.60 = -0.08; x 30000 = -2,400; + 9000 = 6,600",
+   "4.60 - 4.48 = 0.12; x 30000 = 3,600; = 10,200",
+   "4.48 - 4.41 = 0.07; x 30000 = 2,100; = 12,300"
+  ],
+  "errors": [
+   {
+    "id": "sign-reversed",
+    "label": "Treated the cooperative as long",
+    "value": 5700.0,
+    "check": "9000-(4.52-4.60)*30000-(4.60-4.48)*30000-(4.48-4.41)*30000",
+    "explain": "The cooperative sold the futures, so falling prices credit its account."
+   },
+   {
+    "id": "wrong-reference",
+    "label": "Measured each day from the opening price",
+    "value": 11100.0,
+    "check": "9000+(4.52-4.60)*30000+(4.52-4.48)*30000+(4.52-4.41)*30000",
+    "explain": "Each day's change is measured from yesterday's settlement, not from the opening price, or earlier moves are counted twice."
+   },
+   {
+    "id": "one-contract",
+    "label": "Counted one contract only",
+    "value": 9550.0,
+    "check": "9000+(4.52-4.41)*5000",
+    "explain": "The cooperative sold 6 contracts of 5,000 bushels, so each price move is multiplied by 30,000 bushels."
+   }
+  ],
+  "explanation": "The balance after day 3 equals the start balance plus the cumulative gain (4.52 - 4.41) x 30,000 = $3,300. Marking to market changes when the money moves, not the total.",
+  "source": "generated",
+  "ref": "L07 s6; HW 1020"
+ },
+ {
+  "id": "q24-1052",
+  "concept": "c24-margin-marking-to-market",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "The deposit a futures trader places with the broker to guarantee performance, which is adjusted every day for gains and losses, is called:",
+  "options": [
+   "A premium",
+   "A settlement price",
+   "Margin",
+   "A clearing fee"
+  ],
+  "answer": 2,
+  "explanation": "Margin is a performance deposit held in the trader's margin account. A premium is the price of an option, the settlement price is the exchange's end-of-day price used to mark positions, and a clearing fee is a charge, not a deposit that stays the trader's own.",
+  "source": "generated",
+  "ref": "L07 s6"
+ },
+ {
+  "id": "q24-1053",
+  "concept": "c24-margin-marking-to-market",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How does margin on a futures position differ from an option premium?",
+  "options": [
+   "Margin is paid to the other trader; a premium stays with the broker",
+   "Margin is the trader's own collateral; a premium is a price",
+   "Margin is never returned to the trader; a premium is refundable",
+   "Margin is paid by option buyers; a premium by futures traders"
+  ],
+  "answer": 1,
+  "explanation": "Margin is a performance deposit that still belongs to the trader and moves with daily gains and losses. A premium is the price an option buyer pays the seller up front. Futures have no premium, and option buyers post no margin.",
+  "source": "generated",
+  "ref": "L07 s6, s8"
+ },
+ {
+  "id": "q24-1054",
+  "concept": "c24-margin-marking-to-market",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about marking to market is NOT correct?",
+  "options": [
+   "It changes the total gain or loss over the life of the contract",
+   "Each day's change is measured from yesterday's settlement price",
+   "The winner is credited and the loser is debited each day",
+   "It uses the exchange's daily settlement price",
+   "It moves the payments from termination to each day"
+  ],
+  "answer": 0,
+  "explanation": "Marking to market changes the timing of gains and losses, not their total, which is still (final price - opening price) x size x contracts. The other four statements describe the process correctly.",
+  "source": "generated",
+  "ref": "L07 s6; REV s22"
+ },
+ {
+  "id": "q24-1055",
+  "concept": "c24-margin-marking-to-market",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why can a clearing house bear the counterparty risk on futures contracts?",
+  "options": [
+   "It sets every price so that no trader can ever lose money",
+   "Option writers underwrite all of its losses in return for a fee",
+   "Futures traders pay a premium that covers any default loss",
+   "Daily settlement stops losses building up beyond margin"
+  ],
+  "answer": 3,
+  "explanation": "Because each day's loss is taken from the loser's margin account, the clearing house is exposed to at most about one day's move; a trader who cannot top up is closed out. There is no premium on futures, and the clearing house does not set prices or rely on option writers.",
+  "source": "generated",
+  "ref": "L07 s6"
+ },
+ {
+  "id": "q24-1056",
+  "concept": "c24-margin-marking-to-market",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Over one week a long futures trader's margin account rises from $5,000 to $6,800 with no deposits or withdrawals. What follows?",
+  "options": [
+   "The futures price fell, and the short's account rose by $1,800",
+   "The futures price rose, and the short's account fell by $1,800",
+   "The trader earned $1,800 of interest on her margin",
+   "The exchange refunded $1,800 of its fees"
+  ],
+  "answer": 1,
+  "explanation": "A long's margin account rises only when the futures price rises, and the gain is paid by the short, whose account falls by the same $1,800. The balance is not interest or a fee refund, and a falling price would reduce the long's balance.",
+  "source": "generated",
+  "ref": "L07 s6; HW 1020"
+ },
+ {
+  "id": "q24-1057",
+  "concept": "c24-margin-marking-to-market",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "At the end of the day a futures contract settles below yesterday's settlement price. How does the exchange mark the positions?",
+  "options": [
+   "Credit the longs and debit the shorts by the move times contract size",
+   "Debit both sides, with the fee kept by the clearing house",
+   "Debit the longs and credit the shorts by the move times contract size",
+   "Leave margin unchanged until the delivery month",
+   "Debit the longs only, since shorts are paid at delivery"
+  ],
+  "answer": 2,
+  "explanation": "A falling price is a loss for the long and a gain for the short, so the longs are debited and the shorts credited the price change times the contract size for each contract. Margin accounts are adjusted every day, not at delivery, and the exchange does not debit both sides.",
+  "source": "generated",
+  "ref": "L07 s6; REV s22"
+ },
+ {
+  "id": "q24-1058",
+  "concept": "c24-margin-marking-to-market",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "A short futures trader's margin account has fallen sharply after prices rose several days in a row, and the broker asks her for more money. What is the request called, and what happens if she cannot pay?",
+  "options": [
+   "A margin call; her position is closed out",
+   "A margin call; the clearing house covers the loss for her",
+   "A settlement; the loss is deferred to delivery",
+   "A premium call; her position becomes an option"
+  ],
+  "answer": 0,
+  "explanation": "When the balance is too low the broker issues a margin call, and a trader who cannot top up is closed out, which keeps losses from building up. The clearing house does not absorb a trader's daily losses, and a futures loss is not deferred until delivery.",
+  "source": "generated",
+  "ref": "L07 s6; REV s22"
+ },
+ {
+  "id": "q24-1059",
+  "concept": "c24-open-interest-volume",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "During one day in a futures market, 380 trades match a buy to open with a sell to open, 210 trades match a sell to close with a buy to close, 140 trades match a buy to open with a sell to close, and 75 trades match a sell to open with a buy to close. What is the day's trading volume in contracts?",
+  "answer": 805,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "380+210+140+75",
+  "steps": [
+   {
+    "label": "Volume = sum of all four kinds of trade",
+    "value": 805,
+    "check": "380+210+140+75",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Each trade matches one buy with one sell and counts as one contract of volume",
+   "Volume = 380 + 210 + 140 + 75 = 805 contracts",
+   "(Change in open interest = 380 - 210 = +170; it is not the volume.)"
+  ],
+  "keystrokes": [
+   "380 + 210 + 140 + 75 = 805"
+  ],
+  "errors": [
+   {
+    "id": "both-sides-counted",
+    "label": "Counted both the buy and the sell of each trade",
+    "value": 1610,
+    "check": "2*(380+210+140+75)",
+    "explain": "A trade is one buy matched with one sell, so it is one contract of volume, not two."
+   },
+   {
+    "id": "opens-closes-only",
+    "label": "Left out the transfers",
+    "value": 590,
+    "check": "380+210",
+    "explain": "Trades that pass a long or short side to a new holder are still trades and add to volume."
+   },
+   {
+    "id": "oi-change",
+    "label": "Gave the change in open interest",
+    "value": 170,
+    "check": "380-210",
+    "explain": "Open interest changes by opens minus closes; volume counts every trade."
+   }
+  ],
+  "explanation": "Volume is the SUM of all four kinds of trade, while the change in open interest is the DIFFERENCE between contracts opened and closed.",
+  "source": "generated",
+  "ref": "OI p5, p6"
+ },
+ {
+  "id": "q24-1060",
+  "concept": "c24-open-interest-volume",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Open interest in a futures contract fell from 15,000 to 14,880 contracts during a day on which volume was 1,100 contracts. Exactly 500 of the trades only passed an existing long or short side to a new holder. How many contracts were closed (trades in which both sides closed)?",
+  "answer": 360.0,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "((1100-500)+(15000-14880))/2",
+  "steps": [
+   {
+    "label": "Opened + closed",
+    "value": 600,
+    "check": "1100-500",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Closed - opened",
+    "value": 120,
+    "check": "15000-14880",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Contracts closed",
+    "value": 360.0,
+    "check": "((1100-500)+(15000-14880))/2",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Volume = opened + closed + transfers, so opened + closed = 1,100 - 500 = 600",
+   "Change in OI = opened - closed = -120, so closed - opened = 120",
+   "Closed = (600 + 120)/2 = 360 (and opened = 240)",
+   "Check: OI = 15,000 + 240 - 360 = 14,880"
+  ],
+  "keystrokes": [
+   "1100 - 500 = 600",
+   "(600 + 120) / 2 = 360"
+  ],
+  "errors": [
+   {
+    "id": "swapped",
+    "label": "Gave the contracts opened instead",
+    "value": 240.0,
+    "check": "((1100-500)-(15000-14880))/2",
+    "explain": "The fall in OI means closings exceed openings, so the larger half is the closings."
+   },
+   {
+    "id": "ignored-change",
+    "label": "Split the 600 evenly",
+    "value": 300.0,
+    "check": "(1100-500)/2",
+    "explain": "OI fell by 120, so openings and closings are not equal."
+   },
+   {
+    "id": "no-transfers",
+    "label": "Forgot to take out the transfers",
+    "value": 610.0,
+    "check": "(1100+(15000-14880))/2",
+    "explain": "The 500 trades that only passed a side add to volume but not to openings or closings."
+   }
+  ],
+  "explanation": "Two equations in two unknowns: opened + closed = volume - transfers and opened - closed = change in OI.",
+  "source": "generated",
+  "ref": "OI p5, p6"
+ },
+ {
+  "id": "q24-1061",
+  "concept": "c24-open-interest-volume",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "In one day a market records 500 buy-to-open, 620 sell-to-open, 140 sell-to-close and 260 buy-to-close transactions, each trade matching one buy with one sell. By how many contracts does open interest change? Enter a decrease as a negative number.",
+  "answer": 360,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "500-140",
+  "steps": [
+   {
+    "label": "Sides bought",
+    "value": 760,
+    "check": "500+260",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Sides sold",
+    "value": 760,
+    "check": "620+140",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Change in OI = buy-to-open minus sell-to-close",
+    "value": 360,
+    "check": "500-140",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Check consistency: sides bought = 500 + 260 = 760; sides sold = 620 + 140 = 760; volume = 760",
+   "The long side grows by buy-to-open less sell-to-close: 500 - 140 = +360",
+   "The short side grows by sell-to-open less buy-to-close: 620 - 260 = +360",
+   "Change in OI = +360 contracts"
+  ],
+  "keystrokes": [
+   "500 - 140 = 360",
+   "620 - 260 = 360"
+  ],
+  "errors": [
+   {
+    "id": "both-sides",
+    "label": "Opened less closed, counting both sides",
+    "value": 720,
+    "check": "(500+620)-(140+260)",
+    "explain": "Each contract has a long side and a short side, so counting both sides doubles the change."
+   },
+   {
+    "id": "volume",
+    "label": "Gave the volume",
+    "value": 760,
+    "check": "500+260",
+    "explain": "Volume is the number of trades, not the change in contracts outstanding."
+   },
+   {
+    "id": "wrong-pair",
+    "label": "Mixed buy-to-open with buy-to-close",
+    "value": 240,
+    "check": "500-260",
+    "explain": "Buy-to-open is offset by sell-to-close on the long side (or sell-to-open by buy-to-close on the short side)."
+   }
+  ],
+  "explanation": "Open interest grows when positions are opened and shrinks when they are closed; each contract has one long and one short side, so use either side alone.",
+  "source": "generated",
+  "ref": "OI p2, p5"
+ },
+ {
+  "id": "q24-1062",
+  "concept": "c24-open-interest-volume",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "In one day, 90 trades match a buy to open with a sell to open, 45 trades match a sell to close with a buy to close, 60 trades match a buy to open with a sell to close, and 25 match a sell to open with a buy to close. What are the day's volume and change in open interest?",
+  "options": [
+   "Volume 440; open interest +45",
+   "Volume 220; open interest +220",
+   "Volume 135; open interest +45",
+   "Volume 220; open interest +45",
+   "Volume 220; open interest +135"
+  ],
+  "answer": 3,
+  "explanation": "Volume = 90 + 45 + 60 + 25 = 220 trades. Open interest changes by opens minus closes = 90 - 45 = +45; the 60 and 25 transfers leave it unchanged. Volume 440 counts both sides of each trade, +220 treats every trade as a new contract, volume 135 leaves out the transfers, and +135 adds closings to openings.",
+  "source": "generated",
+  "ref": "OI p5, p6"
+ },
+ {
+  "id": "q24-1063",
+  "concept": "c24-open-interest-volume",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Open interest is 3,050 contracts at the start of a day. During the day, 120 trades have both sides opening, 175 trades have both sides closing, and 90 trades only pass a side to a new holder. What is open interest at the end of the day?",
+  "options": [
+   "3,435 contracts",
+   "2,995 contracts",
+   "3,105 contracts",
+   "2,875 contracts",
+   "3,085 contracts"
+  ],
+  "answer": 1,
+  "explanation": "Change in OI = opened - closed = 120 - 175 = -55, so OI ends at 3,050 - 55 = 2,995. 3,435 adds every trade, 3,105 swaps openings and closings, 2,875 leaves out the openings, and 3,085 wrongly counts the transfers as new contracts.",
+  "source": "generated",
+  "ref": "OI p5"
+ },
+ {
+  "id": "q24-1064",
+  "concept": "c24-open-interest-volume",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Open interest starts at 500. Trade 1: Alma buys to open 4 contracts and Ben sells to open 4. Trade 2: Alma sells to close 4 contracts to Chen, who buys to open 4. Trade 3: Ben buys to close 4 contracts from Dara, who sells to open 4. What are open interest and total volume afterwards?",
+  "options": [
+   "Open interest 512; volume 12",
+   "Open interest 504; volume 24",
+   "Open interest 504; volume 12",
+   "Open interest 500; volume 12",
+   "Open interest 496; volume 12"
+  ],
+  "answer": 2,
+  "explanation": "Trade 1 creates 4 contracts (OI +4). Trade 2 passes Alma's long side to Chen and trade 3 passes Ben's short side to Dara, so OI is unchanged by both. Open interest is 504, and with three trades of 4 contracts each volume is 12. OI 512 treats every trade as creating 4 new contracts, volume 24 counts both sides of each trade, OI 500 ignores trade 1's new contracts, and 496 takes the closings as reductions.",
+  "source": "generated",
+  "ref": "OI p4, p5"
+ },
+ {
+  "id": "q24-1065",
+  "concept": "c24-open-interest-volume",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A trader who buys a contract in order to cancel an existing short position is making which transaction?",
+  "options": [
+   "Buy to close",
+   "Buy to open",
+   "Sell to close",
+   "Sell to open"
+  ],
+  "answer": 0,
+  "explanation": "She already holds a short position and buying cancels it: buy to close. Buy to open starts a new long position, sell to close ends a long, and sell to open starts a new short.",
+  "source": "generated",
+  "ref": "OI p1"
+ },
+ {
+  "id": "q24-1066",
+  "concept": "c24-open-interest-volume",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly contrasts open interest with trading volume?",
+  "options": [
+   "Open interest counts contracts traded; volume counts contracts outstanding",
+   "Open interest counts contracts outstanding; volume counts contracts traded",
+   "Open interest is measured in dollars; volume in contracts",
+   "Both measure the same count at different times of day"
+  ],
+  "answer": 1,
+  "explanation": "Open interest is a stock (contracts outstanding at a moment) and volume is a flow (contracts traded during the period). Both are counted in contracts, and they generally differ because transfers and offsetting opens and closes add to volume only.",
+  "source": "generated",
+  "ref": "OI p2, p6"
+ },
+ {
+  "id": "q24-1067",
+  "concept": "c24-open-interest-volume",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why is a trade in which one party buys and another sells one contract counted once in volume, not twice?",
+  "options": [
+   "The buyer's side is the only one that is recorded",
+   "Open interest would otherwise fall by one",
+   "A trade pairs one buy with one sell",
+   "The seller is always a market maker, who is excluded",
+   "Open interest rises by two for each trade"
+  ],
+  "answer": 2,
+  "explanation": "Volume is the number of contracts traded, which equals the number of sides bought and also the number of sides sold; the buy and the sell are the two halves of the same trade. The seller can be any trader, and open interest depends on the types of match, not on how volume is counted.",
+  "source": "generated",
+  "ref": "OI p5, p6"
+ },
+ {
+  "id": "q24-1068",
+  "concept": "c24-open-interest-volume",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about open interest is NOT correct?",
+  "options": [
+   "A buy to open matched with a sell to open raises it by one",
+   "Every buy to open raises open interest by one",
+   "A sell to close matched with a buy to close lowers it by one",
+   "A buy to open matched with a sell to close leaves it unchanged",
+   "A sell to open matched with a buy to close leaves it unchanged"
+  ],
+  "answer": 1,
+  "explanation": "A buy to open raises open interest only when the other side also opens; if the seller is closing a long, the position is just passed on. The other four statements describe the four types of match correctly.",
+  "source": "generated",
+  "ref": "OI p3, p4"
+ },
+ {
+  "id": "q24-1069",
+  "concept": "c24-open-interest-volume",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "In one day, volume in a futures market is 120,000 contracts, yet open interest rises by only 50. What is the best reading?",
+  "options": [
+   "Almost every trade opened a brand-new contract in the market",
+   "Open interest cannot rise unless volume rises by the same number",
+   "The 50 is the number of traders who took physical delivery that day",
+   "Opens nearly equal closes; many trades passed positions on"
+  ],
+  "answer": 3,
+  "explanation": "Volume counts all trades, but open interest changes only by opens minus closes, so a large volume with a small change means transfers and offsetting opens and closes dominated. If almost every trade opened a contract, open interest would rise by almost the volume.",
+  "source": "generated",
+  "ref": "OI p5, p6"
+ },
+ {
+  "id": "q24-1070",
+  "concept": "c24-open-interest-volume",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "In the review lecture's WTI futures table, the May 2018 row shows a volume of 196,265 and the April 2019 row shows 244. What do these figures measure?",
+  "options": [
+   "Contracts still outstanding at the end of the day",
+   "The dollar value of the day's trades",
+   "Contracts traded that day in each delivery month",
+   "The number of traders in each delivery month"
+  ],
+  "answer": 2,
+  "explanation": "The column is volume, a flow: the number of contracts traded during the day, concentrated in the nearest delivery month. Contracts outstanding is open interest, which the lecture's screen does not show, and neither figure is a dollar amount or a count of traders.",
+  "source": "generated",
+  "ref": "REV s24; OI p6"
+ }
+]

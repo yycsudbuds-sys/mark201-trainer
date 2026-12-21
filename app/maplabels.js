@@ -5,7 +5,7 @@ import { icon } from './icons.js';
 
 /**
  * createLabelLayer(host) -> { set(items), update(project), clear(), destroy(), el }
- * items: [{ id, name, numeral, status, state ('locked'|'open'|'conquered'), next, priority, pos (any, passed to project) }]
+ * items: [{ id, name, numeral, status, dense (a crowded map: number chip, short title, icon-only lock), state ('locked'|'open'|'conquered'), next, priority, pos (any, passed to project) }]
  * project(pos) -> [x, y, visible] in host pixels.
  */
 export function createLabelLayer(host) {
@@ -19,8 +19,8 @@ export function createLabelLayer(host) {
     for (const it of items) {
       let n = nodes.get(it.id);
       if (!n) { n = h('div', { class: 'mlabel', dataset: { id: it.id } }, h('div', { class: 'ml-name' }), h('div', { class: 'ml-num' }), h('div', { class: 'ml-badge' })); el.appendChild(n); nodes.set(it.id, n); }
-      n.className = `mlabel ${it.state || ''}${it.next ? ' next' : ''}${it.small ? ' small' : ''}${it.numFirst ? ' numfirst' : ''}`;
-      n.querySelector('.ml-name').textContent = it.name;
+      n.className = `mlabel ${it.state || ''}${it.next ? ' next' : ''}${it.small ? ' small' : ''}${it.numFirst ? ' numfirst' : ''}${it.dense ? ' dense' : ''}`;
+      n.querySelector('.ml-name').textContent = it.dense ? String(it.name).replace(/^Chapter\s+/, '') : it.name;
       n.querySelector('.ml-num').textContent = it.numeral || '';
       const badge = n.querySelector('.ml-badge'); badge.replaceChildren();
       if (it.status) { if (it.state === 'locked') badge.appendChild(icon('lock', { size: 11, tone: 'parchment' })); if (it.state === 'conquered') badge.appendChild(icon('aquila', { size: 11, tone: 'gold' })); if (it.next && it.state === 'open') badge.appendChild(icon('standard', { size: 11, tone: 'gold' })); badge.appendChild(document.createTextNode(it.status)); badge.style.display = ''; } else badge.style.display = 'none';

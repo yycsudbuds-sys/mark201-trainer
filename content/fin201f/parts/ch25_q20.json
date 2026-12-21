@@ -1,0 +1,844 @@
+[
+ {
+  "id": "q25-2001",
+  "concept": "c25-hedging-insurance",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You buy a share of Redwater Pipelines at $36 and buy a $34 put on it for $2.50, holding both to expiry. What is the lowest profit per share this protective put position can show?",
+  "options": [
+   "−$4.50",
+   "−$2.00",
+   "−$2.50",
+   "+$0.50",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Minimum profit = K − S0 − P = 34 − 36 − 2.50 = −$4.50, reached whenever the share ends at or below $34. The −$2.00 answer is the floor without the premium; the +$0.50 answer adds the premium instead of paying it.",
+  "source": "generated",
+  "ref": "S8 ex1 (own numbers)"
+ },
+ {
+  "id": "q25-2002",
+  "concept": "c25-hedging-insurance",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "An investor buys a share at $28 and writes a $30 call on it for $1.60, holding both until expiry. At what share price at expiry does the position break even?",
+  "options": [
+   "$29.60",
+   "$26.40",
+   "$31.60",
+   "$28.00",
+   "$30.00"
+  ],
+  "answer": 1,
+  "explanation": "The premium received cushions a fall, so break-even = S0 − C = 28 − 1.60 = $26.40. The $29.60 answer adds the premium to the purchase price; $31.60 is the strike plus the premium (a long call's break-even); $28.00 ignores the premium.",
+  "source": "generated",
+  "ref": "S8 ex1 (own numbers)"
+ },
+ {
+  "id": "q25-2003",
+  "concept": "c25-hedging-insurance",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You buy a share at $45 and buy a $42 put on it for $1.75. At what share price at expiry does this protective put just break even?",
+  "options": [
+   "$43.25",
+   "$40.25",
+   "$42.00",
+   "$45.00",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "Break-even = S0 + P = 45 + 1.75 = $46.75, because the share must rise enough to repay the premium. Subtracting the premium gives $43.25, K − P gives $40.25, and the strike or the purchase price ignores the cost of the put, so none of the listed values is correct.",
+  "source": "generated",
+  "ref": "S8 ex1 (own numbers)"
+ },
+ {
+  "id": "q25-2004",
+  "concept": "c25-hedging-insurance",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A Calgary charter airline is worried that jet fuel prices will rise before its fuel is bought next quarter. It wants to cap its cost but still benefit if prices fall. Which option position fits?",
+  "options": [
+   "Buy puts on crude oil",
+   "Write calls on crude oil",
+   "Buy calls on crude oil",
+   "Write puts on crude oil"
+  ],
+  "answer": 2,
+  "explanation": "The airline is a future buyer of fuel, so it wants the right to buy at a fixed price: a long call, which caps its cost and lets it walk away if prices fall. Puts suit a seller, such as the farmer, and writing options gives up protection.",
+  "source": "generated",
+  "ref": "L07 hedging"
+ },
+ {
+  "id": "q25-2005",
+  "concept": "c25-hedging-insurance",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about a covered call (own the share, write a call on it) is NOT correct?",
+  "options": [
+   "It earns the premium as soon as the call is written",
+   "It gives up the share's gains above the strike price",
+   "Its profit diagram resembles that of a short put position",
+   "It gives full protection if the share price falls"
+  ],
+  "answer": 3,
+  "explanation": "The premium received only cushions a fall slightly; below the purchase price minus the premium the position loses dollar for dollar with the share, so there is no floor. A protective put, not a covered call, provides the floor. The other statements are all true.",
+  "source": "generated",
+  "ref": "L07 covered call"
+ },
+ {
+  "id": "q25-2006",
+  "concept": "c25-hedging-insurance",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "Why does fully insuring a share with a protective put push the investor's expected return towards the risk-free rate?",
+  "options": [
+   "The hedged position barely moves with the market, so β is near 0",
+   "The put premium is a guaranteed return paid to the holder by the writer",
+   "Writers of puts always compensate holders at the risk-free rate each year",
+   "The share's own risk premium is passed on to the put holder at expiry"
+  ],
+  "answer": 0,
+  "explanation": "In CAPM terms, expected return depends on β. Once downside risk is removed, the position's returns barely depend on the share or the market, β heads towards 0 and the expected return falls towards Rf; the premium paid is the cost of that. The premium is paid by the holder, not received, so it is not a return.",
+  "source": "generated",
+  "ref": "L07 insurance and beta"
+ },
+ {
+  "id": "q25-2007",
+  "concept": "c25-hedging-insurance",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "An investor's profit chart at expiry is flat at −$3 for every share price up to $55, then rises dollar for dollar, crossing zero at the break-even of $58. Which position produces this chart?",
+  "options": [
+   "A share plus a covered call",
+   "A share plus a protective put",
+   "A short put on its own",
+   "A long call written on the share",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "A floor on the loss and unlimited upside above the break-even is the protective put, whose diagram looks like a long call. A covered call has capped upside and no floor, and a short put has capped gain and large losses.",
+  "source": "generated",
+  "ref": "L07 strategy diagrams"
+ },
+ {
+  "id": "q25-2008",
+  "concept": "c25-speculation-strategies",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How does a straddle differ from a strangle?",
+  "options": [
+   "A straddle uses only calls and a strangle only puts",
+   "A straddle has two expiries and a strangle has one",
+   "A straddle uses one strike; a strangle uses two",
+   "A straddle is a hedge and a strangle is speculation"
+  ],
+  "answer": 2,
+  "explanation": "Both combine a call and a put with the same expiry; the straddle uses a common strike while the strangle uses different strikes. Using two expiries describes a horizontal spread, not a straddle.",
+  "source": "generated",
+  "ref": "L07 combinations"
+ },
+ {
+  "id": "q25-2009",
+  "concept": "c25-speculation-strategies",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about a long straddle is NOT correct?",
+  "options": [
+   "It profits from a large move in either direction",
+   "The most that can be lost is the total premium paid",
+   "Its break-evens lie on both sides of the strike",
+   "It profits most if the share stays near the strike"
+  ],
+  "answer": 3,
+  "explanation": "A long straddle is a bet on movement; a share that stays at the strike leaves both options worthless and loses the whole premium. Staying near the strike is how the short straddle profits.",
+  "source": "generated",
+  "ref": "L07 straddle"
+ },
+ {
+  "id": "q25-2010",
+  "concept": "c25-speculation-strategies",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does a long straddle lose its entire cost if the share finishes exactly at the strike?",
+  "options": [
+   "The put is automatically cancelled when the share equals the strike",
+   "The call writer keeps the premium of both options",
+   "Both options are then exercised at a loss",
+   "Neither option pays anything to offset the premiums",
+   "The premiums are refunded only after expiry"
+  ],
+  "answer": 3,
+  "explanation": "At S_T = K both payoffs are max(0, 0) = 0, but both premiums were paid, so the loss equals the total premium. Options are not cancelled, and nothing is exercised at a loss when the payoff is zero.",
+  "source": "generated",
+  "ref": "L07 straddle"
+ },
+ {
+  "id": "q25-2011",
+  "concept": "c25-speculation-strategies",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A trader's profit chart at expiry peaks at +$6 when the share is at $50 and falls in a straight line to losses on both sides of $50. What view does this trader hold?",
+  "options": [
+   "The share will move sharply in either direction",
+   "The share will stay near $50 until expiry",
+   "The share will rise above $56",
+   "The share's volatility is about to increase",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "A tent-shaped profit chart is a short straddle: the writer keeps the $6 premium if the share finishes at the strike and loses as it moves away. A big move or rising volatility is what the long straddle bets on.",
+  "source": "generated",
+  "ref": "L07 short straddle"
+ },
+ {
+  "id": "q25-2012",
+  "concept": "c25-speculation-strategies",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You buy a $55 call for $2.80 and a $55 put for $2.20 on Prairie Grain, same expiry (a long straddle). Between which two share prices at expiry do you lose money?",
+  "options": [
+   "$50.00 and $60.00",
+   "$52.20 and $57.80",
+   "$52.80 and $57.20",
+   "$55.00 and $60.00",
+   "$47.20 and $62.80"
+  ],
+  "answer": 0,
+  "explanation": "Break-evens are K ± the total premium: 55 ± (2.80 + 2.20) = $50 and $60, and the position loses money between them. Using only one premium on each side ($52.20/$57.80 or $52.80/$57.20) forgets that both options were paid for.",
+  "source": "generated",
+  "ref": "L07 straddle"
+ },
+ {
+  "id": "q25-2013",
+  "concept": "c25-speculation-strategies",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You buy a $25 call for $3.10 and write a $30 call for $0.90, same expiry (a vertical spread). What is the break-even share price at expiry?",
+  "options": [
+   "$28.10",
+   "$27.80",
+   "$22.80",
+   "$25.00",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "The net cost is 3.10 − 0.90 = $2.20, so break-even = 25 + 2.20 = $27.20 (the written call does not matter below $30). Ignoring the call written gives $28.10, subtracting the net cost from the upper strike gives $27.80, and the others misuse the strikes; none equals $27.20.",
+  "source": "generated",
+  "ref": "L07 vertical spread"
+ },
+ {
+  "id": "q25-2014",
+  "concept": "c25-speculation-strategies",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "A trader buys a March $20 call and writes a June $25 call on the same share. Which strategy is this?",
+  "options": [
+   "A vertical spread",
+   "A horizontal spread",
+   "A strangle",
+   "A diagonal spread"
+  ],
+  "answer": 3,
+  "explanation": "Both the strike ($20 versus $25) and the expiry (March versus June) differ, which makes it diagonal. Vertical spreads change only the strike, horizontal spreads change only the expiry, and a strangle pairs a call with a put.",
+  "source": "generated",
+  "ref": "L07 spreads"
+ },
+ {
+  "id": "q25-2015",
+  "concept": "c25-speculation-strategies",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Elmwood Brewing shares trade at $58. You have $2,000 to speculate. You buy $60 calls for a $4.00 premium per share (100 shares per contract), spending all of the $2,000. At expiry the share is $66 and you exercise. What is your total profit in dollars?",
+  "answer": 1000.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "2000/(4*100)*100*(66-60-4)",
+  "steps": [
+   {
+    "label": "Number of contracts",
+    "value": 5.0,
+    "check": "2000/(4*100)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Total payoff 500 x (66 - 60)",
+    "value": 3000.0,
+    "check": "2000/(4*100)*100*(66-60)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Profit = payoff - premiums paid",
+    "value": 1000.0,
+    "check": "2000/(4*100)*100*(66-60-4)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Contracts = 2,000 / (4.00 × 100) = 5, covering 500 shares",
+   "Payoff = 500 × (66 − 60) = $3,000",
+   "Profit = 3,000 − 2,000 = $1,000"
+  ],
+  "keystrokes": [
+   "2000 ÷ 400 = 5 contracts",
+   "5 × 100 × (66 − 60) = 3,000",
+   "− 2,000 = 1,000"
+  ],
+  "errors": [
+   {
+    "id": "payoff-not-profit",
+    "label": "Reported the payoff, not the profit",
+    "value": 3000.0,
+    "check": "2000/(4*100)*100*(66-60)",
+    "explain": "The premiums paid ($2,000) must be subtracted."
+   },
+   {
+    "id": "bought-shares",
+    "label": "Computed the gain from buying shares instead",
+    "value": 275.86,
+    "check": "2000/58*(66-58)",
+    "explain": "That is the profit on $2,000 of shares; the question uses calls, which give leverage."
+   },
+   {
+    "id": "one-contract",
+    "label": "Used a single contract",
+    "value": 200.0,
+    "check": "100*(66-60-4)",
+    "explain": "All $2,000 buys 5 contracts, not 1."
+   }
+  ],
+  "explanation": "Leverage: $2,000 buys 500 shares of call exposure instead of about 34 shares, so a $6 rise turns $2,000 into a $1,000 profit (50% on the premium), while a fall below $60 would lose the whole $2,000.",
+  "source": "generated",
+  "ref": "L07 leverage"
+ },
+ {
+  "id": "q25-2016",
+  "concept": "c25-determinants",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "All else equal, the strike price of a call and a put on the same share is raised from $50 to $55. What happens to the two option values?",
+  "options": [
+   "The call falls and the put rises",
+   "Both rise",
+   "The call rises and the put falls",
+   "Both fall"
+  ],
+  "answer": 0,
+  "explanation": "A higher strike means a higher price to pay for the share (worse for a call) and a higher price received for it (better for a put), as in the professor's car-insurance deductible comparison for puts. Only time and volatility move both options the same way.",
+  "source": "generated",
+  "ref": "L07 determinants"
+ },
+ {
+  "id": "q25-2017",
+  "concept": "c25-determinants",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A trader holds a 6-month American call and a 6-month American put with the same strike. Compared with otherwise identical 3-month options, the 6-month options are worth:",
+  "options": [
+   "More for the call and less for the put",
+   "Less for the call and more for the put",
+   "The same, because the strike is the same",
+   "More, for both the call and the put",
+   "Less, for both the call and the put"
+  ],
+  "answer": 3,
+  "explanation": "The professor's rule: a longer time to expiry raises both calls and puts, because there is more chance of a favourable move while losses stay limited to the premium. For American options it holds without exception, since the 6-month option keeps every right of the 3-month one.",
+  "source": "generated",
+  "ref": "L07 determinants; Prac q3"
+ },
+ {
+  "id": "q25-2018",
+  "concept": "c25-determinants",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A firm announces a large special dividend payable before the expiry date of listed options on its shares. What happens to calls and puts on the shares, all else equal?",
+  "options": [
+   "Calls become more valuable and puts less valuable",
+   "Both become more valuable",
+   "Calls become less valuable and puts more valuable",
+   "Both become less valuable",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The dividend lowers the share price when it is paid, which hurts the right to buy (call) and helps the right to sell (put). Dividends are not a time-and-volatility effect that lifts both.",
+  "source": "generated",
+  "ref": "L07 determinants"
+ },
+ {
+  "id": "q25-2019",
+  "concept": "c25-determinants",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Which single change would raise the value of both a call and a put on the same share?",
+  "options": [
+   "A rise in volatility",
+   "A rise in the share price",
+   "A rise in the risk-free rate",
+   "A rise in the strike price",
+   "A rise in the expected dividend"
+  ],
+  "answer": 0,
+  "explanation": "Greater volatility widens the range of outcomes while each holder's loss is limited to the premium, so both options gain. The share price, the rate, the strike and the dividend each push a call and a put in opposite directions.",
+  "source": "generated",
+  "ref": "Prac q3; L07"
+ },
+ {
+  "id": "q25-2020",
+  "concept": "c25-determinants",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of these changes does NOT increase the value of a put option, all else equal?",
+  "options": [
+   "A higher risk-free rate",
+   "A higher strike price",
+   "A longer time to expiry",
+   "A higher expected dividend"
+  ],
+  "answer": 0,
+  "explanation": "A higher rate lowers the present value of the strike a put holder will receive, so the put falls (the call rises). A higher strike, more time and bigger dividends all raise a put.",
+  "source": "generated",
+  "ref": "L07 determinants"
+ },
+ {
+  "id": "q25-2021",
+  "concept": "c25-determinants",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does raising a put's strike price raise the put's value?",
+  "options": [
+   "The holder must pay a higher price for the share",
+   "The writer must pay a higher premium to the exchange",
+   "The holder sells at a higher price if exercised",
+   "The put then expires later, which adds time value",
+   "The put becomes American instead of European"
+  ],
+  "answer": 2,
+  "explanation": "A put gives the right to sell at K, so a higher K means a larger payoff max(K − S, 0); the professor's analogy is a smaller deductible on car insurance, which costs more. The strike has nothing to do with the expiry date.",
+  "source": "generated",
+  "ref": "L07 deductible analogy"
+ },
+ {
+  "id": "q25-2022",
+  "concept": "c25-determinants",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How does the effect of a higher risk-free rate on option values differ from the effect of higher volatility?",
+  "options": [
+   "A higher rate lowers calls and raises puts; higher volatility raises both",
+   "A higher rate raises both; higher volatility raises calls and lowers puts",
+   "A higher rate raises calls and lowers puts; higher volatility raises both",
+   "A higher rate lowers both; higher volatility raises both",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The rate lowers the present value of the strike, helping the call buyer (who pays K later) and hurting the put holder (who receives K later). Volatility helps both because losses are floored. Saying a higher rate lowers calls and raises puts reverses the rate's direction, a common error.",
+  "source": "generated",
+  "ref": "L07 determinants"
+ },
+ {
+  "id": "q25-2023",
+  "concept": "c25-determinants",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "Overnight, with no change in the share price, the strike or the expiry, both a call and a put on a share rise in price. Which explanation is most consistent?",
+  "options": [
+   "The risk-free rate has risen",
+   "A large dividend is now expected",
+   "The share's beta has increased",
+   "The strike price has been lowered",
+   "Expected volatility has risen"
+  ],
+  "answer": 4,
+  "explanation": "Only volatility (and time to expiry, which has not risen) raises calls and puts together. A higher rate would lift the call and lower the put, a bigger dividend would lift the put and lower the call, and beta is not an input to option value.",
+  "source": "generated",
+  "ref": "L07 determinants; implied volatility"
+ },
+ {
+  "id": "q25-2024",
+  "concept": "c25-determinants",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Which determinant of an option's price is not observed in the market or fixed by the contract but must be estimated?",
+  "options": [
+   "The volatility of the underlying",
+   "The strike price set by the contract",
+   "The expiry date fixed by the contract",
+   "The current quoted share price"
+  ],
+  "answer": 0,
+  "explanation": "The strike and expiry are contract terms and the share price is quoted, but volatility has to be estimated from past returns or backed out of option prices (implied volatility).",
+  "source": "generated",
+  "ref": "L07 determinants"
+ },
+ {
+  "id": "q25-2025",
+  "concept": "c25-volatility-value",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "When implied volatilities are plotted against strike prices for one expiry, the result is a U shape: highest for deep in-the-money and deep out-of-the-money options. What does this show?",
+  "options": [
+   "The Black–Scholes formula holds exactly at every strike",
+   "The market uses more than one σ across strikes",
+   "Deep out-of-the-money options are worth nothing",
+   "Implied volatility depends only on the expiry date",
+   "Volatility is highest at the at-the-money strike"
+  ],
+  "answer": 1,
+  "explanation": "If one constant σ were true, every strike would give the same implied volatility. The smile shows the market prices tails with a higher σ than at-the-money options, so the model's constant-volatility assumption is only an approximation.",
+  "source": "generated",
+  "ref": "L07 implied volatility"
+ },
+ {
+  "id": "q25-2026",
+  "concept": "c25-volatility-value",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of these is NOT an example of a real option?",
+  "options": [
+   "The right to abandon a mine if prices collapse",
+   "The right to expand a plant if demand is strong",
+   "A call option listed on a stock exchange",
+   "The right to delay a project until prices are clearer"
+  ],
+  "answer": 2,
+  "explanation": "Real options are options embedded in investment decisions (abandon, expand, delay); a listed call is a financial option on a traded asset.",
+  "source": "generated",
+  "ref": "L07 real options"
+ },
+ {
+  "id": "q25-2027",
+  "concept": "c25-volatility-value",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A one-step model for a share at $50 with K = $50, one year to expiry and a 4% EAR gives, at σ = 15%, a call of $4.63 and a put of $2.71, and at σ = 30%, a call of $8.26 and a put of $6.34. What does this show?",
+  "options": [
+   "Doubling σ raised the call but lowered the put",
+   "Option value depends on σ only for calls",
+   "Volatility matters only through the discount rate",
+   "Doubling σ raised both the call and the put",
+   "Doubling σ lowered both the call and the put"
+  ],
+  "answer": 3,
+  "explanation": "Both prices rose, in line with the lecture: higher volatility widens the distribution while each holder's loss stays capped at the premium. Calls and puts do not respond in opposite directions to σ (they do to the share price and the rate).",
+  "source": "generated",
+  "ref": "L07 volatility (own numbers)"
+ },
+ {
+  "id": "q25-2028",
+  "concept": "c25-volatility-value",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does greater volatility not increase the downside risk for the holder of an option?",
+  "options": [
+   "The holder can walk away, capping the loss at the premium",
+   "Volatility only affects the writer's position, not the holder's",
+   "Option prices are fixed at the time of purchase and never change",
+   "The strike adjusts automatically when volatility rises"
+  ],
+  "answer": 0,
+  "explanation": "The holder keeps favourable outcomes and abandons unfavourable ones, so extra spread adds to the upside but not to the loss, which cannot exceed the premium already paid. The writer is the one exposed to the large losses.",
+  "source": "generated",
+  "ref": "L07 volatility creates value"
+ },
+ {
+  "id": "q25-2029",
+  "concept": "c25-volatility-value",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Two mining projects have the same expected NPV without options. Both can be abandoned at no cost if metal prices collapse, but project X's metal price is far more volatile than project Y's. Which project is worth more once the abandonment option is valued?",
+  "options": [
+   "Project Y, because lower risk always adds value to a project",
+   "Project X, because the abandonment put is worth more",
+   "Neither, because the options cancel out",
+   "Project X, because the abandonment option is a call",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Abandonment is a put on the project's value; more volatility raises a put's value. The call description is wrong (abandoning is selling, not buying), and risk reduction matters to a shareholder only through β, not to the option.",
+  "source": "generated",
+  "ref": "L07 real options"
+ },
+ {
+  "id": "q25-2030",
+  "concept": "c25-volatility-value",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How does historical volatility differ from implied volatility?",
+  "options": [
+   "Historical volatility is backed out of a traded option's price",
+   "Implied volatility is backed out of a traded option's price",
+   "Implied volatility is computed only from past returns",
+   "They are always equal for the same share",
+   "Historical volatility is a forecast and implied is an average"
+  ],
+  "answer": 1,
+  "explanation": "Historical volatility is measured from past returns; implied volatility is the σ that makes a pricing model reproduce an observed option price, so it reflects the market's current view. They usually differ.",
+  "source": "generated",
+  "ref": "L07 implied volatility"
+ },
+ {
+  "id": "q25-2031",
+  "concept": "c25-volatility-value",
+  "also": [],
+  "type": "tf",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "True or false: two calls with the same strike and expiry, on shares trading at the same price and having the same β, are equally valuable even if one share is far more volatile than the other.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "False: option value depends on total volatility σ, not on β. The call on the more volatile share is worth more.",
+  "source": "generated",
+  "ref": "L07 volatility"
+ },
+ {
+  "id": "q25-2032",
+  "concept": "c25-volatility-value",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "A software firm can invest $2 million now in a pilot plant. If the pilot succeeds, it may build a full plant at a pre-agreed cost. Which financial option does the right to build the full plant resemble?",
+  "options": [
+   "A put option on the plant",
+   "A short call on the plant",
+   "A short put on the plant",
+   "A call option"
+  ],
+  "answer": 3,
+  "explanation": "Paying a fixed amount to obtain a valuable asset (the expanded project) if it proves worth it is the right to buy: a call. Abandonment, the right to sell, is the put analogy.",
+  "source": "generated",
+  "ref": "L07 real options"
+ },
+ {
+  "id": "q25-2033",
+  "concept": "c25-bounds-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A share trades at $56 and has paid no dividends. A one-year European call has a $50 strike and the continuously compounded risk-free rate is 6%. What is the lowest price at which the call can trade without an arbitrage?",
+  "options": [
+   "$6.00",
+   "$2.91",
+   "$56.00",
+   "$8.91",
+   "$0.00"
+  ],
+  "answer": 3,
+  "explanation": "The European lower bound is S − Ke^(−rT) = 56 − 50e^(−0.06) = 56 − 47.09 = $8.91. Forgetting to discount the strike gives S − K = $6.00; compounding the strike forward gives $2.91; $56 is the upper bound.",
+  "source": "generated",
+  "ref": "L07 bounds"
+ },
+ {
+  "id": "q25-2034",
+  "concept": "c25-bounds-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A share trades at $62 and pays no dividends. A six-month European put has a $70 strike and the continuously compounded risk-free rate is 5%. What is the lowest price at which the put can trade without an arbitrage?",
+  "options": [
+   "$8.00",
+   "$6.27",
+   "$9.77",
+   "$0.00",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "The European lower bound is Ke^(−rT) − S = 70e^(−0.025) − 62 = 68.27 − 62 = $6.27. K − S = $8.00 is the American bound (early exercise is possible); $9.77 grows the strike instead of discounting it.",
+  "source": "generated",
+  "ref": "L07 bounds"
+ },
+ {
+  "id": "q25-2035",
+  "concept": "c25-bounds-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "A non-dividend share trades at $40. A six-month European call with a $35 strike is quoted at $5.00, and the continuously compounded risk-free rate is 4%. What should an arbitrageur do?",
+  "options": [
+   "Write the call and buy the share, borrowing the shortfall",
+   "Buy the call and also buy the share",
+   "Buy the call, short the share and lend PV of the strike",
+   "Do nothing, since the call is priced below the share price"
+  ],
+  "answer": 2,
+  "explanation": "The lower bound is 40 − 35e^(−0.02) = $5.69, above the $5.00 quote, so the call is too cheap. Buying it, shorting the share and investing the present value of K locks in a riskless profit of $0.69 per share. Being below the share price is only the upper-bound test.",
+  "source": "generated",
+  "ref": "L07 bounds"
+ },
+ {
+  "id": "q25-2036",
+  "concept": "c25-bounds-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about no-arbitrage option bounds (no dividends) is NOT correct?",
+  "options": [
+   "A call can never be worth more than the share",
+   "A call can be worth more than the underlying share",
+   "A European put can never be worth more than Ke^(−rT)",
+   "An American call is worth at least S − K",
+   "A European call is worth at least S − Ke^(−rT)"
+  ],
+  "answer": 1,
+  "explanation": "A call is the right to buy the share, so it cannot be worth more than the share itself; if it were, buying the share would be a cheaper way to hold the same upside. The other statements are valid bounds.",
+  "source": "generated",
+  "ref": "L07 bounds"
+ },
+ {
+  "id": "q25-2037",
+  "concept": "c25-bounds-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why is the lower bound for a European call, S − Ke^(−rT), higher than the intrinsic value S − K when r > 0?",
+  "options": [
+   "K is paid later, so its PV is lower than K",
+   "The call holder receives interest on the premium",
+   "The strike rises with the interest rate",
+   "European calls can be exercised immediately"
+  ],
+  "answer": 0,
+  "explanation": "A European call holder pays K only at expiry, so the cost of the share is the present value of K, which is lower than K and makes the call worth more than S − K. Early exercise is not available for European options.",
+  "source": "generated",
+  "ref": "L07 bounds"
+ },
+ {
+  "id": "q25-2038",
+  "concept": "c25-eso",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "What is vesting in an employee stock option plan?",
+  "options": [
+   "The date the options are first listed for trading",
+   "The cash payment the employee makes at the grant",
+   "The formula that sets the strike price",
+   "A period when the options cannot be exercised",
+   "The date the options expire worthless"
+  ],
+  "answer": 3,
+  "explanation": "Vesting is the initial period (often up to three years) before the options may be exercised, and unvested options are normally forfeited if the employee leaves. Employee options are not listed and no cash is paid at grant.",
+  "source": "generated",
+  "ref": "TB 25.4"
+ },
+ {
+  "id": "q25-2039",
+  "concept": "c25-eso",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 1,
+  "stem": "Which feature is NOT typical of an employee stock option?",
+  "options": [
+   "It is granted by the firm rather than bought",
+   "It usually lasts about ten years",
+   "The employee may sell it freely on an exchange",
+   "It cannot be exercised during the vesting period"
+  ],
+  "answer": 2,
+  "explanation": "ESOs are non-transferable: the employee can only exercise them. They are granted, long-dated and subject to vesting. Free exchange trading is a feature of listed options.",
+  "source": "generated",
+  "ref": "TB 25.4"
+ },
+ {
+  "id": "q25-2040",
+  "concept": "c25-eso",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "An engineer holds employee options that vest after 3 years. She quits after 2 years. What normally happens to the unvested options?",
+  "options": [
+   "They are forfeited",
+   "They can be sold to the firm at market value",
+   "They vest immediately",
+   "They are converted into cash at the strike",
+   "They are transferred to a colleague"
+  ],
+  "answer": 0,
+  "explanation": "The vesting condition is an incentive to stay: options that have not vested when the employee leaves are normally forfeited.",
+  "source": "generated",
+  "ref": "TB 25.4"
+ }
+]

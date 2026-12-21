@@ -1,0 +1,920 @@
+[
+ {
+  "id": "q07-041",
+  "concept": "c07-ytm",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Chinook Outfitters wants to issue new 20-year bonds at par. Its existing 5.5% coupon bonds make semi-annual payments, mature in 20 years and sell for $951.30 per $1,000 of face. What coupon rate should it set on the new bonds? Answer in % per annum (APR).",
+  "answer": 5.92,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "2*2.9593040",
+  "steps": [
+   {
+    "label": "Six-month yield on the existing bonds (CPT I/Y)",
+    "value": 2.9593,
+    "check": "2.9593040",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Check: price at that R",
+    "value": 951.3,
+    "check": "27.5/0.029593040*(1-1/1.029593040**40)+1000/1.029593040**40",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Coupon rate for a par issue = YTM (APR)",
+    "value": 5.92,
+    "check": "2*2.9593040",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "Existing bonds: PV = 951.30, PMT = 27.50, FV = 1,000, N = 40. Solve: R = 2.9593% per six months.",
+   "YTM = 2 × 2.9593% = 5.92% APR.",
+   "A new bond sells at par when its coupon equals the yield, so set the coupon at 5.92%."
+  ],
+  "keystrokes": [
+   "N = 40, PV = −951.30, PMT = 27.5, FV = 1000, CPT I/Y = 2.9593; × 2 = 5.92"
+  ],
+  "errors": [
+   {
+    "id": "keep-old-coupon",
+    "label": "Kept the old 5.5% coupon",
+    "value": 5.5,
+    "check": "5.5",
+    "explain": "The old bonds sell at a discount, so the market now requires more than 5.5%."
+   },
+   {
+    "id": "ear-for-apr",
+    "label": "Quoted the yield as an EAR",
+    "value": 6.01,
+    "check": "(1.029593040**2-1)*100",
+    "explain": "Coupons are quoted like APRs with semi-annual compounding; use 2R."
+   },
+   {
+    "id": "six-month-as-annual",
+    "label": "Gave the six-month yield",
+    "value": 2.96,
+    "check": "2.9593040",
+    "explain": "Double the six-month rate to quote a coupon rate per annum."
+   }
+  ],
+  "explanation": "The market's yield on the existing bonds is the required return for the new ones; setting the coupon equal to it puts the new issue at par.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 22"
+ },
+ {
+  "id": "q07-042",
+  "concept": "c07-accrued-interest",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You buy a $1,000-face bond with an invoice (dirty) price of $1,027.40. It has a 5.4% coupon paid semi-annually, and the next coupon is due in two months. What is its clean price? Answer in $.",
+  "answer": 1009.4,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.005
+  },
+  "check": "1027.40-4/6*(0.054/2*1000)",
+  "steps": [
+   {
+    "label": "Coupon per six months",
+    "value": 27.0,
+    "check": "0.054/2*1000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Months elapsed since the last coupon",
+    "value": 4.0,
+    "check": "6-2",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.500000001
+    }
+   },
+   {
+    "label": "Accrued interest",
+    "value": 18.0,
+    "check": "4/6*(0.054/2*1000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Clean price = dirty − accrued",
+    "value": 1009.4,
+    "check": "1027.40-4/6*(0.054/2*1000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "PMT = 5.4%/2 × 1,000 = $27. Next coupon in 2 months, so 4 of 6 months have elapsed.",
+   "Accrued interest = 4/6 × 27 = $18.",
+   "Clean = 1,027.40 − 18 = $1,009.40."
+  ],
+  "keystrokes": [
+   "27 × 4 ÷ 6 = 18; 1027.40 − 18 = 1009.40"
+  ],
+  "errors": [
+   {
+    "id": "remaining-not-elapsed",
+    "label": "Used the 2 months still to go",
+    "value": 1018.4,
+    "check": "1027.40-2/6*27",
+    "explain": "Accrued interest covers the 4 months already elapsed."
+   },
+   {
+    "id": "annual-coupon-ai",
+    "label": "Used the annual coupon",
+    "value": 991.4,
+    "check": "1027.40-4/6*54",
+    "explain": "Accrue a share of the six-month coupon, $27."
+   },
+   {
+    "id": "clean-plus-ai",
+    "label": "Added the accrued interest",
+    "value": 1045.4,
+    "check": "1027.40+4/6*27",
+    "explain": "The invoice price already includes accrued interest; subtract it to get the clean price."
+   }
+  ],
+  "explanation": "Invoice = clean + accrued, so clean = invoice − accrued = 1,027.40 − 18.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 23"
+ },
+ {
+  "id": "q07-043",
+  "concept": "c07-accrued-interest",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A $1,000-face bond with a 6.2% coupon paid semi-annually has a clean price of $962.50. The next coupon payment is due in five months. What is its invoice price? Answer in $.",
+  "answer": 967.67,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.005
+  },
+  "check": "962.50+1/6*(0.062/2*1000)",
+  "steps": [
+   {
+    "label": "Coupon per six months",
+    "value": 31.0,
+    "check": "0.062/2*1000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Months elapsed",
+    "value": 1.0,
+    "check": "6-5",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.500000001
+    }
+   },
+   {
+    "label": "Accrued interest",
+    "value": 5.17,
+    "check": "1/6*(0.062/2*1000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Invoice price = clean + accrued",
+    "value": 967.67,
+    "check": "962.50+1/6*(0.062/2*1000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "PMT = 6.2%/2 × 1,000 = $31. Next coupon in 5 months, so 1 month has elapsed.",
+   "Accrued interest = 1/6 × 31 = $5.17.",
+   "Invoice = 962.50 + 5.17 = $967.67."
+  ],
+  "keystrokes": [
+   "31 ÷ 6 = 5.1667; 962.50 + 5.1667 = 967.67"
+  ],
+  "errors": [
+   {
+    "id": "remaining-not-elapsed",
+    "label": "Used the 5 months still to go",
+    "value": 988.33,
+    "check": "962.50+5/6*31",
+    "explain": "Only 1 month of interest has been earned by the seller."
+   },
+   {
+    "id": "clean-minus-ai",
+    "label": "Subtracted the accrued interest",
+    "value": 957.33,
+    "check": "962.50-1/6*31",
+    "explain": "The buyer pays the seller's accrued interest on top of the clean price."
+   }
+  ],
+  "explanation": "One month of a six-month coupon has accrued: add $5.17 to the clean price.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 24"
+ },
+ {
+  "id": "q07-044",
+  "concept": "c07-premium-par-discount",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "For a bond selling at a premium over its par value, which relationship holds?",
+  "options": [
+   "Its coupon rate is below its yield to maturity",
+   "Its coupon rate equals its yield to maturity",
+   "Its coupon rate is above its yield to maturity",
+   "Its yield to maturity must be negative",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "A premium bond pays a coupon above what the market requires (its YTM), so investors pay more than face for it. Coupon equal to YTM gives par; coupon below YTM gives a discount. A premium needs only a yield below the coupon, not a negative yield.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 27"
+ },
+ {
+  "id": "q07-045",
+  "concept": "c07-zero-coupon",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Tidewater Shipping will issue 30-year zero-coupon bonds with a $1,000 par value to fund a terminal expansion. The required return is 5.2%. Assuming semi-annual compounding periods, at what price will each bond sell at issuance? Answer in $.",
+  "answer": 214.37,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "1000/1.026**60",
+  "steps": [
+   {
+    "label": "Six-month rate R",
+    "value": 2.6,
+    "check": "5.2/2",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Periods N",
+    "value": 60.0,
+    "check": "30*2",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.500000001
+    }
+   },
+   {
+    "label": "Price",
+    "value": 214.37,
+    "check": "1000/1.026**60",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "R = 2.6%, N = 60.",
+   "B = 1,000/1.026^60 = $214.37."
+  ],
+  "keystrokes": [
+   "N = 60, I/Y = 2.6, PMT = 0, FV = 1000, CPT PV = −214.37"
+  ],
+  "errors": [
+   {
+    "id": "annual-periodic",
+    "label": "Compounded annually at 5.2%",
+    "value": 218.54,
+    "check": "1000/1.052**30",
+    "explain": "Semi-annual compounding periods: 60 periods at 2.6%."
+   },
+   {
+    "id": "n-years",
+    "label": "Used only 30 periods at 2.6%",
+    "value": 463.0,
+    "check": "1000/1.026**30",
+    "explain": "30 years hold 60 six-month periods."
+   }
+  ],
+  "explanation": "A long zero sells at a deep discount: $214.37 for $1,000 in 30 years.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 28"
+ },
+ {
+  "id": "q07-046",
+  "concept": "c07-zero-coupon",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Your firm must raise $42 million with 20-year bonds, and the required return is 5.6% (APR, semi-annual). It can issue 5.6% semi-annual coupon bonds or zero-coupon bonds, both with $1,000 par. How many zero-coupon bonds must it issue? Answer as a whole number of bonds.",
+  "answer": 126758,
+  "unit": "",
+  "tolerance": {
+   "abs": 1.0
+  },
+  "check": "42000000/(1000/1.028**40)",
+  "steps": [
+   {
+    "label": "Price of one zero",
+    "value": 331.34,
+    "check": "1000/1.028**40",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Coupon bonds needed (they sell at par)",
+    "value": 42000.0,
+    "check": "42000000/1000",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Zeros needed = 42,000,000 ÷ price",
+    "value": 126758.0,
+    "check": "42000000/(1000/1.028**40)",
+    "unit": "",
+    "tolerance": {
+     "abs": 1.0
+    }
+   }
+  ],
+  "solution": [
+   "The coupon bonds have coupon = yield, so they sell at par: 42,000,000/1,000 = 42,000 bonds.",
+   "Each zero sells for 1,000/1.028^40 = $331.34.",
+   "Zeros needed = 42,000,000/331.34 = 126,757.6, so issue 126,758 (round up to raise the full amount)."
+  ],
+  "keystrokes": [
+   "N = 40, I/Y = 2.8, PMT = 0, FV = 1000, CPT PV = −331.34",
+   "42,000,000 ÷ 331.34 = 126,757.6 → 126,758"
+  ],
+  "errors": [
+   {
+    "id": "coupon-count",
+    "label": "Gave the number of coupon bonds",
+    "value": 42000.0,
+    "check": "42000000/1000",
+    "explain": "Coupon bonds sell at par; zeros sell at a deep discount, so many more are needed."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Priced the zero with annual compounding",
+    "value": 124890.0,
+    "check": "42000000/(1000/1.056**20)",
+    "explain": "Use semi-annual periods: 40 at 2.8%."
+   }
+  ],
+  "explanation": "A zero raises only its discounted price per bond, so the firm needs about three times as many bonds (and repays about three times as much face) as with par coupon bonds.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 29"
+ },
+ {
+  "id": "q07-047",
+  "concept": "c07-premium-par-discount",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "You find a 10% coupon bond on the market that sells for exactly its par value. What can you say about its maturity?",
+  "options": [
+   "It must be exactly 10 years, matching its 10% coupon",
+   "Nothing: any maturity sells at par when yield equals coupon",
+   "It must be under a year, since only short bonds trade at par",
+   "It must be long, since long bonds swing back to par",
+   "It must have exactly one coupon left before it matures"
+  ],
+  "answer": 1,
+  "explanation": "Price equals face whenever the yield equals the coupon rate, whatever the maturity: with PMT = R × FV the bond formula collapses to FV. So the price tells you the yield is 10% but nothing about the maturity.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 30"
+ },
+ {
+  "id": "q07-048",
+  "concept": "c07-interest-rate-risk",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 1,
+  "stem": "Is it true that a Government of Canada bond, held in Canadian dollars, is risk-free?",
+  "options": [
+   "Yes: governments cannot default, so its value never changes",
+   "No: it carries default risk just like a corporate bond",
+   "Yes: its coupons are fixed, so it has no risk of any kind",
+   "No: no default risk, but its price moves with interest rates",
+   "No: its coupons are taxable, and tax is its only risk"
+  ],
+  "answer": 3,
+  "explanation": "The government can always pay in its own currency, so there is (practically) no default risk, but the bond's price still falls when yields rise. Fixed coupons are exactly why the price must move when market rates change: that is interest-rate risk.",
+  "source": "generated",
+  "ref": "TB 7 CTQ 1"
+ },
+ {
+  "id": "q07-049",
+  "concept": "c07-interest-rate-risk",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 3,
+  "stem": "Which has greater interest-rate risk: a 30-year Government of Canada bond or a 30-year BB-rated corporate bond, both issued at par this week?",
+  "options": [
+   "The corporate bond, since default risk adds interest-rate risk",
+   "Neither, since equal maturities give equal interest-rate risk",
+   "The government bond, since its lower coupon puts more value far away",
+   "The corporate bond, since junk bonds always swing more with rates",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Interest-rate risk depends on maturity and coupon. The maturities match, but the default-free government bond carries a lower coupon (and yield), so more of its value sits in the distant face payment and its duration is longer. Default risk is a separate risk measured by the rating.",
+  "source": "generated",
+  "ref": "TB 7 CTQ 2"
+ },
+ {
+  "id": "q07-050",
+  "concept": "c07-bond-markets",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 1,
+  "stem": "In a dealer's quote for a bond, can the bid price ever be higher than the ask price?",
+  "options": [
+   "Yes, whenever the bond is trading at a premium to par",
+   "No: the dealer would buy high and sell low, a sure loss",
+   "Yes, because the bid includes accrued interest and the ask does not",
+   "No, because the bid and the ask must always be equal",
+   "Yes, on days when interest rates are falling quickly"
+  ],
+  "answer": 1,
+  "explanation": "The bid is the price the dealer pays and the ask the price it sells at. A bid above the ask would let anyone buy from the dealer at the ask and sell back at the bid for a riskless profit. The gap between them, ask minus bid, is the dealer's spread; quoted prices are clean, so accrued interest plays no part.",
+  "source": "generated",
+  "ref": "TB 7 CTQ 3"
+ },
+ {
+  "id": "q07-051",
+  "concept": "c07-bond-markets",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Government of Canada T-bills are quoted as yields rather than prices. In such a quote, which is larger: the bid yield or the ask yield?",
+  "options": [
+   "The ask yield, because the ask price is higher",
+   "They are always equal for T-bills",
+   "The bid yield, because the bid price is lower",
+   "The ask yield, because dealers charge more",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The dealer buys at the lower (bid) price and a lower price means a higher yield, so the bid yield is above the ask yield. That is why the lecture's T-bill slide notes that yield quotes look upside down compared with price quotes.",
+  "source": "generated",
+  "ref": "TB 7 CTQ 4; L03 s42"
+ },
+ {
+  "id": "q07-052",
+  "concept": "c07-bond-features",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "A company debating whether to add a call provision to a new long-term bond issue weighs its benefit and its cost. Which pair is right?",
+  "options": [
+   "Benefit: it may pay a lower coupon; cost: holders can sell the bonds back",
+   "Benefit: holders can convert to shares; cost: it loses some control",
+   "Benefit: it removes default risk; cost: it must set up a sinking fund",
+   "Benefit: it can refinance if rates fall; cost: it must pay a higher coupon",
+   "Benefit: it can extend the maturity; cost: rating agencies charge more"
+  ],
+  "answer": 3,
+  "explanation": "A call lets the issuer buy the bonds back early, which pays off when rates fall and it can refinance more cheaply. Holders lose those gains, so they demand a higher coupon. A put works the other way round: holders may sell back, so they accept a lower coupon.",
+  "source": "generated",
+  "ref": "TB 7 CTQ 5"
+ },
+ {
+  "id": "q07-053",
+  "concept": "c07-premium-par-discount",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How does an issuer usually set the coupon rate on new bonds, and how does that rate relate to the bonds' required return afterwards?",
+  "options": [
+   "Below the market yield, so the bonds sell at a premium",
+   "At its cost of equity; the required return never changes",
+   "At the yield on similar bonds; then fixed while yields move",
+   "At the inflation rate; the required return is coupon less inflation",
+   "Above the market yield, so the bonds sell at a discount"
+  ],
+  "answer": 2,
+  "explanation": "To sell at par, the issuer sets the coupon equal to the yield on bonds of similar risk and maturity. After issue the coupon is fixed by the indenture, while the required return (the YTM) moves with the market, pushing the bond to a premium or a discount.",
+  "source": "generated",
+  "ref": "TB 7 CTQ 6"
+ },
+ {
+  "id": "q07-054",
+  "concept": "c07-credit-ratings",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 1,
+  "stem": "Bond ratings are voluntary and can cost an issuer a lot. Why do firms pay to have their bonds rated?",
+  "options": [
+   "A rating removes the bonds' interest-rate risk",
+   "A rating is required by law before any bond can pay a coupon",
+   "A rating guarantees investors are repaid at face value",
+   "A rating lets the firm set any coupon it likes without effect",
+   "A rating informs investors, lowering the yield the firm pays"
+  ],
+  "answer": 4,
+  "explanation": "Investors need to judge default risk; an independent rating supplies that information more cheaply than each investor could, so rated bonds can be sold at a lower yield (and many institutions buy only rated, investment-grade debt). A rating guarantees nothing and says nothing about interest-rate risk.",
+  "source": "generated",
+  "ref": "TB 7 CTQ 8"
+ },
+ {
+  "id": "q07-055",
+  "concept": "c07-credit-ratings",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Many junk bonds are never rated. What is the most likely reason?",
+  "options": [
+   "The issuer would pay for a rating that only confirms junk status",
+   "Agencies are not permitted to rate speculative-grade bonds",
+   "Junk bonds carry no default risk, so there is nothing to rate",
+   "Junk bonds are almost always issued by national governments",
+   "A rating would force the issuer to cut the bond's coupon"
+  ],
+  "answer": 0,
+  "explanation": "Issuers pay for ratings. If the rating would be below investment grade anyway, paying for it may not lower the yield enough to be worth the cost, so many speculative issuers skip it.",
+  "source": "generated",
+  "ref": "TB 7 CTQ 9"
+ },
+ {
+  "id": "q07-056",
+  "concept": "c07-credit-ratings",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "A Calgary energy company's notes are rated BBB− by one agency and Ba1 (equivalent to BB+) by another. What is such an issue called?",
+  "options": [
+   "A fallen angel, downgraded from investment grade",
+   "A debenture, unsecured by any specific asset",
+   "A high-grade bond, rated AA or better",
+   "A crossover bond with a split rating",
+   "An inverse floater with a falling coupon"
+  ],
+  "answer": 3,
+  "explanation": "When one agency puts an issue at the bottom of investment grade (BBB/Baa) and another just below it (BB/Ba), the rating is split and the bond is a crossover bond. A fallen angel is a bond downgraded from investment grade to junk; a debenture is an unsecured bond; high grade means AA or better.",
+  "source": "generated",
+  "ref": "TB 7 CTQ 11"
+ },
+ {
+  "id": "q07-057",
+  "concept": "c07-bond-markets",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Most bonds trade over the counter, so the bond market has little transparency. What does this imply for bond investors?",
+  "options": [
+   "Every bond's latest trade price is published the instant it trades",
+   "Up-to-date prices can be hard to see, so estimates are common",
+   "Bonds cannot be resold to anyone before they mature",
+   "Dealers must quote exactly the same price to every client",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "In a transparent market you can see the price and volume of each trade. Bond trades are privately negotiated between dealers and clients, and many issues rarely trade, so current prices for a particular bond may be hard to find and investors often rely on dealer quotes and estimated prices.",
+  "source": "generated",
+  "ref": "TB 7 CTQ 13"
+ },
+ {
+  "id": "q07-058",
+  "concept": "c07-credit-ratings",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 1,
+  "stem": "What does a bond's credit rating tell you about the risk that its value will fluctuate because interest rates change?",
+  "options": [
+   "Nothing: ratings assess default risk only",
+   "A AAA bond's price cannot fall when rates rise",
+   "Junk bonds have no interest-rate risk",
+   "Higher ratings always mean higher duration",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Ratings grade the chance of default and the protection lenders have if it happens. Interest-rate risk depends on maturity and coupon (duration), so a AAA bond can still be very volatile.",
+  "source": "generated",
+  "ref": "TB 7.3a"
+ },
+ {
+  "id": "q07-059",
+  "concept": "c07-premium-par-discount",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Two Bow River Power bonds have the same time to maturity, the same face value and the same yield, but one has a higher coupon rate. How do their prices compare?",
+  "options": [
+   "The higher-coupon bond has the lower price",
+   "Their prices are equal because their yields are equal",
+   "The higher-coupon bond has the higher price",
+   "It depends on whether the bonds are callable",
+   "The higher-coupon bond trades at par, the other at a discount"
+  ],
+  "answer": 2,
+  "explanation": "With the same discount rate and dates, the bond paying bigger coupons has larger cash flows to discount, so it is worth more. Equal yields do not mean equal prices when the cash flows differ, and whether either bond sits at par depends on how its own coupon compares with the yield, which the question does not give.",
+  "source": "generated",
+  "ref": "MT1REV p2"
+ },
+ {
+  "id": "q07-060",
+  "concept": "c07-premium-par-discount",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "Two bonds have the same coupon rate and the same yield, but one has a longer time to maturity. Which statement about their prices is correct?",
+  "options": [
+   "The longer bond is always worth more than the shorter one",
+   "The longer bond is always worth less than the shorter one",
+   "Their prices are equal because their coupons and yields match",
+   "It depends on whether they trade at a premium or a discount",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Both bonds are at a premium if the yield is below the coupon, and the longer bond collects that above-market coupon for more years, so its premium is larger. At a discount the longer bond's discount is larger. Only at yield = coupon are both exactly at par.",
+  "source": "generated",
+  "ref": "MT1REV p2"
+ },
+ {
+  "id": "q07-061",
+  "concept": "c07-bond-markets",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "How do bond market makers and traders mainly make money?",
+  "options": [
+   "By collecting the coupons on every bond they quote",
+   "By charging issuers a fee to rate their bonds",
+   "By lending to the government at the T-bill rate",
+   "By holding every bond they trade until it matures",
+   "By buying at the bid and selling at the higher ask"
+  ],
+  "answer": 4,
+  "explanation": "A market maker stands ready to buy at its bid and sell at its ask; the bid-ask spread is its gross profit on each round trip. Coupons go to whoever holds the bond, and ratings are sold by rating agencies.",
+  "source": "generated",
+  "ref": "L03 s14; HW 0915 p1"
+ },
+ {
+  "id": "q07-062",
+  "concept": "c07-ytm",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "In the professor's terms, how does a bond's yield compare with an internal rate of return (IRR)?",
+  "options": [
+   "Same idea; yields are usually APRs (semi-annual), IRRs usually EARs",
+   "Different ideas: the yield is the coupon rate, the IRR the discount rate",
+   "Same idea, and both are always quoted as effective annual rates",
+   "Different ideas: the yield ignores face value but the IRR includes it",
+   "Same idea, but IRRs are quoted per six months and yields per year"
+  ],
+  "answer": 0,
+  "explanation": "Solving the bond formula for R is exactly an IRR calculation. The difference is the quoting convention: yields are usually expressed as an APR with semi-annual compounding (2R), while IRRs are usually expressed as EARs. The yield includes the face value.",
+  "source": "generated",
+  "ref": "L03 s39"
+ },
+ {
+  "id": "q07-063",
+  "concept": "c07-modified-duration",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "The professor says duration is to bonds what a certain measure is to stocks, and that a value of zero means no exposure. Which measure?",
+  "options": [
+   "Standard deviation",
+   "Beta",
+   "The dividend yield",
+   "The price-earnings ratio",
+   "Alpha"
+  ],
+  "answer": 1,
+  "explanation": "Duration measures a bond's exposure to interest-rate risk the way beta measures a stock's exposure to systematic market risk: a beta of zero means no market risk, and a duration of zero means no interest-rate risk.",
+  "source": "generated",
+  "ref": "L03 s67"
+ },
+ {
+  "id": "q07-064",
+  "concept": "c07-convexity",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why is positive convexity good for a bondholder?",
+  "options": [
+   "The price beats the duration estimate whether yields rise or fall",
+   "The price falls by more than duration predicts when yields rise",
+   "The coupon rate rises automatically when yields rise",
+   "It removes the bond's default risk entirely",
+   "It makes the bond's duration equal to zero"
+  ],
+  "answer": 0,
+  "explanation": "The price-yield curve bends above its tangent line, which is what duration uses. If yields fall the price rises more than duration predicts; if yields rise it falls less. Either way the holder ends up above the straight-line estimate. Coupons are fixed, and convexity has nothing to do with default risk.",
+  "source": "generated",
+  "ref": "L03 s68; HW 0917 p3"
+ },
+ {
+  "id": "q07-065",
+  "concept": "c07-modified-duration",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A Canadian pension fund owes pensions decades into the future, so its liabilities have a long duration. Following the professor's slide on immunization, what should it hold?",
+  "options": [
+   "Mostly T-bills, to avoid interest-rate risk altogether",
+   "Long-term bonds, so its assets have a similar duration",
+   "Short-term bonds, so its assets mature before its liabilities",
+   "Floating-rate notes, so its asset duration is near zero",
+   "Only shares, since stocks carry no interest-rate risk"
+  ],
+  "answer": 1,
+  "explanation": "Duration matching immunizes a position: if rates change, assets and liabilities move by about the same amount. Long-duration liabilities call for long-duration assets, so the fund holds long-term bonds. T-bills or short bonds would leave the liabilities' rate exposure unhedged.",
+  "source": "generated",
+  "ref": "L03 s71"
+ },
+ {
+  "id": "q07-066",
+  "concept": "c07-modified-duration",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A bond fund holds $6M (market value) of a bond with modified duration 4.2 and $14M of a bond with modified duration 9.5. What is the fund's modified duration? Answer to two decimals.",
+  "answer": 7.91,
+  "unit": "years",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(4.2*6+9.5*14)/(6+14)",
+  "steps": [
+   {
+    "label": "Total value",
+    "value": 20.0,
+    "check": "6+14",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Σ D × PV ($M)",
+    "value": 158.2,
+    "check": "4.2*6+9.5*14",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "Portfolio duration",
+    "value": 7.91,
+    "check": "(4.2*6+9.5*14)/(6+14)",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "Duration is linear: weight each bond's duration by its present (market) value.",
+   "D = (4.2 × 6 + 9.5 × 14)/(6 + 14) = (25.2 + 133.0)/20 = 7.91."
+  ],
+  "keystrokes": [
+   "4.2 × 6 = 25.2; 9.5 × 14 = 133; sum 158.2 ÷ 20 = 7.91"
+  ],
+  "errors": [
+   {
+    "id": "simple-average",
+    "label": "Took a simple average of the durations",
+    "value": 6.85,
+    "check": "(4.2+9.5)/2",
+    "explain": "Weight by the value held in each bond, not equally."
+   },
+   {
+    "id": "swapped-weights",
+    "label": "Attached each duration to the other bond's value",
+    "value": 5.79,
+    "check": "(4.2*14+9.5*6)/20",
+    "explain": "The $14M sits in the 9.5-duration bond."
+   }
+  ],
+  "explanation": "A portfolio's duration is the PV-weighted average of its bonds' durations: 7.91.",
+  "source": "generated",
+  "ref": "L03 s70"
+ },
+ {
+  "id": "q07-067",
+  "concept": "c07-modified-duration",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A Government of Canada bond has a Macaulay duration of 7.40 years and a yield of 5.6% (APR with semi-annual compounding). What is its modified duration?",
+  "answer": 7.2,
+  "unit": "years",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "7.40/(1+0.056/2)",
+  "steps": [
+   {
+    "label": "Effective six-month rate y/2",
+    "value": 2.8,
+    "check": "5.6/2",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   },
+   {
+    "label": "D* = D/(1 + y/2)",
+    "value": 7.2,
+    "check": "7.40/(1+0.056/2)",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.0050000010000000004
+    }
+   }
+  ],
+  "solution": [
+   "y/2 = 5.6%/2 = 2.8%.",
+   "D* = 7.40/1.028 = 7.20."
+  ],
+  "keystrokes": [
+   "7.40 ÷ 1.028 = 7.198"
+  ],
+  "errors": [
+   {
+    "id": "divide-1-plus-y",
+    "label": "Divided by 1 + y",
+    "value": 7.01,
+    "check": "7.40/1.056",
+    "explain": "y is the APR yield; divide by one plus the six-month rate, 1 + y/2."
+   },
+   {
+    "id": "macaulay-as-modified",
+    "label": "Used the Macaulay duration unchanged",
+    "value": 7.4,
+    "check": "7.40",
+    "explain": "Modified duration is the Macaulay duration divided by 1 + y/2."
+   }
+  ],
+  "explanation": "Convert with the formula-sheet link D* = D/(1 + y/2): 7.40/1.028 = 7.20.",
+  "source": "generated",
+  "ref": "L03 s65"
+ }
+]

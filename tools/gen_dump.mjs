@@ -1,6 +1,7 @@
 // Dump every FIN 201 generator for N seeds as JSON (consumed by tools/verify_fin201.py).
-// Usage: node tools/gen_dump.mjs [seeds=20]
-import { GENERATORS, generate } from '../app/courses/fin201/generators.js';
+// Usage: node tools/gen_dump.mjs [seeds=20] [course=fin201]
+const COURSE = process.argv[3] || 'fin201';   // fin201 (midterm generators) or fin201f (the final's own)
+const { GENERATORS, generate } = await import(`../app/courses/${COURSE}/generators.js`);
 const N = parseInt(process.argv[2] || '20', 10);
 const out = {};
 for (const [name, g] of Object.entries(GENERATORS)) {

@@ -1,0 +1,760 @@
+{
+ "chapter": 14,
+ "title": "Cost of capital",
+ "topics": [
+  {
+   "id": "t14-1",
+   "order": 1,
+   "title": "What a cost of capital is",
+   "summary": "The cost of capital is the percentage return investors require for the risk of an investment: R from the investor's side, k from the firm's side, the same number. It depends on the risk of what the money is used for, not on where it comes from or how many dollars are raised. Fisher's separation theorem keeps the financing decision apart from the investing decision.",
+   "concepts": [
+    "c14-cost-of-capital-meaning"
+   ]
+  },
+  {
+   "id": "t14-2",
+   "order": 2,
+   "title": "Cost of debt",
+   "summary": "The cost of debt is what lenders require today: today's yield to maturity on the firm's bonds or the rate on a loan, converted to an effective annual rate. Coupons and yields at issue are history. Interest is tax-deductible, so the cost to the firm is k_D(1 − T).",
+   "concepts": [
+    "c14-pretax-cost-of-debt",
+    "c14-after-tax-cost-of-debt"
+   ]
+  },
+  {
+   "id": "t14-3",
+   "order": 3,
+   "title": "Cost of preferred and ordinary shares",
+   "summary": "Preferred shares are a perpetuity, so k_P = D/P0 at today's price. Ordinary shares can be costed two ways: CAPM from beta, or the dividend growth model from the price, next dividend and growth rate. Issue (flotation) costs cut the net price the firm receives and so raise the cost of new shares. Share costs never get a (1 − T).",
+   "concepts": [
+    "c14-cost-of-preferred",
+    "c14-cost-of-equity-capm",
+    "c14-cost-of-equity-dgm",
+    "c14-dgm-vs-capm",
+    "c14-flotation-costs"
+   ]
+  },
+  {
+   "id": "t14-4",
+   "order": 4,
+   "title": "Weights and the WACC",
+   "summary": "The weighted average cost of capital weights each source's cost by its share of the firm's market value and puts (1 − T) on debt only. With preferred shares, loans and several bond issues, add one weighted term per source; the weights must sum to 1.",
+   "concepts": [
+    "c14-market-value-weights",
+    "c14-wacc-debt-equity",
+    "c14-wacc-with-preferred"
+   ]
+  },
+  {
+   "id": "t14-5",
+   "order": 5,
+   "title": "Using the WACC and project risk",
+   "summary": "The WACC is the discount rate for projects as risky as the firm itself. Projects or divisions with different risk need their own rate, from the security market line, a pure play comparable or a subjective adjustment; otherwise the firm accepts risky losers and rejects safe winners.",
+   "concepts": [
+    "c14-wacc-npv",
+    "c14-project-risk-sml",
+    "c14-pure-play-subjective"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "c14-cost-of-capital-meaning",
+   "topic": "t14-1",
+   "term": "Cost of capital: R = k, a percentage set by risk",
+   "definition": "The cost of capital k is the return investors require for supplying money to an investment of a given risk. From the investor's side it is the required return R; from the firm's side the same number is k (R = k). It is a percentage per annum (the professor uses EARs), and it depends on the risk of the use of the funds, not on the source of the money or the dollar amount raised.",
+   "explain": "All investments of similar risk should offer similar returns, so the firm must earn at least k on an investment to satisfy the people who funded it; earning more creates value. Safer claims have lower k: risk-free government notes the lowest, then high-grade bonds, then shares. Fisher's separation theorem says the firm's financing decisions are separate from its investing decisions: the project's risk, not how it is paid for, sets its discount rate.",
+   "example": "Which has the lower cost of capital, $90M of US Treasury notes or $10M of shares in a bank? The Treasury notes, because they are far less risky; the dollar sizes are irrelevant. A firm that can borrow at 6% but is investing in something as risky as a typical share (required return about 11%) should discount it at about 11%, not 6%.",
+   "contrast": "Cost of capital (a % required for the risk of the use) vs the dollar size of an issue or the interest bill in dollars. Required return R (investor's view) vs cost of capital k (firm's view): one number seen from two sides. A project's cost of capital vs the rate on the particular loan that pays for it.",
+   "trap": "Choosing the biggest or smallest dollar issue in a 'lowest cost of capital' question: the professor's note on the practice final is 'this is about risk; cost of capital is % not $'. 'We can borrow at 6%, so our cost of capital is 6%' is wrong: the use, not the source, sets the rate.",
+   "mnemonic": "Cost of capital is % for risk, not $ for size.",
+   "formula": "R (investor's required return) = k (firm's cost of capital)",
+   "given": false,
+   "archetypes": [],
+   "weight": 3,
+   "figure": {
+    "type": "list",
+    "items": [
+     "Lowest k: risk-free government notes and T-bills",
+     "Low k: high-grade government and corporate bonds",
+     "Middle: preferred shares (fixed dividend, ranks after debt)",
+     "Highest k: ordinary shares (residual claim, most risk)",
+     "Rule: k depends on the risk of the use of the funds, not the source"
+    ]
+   }
+  },
+  {
+   "id": "c14-pretax-cost-of-debt",
+   "topic": "t14-2",
+   "term": "Before-tax cost of debt k_D: today's yield as an EAR",
+   "definition": "The before-tax cost of debt k_D is the return lenders require today on the firm's debt: today's yield to maturity on its bonds (or the rate on new borrowing of similar risk), expressed as an effective annual rate. The coupon rate and the yield when the debt was issued are history (the 'embedded' cost) and are not used.",
+   "explain": "Loans are quoted as an APR with a compounding period, so convert: EAR = (1 + APR/M)^M − 1. Bonds pay semi-annual coupons: enter N = years × 2, PV = −price, PMT = coupon ÷ 2, FV = face, compute I/Y (the 6-month yield), then EAR = (1 + I/Y)² − 1. The professor's rule: costs of capital are EARs, so compound the 6-month yield rather than doubling it (doubling gives the APR the bond market quotes).",
+   "example": "Lecture: $100M of 6% semi-annual bonds with 5 years left trade at $98 per $100. N = 10, PV = −98, PMT = 3, FV = 100 → I/Y = 3.2373% per 6 months → k_D = 1.032373² − 1 = 6.5794% EAR before tax. A $10M loan at 5% p.a. compounded monthly: k_D = (1 + 0.05/12)^12 − 1 = 5.1162% EAR.",
+   "contrast": "Yield to maturity today (use it) vs coupon rate (fixed at issue, ignore it) vs current yield = coupon ÷ price (ignores the pull to par). APR yield (2 × the 6-month yield, the market quote) vs EAR (what goes into the WACC). A bond priced below par yields more than its coupon; above par, less.",
+   "trap": "Using the coupon rate or the 'initial yield' in the stem (the practice final gives 8.5% at issue and 12.5% today: only 12.5% counts). Doubling the semi-annual yield instead of compounding it. Dividing the book interest bill by book debt.",
+   "mnemonic": "Today's yield, compounded to an EAR.",
+   "formula": "Loan: k_D = (1 + APR/M)^M − 1;  bond: solve B = PMT/R (1 − 1/(1+R)^N) + FV/(1+R)^N for R per period, then k_D = (1 + R)^m − 1",
+   "given": true,
+   "archetypes": [
+    "KD-EAR",
+    "KD-YTM"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c14-after-tax-cost-of-debt",
+   "topic": "t14-2",
+   "term": "After-tax cost of debt k_D(1 − T)",
+   "definition": "Interest is tax-deductible, so each dollar of interest saves T dollars of tax and the firm's true cost of debt is k_D(1 − T). This after-tax figure is what enters the WACC. Preferred and ordinary shares get no (1 − T) because dividends are paid out of after-tax profit.",
+   "explain": "The government effectively pays the fraction T of the interest bill. Only debt (loans, bonds) gets the adjustment. The professor adds one exception: a preferred issue set up to pay interest rather than dividends would get the (1 − T) too. Always start from today's yield before applying the tax.",
+   "example": "Practice final 13(c): bonds issued at 8.5% p.a. effective now yield 12.5% p.a. effective, and tax on interest is 30%. After-tax cost = 12.5% × (1 − 0.30) = 8.75% (not 8.5% × 0.70 = 5.95%).",
+   "contrast": "k_D (what lenders receive, before tax) vs k_D(1 − T) (what it costs the firm). Interest (deductible) vs dividends (not deductible). Multiplying by (1 − T), which gives the cost, vs by T, which gives only the tax saving.",
+   "trap": "Applying (1 − T) to preferred or ordinary shares as well; applying it twice (to k_D and again inside the WACC formula); taxing the yield at issue instead of today's yield.",
+   "mnemonic": "Only interest is shielded: the taxman pays T of it.",
+   "formula": "k_D,AT = k_D (1 − T)",
+   "given": true,
+   "archetypes": [
+    "KD-AT"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c14-cost-of-preferred",
+   "topic": "t14-3",
+   "term": "Cost of preferred shares k_P = D/P0",
+   "definition": "A preferred share pays a fixed dividend D each period, treated as continuing forever, so it is a perpetuity: P0 = D/k_P and k_P = D/P0, the dividend yield at today's market price. The dividend is usually stated as a percentage of par (D = rate × par).",
+   "explain": "Use today's price, not par or the original issue price, because the cost of capital is what investors require now. Dividends come out of after-tax profit, so there is no (1 − T). The professor treats preferred shares that pay a fixed rate for a set period (before converting to ordinary shares) as if the fixed dividend went on forever.",
+   "example": "Practice final 13(a): par $250, dividend $25 a year, now trading at $242 → k_P = 25/242 = 10.3306% per annum (not 25/250 = 10%).",
+   "contrast": "k_P = D/P0 at today's price vs D/par (the stated dividend rate, historical). Preferred (fixed dividend, perpetuity, no tax shield) vs ordinary shares (CAPM or growth model) vs debt (yield to maturity, tax shield).",
+   "trap": "Dividing by par or the issue price; applying (1 − T); treating the stated dividend rate as the cost. A preferred share can look cheaper than debt before tax yet dearer after tax.",
+   "mnemonic": "Preferred = perpetuity: dividend over today's price.",
+   "formula": "k_P = D/P0 (the printed perpetuity PV = PMT/R solved for R)",
+   "given": true,
+   "archetypes": [
+    "KP"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c14-cost-of-equity-capm",
+   "topic": "t14-3",
+   "term": "Cost of ordinary shares by CAPM",
+   "definition": "k_E = R_F + β_E (E[R_M] − R_F): the required return on the firm's ordinary shares, given their systematic risk β_E, the risk-free rate R_F and the expected return on the market E[R_M].",
+   "explain": "This is the security market line from the risk-and-return class, read from the firm's side. It works for any firm with a measurable beta, dividends or not, and it prices risk explicitly. It needs three estimates: R_F (T-bill yield), the market risk premium and β (usually from the past history of the share price). No (1 − T), and the professor does not adjust the CAPM figure for flotation costs.",
+   "example": "Lecture: β = 0.85, T-bills yield 2% and the index is expected to return 8% → k_E = 2% + 0.85 × (8% − 2%) = 7.1% p.a. Practice final 13(b): 5% + 1.1 × (14% − 5%) = 14.9%.",
+   "contrast": "Expected market return E[R_M] (for example 14%) vs market risk premium E[R_M] − R_F (9%): read the wording. CAPM (beta, explicit risk) vs dividend growth model (price, dividend, growth).",
+   "trap": "Multiplying β by the market return instead of the premium; adding the premium without β; using total σ instead of β; applying (1 − T) to a share cost.",
+   "mnemonic": "Time (R_F) plus β units of the market's risk premium.",
+   "formula": "k_E = R_F + β_E (E[R_M] − R_F)",
+   "given": true,
+   "archetypes": [
+    "KE-CAPM"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c14-cost-of-equity-dgm",
+   "topic": "t14-3",
+   "term": "Cost of ordinary shares by the dividend growth model",
+   "definition": "Solving the constant-growth model P0 = D1/(k_E − g) for the rate gives k_E = D1/P0 + g, where D1 = D0(1 + g) is next year's dividend. With no growth (g = 0) the share is an ordinary perpetuity and k_E = D/P0.",
+   "explain": "The first term is the dividend yield and the second the capital-gains yield. The model needs a dividend-paying firm with steady growth. Estimate g from analysts' forecasts or from past dividends: the arithmetic average of year-on-year growth rates, or the geometric rate (D_last/D_first)^(1/n) − 1. A 100% payout ratio means plowback b = 0, so g = b × ROE = 0.",
+   "example": "Lecture WACC example: dividend $0.18 a year with a 100% payout (so g = 0) and price $2.16 → k_E = 0.18/2.16 = 8.3333% EAR. With growth: D0 = $0.16 just paid, g = 3%, net price $1.225 → k_E = 0.16 × 1.03/1.225 + 0.03 = 16.4531%.",
+   "contrast": "D0 ('just paid') vs D1 ('next', = D0(1 + g)). Dividend yield D1/P0 on its own vs the full k_E = D1/P0 + g. Arithmetic average growth (a little higher) vs geometric (compound) growth.",
+   "trap": "Using D0 where D1 belongs; forgetting to add g; growing the dividend twice; assuming growth when the payout ratio is 100%.",
+   "mnemonic": "Yield now plus growth later.",
+   "formula": "k_E = D1/P0 + g, with D1 = D0(1 + g)",
+   "given": true,
+   "archetypes": [
+    "KE-DGM"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c14-dgm-vs-capm",
+   "topic": "t14-3",
+   "term": "Comparing the two cost-of-equity estimates",
+   "definition": "The dividend growth model and the CAPM give two independent estimates of the same k_E. Both rest on estimated inputs, so they rarely agree: if both look reasonable, average them; if one looks unreasonable, set it aside.",
+   "explain": "DGM: simple, but only for dividend payers with steady growth, very sensitive to g, and risk enters only through the share price. CAPM: explicit risk adjustment and usable for non-payers, but needs R_F, the market risk premium and β, all estimated from the past. A very low dividend yield (a high-growth firm) usually makes the DGM estimate far too low.",
+   "example": "β = 0.95, market risk premium 6.5%, T-bills 3.1% → CAPM 9.275%. D0 = $2.20 just paid, g = 3.8%, P0 = $46 → DGM = 2.2836/46 + 0.038 = 8.764%. Average ≈ 9.02%.",
+   "contrast": "Observable inputs (price, last dividend, T-bill yield) vs estimated inputs (g, β, market risk premium). Risk priced explicitly (CAPM) vs only implicitly through the price (DGM).",
+   "trap": "Applying the DGM to a firm that pays no dividend; assuming the larger estimate must be right; missing that a tiny dividend yield drags the DGM estimate down.",
+   "mnemonic": "Two thermometers, one temperature: average them if both look sane.",
+   "formula": "k_E ≈ (k_E,CAPM + k_E,DGM)/2 when both are reasonable",
+   "given": false,
+   "archetypes": [
+    "KE-BOTH"
+   ],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c14-flotation-costs",
+   "topic": "t14-3",
+   "term": "Flotation (issue) costs",
+   "definition": "Flotation costs are the fees and expenses of issuing new securities, usually a percentage F of the issue price. In the professor's lectures they cut the net proceeds per share to P0(1 − F), so the cost of new preferred shares is k_P = D/[P0(1 − F)] and the growth-model cost of new ordinary shares is k_E = D1/[P0(1 − F)] + g.",
+   "explain": "Investors still earn D/P0, but the firm receives only P0(1 − F) a share, so its cost is higher. The market-value weight still uses the full price (20M shares × $1.25 = $25M), and the professor does not adjust the CAPM estimate. The textbook prefers a different method: leave the WACC alone and gross up the project's initial cost by the weighted average flotation cost f_A = (E/V)f_E + (D/V)f_D, true cost = amount needed/(1 − f_A), always with target weights.",
+   "example": "Lecture: preferred dividend $0.05, price $1.25, issue costs 2% → net $1.225 → k_P = 0.05/1.225 = 4.0816% instead of 4%. Ordinary shares with D = $0.16 and no growth, same costs → k_E = 0.16/1.225 = 13.0612%.",
+   "contrast": "Lecture method (raise k on new issues) vs textbook method (raise the project's outlay and keep the WACC). Investor's return D/P0 vs firm's cost D/[P0(1 − F)]. Weight at the market price vs cost at the net price.",
+   "trap": "Applying F to par or to an old issue price; shrinking the market value used in the weights; computing k × (1 − F) instead of dividing by P0(1 − F). On the professor's exam use the lecture method.",
+   "mnemonic": "Fees shrink what you receive, so the rate you pay rises.",
+   "formula": "k_P = D/[P0(1 − F)];  k_E = D1/[P0(1 − F)] + g;  textbook: f_A = (E/V)f_E + (D/V)f_D",
+   "given": false,
+   "archetypes": [
+    "FLOAT"
+   ],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c14-market-value-weights",
+   "topic": "t14-4",
+   "term": "Capital structure weights at market value",
+   "definition": "The WACC weights are each source's share of the firm's total market value: w_D = D/V, w_P = P/V, w_E = E/V with V = D + P + E, so they sum to 1. D = bond price (as % of face) × face value (plus loans), P = preferred price × number of preferred shares, E = ordinary share price × shares outstanding.",
+   "explain": "Market values are present values today, so the weights move daily with prices. Book equity can be far from market equity (market-to-book is usually well above 1), so book weights overstate debt; book debt is often close to its market value. A debt-equity ratio converts to weights: w_D = (D/E)/(1 + D/E), w_E = 1/(1 + D/E). The capital structure is the mix of debt and equity that funds the firm.",
+   "example": "Lecture: $100M face of bonds at a 3% premium → D = $103M; 60M shares × $2.16 → E = $129.6M; w_D = 103/232.6 = 44.282%, w_E = 55.718%. A target D/E of 0.6 gives w_D = 0.6/1.6 = 37.5% and w_E = 62.5%.",
+   "contrast": "Market value (use) vs book or par value (accounting history). Debt-equity ratio D/E vs debt weight D/V. A price quote in % of par vs the dollar price of one bond.",
+   "trap": "Using face value of bonds or book value per share; treating D/E as if it were D/V; leaving preferred shares out of V; weighting by the number of securities instead of their market value.",
+   "mnemonic": "Weigh each source by what it would cost to buy it all today.",
+   "formula": "w_D = D/V, w_P = P/V, w_E = E/V, V = D + P + E (market values); w_D = (D/E)/(1 + D/E)",
+   "given": false,
+   "archetypes": [
+    "WEIGHTS"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c14-wacc-debt-equity",
+   "topic": "t14-4",
+   "term": "WACC with debt and ordinary equity",
+   "definition": "WACC = w_D k_D (1 − T) + w_E k_E: the market-value-weighted average of the after-tax cost of debt and the cost of equity. It is k_A, the required return on the firm's assets as a whole.",
+   "explain": "The WACC is the discount rate for the firm's typical project (R = k = WACC). Steps: market values → weights → k_D (today's yield as an EAR) and k_E → (1 − T) on the debt term only → add. Given the WACC and the other inputs, the same equation can be solved backwards for k_D, k_E or the debt-equity ratio.",
+   "example": "Review lecture: $30M of debt at 4% and $70M of equity at 10%, tax 30% → WACC = 0.3 × 4% × 0.7 + 0.7 × 10% = 0.84% + 7% = 7.84%.",
+   "contrast": "Weighted average (by market value) vs a simple average of the costs. After-tax debt term vs pre-tax. WACC (firm-wide, average risk) vs a project-specific rate (different risk).",
+   "trap": "Forgetting (1 − T); putting (1 − T) on equity; swapping the weights; using book weights; taxing twice by entering an after-tax k_D and multiplying by (1 − T) again.",
+   "mnemonic": "Weights times costs, tax break on debt only.",
+   "formula": "WACC = w_D k_D (1 − T) + w_E k_E",
+   "given": true,
+   "archetypes": [
+    "WACC"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c14-wacc-with-preferred",
+   "topic": "t14-4",
+   "term": "WACC with preferred shares and several debt sources",
+   "definition": "With more sources, add one weighted term per source: WACC = w_L k_L(1 − T) + w_B k_B(1 − T) + w_P k_P + w_E k_E, where each weight is that source's market value over the total and only the debt terms carry (1 − T).",
+   "explain": "The professor lays the full example out as a table: PV ($M), k, before or after tax, k after tax, weight, product. Loans and bonds are debt (after-tax adjustment); preferred and ordinary share costs are already after tax. Several bond issues can first be combined into one market-weighted cost of debt.",
+   "example": "Lecture: loan $10M at 5.1162%, bonds $98M at 6.5794%, preferred $25M at 4.0816%, ordinary $185M at 7.1%, T = 30%, total $318M. WACC = [10 × 3.5813% + 98 × 4.6056% + 25 × 4.0816% + 185 × 7.1%]/318 = 5.9833% p.a. EAR.",
+   "contrast": "The two-term formula on the sheet vs the extended version with w_P k_P added. Preferred (no tax shield) vs debt (tax shield), even though both have fixed payments.",
+   "trap": "Leaving preferred out of V so the weights do not sum to 1; giving preferred a (1 − T); using the preferred dividend rate on par instead of k_P = D/P0.",
+   "mnemonic": "One row per source; tax break only on the debt rows.",
+   "formula": "WACC = w_D k_D (1 − T) + w_P k_P + w_E k_E",
+   "given": false,
+   "archetypes": [
+    "WACC-P"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "head": [
+     "Source",
+     "PV ($M)",
+     "k",
+     "Tax",
+     "k after tax"
+    ],
+    "rows": [
+     [
+      "Loan",
+      "10",
+      "5.1162%",
+      "Before",
+      "3.5813%"
+     ],
+     [
+      "Bonds",
+      "98",
+      "6.5794%",
+      "Before",
+      "4.6056%"
+     ],
+     [
+      "Preferred",
+      "25",
+      "4.0816%",
+      "After",
+      "4.0816%"
+     ],
+     [
+      "Ordinary",
+      "185",
+      "7.1%",
+      "After",
+      "7.1%"
+     ],
+     [
+      "Total / WACC",
+      "318",
+      "",
+      "",
+      "5.9833%"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c14-wacc-npv",
+   "topic": "t14-5",
+   "term": "Using the WACC as the project discount rate",
+   "definition": "The WACC is the right discount rate for a project only if the project has the same risk as the firm's existing activities (and fits the target financing mix). Then NPV = −I0 + Σ CF_t/(1 + WACC)^t; accept if NPV > 0, which for conventional cash flows is the same as IRR > WACC.",
+   "explain": "This is where cost of capital meets capital budgeting: expansions of the existing business, cost savings in the core business and similar projects are discounted at the WACC. The cash flows are after-tax operating flows; financing costs are already inside the WACC, so interest is not deducted again.",
+   "example": "Lecture: WACC = 9.02%; a project costs $20M and returns $5M a year after tax for 5 years. NPV = −20 + 5 × [1 − 1.0902^−5]/0.0902 = −20 + 19.44 = −$0.56M → reject; equivalently IRR = 7.93% < 9.02%.",
+   "contrast": "WACC (average-risk projects) vs a risk-adjusted rate (projects of different risk). IRR above the WACC (accept) vs below (reject). Discounting at the WACC vs also subtracting interest from the cash flows (double counting).",
+   "trap": "Using the WACC for a project in a different line of business; deducting interest from the project's cash flows; using the pre-tax cost of debt in the rate.",
+   "mnemonic": "Same risk as the firm → the firm's rate.",
+   "formula": "NPV = −I0 + Σ CF_t/(1 + WACC)^t;  growing perpetuity PV = CF1/(WACC − g)",
+   "given": true,
+   "archetypes": [
+    "WACC-NPV"
+   ],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c14-project-risk-sml",
+   "topic": "t14-5",
+   "term": "Project and divisional cost of capital: WACC vs the SML",
+   "definition": "A project's required return depends on its own systematic risk: k_project = R_F + β_project (E[R_M] − R_F). Using one firm-wide WACC as the hurdle for every project causes incorrect acceptance of high-β projects (return above the WACC but below the SML) and incorrect rejection of low-β projects (below the WACC but above the SML).",
+   "explain": "On the lecture's SML diagram the WACC is a horizontal line through the firm's own β. Each project should be judged against the SML at its own β. In a firm with divisions of different risk, a single hurdle rate hands most of the funding to the riskier division and makes the firm riskier over time, so firms use divisional costs of capital.",
+   "example": "R_F = 4%, market risk premium 6%, firm WACC 10%. A project with β = 1.5 promising 12%: required 4 + 1.5 × 6 = 13% → reject, although 12% > 10% (incorrect acceptance with the WACC). A project with β = 0.6 promising 9%: required 7.6% → accept, although 9% < 10% (incorrect rejection).",
+   "contrast": "The firm's WACC (one β, average risk) vs the project's own SML rate. Incorrect acceptance (risky project above the WACC, below the SML) vs incorrect rejection (safe project below the WACC, above the SML). Expected return (IRR) vs required return (SML).",
+   "trap": "Accepting every project with IRR > WACC; judging a project by the firm's β; forgetting that a low-risk project can be worth taking even when it returns less than the WACC.",
+   "mnemonic": "Judge every project at its own β on the SML.",
+   "formula": "k_project = R_F + β_project (E[R_M] − R_F); accept if IRR > k_project",
+   "given": true,
+   "archetypes": [
+    "SML-PROJECT"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "head": [
+     "Project vs firm",
+     "Return vs WACC",
+     "Return vs SML",
+     "Result with one WACC"
+    ],
+    "rows": [
+     [
+      "Higher β",
+      "Above",
+      "Below",
+      "Incorrect acceptance"
+     ],
+     [
+      "Lower β",
+      "Below",
+      "Above",
+      "Incorrect rejection"
+     ],
+     [
+      "Any β",
+      "Above",
+      "Above",
+      "Correct acceptance"
+     ],
+     [
+      "Any β",
+      "Below",
+      "Below",
+      "Correct rejection"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c14-pure-play-subjective",
+   "topic": "t14-5",
+   "term": "Pure play and subjective risk adjustments",
+   "definition": "Two ways to get a discount rate for a project whose risk differs from the firm's. Pure play: use the cost of capital (or the unlevered beta) of companies that focus solely on that kind of business. Subjective approach: add or subtract a risk adjustment to the firm's WACC by project class (for example new products +, replacements −).",
+   "explain": "A project's own β is rarely observable, so we borrow it from focused firms in that industry; the lecture says to use their unlevered beta, which comes in the capital-structure class. When no pure play exists, firms adjust the WACC by judgement: some projects are still misclassified, but there are fewer errors than with one rate for everything. Mandatory projects (pollution control) need no rate.",
+   "example": "Firm WACC 12%; new-product projects get +4%, replacements −2%: a new product is discounted at 16%, a machine replacement at 10%. A gas-well project should be discounted at a gas producer's rate (β = 0.8, R_F = 4%, premium 7% → 9.6%), not at the rate of a firm that merely buys gas.",
+   "contrast": "Pure play (market-based, objective) vs subjective adjustment (judgement). A pure-play firm (one line of business) vs a diversified conglomerate (a poor comparable).",
+   "trap": "Using your own firm's WACC because 'we are the ones investing'; choosing a diversified firm as the comparable; adjusting the cash flows instead of the rate.",
+   "mnemonic": "Borrow the rate from someone who does only that.",
+   "formula": "k_project = WACC ± adjustment;  k_project = R_F + β_pure play (E[R_M] − R_F)",
+   "given": false,
+   "archetypes": [
+    "PURE-PLAY"
+   ],
+   "weight": 2,
+   "figure": null
+  }
+ ],
+ "activities": [
+  {
+   "id": "a14-01",
+   "type": "order",
+   "concept": "c14-wacc-with-preferred",
+   "title": "Building a WACC, step by step",
+   "prompt": "Put the professor's WACC steps in order.",
+   "items": [
+    "Find today's market value of each source (price × quantity)",
+    "Divide each market value by the total V to get the weights",
+    "Find each component cost as an EAR (yields, D/P0, CAPM or growth model)",
+    "Multiply the debt costs by (1 − T); leave share costs alone",
+    "Multiply each after-tax cost by its weight and add the products"
+   ],
+   "explanation": "Values first, then weights, then component costs as EARs, then the tax adjustment on debt only, then the weighted sum. The professor's Excel table has exactly these columns."
+  },
+  {
+   "id": "a14-02",
+   "type": "sort",
+   "concept": "c14-after-tax-cost-of-debt",
+   "title": "Does it get the (1 − T)?",
+   "prompt": "Sort each cost by whether it is multiplied by (1 − T) when it goes into the WACC.",
+   "buckets": [
+    "Multiply by (1 − T)",
+    "No (1 − T)"
+   ],
+   "items": [
+    {
+     "text": "Bank loan at 5% p.a. compounded monthly",
+     "bucket": 0
+    },
+    {
+     "text": "Bonds yielding 6.58% EAR",
+     "bucket": 0
+    },
+    {
+     "text": "A preferred issue set up to pay interest",
+     "bucket": 0
+    },
+    {
+     "text": "Line of credit interest",
+     "bucket": 0
+    },
+    {
+     "text": "Preferred shares paying a fixed dividend",
+     "bucket": 1
+    },
+    {
+     "text": "Ordinary shares costed by CAPM",
+     "bucket": 1
+    },
+    {
+     "text": "Ordinary shares costed by the dividend growth model",
+     "bucket": 1
+    },
+    {
+     "text": "New ordinary shares net of issue costs",
+     "bucket": 1
+    }
+   ],
+   "explanation": "Interest is tax-deductible, so every interest-paying source gets (1 − T), including a preferred issue structured to pay interest. Dividends on preferred and ordinary shares are paid from after-tax profit, so their costs are already after tax."
+  },
+  {
+   "id": "a14-03",
+   "type": "match",
+   "concept": "c14-wacc-debt-equity",
+   "title": "Symbol and meaning",
+   "prompt": "Match each symbol with its meaning in the professor's notation.",
+   "pairs": [
+    {
+     "left": "k",
+     "right": "Cost of capital: the investor's R seen from the firm's side"
+    },
+    {
+     "left": "k_A",
+     "right": "Cost of capital of the assets overall, i.e. the WACC"
+    },
+    {
+     "left": "k_D (1 − T)",
+     "right": "After-tax cost of debt"
+    },
+    {
+     "left": "w_E",
+     "right": "Market value of ordinary shares divided by total market value"
+    },
+    {
+     "left": "D/P0",
+     "right": "Cost of preferred shares (a perpetuity)"
+    },
+    {
+     "left": "D1/P0 + g",
+     "right": "Cost of ordinary shares by the dividend growth model"
+    },
+    {
+     "left": "R_F + β(E[R_M] − R_F)",
+     "right": "Cost of ordinary shares by CAPM"
+    },
+    {
+     "left": "P0(1 − F)",
+     "right": "Net proceeds per new share after issue costs"
+    }
+   ],
+   "explanation": "k is R from the financing side; k_A is the WACC; only debt gets (1 − T); weights are market values over the total; preferred is a perpetuity; ordinary shares use the growth model or CAPM; flotation costs cut the net price."
+  },
+  {
+   "id": "a14-04",
+   "type": "sort",
+   "concept": "c14-pretax-cost-of-debt",
+   "title": "Today's number or history?",
+   "prompt": "Sort each figure by whether it belongs in today's WACC calculation.",
+   "buckets": [
+    "Use it (today's market figure)",
+    "Ignore it (historical or accounting)"
+   ],
+   "items": [
+    {
+     "text": "Yield to maturity on the bonds today",
+     "bucket": 0
+    },
+    {
+     "text": "Bond price quote today (for the debt weight)",
+     "bucket": 0
+    },
+    {
+     "text": "Today's preferred share price",
+     "bucket": 0
+    },
+    {
+     "text": "Today's ordinary share price × shares outstanding",
+     "bucket": 0
+    },
+    {
+     "text": "Coupon rate set when the bonds were issued",
+     "bucket": 1
+    },
+    {
+     "text": "Yield on the bonds at the date of issue",
+     "bucket": 1
+    },
+    {
+     "text": "Par value of the preferred shares",
+     "bucket": 1
+    },
+    {
+     "text": "Book value per ordinary share",
+     "bucket": 1
+    }
+   ],
+   "explanation": "The cost of capital is what investors require now, and the weights are today's market values. Coupons, issue yields, par values and book values describe the past."
+  },
+  {
+   "id": "a14-05",
+   "type": "sort",
+   "concept": "c14-project-risk-sml",
+   "title": "Right or wrong decision with one WACC?",
+   "prompt": "A firm with β = 1.0 uses its WACC of 12% for every project. R_F = 4% and the market risk premium is 8%. Sort each project by what happens.",
+   "buckets": [
+    "Correct acceptance",
+    "Incorrect acceptance",
+    "Correct rejection",
+    "Incorrect rejection"
+   ],
+   "items": [
+    {
+     "text": "β = 1.0, IRR 14%",
+     "bucket": 0
+    },
+    {
+     "text": "β = 0.5, IRR 13%",
+     "bucket": 0
+    },
+    {
+     "text": "β = 1.5, IRR 15%",
+     "bucket": 1
+    },
+    {
+     "text": "β = 1.25, IRR 13%",
+     "bucket": 1
+    },
+    {
+     "text": "β = 1.5, IRR 11%",
+     "bucket": 2
+    },
+    {
+     "text": "β = 1.0, IRR 10%",
+     "bucket": 2
+    },
+    {
+     "text": "β = 0.5, IRR 9%",
+     "bucket": 3
+    },
+    {
+     "text": "β = 0.75, IRR 11%",
+     "bucket": 3
+    }
+   ],
+   "explanation": "Required returns: β 0.5 → 8%, β 0.75 → 10%, β 1.0 → 12%, β 1.25 → 14%, β 1.5 → 16%. A project is truly acceptable if its IRR beats its own required return. The WACC rule accepts anything above 12%, so it wrongly accepts risky projects below the SML and wrongly rejects safe ones above it."
+  }
+ ],
+ "formulas": [
+  {
+   "id": "f14-wacc",
+   "name": "WACC (debt and ordinary equity)",
+   "formula": "WACC = w_D k_D (1 − T) + w_E k_E",
+   "given": true,
+   "concepts": [
+    "c14-wacc-debt-equity"
+   ],
+   "when": "The firm's overall cost of capital, k_A, with market-value weights.",
+   "trap": "(1 − T) on the debt term only; weights are market values and sum to 1."
+  },
+  {
+   "id": "f14-wacc-pref",
+   "name": "WACC with preferred shares",
+   "formula": "WACC = w_D k_D (1 − T) + w_P k_P + w_E k_E",
+   "given": false,
+   "concepts": [
+    "c14-wacc-with-preferred"
+   ],
+   "when": "Add one weighted term for every source (loans, each bond issue, preferred, ordinary).",
+   "trap": "Preferred gets no (1 − T) and must be included in V."
+  },
+  {
+   "id": "f14-weights",
+   "name": "Market-value weights",
+   "formula": "w_i = MV_i / V, V = D + P + E;  w_D = (D/E)/(1 + D/E), w_E = 1/(1 + D/E)",
+   "given": false,
+   "concepts": [
+    "c14-market-value-weights"
+   ],
+   "when": "Turning prices and quantities, or a debt-equity ratio, into WACC weights.",
+   "trap": "Bonds: price quote × face, not face; D/E is not D/V."
+  },
+  {
+   "id": "f14-kd-ear",
+   "name": "Before-tax cost of debt as an EAR",
+   "formula": "k_D = (1 + APR/M)^M − 1;  bonds: k_D = (1 + semi-annual yield)² − 1",
+   "given": true,
+   "concepts": [
+    "c14-pretax-cost-of-debt"
+   ],
+   "when": "A loan quoted as an APR, or a bond whose semi-annual yield you solved from its price.",
+   "trap": "Doubling the semi-annual yield gives the APR, not the EAR the professor wants."
+  },
+  {
+   "id": "f14-bond",
+   "name": "Bond price (solve for the yield)",
+   "formula": "B = PMT/R (1 − 1/(1+R)^N) + FV/(1+R)^N",
+   "given": true,
+   "concepts": [
+    "c14-pretax-cost-of-debt"
+   ],
+   "when": "Find today's yield per period from the bond price: N, PV, PMT, FV → CPT I/Y.",
+   "trap": "Use half the annual coupon and twice the years for semi-annual bonds."
+  },
+  {
+   "id": "f14-kd-at",
+   "name": "After-tax cost of debt",
+   "formula": "k_D,AT = k_D (1 − T)",
+   "given": true,
+   "concepts": [
+    "c14-after-tax-cost-of-debt"
+   ],
+   "when": "Any interest-paying source going into the WACC (printed inside the WACC formula).",
+   "trap": "Do not apply it again if the WACC formula already contains (1 − T)."
+  },
+  {
+   "id": "f14-kp",
+   "name": "Cost of preferred shares",
+   "formula": "k_P = D/P0",
+   "given": true,
+   "concepts": [
+    "c14-cost-of-preferred"
+   ],
+   "when": "A fixed preferred dividend treated as a perpetuity (the printed PV = PMT/R solved for R).",
+   "trap": "Today's price, not par or the issue price; no (1 − T)."
+  },
+  {
+   "id": "f14-ke-dgm",
+   "name": "Cost of ordinary shares, dividend growth model",
+   "formula": "k_E = D1/P0 + g,  D1 = D0(1 + g)",
+   "given": true,
+   "concepts": [
+    "c14-cost-of-equity-dgm",
+    "c14-dgm-vs-capm"
+   ],
+   "when": "Dividend-paying firm with steady growth (printed as R = CF1/PV + g).",
+   "trap": "D1, not D0, when the dividend has just been paid."
+  },
+  {
+   "id": "f14-ke-capm",
+   "name": "Cost of ordinary shares, CAPM",
+   "formula": "k_E = R_F + β_E (E[R_M] − R_F)",
+   "given": true,
+   "concepts": [
+    "c14-cost-of-equity-capm",
+    "c14-dgm-vs-capm"
+   ],
+   "when": "Any firm with an estimated beta.",
+   "trap": "β multiplies the market risk premium, not the market return."
+  },
+  {
+   "id": "f14-growth",
+   "name": "Dividend growth estimates",
+   "formula": "arithmetic g = average of D_t/D_(t−1) − 1;  geometric g = (D_n/D_0)^(1/n) − 1",
+   "given": false,
+   "concepts": [
+    "c14-cost-of-equity-dgm"
+   ],
+   "when": "Estimating g from a history of dividends before using the growth model.",
+   "trap": "n is the number of growth periods (years between first and last dividend), not the number of dividends."
+  },
+  {
+   "id": "f14-flotation",
+   "name": "Cost of new shares with issue costs (lecture)",
+   "formula": "k_P = D/[P0(1 − F)];  k_E = D1/[P0(1 − F)] + g",
+   "given": false,
+   "concepts": [
+    "c14-flotation-costs"
+   ],
+   "when": "New preferred or new ordinary shares (growth model) when issue costs are a % F of the price.",
+   "trap": "Divide by the net price; the weight still uses the full market price."
+  },
+  {
+   "id": "f14-flotation-tb",
+   "name": "Weighted average flotation cost (textbook)",
+   "formula": "f_A = (E/V) f_E + (D/V) f_D;  true cost = amount needed/(1 − f_A)",
+   "given": false,
+   "concepts": [
+    "c14-flotation-costs"
+   ],
+   "when": "The textbook's alternative: gross up a project's initial cost instead of changing k.",
+   "trap": "Use target weights even if this project is funded with one source only."
+  },
+  {
+   "id": "f14-npv-wacc",
+   "name": "NPV at the WACC",
+   "formula": "NPV = −I0 + Σ CF_t/(1 + WACC)^t;  PV of growing perpetuity = CF1/(WACC − g)",
+   "given": true,
+   "concepts": [
+    "c14-wacc-npv"
+   ],
+   "when": "Projects with the same risk as the firm.",
+   "trap": "Do not subtract interest from the cash flows; financing is already in the WACC."
+  },
+  {
+   "id": "f14-project-rate",
+   "name": "Project or divisional required return",
+   "formula": "k_project = R_F + β_project (E[R_M] − R_F);  subjective: k_project = WACC ± adjustment",
+   "given": false,
+   "concepts": [
+    "c14-project-risk-sml",
+    "c14-pure-play-subjective"
+   ],
+   "when": "Projects or divisions whose risk differs from the firm's (β from a pure play).",
+   "trap": "Use the project's (pure play) β, not the firm's."
+  }
+ ]
+}

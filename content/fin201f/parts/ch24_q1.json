@@ -1,0 +1,1379 @@
+[
+ {
+  "id": "q24-001",
+  "concept": "c24-forward-contract",
+  "also": [
+   "c24-forwards-vs-futures"
+  ],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "You mine silver, and you agree with a solar panel manufacturer to deliver 100 kilograms of silver to them in two months' time at a particular price per kilogram. You have entered:",
+  "options": [
+   "A short forward position",
+   "A long forward position",
+   "A short futures position",
+   "A long futures position",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Two things decide it. The deal is private: you made it directly with one manufacturer, on a quantity, date and price you negotiated. That makes it a forward contract, not exchange-traded, standardized futures. And you agreed to deliver (sell) the silver, so you are short; a long position would mean agreeing to take delivery and pay. As a miner you are naturally long silver, so the short forward is a hedge.",
+  "source": "official",
+  "ref": "PRACF q1"
+ },
+ {
+  "id": "q24-002",
+  "concept": "c24-margin-marking-to-market",
+  "also": [
+   "c24-forwards-vs-futures"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A coffee futures contract is opened through a futures exchange at a price of 1,000. One trader is short (sells coffee) and the other is long (buys coffee), and each posts margin of $500. Each 1-point move in the futures price changes a margin balance by $1. The futures price settles at 1,100 at the end of the first day and at 1,300 at the end of the second day. Find both margin balances after each day, then give the short trader's margin balance after the second day ($).",
+  "answer": 200,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "500-(1100-1000)-(1300-1100)",
+  "steps": [
+   {
+    "label": "Long margin after day 1",
+    "value": 600.0,
+    "check": "500+(1100-1000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Short margin after day 1",
+    "value": 400.0,
+    "check": "500-(1100-1000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Long margin after day 2",
+    "value": 800.0,
+    "check": "500+(1100-1000)+(1300-1100)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Short margin after day 2",
+    "value": 200.0,
+    "check": "500-(1100-1000)-(1300-1100)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Day 1: the price rises 1,100 − 1,000 = +100, so the long gains $100 and the short loses $100: long 500 + 100 = $600, short 500 − 100 = $400.",
+   "Day 2: the price rises 1,300 − 1,100 = +200 from the day-1 settlement: long 600 + 200 = $800, short 400 − 200 = $200.",
+   "Check: the total change is 1,300 − 1,000 = +300, so the long has 500 + 300 = $800 and the short 500 − 300 = $200. Each day the money moved from the short to the long through the exchange."
+  ],
+  "keystrokes": [
+   "1100 − 1000 = 100; 500 − 100 = 400",
+   "1300 − 1100 = 200; 400 − 200 = 200"
+  ],
+  "errors": [
+   {
+    "id": "mtm-sign",
+    "label": "Credited the short when the price rose",
+    "value": 800.0,
+    "check": "500+(1300-1000)",
+    "explain": "A rising price is a gain for the long and a loss for the short, so the short's balance falls."
+   },
+   {
+    "id": "mtm-wrong-reference",
+    "label": "Measured each day's change from the opening price",
+    "value": 100.0,
+    "check": "500-(1100-1000)-(1300-1000)",
+    "explain": "Day 2's change is measured from the day-1 settlement (1,100), not from 1,000; otherwise the first 100 is counted twice."
+   },
+   {
+    "id": "mtm-missed-day",
+    "label": "Applied only the second day's change",
+    "value": 300.0,
+    "check": "500-(1300-1100)",
+    "explain": "Both days' losses come out of the short's margin: −100 and then −200."
+   }
+  ],
+  "explanation": "Marking to market moves each day's gain or loss through the margin accounts. As the price rises by 100 and then 200, the long gains and the short loses, leaving the short with 500 − 300 = $200.",
+  "source": "official",
+  "ref": "HW 1020"
+ },
+ {
+  "id": "q24-003",
+  "concept": "c24-open-interest-volume",
+  "also": [
+   "c24-margin-marking-to-market"
+  ],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "In the professor's coffee futures example, the original short trader later closes out by buying back one contract, and the seller in that trade is a new trader opening a short position. What does this trade do to open interest and to trading volume?",
+  "options": [
+   "Open interest falls by 1; volume rises by 1",
+   "Open interest is unchanged; volume rises by 1",
+   "Open interest rises by 1; volume rises by 2",
+   "Open interest is unchanged; volume is unchanged",
+   "Open interest falls by 1; volume is unchanged"
+  ],
+  "answer": 1,
+  "explanation": "Buy to close (−−short) matched with sell to open (++short) passes the short side from one trader to another. The contract stays outstanding, so open interest is unchanged. It is still one trade (one buy matched with one sell), so volume rises by 1. Open interest falls only when both sides close, and counting each side separately would wrongly give a volume of 2.",
+  "source": "generated",
+  "ref": "HW 1020; OI p4"
+ },
+ {
+  "id": "q24-004",
+  "concept": "c24-margin-marking-to-market",
+  "also": [
+   "c24-futures-prices"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Prairie Crush Ltd. buys one canola futures contract at $648.40 per tonne; each contract is for 20 tonnes. At expiry the futures price is $623.15 per tonne. Ignoring the timing of the daily settlements, what is Prairie Crush's total profit or loss on the contract? Enter a loss as a negative number ($).",
+  "answer": -505.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(623.15-648.40)*20",
+  "steps": [
+   {
+    "label": "Contract value at purchase = 648.40 × 20",
+    "value": 12968.0,
+    "check": "648.40*20",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Contract value at expiry = 623.15 × 20",
+    "value": 12463.0,
+    "check": "623.15*20",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Profit or loss = final value − initial value",
+    "value": -505.0,
+    "check": "(623.15-648.40)*20",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Initial value = $648.40 × 20 tonnes = $12,968.00",
+   "Final value = $623.15 × 20 = $12,463.00",
+   "Long position: profit = final − initial = 12,463.00 − 12,968.00 = −$505.00, a loss because the price fell while Prairie Crush was long"
+  ],
+  "keystrokes": [
+   "623.15 − 648.40 = −25.25",
+   "× 20 = −505.00"
+  ],
+  "errors": [
+   {
+    "id": "mtm-sign",
+    "label": "Reversed the sign",
+    "value": 505.0,
+    "check": "(648.40-623.15)*20",
+    "explain": "A long futures position loses when the price falls."
+   },
+   {
+    "id": "forgot-contract-size",
+    "label": "Left out the 20 tonnes per contract",
+    "value": -25.25,
+    "check": "623.15-648.40",
+    "explain": "The price change is per tonne; multiply by the 20 tonnes in the contract."
+   },
+   {
+    "id": "value-not-profit",
+    "label": "Reported the final contract value",
+    "value": 12463.0,
+    "check": "623.15*20",
+    "explain": "The question asks for the gain or loss (the change in value), not the value itself."
+   }
+  ],
+  "explanation": "A long futures position gains (F_T − F0) × contract size: (623.15 − 648.40) × 20 = −$505.00. Daily marking to market spreads this over the days but does not change the total.",
+  "source": "generated",
+  "ref": "TB 24 Q&P 1"
+ },
+ {
+  "id": "q24-005",
+  "concept": "c24-forward-contract",
+  "also": [
+   "c24-margin-marking-to-market"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Kootenay Bullion sells four silver futures contracts at $31.264 per troy ounce; each contract covers 5,000 ounces. What is its total profit or loss if the futures price at expiry is $31.850 per ounce? Enter a loss as a negative number ($).",
+  "answer": -11720.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(31.264-31.85)*4*5000",
+  "steps": [
+   {
+    "label": "Ounces covered = 4 × 5,000",
+    "value": 20000.0,
+    "check": "4*5000",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Gain per ounce for a short = F0 − F_T",
+    "value": -0.586,
+    "check": "31.264-31.85",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Total = −0.586 × 20,000",
+    "value": -11720.0,
+    "check": "(31.264-31.85)*4*5000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "A short gains when the price falls: gain per ounce = F0 − F_T = 31.264 − 31.850 = −$0.586",
+   "Quantity = 4 contracts × 5,000 oz = 20,000 oz",
+   "Total = −0.586 × 20,000 = −$11,720.00, a loss because silver rose while Kootenay was short"
+  ],
+  "keystrokes": [
+   "31.264 − 31.85 = −0.586",
+   "× 4 × 5000 = −11,720"
+  ],
+  "errors": [
+   {
+    "id": "mtm-sign",
+    "label": "Used the long's gain",
+    "value": 11720.0,
+    "check": "(31.85-31.264)*4*5000",
+    "explain": "Kootenay sold, so it is short: a price rise is a loss."
+   },
+   {
+    "id": "one-contract",
+    "label": "Counted only one contract",
+    "value": -2930.0,
+    "check": "(31.264-31.85)*5000",
+    "explain": "Multiply by the four contracts as well as the 5,000 ounces in each."
+   },
+   {
+    "id": "forgot-contract-size",
+    "label": "Left out the 5,000 ounces per contract",
+    "value": -2.344,
+    "check": "(31.264-31.85)*4",
+    "explain": "The price is per ounce and each contract covers 5,000 ounces."
+   }
+  ],
+  "explanation": "Short futures payoff = (F0 − F_T) × quantity = (31.264 − 31.850) × 20,000 = −$11,720.",
+  "source": "generated",
+  "ref": "TB US23 Q&P 2"
+ },
+ {
+  "id": "q24-006",
+  "concept": "c24-forward-contract",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Kootenay Bullion is short four silver futures contracts (5,000 troy ounces each) opened at $31.264 per ounce. If the futures price at expiry is $30.920 per ounce, Kootenay's total result is:",
+  "options": [
+   "A loss of $6,880",
+   "A profit of $1,720",
+   "A loss of $1,720",
+   "A profit of $1,376",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "The short gains when the price falls: (31.264 − 30.920) × 4 × 5,000 = 0.344 × 20,000 = a profit of $6,880, which is not listed. A loss of $6,880 reverses the sign; $1,720 counts only one contract; $1,376 treats a contract as 1,000 ounces instead of 5,000.",
+  "source": "generated",
+  "ref": "TB US23 Q&P 2"
+ },
+ {
+  "id": "q24-007",
+  "concept": "c24-hedge-contracts-outcome",
+  "also": [
+   "c24-exposure-hedge-direction"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Laurentian Jewellers will need 1,500 troy ounces of gold in September and fears a price rise. September gold futures settle today at $2,415.60 per ounce, and each contract covers 100 ounces. It hedges the full amount with futures. In September gold is $2,302.00 per ounce and the futures are closed at that price. Find the number of contracts, the total cost locked in and the gain or loss on the futures. Enter a loss as a negative number ($).",
+  "answer": -170400.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "(2302-2415.60)*1500",
+  "steps": [
+   {
+    "label": "Contracts to buy = 1,500 ÷ 100",
+    "value": 15.0,
+    "check": "1500/100",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Total cost locked in = 2,415.60 × 1,500",
+    "value": 3623400.0,
+    "check": "2415.60*1500",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Futures gain or loss = (2,302.00 − 2,415.60) × 1,500",
+    "value": -170400.0,
+    "check": "(2302-2415.60)*1500",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Net cost = spot purchase − futures gain",
+    "value": 3623400.0,
+    "check": "2302*1500-(2302-2415.60)*1500",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "A buyer fearing a rise goes long: buy 1,500 ÷ 100 = 15 September gold futures",
+   "Locked-in cost = $2,415.60 × 1,500 = $3,623,400",
+   "Futures result = (2,302.00 − 2,415.60) × 1,500 = −113.60 × 1,500 = −$170,400",
+   "Gold bought at spot = 2,302.00 × 1,500 = $3,453,000; adding the futures loss of $170,400 gives $3,623,400, the locked-in cost"
+  ],
+  "keystrokes": [
+   "1500 ÷ 100 = 15",
+   "2302 − 2415.60 = −113.60; × 1500 = −170,400",
+   "2302 × 1500 = 3,453,000; + 170,400 = 3,623,400"
+  ],
+  "errors": [
+   {
+    "id": "hedge-wrong-direction",
+    "label": "Treated the hedge as a short position",
+    "value": 170400.0,
+    "check": "(2415.60-2302)*1500",
+    "explain": "A future buyer hedges by going long, so a fall in the gold price is a loss on the futures."
+   },
+   {
+    "id": "forgot-contract-size",
+    "label": "Multiplied by contracts instead of ounces",
+    "value": -1704.0,
+    "check": "(2302-2415.60)*15",
+    "explain": "Each of the 15 contracts covers 100 ounces: multiply the per-ounce change by 1,500 ounces."
+   },
+   {
+    "id": "per-unit-only",
+    "label": "Gave the change per ounce",
+    "value": -113.6,
+    "check": "2302-2415.60",
+    "explain": "The question asks for the dollar result on the whole position."
+   }
+  ],
+  "explanation": "Buying 15 contracts locks in $3,623,400. Gold fell, so the futures lost $170,400, but the gold itself cost $170,400 less, and the net cost stays at the locked-in $3,623,400.",
+  "source": "generated",
+  "ref": "TB 24 Q&P 4"
+ },
+ {
+  "id": "q24-008",
+  "concept": "c24-hedge-contracts-outcome",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Laurentian Jewellers hedged a September gold purchase by going long gold futures at $2,415.60 an ounce. By September gold had fallen well below that price, so the futures position showed a large loss. Which interpretation is correct?",
+  "options": [
+   "The hedge failed: the firm's total gold cost rose by the futures loss",
+   "Cheaper gold offsets the loss; net cost stays $2,415.60 an ounce",
+   "The firm should have sold futures, since a buyer hedges by going short",
+   "The loss proves the firm was speculating on gold rather than hedging",
+   "The firm must now pay the $2,415.60 price on top of the spot price"
+  ],
+  "answer": 1,
+  "explanation": "A long hedge locks in the futures price. Each dollar lost on the futures is a dollar saved by buying the gold at the lower spot price, so the net cost stays at $2,415.60 an ounce. The hedge did its job, which was to remove uncertainty, not to beat the market. A buyer hedges by going long (selling would double its exposure), and the futures are closed out, not paid on top of the spot price.",
+  "source": "generated",
+  "ref": "TB 24 Q&P 4"
+ },
+ {
+  "id": "q24-009",
+  "concept": "c24-hedge-contracts-outcome",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Peace Country Grain expects to harvest 75,000 bushels of wheat in October and wants to lock in today's October futures price of $6.40 per bushel; each contract is 5,000 bushels. Ignore marking to market. If wheat is $7.10 per bushel in October, find the number of contracts, the crop's value at spot, the gain or loss on the futures and the net amount received ($).",
+  "answer": 480000.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "75000*7.10+(6.40-7.10)*75000",
+  "steps": [
+   {
+    "label": "Contracts to sell = 75,000 ÷ 5,000",
+    "value": 15.0,
+    "check": "75000/5000",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Crop sold at spot = 7.10 × 75,000",
+    "value": 532500.0,
+    "check": "75000*7.10",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Short futures gain = (6.40 − 7.10) × 75,000",
+    "value": -52500.0,
+    "check": "(6.40-7.10)*75000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Net received",
+    "value": 480000.0,
+    "check": "75000*7.10+(6.40-7.10)*75000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "A grower fears a price fall, so it sells (goes short) 75,000 ÷ 5,000 = 15 October wheat futures; no money changes hands today",
+   "At $7.10 the crop sells for 7.10 × 75,000 = $532,500",
+   "Short futures result = (6.40 − 7.10) × 75,000 = −$52,500",
+   "Net = 532,500 − 52,500 = $480,000 = 6.40 × 75,000, the locked-in price"
+  ],
+  "keystrokes": [
+   "75000 ÷ 5000 = 15",
+   "7.10 × 75000 = 532,500",
+   "6.40 − 7.10 = −0.70; × 75000 = −52,500; 532,500 − 52,500 = 480,000"
+  ],
+  "errors": [
+   {
+    "id": "hedge-wrong-direction",
+    "label": "Bought futures instead of selling",
+    "value": 585000.0,
+    "check": "75000*7.10+(7.10-6.40)*75000",
+    "explain": "A grower is hurt by falling prices and must sell futures; buying would double its exposure."
+   },
+   {
+    "id": "unhedged-value",
+    "label": "Left out the futures position",
+    "value": 532500.0,
+    "check": "75000*7.10",
+    "explain": "The net amount includes the loss on the short futures, which brings the total back to the locked-in price."
+   },
+   {
+    "id": "one-contract",
+    "label": "Counted the futures loss on one contract only",
+    "value": 529000.0,
+    "check": "75000*7.10+(6.40-7.10)*5000",
+    "explain": "All 15 contracts (75,000 bushels) are hedged."
+   }
+  ],
+  "explanation": "Selling 15 contracts locks in $6.40 on 75,000 bushels. At $7.10 the crop earns more but the futures lose the same extra amount, so the farm nets $480,000 at any price.",
+  "source": "generated",
+  "ref": "TB US23 ST 23.1"
+ },
+ {
+  "id": "q24-010",
+  "concept": "c24-hedge-contracts-outcome",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Peace Country Grain sold enough October wheat futures (5,000 bushels each) at $6.40 per bushel to hedge its whole 75,000-bushel crop. If wheat is $5.85 per bushel in October, what net amount does it receive for the crop, including the futures position? Ignore marking to market.",
+  "options": [
+   "$480,000",
+   "$438,750",
+   "$397,500",
+   "$41,250",
+   "$521,250"
+  ],
+  "answer": 0,
+  "explanation": "The crop sells for 5.85 × 75,000 = $438,750 and the short futures gain (6.40 − 5.85) × 75,000 = $41,250, so the net is $480,000, the locked-in 6.40 × 75,000. $438,750 ignores the hedge; $397,500 treats the futures gain as a loss; $521,250 adds the gain on top of the locked-in amount; $41,250 is the futures leg alone.",
+  "source": "generated",
+  "ref": "TB US23 ST 23.1"
+ },
+ {
+  "id": "q24-011",
+  "concept": "c24-options-vs-futures-hedge",
+  "also": [
+   "c24-hedge-contracts-outcome"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Instead of selling futures, Peace Country Grain buys October put options on wheat futures to cover its 75,000-bushel crop, with a strike of $6.40 per bushel and a premium of $0.22 per bushel. If wheat is $5.85 per bushel in October, find the total premium, the crop's value at spot, the payoff from the puts and the net amount received after the premium ($).",
+  "answer": 463500.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "75000*5.85+((6.40-5.85)+abs(6.40-5.85))/2*75000-0.22*75000",
+  "steps": [
+   {
+    "label": "Total premium = 0.22 × 75,000",
+    "value": 16500.0,
+    "check": "0.22*75000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Crop sold at spot = 5.85 × 75,000",
+    "value": 438750.0,
+    "check": "75000*5.85",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Put payoff = max(6.40 − 5.85, 0) × 75,000",
+    "value": 41250.0,
+    "check": "((6.40-5.85)+abs(6.40-5.85))/2*75000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Net = crop + put payoff − premium",
+    "value": 463500.0,
+    "check": "75000*5.85+((6.40-5.85)+abs(6.40-5.85))/2*75000-0.22*75000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "Premium = $0.22 × 75,000 = $16,500, paid when the puts are bought",
+   "Crop at spot = 5.85 × 75,000 = $438,750",
+   "The puts are in the money: payoff = (6.40 − 5.85) × 75,000 = $41,250",
+   "Net = 438,750 + 41,250 − 16,500 = $463,500, the floor (6.40 − 0.22) × 75,000 that applies at any price at or below $6.40"
+  ],
+  "keystrokes": [
+   "0.22 × 75000 = 16,500",
+   "5.85 × 75000 = 438,750",
+   "(6.40 − 5.85) × 75000 = 41,250",
+   "438,750 + 41,250 − 16,500 = 463,500"
+  ],
+  "errors": [
+   {
+    "id": "forgot-premium",
+    "label": "Did not subtract the premium",
+    "value": 480000.0,
+    "check": "75000*5.85+(6.40-5.85)*75000",
+    "explain": "Insurance is not free: the $16,500 premium reduces the net."
+   },
+   {
+    "id": "premium-one-contract",
+    "label": "Charged the premium on one contract only",
+    "value": 478900.0,
+    "check": "75000*5.85+(6.40-5.85)*75000-0.22*5000",
+    "explain": "The premium is per bushel on all 75,000 bushels."
+   },
+   {
+    "id": "did-not-exercise",
+    "label": "Let the puts expire",
+    "value": 422250.0,
+    "check": "75000*5.85-0.22*75000",
+    "explain": "At $5.85 the right to sell at $6.40 is worth exercising."
+   }
+  ],
+  "explanation": "A put hedge sets a floor: below the strike the farm effectively sells at $6.40 less the $0.22 premium, so it nets (6.40 − 0.22) × 75,000 = $463,500.",
+  "source": "generated",
+  "ref": "TB US23 ST 23.2"
+ },
+ {
+  "id": "q24-012",
+  "concept": "c24-options-vs-futures-hedge",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Peace Country Grain bought put options on wheat futures for its whole 75,000-bushel crop, with a strike of $6.40 and a premium of $0.22 per bushel. If wheat rises to $7.10 in October, what net amount does it receive after the premium?",
+  "options": [
+   "$532,500",
+   "$480,000",
+   "$516,000",
+   "$463,500",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Above the strike the puts expire unused: nobody sells at $6.40 when the market pays $7.10. The crop sells for 7.10 × 75,000 = $532,500, less the $16,500 premium, for $516,000. $532,500 forgets the premium; $480,000 is what a futures hedge would give; $463,500 assumes the puts were exercised. Keeping the upside, less the premium, is the advantage of an option hedge.",
+  "source": "generated",
+  "ref": "TB US23 ST 23.2"
+ },
+ {
+  "id": "q24-013",
+  "concept": "c24-options-vs-futures-hedge",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Selkirk Electronics uses silver and buys one call option on silver futures covering 5,000 troy ounces, with a strike of $32.00 per ounce, at a premium of $1.214 per ounce. Find the total premium, the option's payoff and the net gain or loss if the silver futures price at expiry is $34.60 per ounce ($).",
+  "answer": 6930.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "((34.60-32)+abs(34.60-32))/2*5000-1.214*5000",
+  "steps": [
+   {
+    "label": "Total premium = 1.214 × 5,000",
+    "value": 6070.0,
+    "check": "1.214*5000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Payoff = max(34.60 − 32.00, 0) × 5,000",
+    "value": 13000.0,
+    "check": "((34.60-32)+abs(34.60-32))/2*5000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Net = payoff − premium",
+    "value": 6930.0,
+    "check": "((34.60-32)+abs(34.60-32))/2*5000-1.214*5000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Premium = $1.214 × 5,000 = $6,070",
+   "The futures price is above the strike, so Selkirk exercises: payoff = (34.60 − 32.00) × 5,000 = $13,000",
+   "Net = 13,000 − 6,070 = $6,930"
+  ],
+  "keystrokes": [
+   "1.214 × 5000 = 6,070",
+   "34.60 − 32 = 2.60; × 5000 = 13,000",
+   "13,000 − 6,070 = 6,930"
+  ],
+  "errors": [
+   {
+    "id": "forgot-premium",
+    "label": "Ignored the premium",
+    "value": 13000.0,
+    "check": "(34.60-32)*5000",
+    "explain": "The $6,070 paid for the call comes off the payoff."
+   },
+   {
+    "id": "forgot-contract-size",
+    "label": "Worked per ounce only",
+    "value": 1.386,
+    "check": "34.60-32-1.214",
+    "explain": "The option covers 5,000 ounces, so multiply by 5,000."
+   },
+   {
+    "id": "did-not-exercise",
+    "label": "Let the call expire",
+    "value": -6070.0,
+    "check": "-1.214*5000",
+    "explain": "The futures price is above the $32 strike, so the right to buy at $32 is worth using."
+   }
+  ],
+  "explanation": "A call on futures pays (F_T − K) × size when F_T > K, so the net is payoff − premium = 13,000 − 6,070 = $6,930. For a silver user, this gain offsets the higher cost of the silver it must buy.",
+  "source": "generated",
+  "ref": "TB 24 Q&P 2"
+ },
+ {
+  "id": "q24-014",
+  "concept": "c24-options-vs-futures-hedge",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Selkirk Electronics paid $1.214 per ounce for one call option on silver futures (5,000 troy ounces, strike $32.00 per ounce). If silver futures are at $29.50 per ounce when the option expires, Selkirk's net result on the option is:",
+  "options": [
+   "A loss of $18,570",
+   "A gain of $6,430",
+   "A loss of $12,500",
+   "A loss of $6,070",
+   "A gain of $6,070"
+  ],
+  "answer": 3,
+  "explanation": "Selkirk will not exercise a right to buy at $32.00 when futures cost $29.50, so the call expires and the loss is the premium: 1.214 × 5,000 = $6,070. A loss of $18,570 wrongly exercises and also pays the premium; a loss of $12,500 exercises without the premium; a gain of $6,430 treats the call as a put; a gain of $6,070 confuses buying the option with writing it.",
+  "source": "generated",
+  "ref": "TB 24 Q&P 2"
+ },
+ {
+  "id": "q24-015",
+  "concept": "c24-options-vs-futures-hedge",
+  "also": [
+   "c24-forward-contract"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A fund manager buys call options and sells put options on 40,000 barrels of crude oil futures, both with a strike of $74.00 per barrel and the same expiry. Ignoring the premiums, what is the total payoff of the combined position if the oil futures price at expiry is $70.25 per barrel? Enter a loss as a negative number ($).",
+  "answer": -150000.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "(((70.25-74)+abs(70.25-74))/2-((74-70.25)+abs(74-70.25))/2)*40000",
+  "steps": [
+   {
+    "label": "Long call payoff per barrel = max(70.25 − 74, 0)",
+    "value": 0.0,
+    "check": "((70.25-74)+abs(70.25-74))/2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Short put payoff per barrel = −max(74 − 70.25, 0)",
+    "value": -3.75,
+    "check": "-((74-70.25)+abs(74-70.25))/2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Total = (0 − 3.75) × 40,000",
+    "value": -150000.0,
+    "check": "(((70.25-74)+abs(70.25-74))/2-((74-70.25)+abs(74-70.25))/2)*40000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "Below the strike the call expires: payoff 0",
+   "The put holder exercises against the manager, who must buy at $74.00 what is worth $70.25: −(74.00 − 70.25) = −$3.75 per barrel",
+   "Total = −3.75 × 40,000 = −$150,000, exactly the payoff of a long forward at $74.00: (70.25 − 74.00) × 40,000"
+  ],
+  "keystrokes": [
+   "74 − 70.25 = 3.75",
+   "3.75 × 40000 = 150,000, so the payoff is −150,000"
+  ],
+  "errors": [
+   {
+    "id": "short-put-sign",
+    "label": "Treated the written put as a gain",
+    "value": 150000.0,
+    "check": "((74-70.25)+abs(74-70.25))/2*40000",
+    "explain": "The manager sold the puts, so when they are exercised the manager pays."
+   },
+   {
+    "id": "ignored-short-put",
+    "label": "Counted only the call",
+    "value": 0.0,
+    "check": "((70.25-74)+abs(70.25-74))/2*40000",
+    "explain": "The written puts are part of the position and lose $3.75 per barrel here."
+   },
+   {
+    "id": "per-unit-only",
+    "label": "Gave the payoff per barrel",
+    "value": -3.75,
+    "check": "-(74-70.25)",
+    "explain": "Multiply by the 40,000 barrels."
+   }
+  ],
+  "explanation": "Long call + short put at the same strike pays S_T − K in every state: here (70.25 − 74.00) × 40,000 = −$150,000, the same as a long forward at $74.",
+  "source": "generated",
+  "ref": "TB 24 Q&P 3"
+ },
+ {
+  "id": "q24-016",
+  "concept": "c24-options-vs-futures-hedge",
+  "also": [
+   "c24-forward-contract"
+  ],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "A manager holds long calls and short puts on the same quantity of oil futures, both struck at $74.00 per barrel with the same expiry. Ignoring premiums, this combination has the same payoff profile as:",
+  "options": [
+   "a short forward position at $74.00",
+   "a long straddle centred on $74.00",
+   "a long put with a $74.00 strike",
+   "a long call with a $74.00 strike",
+   "a long forward position at $74.00"
+  ],
+  "answer": 4,
+  "explanation": "Above $74 the call pays S_T − 74 and the put is not exercised; below $74 the call is worthless and the written put costs 74 − S_T. Either way the payoff is S_T − 74, a straight line through $74: a long forward. A straddle profits from big moves in either direction, and a lone call or put has a kinked payoff, not a straight line.",
+  "source": "generated",
+  "ref": "TB 24 Q&P 3"
+ },
+ {
+  "id": "q24-017",
+  "concept": "c24-options-vs-futures-hedge",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "Dealers offer call options and forward contracts on thermal coal, but no put options. A coal producer wants the payoff of a long put with a strike of $58 per tonne. Which combination replicates it?",
+  "options": [
+   "Buy a $58 call and go long a forward at $58",
+   "Buy a $58 call and go short a forward at $58",
+   "Sell a $58 call and go short a forward at $58",
+   "Sell a $58 call and go long a forward at $58"
+  ],
+  "answer": 1,
+  "explanation": "Long call + short forward = max(S − 58, 0) + (58 − S). Below $58 the call is worthless and the short forward pays 58 − S; above $58 the call's gain of S − 58 cancels the forward's loss. The result is max(58 − S, 0), a put. In general, given any two of calls, puts and forwards you can build the third, so their prices must line up or there is an arbitrage.",
+  "source": "generated",
+  "ref": "TB 24 Q&P 6"
+ },
+ {
+  "id": "q24-018",
+  "concept": "c24-options-vs-futures-hedge",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A coal buyer holds a put option on thermal coal with a strike of $58 per tonne and a long forward contract on coal at $58 per tonne, for the same date and quantity. Ignoring the premium, what is the combined payoff per tonne if coal is $63.25 at maturity ($ per tonne)?",
+  "answer": 5.25,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((58-63.25)+abs(58-63.25))/2+(63.25-58)",
+  "steps": [
+   {
+    "label": "Put payoff = max(58 − 63.25, 0)",
+    "value": 0.0,
+    "check": "((58-63.25)+abs(58-63.25))/2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Long forward payoff = 63.25 − 58",
+    "value": 5.25,
+    "check": "63.25-58",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Combined payoff",
+    "value": 5.25,
+    "check": "((58-63.25)+abs(58-63.25))/2+(63.25-58)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "Put: coal is above the strike, so nobody sells at $58 and the payoff is 0",
+   "Long forward: payoff = S_T − F0 = 63.25 − 58.00 = $5.25",
+   "Combined = $5.25 per tonne, the same as a $58 call: max(63.25 − 58, 0) = 5.25"
+  ],
+  "keystrokes": [
+   "63.25 − 58 = 5.25"
+  ],
+  "errors": [
+   {
+    "id": "short-forward-sign",
+    "label": "Used a short forward",
+    "value": -5.25,
+    "check": "((58-63.25)+abs(58-63.25))/2+(58-63.25)",
+    "explain": "The position is long the forward, which gains when coal rises above $58."
+   },
+   {
+    "id": "exercised-put",
+    "label": "Exercised the put above the strike",
+    "value": 0.0,
+    "check": "(58-63.25)+(63.25-58)",
+    "explain": "Nobody exercises a right to sell at $58 when coal fetches $63.25, so the put is worth 0."
+   }
+  ],
+  "explanation": "A put plus a long forward replicates a call: above the strike only the forward pays, giving 63.25 − 58 = $5.25 per tonne, and below it the put's gain cancels the forward's loss.",
+  "source": "generated",
+  "ref": "TB 24 Q&P 6"
+ },
+ {
+  "id": "q24-019",
+  "concept": "c24-fx-hedging",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "Cascadia Instruments, based in Toronto, earns €1.5 million a month in Europe and converts all of it to dollars, while paying €2.2 million a month in pensions to retired European staff. Using forward contracts with its bank, how should it hedge these two monthly flows?",
+  "options": [
+   "Buy euros forward for the earnings and sell euros forward for the pensions",
+   "Sell euros forward for both flows, since both are in euros",
+   "Use no hedge, since the two euro flows offset each other exactly",
+   "Sell euros forward for the earnings and buy euros forward for the pensions",
+   "Buy euros forward for both flows, since both are in euros"
+  ],
+  "answer": 3,
+  "explanation": "The earnings arrive in euros and are converted to dollars, so Cascadia loses if the euro weakens: it sells euros forward. The pensions must be paid in euros, so it loses if the euro strengthens: it buys euros forward. The flows do not cancel (€1.5 million in, €2.2 million out), although Cascadia could simply buy the net €0.7 million forward each month if it kept its earnings in euros.",
+  "source": "generated",
+  "ref": "TB 24 Q&P 7"
+ },
+ {
+  "id": "q24-020",
+  "concept": "c24-fx-hedging",
+  "also": [
+   "c24-forwards-vs-futures"
+  ],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why would forward contracts arranged with a bank usually suit Cascadia's monthly euro flows better than exchange-traded euro futures?",
+  "options": [
+   "They are marked to market daily, which removes counterparty risk",
+   "They carry an up-front premium that caps the possible loss",
+   "They can be tailored to the exact amount and date of each flow",
+   "They are standardized, so they are easier to close out early"
+  ],
+  "answer": 2,
+  "explanation": "Forwards are customized: Cascadia can match each contract to the size and timing of its flows, which standard futures sizes and delivery months cannot do. Marking to market and standardization describe futures, not forwards, and neither forwards nor futures carry a premium.",
+  "source": "generated",
+  "ref": "TB 24 Q&P 7"
+ },
+ {
+  "id": "q24-021",
+  "concept": "c24-exposure-hedge-direction",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Northern Spruce Ltd. hedges its price risk by selling lumber futures. What must be true about its exposure to lumber prices?",
+  "options": [
+   "It supplies lumber and is hurt when lumber prices fall",
+   "It buys lumber and is hurt when lumber prices rise",
+   "It supplies lumber and is hurt when lumber prices rise",
+   "It buys lumber and is hurt when lumber prices fall",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Selling futures is a short position, which gains when prices fall. That reduces risk only for a firm hurt by falling prices: a supplier that must sell lumber. A lumber buyer would hedge by buying futures.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 1"
+ },
+ {
+  "id": "q24-022",
+  "concept": "c24-options-vs-futures-hedge",
+  "also": [
+   "c24-exposure-hedge-direction"
+  ],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A Manitoba meat packer hedges by buying call options on lean hog futures. What must be true about its exposure to hog prices?",
+  "options": [
+   "It sells hogs, so falling prices hurt it and the calls pay off then",
+   "It sells hogs, so rising prices hurt it and the calls pay off then",
+   "It buys hogs, so rising prices hurt it and the calls pay off then",
+   "It buys hogs, so falling prices hurt it and the calls pay off then"
+  ],
+  "answer": 2,
+  "explanation": "A call pays off when the price rises, so it hedges a buyer of hogs. If hog prices fall instead, the packer enjoys cheaper hogs and lets the calls expire, losing only the premium. A hog seller would buy puts.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 2"
+ },
+ {
+  "id": "q24-023",
+  "concept": "c24-forwards-vs-futures",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why are futures contracts traded far more widely than forward contracts?",
+  "options": [
+   "Standard contracts are liquid, and daily settlement limits default risk",
+   "They can be tailored to any quantity, grade and date the parties choose",
+   "They require no margin, so traders tie up no money while they are open",
+   "They are settled only at maturity, so traders avoid daily cash flows",
+   "They give the holder a right, but not an obligation, to buy or sell"
+  ],
+  "answer": 0,
+  "explanation": "Standard contracts can be bought and sold by anyone, so positions are easy to open and offset, and the clearing house plus daily marking to market stops large unpaid losses from building up. Tailoring and settlement at maturity describe forwards; futures do require margin; a right without an obligation is an option.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 3"
+ },
+ {
+  "id": "q24-024",
+  "concept": "c24-forwards-vs-futures",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "In which situation would a firm most likely prefer a forward contract to a futures contract?",
+  "options": [
+   "It wants to be able to close its position quickly and cheaply at any time",
+   "It wants the clearing house to carry the counterparty risk",
+   "It expects to offset the position well before any delivery",
+   "It must hedge 1,730 tonnes for a date no contract month matches"
+  ],
+  "answer": 3,
+  "explanation": "Forwards are negotiated, so the quantity and date can match an odd-sized, odd-dated exposure exactly. An easy exit, a clearing house and offsetting before delivery are all reasons to prefer futures.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 3"
+ },
+ {
+  "id": "q24-025",
+  "concept": "c24-basis-imperfect-hedge",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Peace River Petroleum, an Alberta oil producer, sells crude oil futures to hedge next year's output. Which of the following is NOT a reason its hedged risk profile will probably not be completely flat?",
+  "options": [
+   "Its output is not an exact multiple of the 1,000-barrel contract",
+   "Its sale dates may not match the available contract months",
+   "Its crude is a different grade from the one the contract specifies",
+   "The futures position requires paying an up-front premium",
+   "Its actual production volume next year is uncertain"
+  ],
+  "answer": 3,
+  "explanation": "Futures have no premium (only margin, which is collateral), so that cannot make the hedge imperfect. The other four all leave exposure: whole contracts cannot match an odd quantity; mismatched dates leave basis risk when positions are closed early; a different grade makes it a cross-hedge; and an uncertain volume means the hedge may be too big or too small.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 4"
+ },
+ {
+  "id": "q24-026",
+  "concept": "c24-exposure-hedge-direction",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Fraser Valley Greenhouses heats with natural gas, while most of its competitors heat with fuel oil. Why is Fraser Valley exposed to oil prices as well as to natural gas prices?",
+  "options": [
+   "Gas and oil futures trade on one exchange, so their margins are linked",
+   "If oil becomes cheap relative to gas, its rivals gain a cost advantage",
+   "It could cross-hedge gas with oil futures, so oil enters its costs directly",
+   "Oil prices set the interest rate it pays on its bank loans"
+  ],
+  "answer": 1,
+  "explanation": "The exposure is competitive, not direct: if oil falls relative to gas, rivals' costs drop and they can cut prices, squeezing Fraser Valley's margins even though its own gas bill has not changed. Exposure can come through competitors and customers, not just through inputs.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 5"
+ },
+ {
+  "id": "q24-027",
+  "concept": "c24-options-vs-futures-hedge",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "A Quebec textile mill can hedge its cotton costs by buying cotton futures or by buying call options on cotton futures. Which comparison is correct?",
+  "options": [
+   "Both lock in a single price for the mill, and neither costs anything to enter",
+   "Calls require daily margin payments from the mill, while futures require none at all",
+   "Calls cap the cost for a premium; futures lock a price free but forgo savings if cotton falls",
+   "Futures cap the cost for a premium; calls lock in a price free but forgo any savings if cotton falls"
+  ],
+  "answer": 2,
+  "explanation": "A call is insurance: the mill pays a premium, is protected if cotton rises, and still benefits if cotton falls. A futures position costs nothing to enter but fixes the price, so the mill cannot gain from a fall. Futures need margin from both sides; buying a call needs only the premium.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 6"
+ },
+ {
+  "id": "q24-028",
+  "concept": "c24-options-vs-futures-hedge",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why is a put option on a bond conceptually the same as a call option on interest rates?",
+  "options": [
+   "Bond prices rise when rates rise, so both pay off when rates rise",
+   "Both pay off when rates fall, because bond prices then fall",
+   "Bond prices fall when rates rise, so both pay off when rates rise",
+   "Both are obligations, so the holder must trade at the strike",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Bond prices and interest rates move in opposite directions. A put on a bond gains when the bond's price falls, which happens when rates rise, and a call on rates gains when rates rise. Options are rights, not obligations.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 7"
+ },
+ {
+  "id": "q24-029",
+  "concept": "c24-exposure-hedge-direction",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Lakeshore Utilities must refinance a large bond issue that matures in one year. Rates are attractive now and it fears they will be higher next year. Which futures position comes closest to locking in today's rates?",
+  "options": [
+   "Buy bond futures, which gain when rates rise and bond prices fall",
+   "Buy bond futures, which gain when rates rise and bond prices rise",
+   "Sell bond futures, which gain when rates fall and bond prices rise",
+   "Sell bond futures, which gain when rates rise and bond prices fall",
+   "Buy stock index futures, which gain when interest rates rise"
+  ],
+  "answer": 3,
+  "explanation": "If rates rise, the new bonds will cost more interest, and bond prices fall. A short bond futures position gains when bond prices fall, offsetting the higher borrowing cost. Buying puts on bonds (or calls on rates) is the option alternative, which also keeps the benefit if rates fall.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 8"
+ },
+ {
+  "id": "q24-030",
+  "concept": "c24-derivative-basics",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Which description of a swap contract is the most accurate?",
+  "options": [
+   "A single option giving one party the right to exchange cash flows later",
+   "An exchange-traded futures contract settled daily through a clearing house",
+   "A loan in which neither party faces any risk of default by the other",
+   "A series of forwards that exchange cash flows on several future dates"
+  ],
+  "answer": 3,
+  "explanation": "A forward exchanges an asset for cash on one date; a swap does the same on several dates, so it is a portfolio of forwards. Swaps are private (arranged through a swap dealer, not an exchange), and each side faces the other's default risk; the dealer limits its own risk by taking offsetting swaps.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 9"
+ },
+ {
+  "id": "q24-031",
+  "concept": "c24-derivative-basics",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Huron Foods borrows at a fixed rate and enters an interest rate swap with a dealer in which it receives fixed-rate payments and pays floating-rate payments. Its net position is effectively:",
+  "options": [
+   "floating-rate borrowing",
+   "fixed-rate borrowing at a lower rate",
+   "fixed-rate lending to the dealer",
+   "an option to switch to floating later",
+   "floating-rate lending to the dealer"
+  ],
+  "answer": 0,
+  "explanation": "The fixed payments Huron receives from the dealer cover the fixed interest on its loan, leaving it paying floating: it has turned fixed-rate debt into floating-rate debt. A swap is an obligation, not an option, and Huron is still a borrower, not a lender.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 10"
+ },
+ {
+  "id": "q24-032",
+  "concept": "c24-derivative-basics",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 3,
+  "stem": "Which statement about transaction exposure and economic exposure is correct?",
+  "options": [
+   "Economic exposure (near-term deals at uncertain prices) is easier to hedge than transaction exposure",
+   "A long-term fixed-price contract permanently removes economic exposure for both parties",
+   "Transaction exposure (near-term deals at uncertain prices) is easier to hedge than economic exposure",
+   "Transaction exposure can be hedged only with insurance, never with forwards or futures"
+  ],
+  "answer": 2,
+  "explanation": "Transaction exposure comes from transactions due soon at uncertain prices or rates, and many instruments (forwards, futures, options) hedge it. Economic exposure comes from permanent shifts in a business's economics. There are few long-term hedging instruments, and a price fixed forever fails because one side would eventually be unable to honour it. Only changes to the business itself deal with economic exposure.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 11"
+ },
+ {
+  "id": "q24-033",
+  "concept": "c24-fx-hedging",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Maritime Seafoods, a Canadian exporter, will receive fixed US-dollar payments over the next six months. Currency futures are quoted in Canadian dollars per US dollar. What is its risk, and which hedge fits?",
+  "options": [
+   "The CAD may strengthen (fewer CAD per USD); it buys USD futures",
+   "The CAD may weaken (more CAD per USD); it sells USD futures",
+   "The CAD may strengthen (fewer CAD per USD); it sells USD futures",
+   "The USD may strengthen (more CAD per USD); it buys USD futures",
+   "The USD may weaken (fewer CAD per USD); it buys US-dollar futures"
+  ],
+  "answer": 2,
+  "explanation": "Each US dollar received converts into fewer Canadian dollars if the CAD strengthens, so that is the risk. Selling USD futures gains when the CAD-per-USD rate falls, offsetting the smaller conversion. Buying USD futures would add to the exposure.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 12"
+ },
+ {
+  "id": "q24-034",
+  "concept": "c24-exposure-hedge-direction",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "A Manitoba corn farmer fears this year's harvest will be at record levels across the country. Which futures hedge fits best?",
+  "options": [
+   "Buy corn futures, since a record harvest implies low corn prices",
+   "Buy corn futures, since a record harvest implies high corn prices",
+   "Sell corn futures, since a record harvest implies high corn prices",
+   "Sell corn futures, since a record harvest implies low corn prices"
+  ],
+  "answer": 3,
+  "explanation": "A record national harvest means excess supply and low prices at harvest, which hurts a grower who must sell. Selling corn futures gains when prices fall. This is the lecture's bumper-crop farmer, who goes short.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 13c"
+ },
+ {
+  "id": "q24-035",
+  "concept": "c24-exposure-hedge-direction",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "A Montreal candy maker is concerned about rising input costs over the next year. Which futures hedge fits best?",
+  "options": [
+   "Sell sugar and cocoa futures",
+   "Buy sugar and cocoa futures",
+   "Sell stock index futures",
+   "Buy Canadian-dollar futures",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Sugar and cocoa are its main commodity inputs, and it loses if their prices rise, so it goes long sugar and cocoa futures. Selling them would add to the exposure; index and currency futures do not address input-price risk.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 13b"
+ },
+ {
+  "id": "q24-036",
+  "concept": "c24-exposure-hedge-direction",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A natural gas producer in northeastern British Columbia believes the market will have excess supply this year. Which hedge fits best?",
+  "options": [
+   "Buy natural gas futures",
+   "Buy call options on natural gas futures",
+   "Buy crude oil futures as a cross-hedge",
+   "Sell bond futures",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "Excess supply means low gas prices, which hurt a producer, so the hedge is to sell (go short) natural gas futures, or to buy puts. Neither is listed. Buying gas futures or calls protects against rising prices, the opposite risk, and bond futures address interest rates.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 13e"
+ },
+ {
+  "id": "q24-037",
+  "concept": "c24-exposure-hedge-direction",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "A Canadian equity mutual fund holding large blue-chip stocks is worried that the market will fall over the next three months. Which futures hedge fits best?",
+  "options": [
+   "Sell S&P/TSX 60 index futures",
+   "Buy S&P/TSX 60 index futures",
+   "Sell Government of Canada bond futures",
+   "Buy US-dollar futures"
+  ],
+  "answer": 0,
+  "explanation": "The fund is long the market, so it sells futures on an index close to its holdings. The short futures gain if the market falls, offsetting losses on the stocks. Buying index futures would increase its exposure.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 13g"
+ },
+ {
+  "id": "q24-038",
+  "concept": "c24-fx-hedging",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A Calgary importer of Swiss watches must pay its supplier in Swiss francs in six months. Which futures hedge fits best?",
+  "options": [
+   "Sell Swiss franc futures; the risk is the franc strengthening",
+   "Buy Swiss franc futures; the risk is the franc weakening",
+   "Sell Swiss franc futures; the risk is the franc weakening",
+   "Buy Swiss franc futures; the risk is the franc strengthening"
+  ],
+  "answer": 3,
+  "explanation": "The importer owes francs, so a stronger franc (more CAD per franc) raises its cost in dollars. Buying franc futures gains when the franc strengthens, offsetting the higher cost.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 13h"
+ },
+ {
+  "id": "q24-039",
+  "concept": "c24-fx-hedging",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "A Hamilton maker of construction cranes has sold equipment to a German builder and will be paid in euros in three months. Which position hedges the receipt?",
+  "options": [
+   "Long euro futures",
+   "Long Canadian bond futures",
+   "Short stock index futures",
+   "Long calls on euro futures",
+   "Short euro futures"
+  ],
+  "answer": 4,
+  "explanation": "The exporter loses if the euro weakens before it is paid, so it sells (goes short) euro futures or sells euros forward. Long euro futures and euro calls gain when the euro strengthens, which is the opposite of what it needs.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 13i"
+ },
+ {
+  "id": "q24-040",
+  "concept": "c24-derivative-basics",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "A Canadian telecom wants floating-rate debt in Canadian dollars, but investors will buy only its fixed-rate bonds in US dollars. Which arrangement gets it what it wants?",
+  "options": [
+   "Issue the US-dollar bonds and buy call options on the US dollar",
+   "Issue the US-dollar bonds and sell CAD futures for the first year",
+   "Issue floating CAD bonds anyway, since swaps cannot change currency",
+   "Issue the US-dollar bonds and swap them into floating CAD payments"
+  ],
+  "answer": 3,
+  "explanation": "A combined currency and interest rate swap converts the fixed US-dollar payments into floating Canadian-dollar payments, giving investors the bonds they want and the telecom the debt it wants. Options or one year of futures would leave most of the currency and rate exposure in place, and swaps routinely exchange currencies.",
+  "source": "generated",
+  "ref": "TB 24 CTQ 14"
+ }
+]

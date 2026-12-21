@@ -805,3 +805,17 @@ body.has-band .main { height: calc(100vh - var(--band-h)); overflow-y: auto; ove
 .mlabel.small .ml-name { font-size: 0.64rem; line-height: 1.15; }
 
 .runner .qcard .qfigure .eyebrow, .qfigure .row .eyebrow { color: var(--accent-ink); }
+
+/* A crowded map (more than twelve provinces): the label is a number chip with a short title; a locked province shows the lock alone. */
+.mlabel.dense { min-width: 0; max-width: 104px; padding: 0.16rem 0.4rem 0.22rem; }
+.mlabel.dense .ml-name { font-size: 1rem; line-height: 1; letter-spacing: 0.04em; }
+.mlabel.dense .ml-num { font-size: 0.5rem; letter-spacing: 0.1em; line-height: 1.15; margin-top: 2px; }
+.mlabel.dense .ml-badge { margin-top: 0.2rem; padding: 0.08rem 0.32rem; font-size: 0.5rem; letter-spacing: 0.08em; }
+.mlabel.dense.locked .ml-badge { font-size: 0; gap: 0; padding: 0.1rem 0.22rem; }
+@media (max-width: 640px) {
+  .mlabel.dense { max-width: 60px; padding: 0.12rem 0.26rem 0.16rem; }
+  .mlabel.dense .ml-name { font-size: 0.82rem; }
+  .mlabel.dense .ml-num { display: none; }
+  .mlabel.dense .ml-badge { font-size: 0; gap: 0; padding: 0.06rem 0.16rem; margin-top: 0.12rem; }
+  .mlabel.dense.open .ml-badge:empty, .mlabel.dense.open:not(.next) .ml-badge { display: none; }
+}

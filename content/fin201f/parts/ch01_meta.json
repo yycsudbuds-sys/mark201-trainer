@@ -1,0 +1,1001 @@
+{
+ "chapter": 1,
+ "title": "Corporate finance, markets and statements",
+ "topics": [
+  {
+   "id": "t01-1",
+   "order": 1,
+   "title": "Finance and the goal of the firm",
+   "summary": "Finance is about creating value. The financial manager maximizes shareholders' wealth (the market value of the equity), not profit or market share, through three kinds of decision: investing, financing and treasury management. NPV from DCF analysis is the tool that is aligned with that goal.",
+   "concepts": [
+    "c01-goal-of-firm",
+    "c01-financial-decisions"
+   ]
+  },
+  {
+   "id": "t01-2",
+   "order": 2,
+   "title": "Business structures and agency",
+   "summary": "Businesses are sole traders, partnerships or companies. Companies are separate legal entities with limited liability, which is why big businesses incorporate. Separating ownership from control creates agency: managers are agents of the shareholders and may pursue their own goals unless monitoring, compensation and competition align their interests.",
+   "concepts": [
+    "c01-business-structures",
+    "c01-agency"
+   ]
+  },
+  {
+   "id": "t01-3",
+   "order": 3,
+   "title": "Financial markets and institutions",
+   "summary": "Money flows from investors to borrowers either directly through financial markets (set up by investment banks) or indirectly through intermediaries such as commercial banks. Capital and money markets each have a primary market, where issuers raise money, and a secondary market, where investors trade with each other on exchanges using bids, asks and market orders.",
+   "concepts": [
+    "c01-direct-indirect-finance",
+    "c01-primary-secondary",
+    "c01-markets-trading"
+   ]
+  },
+  {
+   "id": "t01-4",
+   "order": 4,
+   "title": "Arbitrage and the language of rates",
+   "summary": "Assets with similar payoffs and risks should trade at one price, and arbitrage (riskless profit from mispricing) is what enforces it. One rate goes by four names depending on direction and viewpoint: interest rate, discount rate, required rate of return and cost of capital.",
+   "concepts": [
+    "c01-law-of-one-price",
+    "c01-rate-vocabulary"
+   ]
+  },
+  {
+   "id": "t01-5",
+   "order": 5,
+   "title": "Financial statements and ratio analysis",
+   "summary": "The balance sheet, income statement and cash flow statement report book values and accounting profit, which finance must translate into market values and cash flows. Financial ratios (liquidity, efficiency, working capital, profitability, interest coverage and leverage) compare firms of different sizes.",
+   "concepts": [
+    "c01-statements-cash-flow",
+    "c01-ratios-liquidity-efficiency",
+    "c01-ratios-profit-leverage"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "c01-goal-of-firm",
+   "topic": "t01-1",
+   "term": "Finance creates value: the goal of the firm",
+   "definition": "Finance is about creating value. The goal of the financial manager is to maximize shareholders' wealth: the current market value of the existing owners' equity (the share price, for a listed company), not this year's profit.",
+   "explain": "Shareholders are residual owners: they are paid only after employees, suppliers, lenders and the government, so when their claim grows everyone ahead of them is being paid too. The professor stresses that maximizing wealth is NOT the same as maximizing annual profit, market share, the number of projects, or the managers' glamour and perks. Because the share price reflects the size, timing and risk of all future cash flows, long-term DCF tools (NPV, IRR, PI) are how we show a decision creates value: NPV from DCF analysis is aligned with maximizing shareholder wealth.",
+   "example": "A manager can lift this year's profit by $2 million by skipping maintenance, but the deferred repairs will cost $5 million in two years. Profit rises, yet at a 10% discount rate the PV of the extra cost is 5/1.10^2 = $4.13 million, so shareholder wealth falls by about 4.13 − 2.00 = $2.13 million (ignoring taxes). Value, not profit, is the target.",
+   "contrast": "Maximizing shareholder wealth (market value: all future cash flows, adjusted for timing and risk) versus maximizing profit (an accounting number for one period that ignores timing and risk). Shareholders' interests versus managers' interests (perks, empire size): the gap is the agency problem. Not-for-profits need other goals, but every for-profit form (sole trader, partnership, corporation) maximizes the market value of the owners' equity.",
+   "trap": "'Maximize profit', 'maximize sales or market share', 'maximize the number of projects' and 'minimize costs' are the standard wrong answers. 'Focusing on the share price causes short-termism' is false: today's price already prices the long-term cash flows. Maximizing value never licenses illegal or unethical acts; those destroy value through fines, lawsuits and lost reputation.",
+   "mnemonic": "Wealth, not profit: the price is the PV of every future cash flow.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": {
+    "type": "list",
+    "title": "Maximizing shareholder wealth is NOT the same as maximizing...",
+    "items": [
+     "the annual profit",
+     "the market share",
+     "the number of projects",
+     "the managers' glamour or perks"
+    ]
+   }
+  },
+  {
+   "id": "c01-financial-decisions",
+   "topic": "t01-1",
+   "term": "Investment, financing and treasury decisions",
+   "definition": "The three types of financial decision: investing decisions (what to spend money on: projects, machines, acquisitions; the textbook's capital budgeting), financing decisions (how to pay for it: debt or equity, how much leverage, how much dividend; the textbook's capital structure) and cash or treasury management decisions (managing the short-term treasury: cash and working capital).",
+   "explain": "The professor's examples: 'Should we invest in this project? Is it worth buying the larger machine? Should we invest in this company?' are investing decisions; 'Should we fund this with equity or debt? How much debt should we take on? How much dividend should we pay?' are financing decisions; managing cash, inventory, receivables and payables day to day is treasury management. All three serve one goal: maximizing shareholder wealth. In the textbook's organization chart the treasurer's office (cash and credit, capital expenditures, financial planning) is the focus of corporate finance, while the controller handles accounting and tax.",
+   "example": "Prairie Rail Ltd. decides to (1) build a $40 million maintenance depot, (2) pay for it with a $25 million bond issue plus $15 million of retained earnings, and (3) give customers 30-day instead of 45-day credit. In order these are an investing decision, a financing decision and a treasury (working capital) decision.",
+   "contrast": "Investing = the left side of the balance sheet (which assets to own). Financing = the right side (the debt and equity that pay for them), including dividend policy. Treasury = short-term current assets and liabilities (cash, receivables, inventory, payables). Buying a stake in another company is an investing decision for the buyer ('Should we invest in this company?'); parking surplus cash short term in treasury bills is treasury management; issuing your own shares is a financing decision.",
+   "trap": "Dividend policy is a financing decision, not an investing one. Choosing between leasing and borrowing for a machine is financing; choosing whether to get the machine at all is investing. 'How much cash and inventory to hold' and 'what credit terms to offer' are treasury (working capital) decisions, not capital budgeting.",
+   "mnemonic": "Spend it, fund it, manage it: invest, finance, treasury.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Three types of financial decision",
+    "head": [
+     "Decision",
+     "Question it answers",
+     "Examples"
+    ],
+    "rows": [
+     [
+      "Investing (capital budgeting)",
+      "What to spend money on",
+      "A new project, the larger machine, an acquisition"
+     ],
+     [
+      "Financing (capital structure)",
+      "How to pay for it",
+      "Debt or equity, how much leverage, how much dividend"
+     ],
+     [
+      "Treasury / cash management",
+      "Managing the short-term treasury",
+      "Cash, inventory, receivables, payables, credit terms"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c01-business-structures",
+   "topic": "t01-2",
+   "term": "Business structures: sole trader, partnership, company",
+   "definition": "The lecture's three structures: a sole trader (sole proprietor) owned by one person; a partnership of two or more owners; and a company (corporation, incorporated entity), which may be private, public unlisted or public listed. A company is a separate legal entity whose owners have limited liability; sole traders and general partners have unlimited liability for the business's debts.",
+   "explain": "The professor compares structures with four questions: How much freedom and control do you have? How easily can you borrow money to build the business? How easy is it to sell out? How safe are you if something goes wrong? A sole trader has full control and keeps all the profit but is personally liable, can raise only what the owner has or can borrow, and the business ends with the owner. Each general partner is liable for all partnership debts, even ones caused by another partner, and a partner retiring or selling out needs a new partnership. A company can sell shares to many investors, ownership transfers easily, its life is unlimited and shareholders can lose at most what they invested: that is why most big businesses are corporations. Limited liability protects shareholders and directors who behave correctly; after improper behaviour creditors may 'lift the corporate veil' and pursue them personally.",
+   "example": "Three founders each put in $50,000. The business fails owing creditors $400,000 more than its assets are worth. As a general partnership, creditors can pursue any one partner personally for the whole $400,000 shortfall. As a corporation, each founder loses the $50,000 invested and nothing more, unless improper conduct lets creditors lift the corporate veil.",
+   "contrast": "Unlimited liability (sole trader, general partner) versus limited liability (shareholders, and limited partners who contribute money but do not manage). Private company versus public listed company: both are corporations; only the listed one trades on a stock exchange. The textbook names the corporation's main disadvantage: profits are taxed at the corporate level and again as dividends in shareholders' hands (double taxation; in Canada the dividend tax credit softens it).",
+   "trap": "Limited liability is not absolute: improper behaviour lets creditors lift the corporate veil. In a general partnership you are liable for your partners' wrongdoing. 'Public' does not mean government-owned, and a public company need not be listed. Easy capital raising, easy transfer of ownership and unlimited life are the corporation's advantages; simplicity, low cost, full control and single taxation are the sole trader's.",
+   "mnemonic": "A corporation is a separate person: Limited liability, unLimited life, Liquid ownership.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Comparing business structures",
+    "head": [
+     "Question",
+     "Sole trader",
+     "General partnership",
+     "Company (corporation)"
+    ],
+    "rows": [
+     [
+      "Owners",
+      "One person",
+      "Two or more partners",
+      "Shareholders (one to millions)"
+     ],
+     [
+      "If something goes wrong",
+      "Unlimited personal liability",
+      "Each partner liable for all debts",
+      "Limited liability (unless the veil is lifted)"
+     ],
+     [
+      "Raising money",
+      "Owner's wealth and borrowing",
+      "Partners' combined wealth",
+      "Sell shares and bonds to many investors"
+     ],
+     [
+      "Selling out",
+      "Sell the whole business",
+      "Needs a new partnership",
+      "Sell your shares"
+     ],
+     [
+      "Life",
+      "Ends with the owner",
+      "Ends when a partner leaves or dies",
+      "Unlimited"
+     ],
+     [
+      "Tax (textbook)",
+      "Taxed once, as personal income",
+      "Taxed once, as personal income",
+      "Corporate tax, then tax on dividends"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c01-agency",
+   "topic": "t01-2",
+   "term": "Agency and the agency problem",
+   "definition": "Agency is the separation of ownership and control: shareholders (owners, members: the principals) employ managers, directors and employees (the agents) to perform tasks on their behalf, and the agents are accountable to them. The agency problem is the separation of goals or interests: agents may pursue their own goals instead of maximizing shareholders' wealth. We reduce it by aligning interests through monitoring, compensation and competition.",
+   "explain": "Owners hire managers for good reasons: they do not want to do the day-to-day running, or the managers have better knowledge or experience. But managers may prefer perks, empire building, job security or a quiet life. The professor's three remedies: monitoring (use KPIs related to company value), compensation (pay partly in shares and options so the managers become owners too) and competition (give control of larger divisions or regions to the best-performing managers). The textbook adds that shareholders elect the board, which hires and fires managers, and that proxy fights and takeovers threaten poor managers. Financial managers are agents too, which is why agency matters in a finance course: their goal should be to maximize shareholders' wealth.",
+   "example": "A CEO paid a flat $900,000 salary may reject a risky expansion with a positive NPV of $50 million to protect her job: an indirect agency cost (a lost opportunity). If half her pay were in shares and options, the rise in firm value would raise her own wealth too, aligning her interests with the shareholders'. A corporate jet bought for her comfort would be a direct agency cost; so is paying auditors to monitor her.",
+   "contrast": "Agency (the relationship: separation of ownership and control) versus the agency problem (the conflict: separation of goals). Monitoring (watching value-linked KPIs) versus compensation (making agents owners) versus competition (rewarding the best agents with bigger responsibilities). Direct agency costs (perks, monitoring costs such as audits) versus indirect agency costs (valuable projects not taken).",
+   "trap": "The agency problem is not the separation itself but the conflict of interests that separation allows. A higher fixed salary does not align interests; equity-linked pay does. A sole trader who runs her own business has no owner-manager agency problem. Monitoring KPIs must relate to company value, not to size or sales.",
+   "mnemonic": "Agency fix = MCC: Monitoring, Compensation, Competition.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Reducing agency problems: align goals or interests",
+    "head": [
+     "Remedy",
+     "How it aligns managers with shareholders"
+    ],
+    "rows": [
+     [
+      "Monitoring",
+      "Use KPIs that are related to company value"
+     ],
+     [
+      "Compensation",
+      "Pay partly in shares and options so managers become owners too"
+     ],
+     [
+      "Competition",
+      "Give larger divisions or regions to the best-performing managers"
+     ],
+     [
+      "Control (textbook)",
+      "Board elected by shareholders; proxy fights and takeovers replace poor managers"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c01-direct-indirect-finance",
+   "topic": "t01-3",
+   "term": "Direct and indirect finance: investment banks and commercial banks",
+   "definition": "In direct finance, investors (lenders) provide funds straight to borrowers (spenders) through financial markets, by buying the securities the borrowers issue; an investment bank sets up these deals. In indirect (intermediated) finance, a financial intermediary such as a commercial bank takes funds from investors and lends them to borrowers, keeping the investments and loans on its own books.",
+   "explain": "Investors and borrowers can be businesses, households or governments. A commercial bank (BMO, RBC, TD) deals with investors (depositors) and with borrowers and keeps the investments and loans on its books: it stands between them. An investment bank (Morgan Stanley, Goldman Sachs) introduces investors and borrowers, knows how to structure deals, sets up the deal between them and then is no longer involved: the investors end up holding the borrower's shares or bonds directly. The practice midterm asked exactly this: the role of an investment bank is to connect lenders and borrowers in direct finance.",
+   "example": "Rocky Mountain Hydro needs $300 million. Route 1: an investment bank structures a bond issue, places the bonds with pension funds and steps away; the pension funds now hold Rocky Mountain's bonds (direct finance). Route 2: a commercial bank lends $300 million out of its depositors' money; the depositors hold claims on the bank and the bank holds the loan (indirect finance).",
+   "contrast": "Investment bank: connects, structures, then exits (direct finance; one claim, from the borrower to the investor). Commercial bank: intermediates and keeps the loan on its books (indirect finance; two claims, depositor on bank and bank on borrower). 'Intermediate' is the commercial bank's verb; 'connect' or 'set up' is the investment bank's.",
+   "trap": "The practice paper's distractors swap the pieces: 'intermediate between lenders and borrowers in direct finance' contradicts itself, while 'connect ... in indirect finance' and 'intermediate ... in indirect finance' describe the commercial bank's world. Becoming listed on a stock exchange is what the issuing company does, not the investment bank's role.",
+   "mnemonic": "The investment bank introduces; the commercial bank keeps it on its books.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Investment bank versus commercial bank",
+    "head": [
+     "",
+     "Investment bank",
+     "Commercial bank"
+    ],
+    "rows": [
+     [
+      "Type of finance",
+      "Sets up direct finance",
+      "Financial intermediation (indirect finance)"
+     ],
+     [
+      "What it does",
+      "Introduces investors and borrowers, structures the deal",
+      "Deals with investors and with borrowers"
+     ],
+     [
+      "After the deal",
+      "No longer involved; investors hold the securities",
+      "Keeps the deposits and loans on its books"
+     ],
+     [
+      "Examples",
+      "Morgan Stanley, Goldman Sachs",
+      "BMO, RBC, TD"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c01-primary-secondary",
+   "topic": "t01-3",
+   "term": "Primary versus secondary markets",
+   "definition": "In a primary market transaction a company (or government) sells newly created shares or bonds to investors: it 'issues' the securities and 'raises capital', and the issuer receives the money. For equity: an initial public offering (IPO), when a company floats and becomes listed for the first time, and a seasoned equity offering (SEO), when an existing listed company issues more shares. In a secondary market transaction one investor sells to another investor, and the firm receives nothing.",
+   "explain": "Secondary trades happen via a stock exchange, privately over the counter (OTC), or institution to institution (sometimes called the 2nd, 3rd and 4th markets). Even though the firm gets no money from them, it wants a good secondary market: investors pay more for securities in the primary market when they know they can resell them easily and cheaply, so liquidity lowers the firm's cost of capital and makes future issues (SEOs, bonds) easier; the market price also tells everyone what the firm is worth. Capital markets (stocks and bonds) and money markets both have primary and secondary segments.",
+   "example": "Juniper Robotics sells 10 million new shares at $18 in its IPO: a primary transaction raising $180 million for Juniper (before fees). A week later a pension fund sells 200,000 of those shares to a hedge fund at $21 on the TSX: a secondary transaction; the $4.2 million goes to the pension fund, not to Juniper.",
+   "contrast": "Primary (new securities, money to the issuer: IPO, SEO, new bond issue, private placement) versus secondary (existing securities, money to the selling investor: exchange trades, OTC trades, a management buyout of the existing shares). An IPO and an SEO are both primary; the difference is whether the company was already listed.",
+   "trap": "A management buyout buys existing shares from the shareholders, so it is a secondary transaction even though it is a big corporate event. Dividend payments are not market transactions at all. A firm does care about its secondary market (liquidity, price discovery, cost of capital) even though it receives no cash from it.",
+   "mnemonic": "Primary pays the issuer; secondary pays the seller.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Who receives the money?",
+    "head": [
+     "",
+     "Primary market",
+     "Secondary market"
+    ],
+    "rows": [
+     [
+      "Who sells",
+      "The issuing company or government",
+      "An existing investor"
+     ],
+     [
+      "Who receives the money",
+      "The issuer (it raises capital)",
+      "The selling investor; the firm gets nothing"
+     ],
+     [
+      "Equity examples",
+      "IPO, seasoned equity offering, private placement",
+      "Trades on the TSX, OTC trades, management buyout"
+     ],
+     [
+      "Debt examples",
+      "A new bond issue",
+      "Trading existing bonds between investors or dealers"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c01-markets-trading",
+   "topic": "t01-3",
+   "term": "Capital markets, money markets and trading on an exchange",
+   "definition": "Financial markets divide into capital markets for long-term investments (stock or equity markets and bond or debt markets) and money markets for short-term cash instruments (treasury bills, commercial paper, bankers' acceptances); each has a primary and a secondary segment. On a stock exchange, bids are limit orders to buy and asks are limit orders to sell; a market buy order executes at the lowest ask and a market sell order at the highest bid.",
+   "explain": "A limit order states a price and waits in the order book; a market order takes the best opposite price available now. The best (highest) bid sits below the best (lowest) ask, and the gap is the bid-ask spread, the cost of trading immediately. Market makers (dealers) quote both sides and trade for their own account; brokers and agents match buyers and sellers without owning the security. The textbook calls the TSX or NYSE an auction market (it matches buyers and sellers) and the OTC market a dealer market (dealers trade from their own inventory); most bond trading is OTC.",
+   "example": "The order book shows bids at $24.95 (800 shares) and $24.90 (2,000), and asks at $25.00 (500) and $25.05 (1,500). A market order to buy 1,000 shares fills 500 at $25.00 and 500 at $25.05, costing 500 × 25.00 + 500 × 25.05 = $25,025. A market order to sell 600 shares fills at the highest bid, $24.95.",
+   "contrast": "Capital market (long term: stocks, bonds) versus money market (short term: T-bills, commercial paper). Limit order (price set, may never fill) versus market order (fills now at the best opposite quote). Bid (the price buyers offer) versus ask (the price sellers want). Auction or exchange market (matching) versus dealer or OTC market (dealers trade from inventory).",
+   "trap": "A market buy executes at the ask, not the bid; a market sell executes at the bid. The bids and asks sitting in the book are limit orders. Long-term bonds trade in the capital market, not the money market. The midpoint of the bid and ask is not a price anyone trades at.",
+   "mnemonic": "You buy at the Ask, you sell at the Bid; the market maker keeps the spread.",
+   "formula": "Cost of a market buy = Σ (shares filled at each ask × that ask price), walking up from the lowest ask",
+   "given": false,
+   "archetypes": [
+    "ORDERBOOK"
+   ],
+   "weight": 1,
+   "figure": {
+    "type": "table",
+    "title": "Financial markets",
+    "head": [
+     "Market",
+     "What trades",
+     "Segments"
+    ],
+    "rows": [
+     [
+      "Capital market: stock (equity) market",
+      "Long-term ownership claims (shares)",
+      "Primary and secondary"
+     ],
+     [
+      "Capital market: bond (debt) market",
+      "Long-term debt (bonds, debentures)",
+      "Primary and secondary"
+     ],
+     [
+      "Money market",
+      "Short-term cash instruments (T-bills, commercial paper)",
+      "Primary and secondary"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c01-law-of-one-price",
+   "topic": "t01-4",
+   "term": "Arbitrage and the law of one price",
+   "definition": "Arbitrage is making a riskless profit by exploiting mispricing between goods, commodities or financial securities (buy where cheap and sell where dear, at the same time). The law of one price says similar goods in the same market should trade at the same price; in finance, instruments or assets with similar payoffs and risks should trade at the same price. Arbitrage is the mechanism that enforces the law of one price; market efficiency is how fast that happens.",
+   "explain": "When two assets with the same payoffs and risk trade at different prices, arbitrageurs buy the cheap one and sell the dear one. Their demand pushes the cheap price up and their selling pushes the dear price down until the opportunity is eliminated. So the law of one price holds only where arbitrage is possible: if traders cannot act on both sides (no short selling, trade barriers, high transaction costs, different risks), prices can stay apart. The law of one price is what lets us value a security from the prices of other securities with the same payoffs: the idea behind DCF valuation, bond pricing and, later, option pricing.",
+   "example": "A Government of Canada zero-coupon bond paying $1,000 in one year is quoted at $961.50 by Dealer A and $958.20 by Dealer B at the same moment. Buy 1,000 from B and sell 1,000 to A: riskless profit = 1,000 × (961.50 − 958.20) = $3,300 before costs. Buying from B pushes B's price up and selling to A pushes A's price down until both quote the same price.",
+   "contrast": "Arbitrage (riskless, no net investment, exploits mispricing) versus speculation (taking risk on a view of future prices) versus hedging (reducing a risk you already have). The law of one price (equivalent assets have equal prices) versus market efficiency (how quickly prices adjust to remove mispricing). The condition is similar payoffs AND risks: similar payoffs with different risks can justify different prices.",
+   "trap": "The professor's answer: the law of one price holds only in markets where arbitrage is possible. It does not 'enable arbitrageurs to make money' (deviations from it do), it does not require equal prices at every instant (arbitrage restores equality), and it does not by itself ensure that markets are efficient. A strategy that needs a forecast or bears risk is not arbitrage.",
+   "mnemonic": "Same payoffs, same risk, same price; arbitrage is the police.",
+   "formula": "Riskless arbitrage profit = (higher price − lower price) × units − transaction costs",
+   "given": false,
+   "archetypes": [
+    "ARBITRAGE"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "list",
+    "title": "The lecture's four bullets",
+    "items": [
+     "Arbitrage: making a riskless profit from exploiting mispricing between goods, commodities or financial securities",
+     "Law of one price: similar goods in the same market should trade at the same price; in finance, instruments with similar payoffs and risks",
+     "Arbitrage is the mechanism that enforces the law of one price: demand from people exploiting mispricing moves prices until the opportunity is eliminated",
+     "Market efficiency is how fast it happens"
+    ]
+   }
+  },
+  {
+   "id": "c01-rate-vocabulary",
+   "topic": "t01-4",
+   "term": "Interest rate, discount rate, required return, cost of capital",
+   "definition": "Four names for the same rate seen from different perspectives: the interest rate (going forward in time: growing a present value into a future value), the discount rate (going backward in time: bringing future cash flows back to a present value), the required rate of return (the investor's viewpoint) and the cost of capital (the borrower's or issuer's viewpoint).",
+   "explain": "When a firm raises money, the return investors require is exactly what the money costs the firm, so the required return and the cost of capital are one number (before tax: the cost of capital chapter later reduces the cost of debt for the interest tax deduction, R_D × (1 − T)). Use the word that matches the direction or viewpoint in the question: the variable that values a bond today from its future coupons and face value is the discount rate (practice midterm q3); compounding savings forward uses an interest rate. Every rate is a percentage per period: the professor's note on the practice final is 'cost of capital is % not $'. A riskier issue has a higher cost of capital.",
+   "example": "A firm issues a bond and investors require 6% per annum. For the investors 6% is their required rate of return; for the firm it is its cost of debt capital; used to value the bond's future payments today it is the discount rate: $1,060 due in one year is worth 1,060/1.06 = $1,000 today. Compounding $1,000 forward one year at a 6% interest rate gives $1,060.",
+   "contrast": "Discount rate (the market rate used to value future cash flows today) versus coupon rate (a fixed contract feature setting the bond's cash payments: coupon = coupon rate × face value). Interest rate (forward in time) versus discount rate (backward in time). TVM discounting divides by (1 + R) (additive interest), unlike a store discount that multiplies by (1 − d) (subtractive interest).",
+   "trap": "The coupon rate is not the discount rate: it only sets the coupon dollars. 'Rate of return' and 'interest rate' are tempting, but the variable that brings future cash flows back to today is called the discount rate. Cost of capital is a percentage, not a dollar amount, and it is higher for riskier issues.",
+   "mnemonic": "One number, four hats: forward = interest rate, backward = discount rate, investor = required return, borrower = cost of capital.",
+   "formula": "FV = PV(1 + R)^N  (R as interest rate);  PV = FV/(1 + R)^N  (R as discount rate)",
+   "given": true,
+   "archetypes": [],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Four terms, one rate",
+    "head": [
+     "Term",
+     "Perspective"
+    ],
+    "rows": [
+     [
+      "Interest rate",
+      "Going forward in time"
+     ],
+     [
+      "Discount rate",
+      "Going backward in time"
+     ],
+     [
+      "Required rate of return",
+      "The investor's viewpoint"
+     ],
+     [
+      "Cost of capital",
+      "The borrower's viewpoint"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c01-statements-cash-flow",
+   "topic": "t01-5",
+   "term": "Financial statements, book value and cash flow",
+   "definition": "The main financial statements are the balance sheet (statement of financial position: a snapshot of assets, liabilities and shareholders' equity on one date, with Assets = Liabilities + Shareholders' equity), the income statement (statement of comprehensive income: revenues − expenses = net income over a period) and the cash flow statement. Net working capital (NWC) = current assets − current liabilities. Balance sheet figures are book values (historical cost), which can differ greatly from market values, and accounting profit is not cash flow.",
+   "explain": "Equity is the residual: what is left for shareholders after every liability. Net income differs from cash flow because revenue is recorded when earned rather than when the cash arrives and costs are matched to that revenue, because non-cash items such as depreciation are deducted although no cash leaves that year, and because interest is a financing cost, not an operating one. Finance cares about market values and cash flows, not book values and accounting profit: the share price, not book equity, is what the firm maximizes. Liquidity is how quickly and cheaply an asset converts to cash without loss of value; liquid assets lower the risk of financial distress but earn less.",
+   "example": "Balance sheet: current assets $5,200, net fixed assets $26,800, current liabilities $3,900, long-term debt $11,500. Total assets = 5,200 + 26,800 = $32,000; equity = 32,000 − 3,900 − 11,500 = $16,600; NWC = 5,200 − 3,900 = $1,300. Income statement: sales $812,000, costs $341,000, depreciation $45,000, interest $36,000, tax 25%: taxable income = $390,000, tax = $97,500, net income = $292,500.",
+   "contrast": "Balance sheet (a stock at one point in time) versus income statement (a flow over a period). Book value (historical cost) versus market value (what the assets or shares would sell for today). Net income (accounting profit after depreciation and interest) versus cash flow (cash actually in minus cash out). Statement of financial position = balance sheet; statement of comprehensive income = income statement.",
+   "trap": "Book equity can be negative, but the market value of equity cannot fall below zero, because shareholders have limited liability: equity = max(assets − debt, 0). Depreciation reduces net income but is not a cash outflow. A big profit can coexist with negative cash flow (receivables piling up). NWC uses current items only, and the change in NWC can be negative.",
+   "mnemonic": "Balance sheet = photo, income statement = movie, cash flow = the bank account.",
+   "formula": "Assets = Liabilities + Shareholders' equity;  NWC = Current assets − Current liabilities;  Net income = (Sales − Costs − Depreciation − Interest)(1 − T)",
+   "given": false,
+   "archetypes": [
+    "BALSHEET"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "The main financial statements",
+    "head": [
+     "Statement",
+     "Also called",
+     "What it shows"
+    ],
+    "rows": [
+     [
+      "Balance sheet",
+      "Statement of financial position",
+      "Assets = liabilities + equity on one date (book values)"
+     ],
+     [
+      "Income statement",
+      "Statement of comprehensive income",
+      "Revenues − expenses = net income over a period"
+     ],
+     [
+      "Cash flow statement",
+      "Statement of cash flows",
+      "Cash actually received and paid during the period"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c01-ratios-liquidity-efficiency",
+   "topic": "t01-5",
+   "term": "Liquidity, efficiency and working capital ratios",
+   "definition": "Liquidity ratios: current ratio = current assets/current liabilities; quick ratio = (current assets − inventory)/current liabilities (units: times). Efficiency ratios: asset turnover = sales/total assets; fixed asset turnover = sales/fixed assets (times per year). Working capital ratios: accounts receivable days = accounts receivable/average daily sales (days); inventory turnover = cost of goods sold/average inventory (times per year); cash conversion cycle = inventory conversion period + receivable period − payable period (days).",
+   "explain": "Ratios let us compare firms of different sizes and across industries. Liquidity ratios ask whether obligations due within a year are covered by assets that turn into cash within a year; the quick ratio drops inventory, the least liquid and least reliably valued current asset. Turnover ratios measure how hard the assets work to generate sales. The working capital ratios measure how long cash is tied up: days of inventory plus days to collect from customers, less the days the firm takes to pay its suppliers. Average daily sales = annual sales/365; inventory days = 365/inventory turnover; payable days = payables/(COGS/365).",
+   "example": "Current assets $760 (inventory $420), current liabilities $540, sales $2,310, COGS $1,340, average inventory $410, receivables $190, payables $345. Current ratio = 760/540 = 1.41 times; quick ratio = (760 − 420)/540 = 0.63 times. Inventory turnover = 1,340/410 = 3.27 times, so inventory days = 365/3.2683 = 111.7; AR days = 190/(2,310/365) = 30.0; payable days = 345/(1,340/365) = 94.0; cash conversion cycle = 111.7 + 30.0 − 94.0 = 47.7 days.",
+   "contrast": "Current ratio (all current assets) versus quick ratio (excludes inventory). Inventory turnover uses cost of goods sold (inventory is carried at cost) while receivable days use sales. Turnover (times per year) versus days (365 ÷ turnover). The lecture's inventory turnover divides by average inventory; the textbook's worked examples use ending inventory, so use the average when both figures are given.",
+   "trap": "Using sales instead of cost of goods sold for inventory turnover; forgetting to subtract inventory in the quick ratio; reporting a turnover when days are asked (or the reverse); adding the payable period in the cash conversion cycle instead of subtracting it. A very high current ratio is not automatically good: it can mean idle cash or slow-moving inventory.",
+   "mnemonic": "The quick ratio counts only quick assets: kick out the inventory.",
+   "formula": "Current = CA/CL;  Quick = (CA − Inventory)/CL;  Asset turnover = Sales/Total assets;  AR days = AR/(Sales/365);  Inventory turnover = COGS/average inventory;  CCC = inventory days + receivable days − payable days",
+   "given": false,
+   "archetypes": [
+    "RATIO"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "The lecture's liquidity, efficiency and working capital ratios",
+    "head": [
+     "Ratio",
+     "Formula",
+     "Units"
+    ],
+    "rows": [
+     [
+      "Current ratio",
+      "Current assets / current liabilities",
+      "times"
+     ],
+     [
+      "Quick ratio",
+      "(Current assets − inventory) / current liabilities",
+      "times"
+     ],
+     [
+      "Asset turnover",
+      "Sales / total assets",
+      "times per year"
+     ],
+     [
+      "Fixed asset turnover",
+      "Sales / fixed assets",
+      "times per year"
+     ],
+     [
+      "Accounts receivable days",
+      "Accounts receivable / average daily sales",
+      "days"
+     ],
+     [
+      "Inventory turnover",
+      "Cost of goods sold / average inventory",
+      "times per year"
+     ],
+     [
+      "Cash conversion cycle",
+      "Inventory period + receivable period − payable period",
+      "days"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c01-ratios-profit-leverage",
+   "topic": "t01-5",
+   "term": "Profitability, interest coverage and leverage ratios",
+   "definition": "Profitability: gross margin = gross profit/sales, operating margin = operating income/sales, net profit margin = net income/sales (all in %). Interest coverage (times interest earned, TIE) = earnings/interest, where earnings are either EBIT or EBITDA (times). Leverage: debt-to-equity ratio (also called leverage or gearing) = debt/equity; debt ratio = debt/total assets; degree of financial leverage (DFL) = EBIT/(EBIT − interest).",
+   "explain": "Margins show how much of each sales dollar survives each layer of cost: gross profit after cost of goods sold, operating income (EBIT) after operating expenses, net income after interest and tax. Coverage asks how many times the firm's earnings could pay its interest bill; the EBITDA version adds back depreciation and amortization, which are not cash (the textbook calls EBIT/interest the TIE ratio and (EBIT + depreciation)/interest the cash coverage ratio). Leverage ratios show how much of the firm is financed with debt. DFL shows how a change in EBIT is magnified in earnings after interest: with DFL = 1.5, a 10% rise in EBIT raises pre-tax earnings by 15%. The textbook adds return on assets = net income/total assets and return on equity = net income/total equity.",
+   "example": "Sales $5,000, COGS $3,100, other operating expenses $900 (including depreciation of $250), so gross profit = $1,900 and operating income (EBIT) = $1,000. Interest $200, tax 25%. Gross margin = 1,900/5,000 = 38%; operating margin = 1,000/5,000 = 20%; net income = (1,000 − 200)(0.75) = $600, so net margin = 12%. TIE = 1,000/200 = 5.0 times (EBITDA version: 1,250/200 = 6.25 times); DFL = 1,000/(1,000 − 200) = 1.25. With debt of $3,000, equity of $4,500 and total assets of $7,500: D/E = 0.67 and debt ratio = 0.40.",
+   "contrast": "Debt-to-equity (debt ÷ equity) versus debt ratio (debt ÷ total assets): D/E = debt ratio/(1 − debt ratio). EBIT coverage versus EBITDA coverage (adds back non-cash depreciation and amortization, so it is larger). Gross versus operating versus net margin: each subtracts one more layer of cost. ROE versus ROA: ROE is larger when the firm uses debt.",
+   "trap": "Confusing D/E with the debt ratio (a 0.40 debt ratio means D/E = 0.40/0.60 = 0.67, not 0.40). Using net income instead of EBIT for interest coverage. Say which earnings figure you use: the professor notes both EBIT and EBITDA versions are common. DFL's denominator is EBIT minus interest, not EBIT minus tax.",
+   "mnemonic": "Margins peel the onion: gross, then operating, then net.",
+   "formula": "Gross margin = GP/Sales;  Operating margin = EBIT/Sales;  Net margin = NI/Sales;  TIE = EBIT (or EBITDA)/Interest;  D/E = Debt/Equity;  Debt ratio = Debt/Total assets;  DFL = EBIT/(EBIT − Interest)",
+   "given": false,
+   "archetypes": [
+    "RATIO"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "The lecture's profitability, coverage and leverage ratios",
+    "head": [
+     "Ratio",
+     "Formula",
+     "Units"
+    ],
+    "rows": [
+     [
+      "Gross margin",
+      "Gross profit / sales",
+      "%"
+     ],
+     [
+      "Operating margin",
+      "Operating income / sales",
+      "%"
+     ],
+     [
+      "Net profit margin",
+      "Net income / sales",
+      "%"
+     ],
+     [
+      "Interest cover (TIE)",
+      "EBIT / interest, or EBITDA / interest",
+      "times"
+     ],
+     [
+      "Debt-to-equity (leverage, gearing)",
+      "Debt / equity",
+      "times"
+     ],
+     [
+      "Debt ratio",
+      "Debt / total assets",
+      "times"
+     ],
+     [
+      "Degree of financial leverage",
+      "EBIT / (EBIT − interest)",
+      "times"
+     ]
+    ]
+   }
+  }
+ ],
+ "activities": [
+  {
+   "id": "a01-01",
+   "type": "sort",
+   "concept": "c01-financial-decisions",
+   "title": "Investing, financing or treasury?",
+   "prompt": "Sort each choice facing a company by the type of financial decision it is.",
+   "buckets": [
+    "Investing decision",
+    "Financing decision",
+    "Treasury (cash management) decision"
+   ],
+   "items": [
+    {
+     "text": "Buy a larger, faster bottling machine",
+     "bucket": 0
+    },
+    {
+     "text": "Acquire a competitor in Winnipeg",
+     "bucket": 0
+    },
+    {
+     "text": "Decide whether to develop a new product line",
+     "bucket": 0
+    },
+    {
+     "text": "Issue $30 million of bonds",
+     "bucket": 1
+    },
+    {
+     "text": "Decide how much dividend to pay",
+     "bucket": 1
+    },
+    {
+     "text": "Choose how much debt to take on relative to equity",
+     "bucket": 1
+    },
+    {
+     "text": "Set the credit terms offered to customers",
+     "bucket": 2
+    },
+    {
+     "text": "Decide how much cash and inventory to keep on hand",
+     "bucket": 2
+    },
+    {
+     "text": "Park surplus cash overnight in treasury bills",
+     "bucket": 2
+    }
+   ],
+   "explanation": "Investing = what to spend money on (projects, machines, acquisitions). Financing = how to pay for it (debt versus equity, how much leverage, how much dividend). Treasury = managing short-term cash, inventory, receivables and payables."
+  },
+  {
+   "id": "a01-02",
+   "type": "sort",
+   "concept": "c01-primary-secondary",
+   "title": "Primary or secondary market?",
+   "prompt": "Sort each transaction by the market it takes place in.",
+   "buckets": [
+    "Primary market (the issuer receives the money)",
+    "Secondary market (investor to investor)"
+   ],
+   "items": [
+    {
+     "text": "A company's initial public offering (IPO)",
+     "bucket": 0
+    },
+    {
+     "text": "A listed bank sells new shares in a seasoned equity offering",
+     "bucket": 0
+    },
+    {
+     "text": "A province sells newly issued bonds to investors",
+     "bucket": 0
+    },
+    {
+     "text": "A private placement of new shares with a pension fund",
+     "bucket": 0
+    },
+    {
+     "text": "An investor sells shares to another investor on the TSX",
+     "bucket": 1
+    },
+    {
+     "text": "Two institutions trade a block of bonds directly with each other",
+     "bucket": 1
+    },
+    {
+     "text": "A dealer sells existing corporate bonds over the counter",
+     "bucket": 1
+    },
+    {
+     "text": "Managers buy out the existing shareholders",
+     "bucket": 1
+    }
+   ],
+   "explanation": "Primary: new securities, and the issuer raises capital (IPO, SEO, new bond issues, private placements). Secondary: existing securities change hands between investors, on an exchange, over the counter or institution to institution; a management buyout buys existing shares."
+  },
+  {
+   "id": "a01-03",
+   "type": "match",
+   "concept": "c01-ratios-liquidity-efficiency",
+   "title": "Liquidity and efficiency ratios",
+   "prompt": "Match each ratio from the lecture with its formula.",
+   "pairs": [
+    {
+     "left": "Current ratio",
+     "right": "Current assets / current liabilities"
+    },
+    {
+     "left": "Quick ratio",
+     "right": "(Current assets − inventory) / current liabilities"
+    },
+    {
+     "left": "Asset turnover",
+     "right": "Sales / total assets"
+    },
+    {
+     "left": "Fixed asset turnover",
+     "right": "Sales / fixed assets"
+    },
+    {
+     "left": "Accounts receivable days",
+     "right": "Accounts receivable / average daily sales"
+    },
+    {
+     "left": "Inventory turnover",
+     "right": "Cost of goods sold / average inventory"
+    },
+    {
+     "left": "Cash conversion cycle",
+     "right": "Inventory period + receivable period − payable period"
+    }
+   ],
+   "explanation": "Liquidity ratios use current items; turnover ratios put sales (or COGS for inventory) on top; the cash conversion cycle adds the inventory and receivable periods and subtracts the payable period."
+  },
+  {
+   "id": "a01-04",
+   "type": "sort",
+   "concept": "c01-ratios-profit-leverage",
+   "title": "Which family of ratios?",
+   "prompt": "Sort each ratio into the lecture's ratio family.",
+   "buckets": [
+    "Profitability",
+    "Interest coverage",
+    "Leverage"
+   ],
+   "items": [
+    {
+     "text": "Gross profit / sales",
+     "bucket": 0
+    },
+    {
+     "text": "Operating income / sales",
+     "bucket": 0
+    },
+    {
+     "text": "Net income / sales",
+     "bucket": 0
+    },
+    {
+     "text": "EBIT / interest",
+     "bucket": 1
+    },
+    {
+     "text": "EBITDA / interest",
+     "bucket": 1
+    },
+    {
+     "text": "Debt / equity",
+     "bucket": 2
+    },
+    {
+     "text": "Debt / total assets",
+     "bucket": 2
+    },
+    {
+     "text": "EBIT / (EBIT − interest)",
+     "bucket": 2
+    }
+   ],
+   "explanation": "Margins divide a profit figure by sales. Interest cover divides earnings (EBIT or EBITDA) by interest. Debt-to-equity, the debt ratio and the degree of financial leverage all measure how much debt the firm uses."
+  },
+  {
+   "id": "a01-05",
+   "type": "match",
+   "concept": "c01-rate-vocabulary",
+   "title": "Four names for one rate",
+   "prompt": "Match each term with the perspective it describes.",
+   "pairs": [
+    {
+     "left": "Interest rate",
+     "right": "The rate used going forward in time (compounding)"
+    },
+    {
+     "left": "Discount rate",
+     "right": "The rate used going backward in time (present value)"
+    },
+    {
+     "left": "Required rate of return",
+     "right": "The rate seen from the investor's viewpoint"
+    },
+    {
+     "left": "Cost of capital",
+     "right": "The rate seen from the borrower's viewpoint"
+    },
+    {
+     "left": "Coupon rate",
+     "right": "A contract rate that only sets a bond's cash coupons"
+    }
+   ],
+   "explanation": "The first four are the same number seen from different directions or viewpoints. The coupon rate is different: it is fixed in the bond contract and need not equal the market's discount rate."
+  },
+  {
+   "id": "a01-06",
+   "type": "order",
+   "concept": "c01-law-of-one-price",
+   "title": "How arbitrage enforces the law of one price",
+   "prompt": "Put the steps in order.",
+   "items": [
+    "Two assets with the same payoffs and risk trade at different prices",
+    "Arbitrageurs buy the cheap asset and sell the dear one at the same time",
+    "Buying pushes the cheap price up; selling pushes the dear price down",
+    "The gap closes until no riskless profit remains",
+    "Both trade at one price: the law of one price holds"
+   ],
+   "explanation": "Arbitrage is the mechanism that enforces the law of one price; market efficiency is how fast the gap closes. Where arbitrage is impossible, nothing forces the prices together."
+  }
+ ],
+ "formulas": [
+  {
+   "id": "f01-arbitrage-profit",
+   "name": "Riskless arbitrage profit",
+   "formula": "Profit = (higher price − lower price) × units − transaction costs",
+   "given": false,
+   "concepts": [
+    "c01-law-of-one-price"
+   ],
+   "when": "Two simultaneous quotes for the same asset (same payoffs and risk).",
+   "trap": "Buy at the low price and sell at the high price at the same time; costs are paid on both trades."
+  },
+  {
+   "id": "f01-order-fill",
+   "name": "Filling a market order from the order book",
+   "formula": "Market buy: fill at the lowest ask first, then the next ask up;  Market sell: fill at the highest bid first, then the next bid down;  Cost = Σ shares × price at each level",
+   "given": false,
+   "concepts": [
+    "c01-markets-trading"
+   ],
+   "when": "A market order larger than the quantity offered at the best price.",
+   "trap": "Buys execute at asks and sells at bids, never the reverse; average price = total cost ÷ shares."
+  },
+  {
+   "id": "f01-tvm",
+   "name": "Time value of money (interest rate forward, discount rate backward)",
+   "formula": "FV = PV(1 + R)^N;  PV = FV/(1 + R)^N",
+   "given": true,
+   "concepts": [
+    "c01-rate-vocabulary",
+    "c01-law-of-one-price"
+   ],
+   "when": "Moving one cash flow through time: R is the interest rate going forward and the discount rate going backward.",
+   "trap": "Discounting is additive interest: divide by (1 + R), never multiply by (1 − R); R and N must be per the same period."
+  },
+  {
+   "id": "f01-balance-identity",
+   "name": "Balance sheet identity",
+   "formula": "Assets = Liabilities + Shareholders' equity",
+   "given": false,
+   "concepts": [
+    "c01-statements-cash-flow"
+   ],
+   "when": "Any balance sheet: equity is the residual after all liabilities.",
+   "trap": "Subtract current AND long-term liabilities to get equity."
+  },
+  {
+   "id": "f01-nwc",
+   "name": "Net working capital",
+   "formula": "NWC = Current assets − Current liabilities (= cash + inventory + receivables − payables)",
+   "given": true,
+   "concepts": [
+    "c01-statements-cash-flow",
+    "c01-ratios-liquidity-efficiency"
+   ],
+   "when": "Short-term liquidity cushion; also gives current assets when NWC and current liabilities are known.",
+   "trap": "Current items only; the change in NWC can be negative."
+  },
+  {
+   "id": "f01-net-income",
+   "name": "Net income from the income statement",
+   "formula": "Net income = (Sales − Costs − Depreciation − Interest)(1 − T);  Addition to retained earnings = Net income − Dividends",
+   "given": false,
+   "concepts": [
+    "c01-statements-cash-flow"
+   ],
+   "when": "Building an income statement; EPS = net income/shares outstanding.",
+   "trap": "Depreciation and interest are deducted before tax; dividends are not an expense."
+  },
+  {
+   "id": "f01-equity-residual",
+   "name": "Market value of equity as a residual claim",
+   "formula": "Equity = max(Market value of assets − Debt owed, 0)",
+   "given": false,
+   "concepts": [
+    "c01-statements-cash-flow",
+    "c01-business-structures"
+   ],
+   "when": "Valuing shareholders' claim when debt must be paid first.",
+   "trap": "Limited liability: the market value of equity is never negative."
+  },
+  {
+   "id": "f01-liquidity",
+   "name": "Current and quick ratios",
+   "formula": "Current ratio = CA/CL;  Quick ratio = (CA − Inventory)/CL",
+   "given": false,
+   "concepts": [
+    "c01-ratios-liquidity-efficiency"
+   ],
+   "when": "Short-term liquidity (units: times).",
+   "trap": "The quick ratio leaves out inventory."
+  },
+  {
+   "id": "f01-turnover",
+   "name": "Asset turnover ratios",
+   "formula": "Asset turnover = Sales/Total assets;  Fixed asset turnover = Sales/Fixed assets",
+   "given": false,
+   "concepts": [
+    "c01-ratios-liquidity-efficiency"
+   ],
+   "when": "Efficiency: sales generated per dollar of assets (times per year).",
+   "trap": "Sales on top, assets underneath; not profit."
+  },
+  {
+   "id": "f01-working-capital-days",
+   "name": "Working capital ratios and the cash conversion cycle",
+   "formula": "AR days = AR/(Sales/365);  Inventory turnover = COGS/average inventory;  Inventory days = 365/Inventory turnover;  Payable days = AP/(COGS/365);  CCC = Inventory days + AR days − Payable days",
+   "given": false,
+   "concepts": [
+    "c01-ratios-liquidity-efficiency"
+   ],
+   "when": "How long cash is tied up in inventory and receivables, net of supplier credit.",
+   "trap": "COGS (not sales) for inventory and payables; subtract the payable period; days = 365 ÷ turnover."
+  },
+  {
+   "id": "f01-margins",
+   "name": "Profit margins",
+   "formula": "Gross margin = Gross profit/Sales;  Operating margin = Operating income/Sales;  Net profit margin = Net income/Sales",
+   "given": false,
+   "concepts": [
+    "c01-ratios-profit-leverage"
+   ],
+   "when": "Profitability per dollar of sales (in %).",
+   "trap": "Each margin subtracts one more layer of cost; a loss gives a negative margin."
+  },
+  {
+   "id": "f01-interest-cover",
+   "name": "Interest cover (times interest earned)",
+   "formula": "TIE = EBIT/Interest  or  EBITDA/Interest",
+   "given": false,
+   "concepts": [
+    "c01-ratios-profit-leverage"
+   ],
+   "when": "How many times earnings cover the interest bill (times).",
+   "trap": "State which version; never use net income on top."
+  },
+  {
+   "id": "f01-leverage",
+   "name": "Leverage ratios",
+   "formula": "D/E = Debt/Equity;  Debt ratio = Debt/Total assets;  D/E = Debt ratio/(1 − Debt ratio)",
+   "given": false,
+   "concepts": [
+    "c01-ratios-profit-leverage"
+   ],
+   "when": "How much of the firm is financed with debt.",
+   "trap": "Do not confuse D/E with the debt ratio."
+  },
+  {
+   "id": "f01-dfl",
+   "name": "Degree of financial leverage",
+   "formula": "DFL = EBIT/(EBIT − Interest)",
+   "given": false,
+   "concepts": [
+    "c01-ratios-profit-leverage"
+   ],
+   "when": "How a % change in EBIT is magnified in earnings after interest.",
+   "trap": "Subtract interest, not tax, in the denominator."
+  },
+  {
+   "id": "f01-roa-roe",
+   "name": "Return on assets and return on equity (textbook)",
+   "formula": "ROA = Net income/Total assets;  ROE = Net income/Total equity",
+   "given": false,
+   "concepts": [
+    "c01-ratios-profit-leverage"
+   ],
+   "when": "Accounting (book) returns per dollar of assets or equity.",
+   "trap": "Book returns, not market rates of return; ROE uses equity = assets − debt."
+  }
+ ]
+}

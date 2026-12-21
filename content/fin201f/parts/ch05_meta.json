@@ -1,0 +1,938 @@
+{
+ "chapter": 5,
+ "title": "Time value of money: single sums, streams, annuities and perpetuities",
+ "topics": [
+  {
+   "id": "t05-1",
+   "order": 1,
+   "title": "Single cash flows",
+   "summary": "One amount moved through time. FV = PV(1 + R)^N compounds forward and PV = FV/(1 + R)^N discounts back; turned around, the same equation gives the rate (R = (FV/PV)^(1/N) − 1) or the number of periods (N = log(FV/PV)/log(1 + R)). R and N must be measured in the same period.",
+   "concepts": [
+    "c05-fv-single",
+    "c05-pv-discounting",
+    "c05-solve-rate",
+    "c05-solve-periods"
+   ]
+  },
+  {
+   "id": "t05-2",
+   "order": 2,
+   "title": "Streams of cash flows",
+   "summary": "Cash flows at different dates cannot be added until they are moved to the same date. General DCF discounts each one by its own number of periods and adds them; uneven streams, zero years and missing cash flows are all handled this way.",
+   "concepts": [
+    "c05-dcf-streams"
+   ]
+  },
+  {
+   "id": "t05-3",
+   "order": 3,
+   "title": "Level streams: perpetuities and annuities",
+   "summary": "Constant payments every period have short-cut formulas: PMT/R for a perpetuity, and (PMT/R)[1 − 1/(1 + R)^N] for an ordinary annuity (a perpetuity minus a deferred perpetuity). The annuity formula can be solved for PMT (loan and saving payments) and turned into a future value.",
+   "concepts": [
+    "c05-perpetuity",
+    "c05-annuity-pv",
+    "c05-annuity-fv"
+   ]
+  },
+  {
+   "id": "t05-4",
+   "order": 4,
+   "title": "Timing variations: due and deferred",
+   "summary": "Ordinary streams pay first at time 1. Paid at the start of each period (annuity or perpetuity due), every payment is one period earlier, so the value is multiplied by (1 + R). Deferred K periods, the first payment is at K + 1 and the value is divided by (1 + R)^K.",
+   "concepts": [
+    "c05-annuity-due",
+    "c05-deferred"
+   ]
+  },
+  {
+   "id": "t05-5",
+   "order": 5,
+   "title": "Growing streams",
+   "summary": "Cash flows that grow at a constant rate g (CF_{i+1} = (1 + g)CF_i): the growing perpetuity CF1/(R − g), valid only when R > g, its rearrangement R = CF1/PV + g, and the growing annuity, which stops after N payments.",
+   "concepts": [
+    "c05-growing-perpetuity",
+    "c05-growing-annuity"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "c05-fv-single",
+   "topic": "t05-1",
+   "term": "Future value and compounding",
+   "definition": "The future value FV of an amount PV invested today for N periods at rate R per period is FV = PV(1 + R)^N. Compounding means interest is added to the balance and itself earns interest in later periods. More generally, a value at time A moves to time B as V_B = V_A(1 + R)^(B − A).",
+   "explain": "Time 0 is today. Each period the balance is multiplied by (1 + R), so after N periods it is multiplied by (1 + R)^N. Simple interest, which pays R only on the original principal (FV = PV(1 + R × N)), is not how time value of money works; the professor says do not use it. R and N must refer to the same period: a monthly rate needs N in months.",
+   "example": "$1000 for 3 years at 5% per annum: FV = 1000 × 1.05^3 = 1000 × 1.157625 = $1157.63. Simple interest would give only $1150; the extra $7.63 is interest on interest.",
+   "contrast": "Compounding moves money forward (multiply by (1 + R)^N); discounting moves it back (divide by (1 + R)^N). Compound interest earns interest on interest; simple interest does not.",
+   "trap": "Using simple interest (PV × (1 + R × N)); pairing a monthly rate with N in years; rounding the growth factor before multiplying (round only the final answer); miscounting N when a cash flow is received partway through (from year 2 to year 8 is 6 periods).",
+   "mnemonic": "Forward = times (1 + R)^N.",
+   "formula": "FV = PV(1 + R)^N",
+   "given": true,
+   "archetypes": [
+    "FV1"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "caption": "$1000 at 5% per annum",
+    "head": [
+     "Year",
+     "Simple interest",
+     "Compound interest",
+     "Interest on interest"
+    ],
+    "rows": [
+     [
+      "1",
+      "$1,050.00",
+      "$1,050.00",
+      "$0.00"
+     ],
+     [
+      "2",
+      "$1,100.00",
+      "$1,102.50",
+      "$2.50"
+     ],
+     [
+      "3",
+      "$1,150.00",
+      "$1,157.63",
+      "$7.63"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c05-pv-discounting",
+   "topic": "t05-1",
+   "term": "Present value and discounting",
+   "definition": "The present value PV of an amount FV received N periods from now is PV = FV/(1 + R)^N: the amount that, invested today at R, grows to FV. The discount factor 1/(1 + R)^N is the value today of $1 received at time N.",
+   "explain": "Discounting is compounding in reverse. The same rate has four names depending on viewpoint: interest rate (going forward), discount rate (going backward), required rate of return (the investor) and cost of capital (the borrower). TVM uses additive interest: $100 next year at 10% is worth 100/1.10 = $90.91 today, because $90.91 × 1.10 = $100. A store's 10% discount (100 × 0.90 = $90) is subtractive interest and is not TVM.",
+   "example": "A $1M royalty due in 2 years at 4%: PV = 1,000,000/1.04^2 = $924,556.21, the most you could borrow against it today. At 4%, the 3-year discount factor is 1/1.04^3 = 0.888996, so $10,000 in 3 years is worth $8,889.96.",
+   "contrast": "PV moves inversely to R and to N; FV moves with both. Additive interest divides by (1 + R); subtractive interest multiplies by (1 − R) and gives a smaller, wrong value.",
+   "trap": "Multiplying by (1 − R)^N; multiplying by (1 + R)^N when the question asks for a value today; discounting with simple interest (dividing by 1 + R × N); using the wrong year's discount factor.",
+   "mnemonic": "Back = divide by (1 + R)^N.",
+   "formula": "PV = FV/(1 + R)^N;  DF = 1/(1 + R)^N",
+   "given": true,
+   "archetypes": [
+    "PV1"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "caption": "Discount factors at 4% per annum (lecture example)",
+    "head": [
+     "Year N",
+     "DF = 1/1.04^N",
+     "Value today of $10,000 at year N"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.000000",
+      "$10,000.00"
+     ],
+     [
+      "1",
+      "0.961538",
+      "$9,615.38"
+     ],
+     [
+      "2",
+      "0.924556",
+      "$9,245.56"
+     ],
+     [
+      "3",
+      "0.888996",
+      "$8,889.96"
+     ],
+     [
+      "4",
+      "0.854804",
+      "$8,548.04"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c05-solve-rate",
+   "topic": "t05-1",
+   "term": "Solving for the rate (compound growth rate)",
+   "definition": "Turning FV = PV(1 + R)^N around gives the rate per period that links two values: R = (FV/PV)^(1/N) − 1. It is the uniform compound rate, the rate that, applied every period, turns PV into FV.",
+   "explain": "Divide FV by PV to get the total growth factor, take the Nth root to get the growth factor per period, and subtract 1. The result is a rate per period of N (per year if N counts years). This formula is not printed on the formula sheet, so it must be derived or remembered; on the BA II Plus enter N, PV (negative), FV (positive), PMT = 0 and CPT I/Y.",
+   "example": "Edmonton average house prices rose from $152332 (January 1990) to $649243 (January 2026), N = 36: R = (649243/152332)^(1/36) − 1 = 4.1093% per annum. $10,000 growing to $15,000 in 3 years: R = 1.5^(1/3) − 1 = 14.4714%.",
+   "contrast": "The compound rate (Nth root) is always below the simple average (total growth ÷ N) when growth is positive, because compounding does part of the work. A falling value gives a negative rate from the same formula.",
+   "trap": "Dividing total growth by N (simple interest); miscounting N (January 1990 to January 2026 is 36, not 37); inverting the ratio (PV/FV); forgetting to convert to % when the answer box asks for a percentage; entering PV and FV with the same sign on the calculator.",
+   "mnemonic": "Rate: ratio, root, minus one.",
+   "formula": "R = (FV/PV)^(1/N) − 1",
+   "given": false,
+   "archetypes": [
+    "RATE1"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c05-solve-periods",
+   "topic": "t05-1",
+   "term": "Solving for the number of periods",
+   "definition": "Taking logs of FV = PV(1 + R)^N gives N = log(FV/PV)/log(1 + R): the number of periods needed for PV to grow to FV at rate R. Any log base works as long as the same base is used top and bottom.",
+   "explain": "N depends only on the ratio FV/PV and on R, not on the amounts themselves: any sum doubles in the same time at a given rate, and quadrupling (two doublings) takes exactly twice as long, since log 4 = 2 log 2. The answer comes out in the period of R. This formula is not on the formula sheet; on the calculator enter I/Y, PV (negative), FV (positive), PMT = 0 and CPT N.",
+   "example": "$1000 of credit card debt at 20% per annum reaches $2000 after N = log 2/log 1.2 = 3.802 years. At 9%, money doubles in 8.043 years and quadruples in 16.086 years.",
+   "contrast": "Solving for N uses logs; solving for R uses a root. Dividing by R instead of log(1 + R) is a different (and wrong) quantity.",
+   "trap": "Dividing by R instead of log(1 + R); inverting the fraction; using simple interest ((FV/PV − 1)/R); forgetting a waiting period before the money starts growing (add it to N).",
+   "mnemonic": "How long? Log the ratio, divide by log(1 + R).",
+   "formula": "N = log(FV/PV)/log(1 + R)",
+   "given": false,
+   "archetypes": [
+    "NPER1"
+   ],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c05-dcf-streams",
+   "topic": "t05-2",
+   "term": "Discounted cash flow (DCF) for streams",
+   "definition": "General DCF values a stream of cash flows by discounting each one by its own number of periods and adding: PV = CF1/(1 + R) + CF2/(1 + R)^2 + … + CF_N/(1 + R)^N. The future value of a stream is found the same way, compounding each cash flow to the target date (or compounding the PV).",
+   "explain": "Cash flows can be added only when they are at the same date (in accounting $1 + $1 = $2; in finance only if both dollars arrive at the same time). The professor's three DCF notes: PV has an inverse relation to R; earlier cash flows have a greater impact on PV; and a change in R affects later cash flows more. A zero cash flow still occupies its year on the time line. A missing cash flow can be backed out by subtracting the PVs of the known ones and compounding the remainder to its date.",
+   "example": "$1.6M in 1 year and $1.2M in 2 years at 9%: PV = 1.6/1.09 + 1.2/1.09^2 = 1.467890 + 1.010016 = $2.477906M. CF1 = $1M, CF2 = $2M at 10%: $909,090.91 + $1,652,892.56 = $2,561,983.47.",
+   "contrast": "General DCF handles any pattern; the annuity, perpetuity and growing formulas are short-cuts that require constant (or constant-growth) cash flows. Payments rising by a fixed dollar amount are not a growing annuity.",
+   "trap": "Adding cash flows without discounting; discounting everything by the same N; skipping an empty year so later cash flows are discounted too little; forgetting a cash flow at time 0 (it is not discounted).",
+   "mnemonic": "Same date before you add.",
+   "formula": "PV = Σ CF_i/(1 + R)^i;  PV = Σ CF_i/(1 + R_i)^i with spot rates",
+   "given": true,
+   "archetypes": [
+    "DCF"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "caption": "General DCF at 9% (lecture example, $ million)",
+    "head": [
+     "Year",
+     "Cash flow",
+     "Discount factor",
+     "PV"
+    ],
+    "rows": [
+     [
+      "1",
+      "1.6",
+      "0.91743119",
+      "1.467890"
+     ],
+     [
+      "2",
+      "1.2",
+      "0.84167999",
+      "1.010016"
+     ],
+     [
+      "Total",
+      "2.8",
+      "",
+      "2.477906"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c05-perpetuity",
+   "topic": "t05-3",
+   "term": "Level perpetuity",
+   "definition": "A perpetuity pays a constant PMT every period forever, the first payment one period from now. Its present value is PV = PMT/R.",
+   "explain": "Intuition from the lecture: invest $1000 at 10% and you can take out $100 every year forever while the $1000 stays intact, so PMT = R × PV. Equivalently, after one period x(1 + R) = x + PMT. Rearranged, R = PMT/PV. Preferred shares paying a fixed dividend with no maturity are the classic example; their price gives the market's required return per period. A perpetuity has no future value (there is no end date).",
+   "example": "A comparable preferred share sells for $40 and pays $1 a quarter forever, so R = 1/40 = 2.5% per quarter. A new $100 issue must pay 0.025 × 100 = $2.50 per quarter to sell.",
+   "contrast": "Perpetuity: payments forever, PV = PMT/R. Annuity: N payments, PV = (PMT/R)[1 − 1/(1 + R)^N], which approaches PMT/R as N grows. Perpetuity due: first payment today, PV = (1 + R)PMT/R.",
+   "trap": "Multiplying by R instead of dividing; mixing a quarterly rate with an annual payment; treating an ordinary perpetuity as due (or the reverse); using R in percent (dividing by 5.3 instead of 0.053).",
+   "mnemonic": "Forever = PMT over R.",
+   "formula": "PV = PMT/R",
+   "given": true,
+   "archetypes": [
+    "PERP"
+   ],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c05-annuity-pv",
+   "topic": "t05-3",
+   "term": "Ordinary annuity: present value and payment",
+   "definition": "An ordinary annuity pays a constant PMT at the end of each of N periods. PV = (PMT/R)[1 − 1/(1 + R)^N]. Solved for the payment, PMT = PV × R/[1 − 1/(1 + R)^N], which is how loan payments are set (PV = amount borrowed, FV = 0).",
+   "explain": "An annuity is a perpetuity starting now minus a perpetuity starting after N periods: PMT/R − [1/(1 + R)^N](PMT/R). Its PV rises with N towards PMT/R and falls when R rises. For monthly payments use the rate per month and N in months. Use the TVM checklist: single sum or stream; constant, growing or other; real or nominal; type of rate; compounding period; rate per period.",
+   "example": "$20,000 car loan, 5 years, 4% per annum, annual payments: PMT = 20,000 × 0.04/[1 − 1/1.04^5] = $4492.54. With monthly payments and compounding: R = 0.04/12, N = 60, PMT = $368.33.",
+   "contrast": "Annuity PV uses [1 − 1/(1 + R)^N]; annuity FV uses [(1 + R)^N − 1]. A loan payment covers interest and principal, so it exceeds both the loan ÷ N and the first period's interest.",
+   "trap": "Dividing the loan by N; dividing an annual payment by 12 to get a monthly one; using the annual rate with N in months; using the FV factor when the amount is paid today; treating end-of-period payments as an annuity due.",
+   "mnemonic": "Annuity = perpetuity now minus perpetuity later.",
+   "formula": "PV = (PMT/R)[1 − 1/(1 + R)^N];  PMT = PV × R/[1 − 1/(1 + R)^N]",
+   "given": true,
+   "archetypes": [
+    "ANN-PV",
+    "ANN-PMT"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "caption": "$2,500 a year at 8%: annuity values approach the perpetuity",
+    "head": [
+     "Number of payments N",
+     "PV"
+    ],
+    "rows": [
+     [
+      "10",
+      "$16,775.20"
+     ],
+     [
+      "30",
+      "$28,144.46"
+     ],
+     [
+      "60",
+      "$30,941.38"
+     ],
+     [
+      "forever",
+      "$31,250.00"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c05-annuity-fv",
+   "topic": "t05-3",
+   "term": "Ordinary annuity: future value and saving payment",
+   "definition": "The future value of N end-of-period payments, measured right after the last one, is FV = (PMT/R)[(1 + R)^N − 1]. Solved for PMT, it gives the deposit needed to reach a savings target: PMT = FV × R/[(1 + R)^N − 1].",
+   "explain": "The FV formula is not printed on the formula sheet. It follows from the printed PV formula: FV = PV × (1 + R)^N, and (PMT/R)[1 − 1/(1 + R)^N] × (1 + R)^N = (PMT/R)[(1 + R)^N − 1]. The first deposit compounds N − 1 periods and the last earns nothing. A savings target is a future value; a lump sum available today is a present value.",
+   "example": "$2000 a year into an RRSP for 40 years at 7.5%: FV = 2000 × (1.075^40 − 1)/0.075 = $454,513.04, or PV = $25,188.82 compounded 40 years. $100 a month for 5 years at 3% APR compounded monthly: R = 0.25%, N = 60, FV = $6,464.67.",
+   "contrast": "FV of an annuity grows without limit as N rises; PV of an annuity is capped at PMT/R. A higher R raises the FV and lowers the PV.",
+   "trap": "Using the PV factor for a future target; adding the deposits with no interest; compounding every deposit for all N periods (PMT × N × (1 + R)^N); using the annual rate with monthly deposits; treating end-of-period deposits as due.",
+   "mnemonic": "FV annuity: (1 + R)^N minus one, over R.",
+   "formula": "FV = (PMT/R)[(1 + R)^N − 1]",
+   "given": false,
+   "archetypes": [
+    "ANN-FV"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c05-annuity-due",
+   "topic": "t05-4",
+   "term": "Annuity due and perpetuity due",
+   "definition": "An annuity due (or perpetuity due) makes its payments at the start of each period, so the first payment is today. Its value is the ordinary value multiplied by (1 + R): PV = (1 + R)(PMT/R)[1 − 1/(1 + R)^N] and, for a perpetuity due, PV = (1 + R)PMT/R = PMT + PMT/R.",
+   "explain": "Every payment arrives one period earlier, so each is discounted one period less (or compounds one period more): both the PV and the FV are larger by the factor (1 + R). Rent paid at the start of the month is the standard example. On the BA II Plus switch to BGN mode (2ND BGN, 2ND SET) and back to END afterwards. When solving for a due payment, the payment is the ordinary payment divided by (1 + R).",
+   "example": "$10,000 a year forever, paid at the beginning of each year, at 10%: PV = 1.10 × 10,000/0.10 = $110,000, which is $10,000 today plus an ordinary perpetuity worth $100,000.",
+   "contrast": "Ordinary: first payment at time 1. Due: first payment at time 0, value × (1 + R). Deferred: first payment later than time 1, value ÷ (1 + R)^K.",
+   "trap": "Dividing by (1 + R) instead of multiplying; forgetting to adjust and reporting the ordinary value; multiplying the ordinary payment by (1 + R) when solving for a due payment (it should be divided); leaving the calculator in BGN mode.",
+   "mnemonic": "Due = do it now: times (1 + R).",
+   "formula": "PV_due = (1 + R) × PV_ordinary;  perpetuity due PV = (1 + R)PMT/R",
+   "given": true,
+   "archetypes": [
+    "DUE"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "caption": "Where each stream's formula puts its value",
+    "head": [
+     "Stream",
+     "First payment at",
+     "Formula gives a value at",
+     "Formula-sheet form"
+    ],
+    "rows": [
+     [
+      "Ordinary annuity / perpetuity",
+      "time 1",
+      "time 0",
+      "PMT/R × (1 − 1/(1 + R)^N);  PMT/R"
+     ],
+     [
+      "Annuity / perpetuity due",
+      "time 0",
+      "time 0",
+      "(1 + R) × ordinary value"
+     ],
+     [
+      "Deferred by K periods",
+      "time K + 1",
+      "time K, then ÷ (1 + R)^K",
+      "1/(1 + R)^K × ordinary value"
+     ],
+     [
+      "Growing perpetuity",
+      "time 1 (CF1)",
+      "time 0",
+      "CF1/(R − g)"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c05-deferred",
+   "topic": "t05-4",
+   "term": "Deferred annuities and perpetuities",
+   "definition": "A stream deferred K periods makes its first payment at time K + 1 (formula-sheet convention). Its PV is the ordinary value divided by (1 + R)^K: PV = [1/(1 + R)^K](PMT/R)[1 − 1/(1 + R)^N] for an annuity and [1/(1 + R)^K](PMT/R) for a perpetuity.",
+   "explain": "Draw the time line. The ordinary formula (and the growing perpetuity CF1/(R − g)) always values a stream one period before its first cash flow; that value is then a single sum, discounted K periods to today, or moved to any other date with V_B = V_A(1 + R)^(B − A). The professor notes that some people defer by K − 1 so that the first payment is at K, which is why reading K from the first payment date matters. Count payments inclusively: years 7 to 22 is 16 payments.",
+   "example": "$100 at year 5 growing 2% forever at 10%: PV_4 = 100/(0.10 − 0.02) = $1250, then PV_0 = 1250/1.1^4 = $853.77. $5,200 a year from year 7 to year 22 at 7.6%: N = 16, value at year 6, divided by 1.076^6.",
+   "contrast": "Deferred: first payment after time 1, divide by (1 + R)^K. Due: first payment at time 0, multiply by (1 + R). Ordinary: first payment at time 1, no adjustment.",
+   "trap": "Discounting K + 1 periods (one too many); forgetting to discount the value at time K; miscounting the payments; adding a value at year 15 to values at year 0 without discounting it.",
+   "mnemonic": "First payment at K + 1, discount K.",
+   "formula": "PV = [1/(1 + R)^K] × ordinary value",
+   "given": true,
+   "archetypes": [
+    "DEFER"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "caption": "Reading K from the first payment date (annual payments)",
+    "head": [
+     "First payment at the end of year",
+     "K (periods deferred)",
+     "Ordinary formula values the stream at"
+    ],
+    "rows": [
+     [
+      "1",
+      "0 (not deferred)",
+      "time 0"
+     ],
+     [
+      "4",
+      "3",
+      "time 3"
+     ],
+     [
+      "7",
+      "6",
+      "time 6"
+     ],
+     [
+      "age 65 when you are 40 (year 25)",
+      "24",
+      "year 24 (age 64)"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c05-growing-perpetuity",
+   "topic": "t05-5",
+   "term": "Growing perpetuity (Gordon growth model)",
+   "definition": "A growing perpetuity pays CF1 one period from now and then grows at a constant rate g forever (CF_{i+1} = (1 + g)CF_i). If R > g, PV = CF1/(R − g). Rearranged, R = CF1/PV + g.",
+   "explain": "CF1 is the next cash flow, not the one just paid: if CF0 was just paid, CF1 = CF0(1 + g). The formula gives a value one period before CF1, so a stream starting at year 5 is valued at year 4 and then discounted. If g ≥ R the discounted cash flows never shrink, the sum is infinite, and the formula's answer is meaningless. R = CF1/PV + g says the return is the cash yield plus the growth rate (used for stocks and the cost of equity).",
+   "example": "A pizza worth $20 at the end of year 1, prices growing 2%, discount rate 8%: PV = 20/(0.08 − 0.02) = $333.33. A stock with D1 = $2.25, g = 3.5%, R = 12%: P0 = 2.25/0.085 = $26.47.",
+   "contrast": "Level perpetuity PMT/R versus growing CF1/(R − g): with the same first payment, the growing one is worth more. Growing perpetuity versus growing annuity: the annuity stops after N payments.",
+   "trap": "Using the second cash flow (or growing CF1 again) as CF1; adding g to R; ignoring growth; applying the formula when R ≤ g; forgetting that the value is one period before the first cash flow when the stream starts later.",
+   "mnemonic": "Next cash flow over (R minus g).",
+   "formula": "PV = CF1/(R − g);  R = CF1/PV + g;  CF_{i+1} = (1 + g)CF_i",
+   "given": true,
+   "archetypes": [
+    "GPERP"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "caption": "$1,000,000 level versus $600,000 growing 4%, first payment in one year",
+    "head": [
+     "Discount rate R",
+     "Level: 1,000,000/R",
+     "Growing: 600,000/(R − 0.04)"
+    ],
+    "rows": [
+     [
+      "10%",
+      "$10,000,000",
+      "$10,000,000"
+     ],
+     [
+      "5%",
+      "$20,000,000",
+      "$60,000,000"
+     ],
+     [
+      "4%",
+      "$25,000,000",
+      "undefined (R = g)"
+     ],
+     [
+      "3%",
+      "$33,333,333",
+      "meaningless (R < g)"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c05-growing-annuity",
+   "topic": "t05-5",
+   "term": "Growing annuity",
+   "definition": "A growing annuity pays CF1 one period from now, grows at rate g, and stops after N payments: PV = [CF1/(R − g)][1 − ((1 + g)/(1 + R))^N].",
+   "explain": "It is a growing perpetuity minus the same growing perpetuity started N periods later, so it shares the R − g denominator and the CF1 convention. The value is at time 0; for a balance at the end (for example, savings tied to a growing salary), compound the PV by (1 + R)^N. Pensions with cost-of-living increases and deposits that are a fixed share of a growing salary are typical uses. A stream that rises by a fixed dollar amount each year is not a growing annuity; use general DCF.",
+   "example": "A pension of $35,000 next year rising 3% a year for 26 payments, at 4%: PV = [35,000/(0.04 − 0.03)][1 − (1.03/1.04)^26] = $777,492.62.",
+   "contrast": "Growing annuity versus ordinary annuity: set g = 0 and it becomes (PMT/R)[1 − 1/(1 + R)^N]. Versus growing perpetuity: drop the bracket when payments never stop.",
+   "trap": "Basing CF1 on the current (just-received) salary instead of next year's; using N − 1 in the exponent; inverting the ratio (1 + R)/(1 + g); forgetting to compound to the end date when a future balance is asked for.",
+   "mnemonic": "Growing perpetuity minus its tail after N.",
+   "formula": "PV = [CF1/(R − g)][1 − ((1 + g)/(1 + R))^N]",
+   "given": true,
+   "archetypes": [
+    "GANN"
+   ],
+   "weight": 2,
+   "figure": null
+  }
+ ],
+ "activities": [
+  {
+   "id": "a05-01",
+   "type": "sort",
+   "concept": "c05-annuity-due",
+   "title": "Ordinary, due or deferred?",
+   "prompt": "Sort each payment stream by when its first payment arrives relative to the valuation date (today).",
+   "buckets": [
+    "Ordinary (first payment one period from now)",
+    "Due (first payment today)",
+    "Deferred (first payment more than one period away)"
+   ],
+   "items": [
+    {
+     "text": "Car loan payments starting one month after you sign",
+     "bucket": 0
+    },
+    {
+     "text": "Monthly rent paid on the first day of each month, starting today",
+     "bucket": 1
+    },
+    {
+     "text": "Preferred dividends of $1 per quarter, next one in three months",
+     "bucket": 0
+    },
+    {
+     "text": "A pension paying from age 65, valued when you are 40",
+     "bucket": 2
+    },
+    {
+     "text": "An endowment paying at the start of each year, beginning today",
+     "bucket": 1
+    },
+    {
+     "text": "A lottery prize whose first annual cheque is handed over today",
+     "bucket": 1
+    },
+    {
+     "text": "Quarterly tuition withdrawals beginning three months from now",
+     "bucket": 0
+    },
+    {
+     "text": "A perpetual royalty whose first payment is in year 15",
+     "bucket": 2
+    },
+    {
+     "text": "RRSP deposits made at the end of each year, starting next year",
+     "bucket": 0
+    },
+    {
+     "text": "A five-year annuity whose first payment is in nine years",
+     "bucket": 2
+    }
+   ],
+   "explanation": "Ordinary streams start at time 1 and need no adjustment. Due streams start today: multiply by (1 + R). Deferred streams start at K + 1: value at time K, then divide by (1 + R)^K."
+  },
+  {
+   "id": "a05-02",
+   "type": "order",
+   "concept": "c05-deferred",
+   "title": "Valuing a deferred annuity",
+   "prompt": "Put the steps for valuing a deferred annuity today in order.",
+   "items": [
+    "Draw the time line and mark the first and last payment dates",
+    "Count the payments N and set K = first payment date − 1",
+    "Apply the ordinary annuity formula to get the value at time K",
+    "Discount that value K periods: divide by (1 + R)^K",
+    "Check against the formula-sheet form [1/(1 + R)^K](PMT/R)[1 − 1/(1 + R)^N]"
+   ],
+   "explanation": "The ordinary formula always values a stream one period before its first payment. Turning that value into a single sum and discounting it is the whole trick."
+  },
+  {
+   "id": "a05-03",
+   "type": "match",
+   "concept": "c05-annuity-pv",
+   "title": "Professor's TVM symbols",
+   "prompt": "Match each symbol with its meaning in the professor's notation.",
+   "pairs": [
+    {
+     "left": "PV",
+     "right": "Value at time 0 (today)"
+    },
+    {
+     "left": "FV",
+     "right": "Value at the end, time N"
+    },
+    {
+     "left": "R",
+     "right": "Rate per period (interest, discount, required return or cost of capital)"
+    },
+    {
+     "left": "N",
+     "right": "Number of periods, in the same unit as R"
+    },
+    {
+     "left": "PMT",
+     "right": "Constant payment each period of an annuity or perpetuity"
+    },
+    {
+     "left": "K",
+     "right": "Number of periods a stream is deferred (first payment at K + 1)"
+    },
+    {
+     "left": "g",
+     "right": "Constant growth rate of the cash flows per period"
+    },
+    {
+     "left": "CF1",
+     "right": "First cash flow of a growing stream, one period after the valuation date"
+    }
+   ],
+   "explanation": "The professor writes N rather than T and PMT rather than C, matching the BA II Plus keys."
+  },
+  {
+   "id": "a05-04",
+   "type": "sort",
+   "concept": "c05-annuity-fv",
+   "title": "Printed or memorise?",
+   "prompt": "Sort each formula by whether it is printed on the final exam formula sheet or must be derived or remembered.",
+   "buckets": [
+    "Printed on the formula sheet",
+    "Not printed: derive or memorise"
+   ],
+   "items": [
+    {
+     "text": "FV = PV(1 + R)^N",
+     "bucket": 0
+    },
+    {
+     "text": "PV = FV/(1 + R)^N",
+     "bucket": 0
+    },
+    {
+     "text": "PV = PMT/R",
+     "bucket": 0
+    },
+    {
+     "text": "PV = (PMT/R)[1 − 1/(1 + R)^N]",
+     "bucket": 0
+    },
+    {
+     "text": "PV = 1/(1 + R)^K × PMT/R × [1 − 1/(1 + R)^N]",
+     "bucket": 0
+    },
+    {
+     "text": "PV = CF1/(R − g)",
+     "bucket": 0
+    },
+    {
+     "text": "R = CF1/PV + g",
+     "bucket": 0
+    },
+    {
+     "text": "R = (FV/PV)^(1/N) − 1",
+     "bucket": 1
+    },
+    {
+     "text": "N = log(FV/PV)/log(1 + R)",
+     "bucket": 1
+    },
+    {
+     "text": "FV = (PMT/R)[(1 + R)^N − 1]",
+     "bucket": 1
+    },
+    {
+     "text": "PMT = PV × R/[1 − 1/(1 + R)^N]",
+     "bucket": 1
+    },
+    {
+     "text": "FV = PV(1 + R × N) (simple interest)",
+     "bucket": 1
+    }
+   ],
+   "explanation": "The sheet prints the single-sum, DCF, perpetuity, annuity (ordinary, due, deferred) and constant-growth formulas. Rearrangements for R, N and PMT, and the FV of an annuity, must be derived; simple interest is shown only as a contrast."
+  },
+  {
+   "id": "a05-05",
+   "type": "order",
+   "concept": "c05-dcf-streams",
+   "title": "The professor's TVM checklist",
+   "prompt": "Put the professor's TVM checklist questions in the order he asks them.",
+   "items": [
+    "Is it a single cash flow or a stream?",
+    "Are the cash flows constant, growing, or other?",
+    "Are the cash flows real or nominal?",
+    "Is the rate an EAR, an APR, or something else?",
+    "What is the compounding period?",
+    "What is the rate per compounding period?"
+   ],
+   "explanation": "Classify the cash flows first, then make the rate match them: same real or nominal basis, and a rate per period that matches the payment period."
+  },
+  {
+   "id": "a05-06",
+   "type": "sort",
+   "concept": "c05-pv-discounting",
+   "title": "Does the value rise or fall?",
+   "prompt": "Sort each change by its effect on the value described (everything else held fixed, R > 0).",
+   "buckets": [
+    "Value rises",
+    "Value falls"
+   ],
+   "items": [
+    {
+     "text": "PV of a single future amount when R increases",
+     "bucket": 1
+    },
+    {
+     "text": "FV of a deposit made today when N increases",
+     "bucket": 0
+    },
+    {
+     "text": "PV of a single future amount when N increases",
+     "bucket": 1
+    },
+    {
+     "text": "FV of an ordinary annuity when R increases",
+     "bucket": 0
+    },
+    {
+     "text": "PV of an ordinary annuity when N increases",
+     "bucket": 0
+    },
+    {
+     "text": "PV of an ordinary annuity when R increases",
+     "bucket": 1
+    },
+    {
+     "text": "PV of an annuity when it is changed from ordinary to due",
+     "bucket": 0
+    },
+    {
+     "text": "PV of a stream when its first payment is deferred further",
+     "bucket": 1
+    },
+    {
+     "text": "PV of a growing perpetuity when g increases (still below R)",
+     "bucket": 0
+    },
+    {
+     "text": "PV of a level perpetuity when R increases",
+     "bucket": 1
+    }
+   ],
+   "explanation": "Present values fall with R and with distance in time; future values rise with R and N. Paying earlier (due) or growing faster raises PV; deferring lowers it."
+  }
+ ],
+ "formulas": [
+  {
+   "id": "f05-fv",
+   "name": "Future value of a single sum",
+   "formula": "FV = PV(1 + R)^N;  V_B = V_A(1 + R)^(B − A)",
+   "given": true,
+   "concepts": [
+    "c05-fv-single"
+   ],
+   "when": "Moving one amount forward N periods.",
+   "trap": "R and N in different periods; simple interest."
+  },
+  {
+   "id": "f05-pv",
+   "name": "Present value of a single sum",
+   "formula": "PV = FV/(1 + R)^N",
+   "given": true,
+   "concepts": [
+    "c05-pv-discounting"
+   ],
+   "when": "Moving one amount back to today.",
+   "trap": "Multiplying by (1 − R)^N (subtractive interest)."
+  },
+  {
+   "id": "f05-df",
+   "name": "Discount factor",
+   "formula": "DF_N = 1/(1 + R)^N",
+   "given": false,
+   "concepts": [
+    "c05-pv-discounting",
+    "c05-dcf-streams"
+   ],
+   "when": "Value today of $1 at time N; multiply a cash flow by it.",
+   "trap": "Using the factor for the wrong year."
+  },
+  {
+   "id": "f05-rate",
+   "name": "Rate from two values",
+   "formula": "R = (FV/PV)^(1/N) − 1",
+   "given": false,
+   "concepts": [
+    "c05-solve-rate"
+   ],
+   "when": "Uniform compound growth rate between two values.",
+   "trap": "Dividing total growth by N; miscounting N."
+  },
+  {
+   "id": "f05-nper",
+   "name": "Number of periods",
+   "formula": "N = log(FV/PV)/log(1 + R)",
+   "given": false,
+   "concepts": [
+    "c05-solve-periods"
+   ],
+   "when": "How long for PV to grow to FV.",
+   "trap": "Dividing by R instead of log(1 + R)."
+  },
+  {
+   "id": "f05-simple",
+   "name": "Simple interest (contrast only)",
+   "formula": "FV = PV(1 + R × N)",
+   "given": false,
+   "concepts": [
+    "c05-fv-single"
+   ],
+   "when": "Only to contrast with compounding; TVM never uses it.",
+   "trap": "Using it in a TVM question."
+  },
+  {
+   "id": "f05-dcf",
+   "name": "General DCF",
+   "formula": "PV = Σ CF_i/(1 + R)^i",
+   "given": true,
+   "concepts": [
+    "c05-dcf-streams"
+   ],
+   "when": "Uneven streams, zero years, any pattern without a short-cut.",
+   "trap": "Adding undiscounted cash flows; skipping empty years."
+  },
+  {
+   "id": "f05-dcf-spot",
+   "name": "DCF with spot rates",
+   "formula": "PV = CF1/(1 + R_1) + CF2/(1 + R_2)^2 + CF3/(1 + R_3)^3",
+   "given": true,
+   "concepts": [
+    "c05-dcf-streams"
+   ],
+   "when": "When each maturity has its own rate.",
+   "trap": "Using one rate for every cash flow."
+  },
+  {
+   "id": "f05-perp",
+   "name": "Level perpetuity",
+   "formula": "PV = PMT/R",
+   "given": true,
+   "concepts": [
+    "c05-perpetuity"
+   ],
+   "when": "Constant payments forever, first in one period.",
+   "trap": "PMT × R; mismatched periods."
+  },
+  {
+   "id": "f05-ann-pv",
+   "name": "Ordinary annuity PV",
+   "formula": "PV = (PMT/R)[1 − 1/(1 + R)^N]",
+   "given": true,
+   "concepts": [
+    "c05-annuity-pv"
+   ],
+   "when": "N constant end-of-period payments.",
+   "trap": "Wrong N or a rate that does not match the payment period."
+  },
+  {
+   "id": "f05-ann-pmt",
+   "name": "Annuity payment (loan payment)",
+   "formula": "PMT = PV × R/[1 − 1/(1 + R)^N]",
+   "given": false,
+   "concepts": [
+    "c05-annuity-pv"
+   ],
+   "when": "Loan payments, or withdrawals a lump sum can fund.",
+   "trap": "Dividing the loan by N."
+  },
+  {
+   "id": "f05-ann-fv",
+   "name": "Ordinary annuity FV",
+   "formula": "FV = (PMT/R)[(1 + R)^N − 1]",
+   "given": false,
+   "concepts": [
+    "c05-annuity-fv"
+   ],
+   "when": "Balance right after the last of N deposits.",
+   "trap": "Using the PV factor for a future target."
+  },
+  {
+   "id": "f05-due",
+   "name": "Annuity due and perpetuity due",
+   "formula": "PV = (1 + R)(PMT/R)[1 − 1/(1 + R)^N];  PV = (1 + R)PMT/R",
+   "given": true,
+   "concepts": [
+    "c05-annuity-due"
+   ],
+   "when": "Payments at the start of each period (first payment today).",
+   "trap": "Dividing by (1 + R) instead of multiplying."
+  },
+  {
+   "id": "f05-deferred",
+   "name": "Deferred annuity and perpetuity",
+   "formula": "PV = [1/(1 + R)^K](PMT/R)[1 − 1/(1 + R)^N];  PV = [1/(1 + R)^K](PMT/R)",
+   "given": true,
+   "concepts": [
+    "c05-deferred"
+   ],
+   "when": "First payment at time K + 1.",
+   "trap": "Discounting K + 1 periods."
+  },
+  {
+   "id": "f05-gperp",
+   "name": "Growing perpetuity",
+   "formula": "PV = CF1/(R − g)",
+   "given": true,
+   "concepts": [
+    "c05-growing-perpetuity"
+   ],
+   "when": "Cash flows growing at g forever, R > g.",
+   "trap": "Using CF0 or CF2; R + g."
+  },
+  {
+   "id": "f05-gperp-r",
+   "name": "Return implied by a growing perpetuity",
+   "formula": "R = CF1/PV + g",
+   "given": true,
+   "concepts": [
+    "c05-growing-perpetuity"
+   ],
+   "when": "Required return from a price, next cash flow and growth rate.",
+   "trap": "Forgetting to add g."
+  },
+  {
+   "id": "f05-gann",
+   "name": "Growing annuity",
+   "formula": "PV = [CF1/(R − g)][1 − ((1 + g)/(1 + R))^N]",
+   "given": true,
+   "concepts": [
+    "c05-growing-annuity"
+   ],
+   "when": "Cash flows growing at g for N payments.",
+   "trap": "Inverting the ratio; N − 1 in the exponent."
+  },
+  {
+   "id": "f05-growth",
+   "name": "Constant growth of cash flows",
+   "formula": "CF_{i+1} = (1 + g)CF_i",
+   "given": true,
+   "concepts": [
+    "c05-growing-perpetuity",
+    "c05-growing-annuity"
+   ],
+   "when": "Finding CF1 from a cash flow just paid, or any later cash flow.",
+   "trap": "Growing the given next-period cash flow again."
+  }
+ ]
+}

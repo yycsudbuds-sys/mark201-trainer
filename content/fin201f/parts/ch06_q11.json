@@ -1,0 +1,1348 @@
+[
+ {
+  "id": "q06-1041",
+  "concept": "c06-canadian-mortgage",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about Canadian mortgages is NOT correct?",
+  "options": [
+   "The quoted rate is an APR compounded semi-annually",
+   "The EAR is (1 + APR/2)^2 - 1",
+   "The amortization period sets the payment",
+   "The balance at the end of the term is the PV of the payments left",
+   "The effective monthly rate is the APR divided by 12"
+  ],
+  "answer": 4,
+  "explanation": "Dividing by 12 treats the rate as monthly compounding, which is the car-loan convention. For a mortgage, the monthly rate is (1 + APR/2)^(1/6) - 1, slightly below APR/12. The other statements are correct.",
+  "source": "generated",
+  "ref": "L02A s35; HW EH 0917"
+ },
+ {
+  "id": "q06-1042",
+  "concept": "c06-canadian-mortgage",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Silverwood Homes arranges a $250,000 Canadian mortgage at 4.8% per annum, monthly payments, 25-year amortization, 5-year term. What is the monthly payment?",
+  "options": [
+   "$1,432.49",
+   "$1,425.68",
+   "$2,169.22",
+   "$4,689.54",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "r = 1.024^(1/6) - 1 = 0.396058% per month, N = 300: PMT = $1,425.68. $1,432.49 uses APR/12; $2,169.22 takes the sixth root of 1 + APR instead of 1 + APR/2; $4,689.54 uses the 60-month term instead of the amortization.",
+  "source": "generated",
+  "ref": "REV wk4 s10-13"
+ },
+ {
+  "id": "q06-1043",
+  "concept": "c06-canadian-mortgage",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "What is the effective annual rate on a Canadian mortgage quoted at 5.6% per annum?",
+  "options": [
+   "5.6000%",
+   "5.7460%",
+   "2.8000%",
+   "11.2000%",
+   "5.6784%"
+  ],
+  "answer": 4,
+  "explanation": "The quoted rate compounds semi-annually: EAR = (1 + 0.056/2)^2 - 1 = 5.6784%. 5.6000% treats the APR as an EAR; 5.7460% assumes monthly compounding (car-loan convention); 2.8000% is the semi-annual rate.",
+  "source": "generated",
+  "ref": "L02A s35; HW EH 0917"
+ },
+ {
+  "id": "q06-1044",
+  "concept": "c06-canadian-mortgage",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Blackfoot Developments takes a $320,000 Canadian mortgage at 4.2% per annum with monthly payments, a 25-year amortization and a 5-year term. What balance must it renew or refinance at the end of the term? Answer in $ (keep numbers unrounded).",
+  "answer": 279534.96,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "((320000*0.003469762267207077/(1-(1+0.003469762267207077)**-300))*(1-(1+0.003469762267207077)**-240)/0.003469762267207077)",
+  "steps": [
+   {
+    "label": "Effective monthly rate (%)",
+    "value": 0.346976,
+    "check": "0.003469762267207077*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "Monthly payment on N = 300",
+    "value": 1718.14,
+    "check": "(320000*0.003469762267207077/(1-(1+0.003469762267207077)**-300))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   },
+   {
+    "label": "Balance = PV of the 240 payments left",
+    "value": 279534.96,
+    "check": "((320000*0.003469762267207077/(1-(1+0.003469762267207077)**-300))*(1-(1+0.003469762267207077)**-240)/0.003469762267207077)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "r = 1.021^(1/6) - 1 = 0.346976% per month",
+   "PMT = 320,000 x r/(1 - (1 + r)^-300) = $1,718.14",
+   "Balance after 60 payments = PMT x [1 - (1 + r)^-240]/r = $279,534.96"
+  ],
+  "keystrokes": [
+   "1.021 y^x (1 ÷ 6) - 1, store as r",
+   "N = 300, PV = 320000, FV = 0, CPT PMT; then N = 240, CPT PV"
+  ],
+  "errors": [
+   {
+    "id": "cdn-divided-by-12",
+    "label": "Used 4.2%/12 as the monthly rate",
+    "value": 279710.88,
+    "check": "((320000*(0.042/12)/(1-(1+0.042/12)**-300))*(1-(1+0.042/12)**-240)/(0.042/12))",
+    "explain": "A Canadian mortgage compounds semi-annually; the monthly rate is the sixth root of 1 + APR/2, not APR/12."
+   },
+   {
+    "id": "paid-count-for-remaining",
+    "label": "PV of the 60 payments made",
+    "value": 92920.09,
+    "check": "((320000*0.003469762267207077/(1-(1+0.003469762267207077)**-300))*(1-(1+0.003469762267207077)**-60)/0.003469762267207077)",
+    "explain": "The balance is the value of the 240 payments still to come, not the 60 already made."
+   },
+   {
+    "id": "ignored-interest",
+    "label": "Loan less 60 payments",
+    "value": 216911.7,
+    "check": "(320000-60*(320000*0.003469762267207077/(1-(1+0.003469762267207077)**-300)))",
+    "explain": "Subtracting payments treats interest as principal and understates the balance."
+   }
+  ],
+  "explanation": "Payment from the 25-year amortization, balance from the 20 years (240 payments) left at the end of the 5-year term.",
+  "source": "generated",
+  "ref": "REV wk4 s15-16"
+ },
+ {
+  "id": "q06-1045",
+  "concept": "c06-canadian-mortgage",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A Canadian mortgage is quoted at 6.3% per annum. What is the effective monthly rate? Answer in % per month to 4 decimals.",
+  "answer": 0.5182,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.0005
+  },
+  "check": "((1+0.063/2)**(1/6)-1)*100",
+  "steps": [
+   {
+    "label": "Six-month rate = 0.063/2",
+    "value": 3.15,
+    "check": "0.063/2*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "Monthly rate = 1.0315^(1/6) - 1",
+    "value": 0.5182,
+    "check": "((1+0.063/2)**(1/6)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   }
+  ],
+  "solution": [
+   "Semi-annual rate = 6.3%/2 = 3.15%",
+   "Monthly rate = 1.0315^(1/6) - 1 = 0.5182%"
+  ],
+  "keystrokes": [
+   "1.0315 y^x (1 ÷ 6) - 1 = 0.005182"
+  ],
+  "errors": [
+   {
+    "id": "cdn-divided-by-12",
+    "label": "APR/12",
+    "value": 0.525,
+    "check": "0.063/12*100",
+    "explain": "Mortgages compound semi-annually, so the monthly rate is a sixth root, not APR/12."
+   },
+   {
+    "id": "sixth-root-of-apr",
+    "label": "Sixth root of 1 + APR",
+    "value": 1.0235,
+    "check": "((1.063)**(1/6)-1)*100",
+    "explain": "The six-month rate is APR/2, so take the sixth root of 1 + APR/2."
+   }
+  ],
+  "explanation": "Six-month effective rate 3.15%; one month is a sixth of that period: 1.0315^(1/6) - 1 = 0.5182% per month.",
+  "source": "generated",
+  "ref": "L02A s35; HW EH 0917"
+ },
+ {
+  "id": "q06-1046",
+  "concept": "c06-refinancing",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "After four years of a 25-year mortgage, a homeowner refinances at a lower rate for the remaining 21 years. The new loan amount is the balance owed today. How is it found?",
+  "options": [
+   "PV of the remaining payments at the new rate",
+   "PV of the remaining payments at the old rate",
+   "Original principal less four years of payments",
+   "PV of the four years of payments made",
+   "Original principal times the new periodic rate"
+  ],
+  "answer": 1,
+  "explanation": "The balance is what the old loan still requires: the PV of the payments still to come, discounted at the old rate. Using the new rate would lock in the saving before the loan has been refinanced.",
+  "source": "generated",
+  "ref": "S-HO refi 0925"
+ },
+ {
+  "id": "q06-1047",
+  "concept": "c06-refinancing",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "In the four-step refinancing method for a Canadian mortgage, which of these is NOT a step?",
+  "options": [
+   "Find the old effective monthly rate",
+   "Value the balance as the PV of the payments left",
+   "Find the new effective monthly rate",
+   "Spread the original principal at the new rate",
+   "Compute the new payment on that balance over the months left"
+  ],
+  "answer": 3,
+  "explanation": "The new payment applies to the balance still owed, not the original principal, which has partly been repaid already. The other four items are the method's steps.",
+  "source": "generated",
+  "ref": "S-HO refi 0925"
+ },
+ {
+  "id": "q06-1048",
+  "concept": "c06-refinancing",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "A homeowner refinances after 5 years of a 25-year mortgage and wants to keep the original payoff date. Why is N = 240, not 300, in the new payment calculation?",
+  "options": [
+   "Only 240 months of the schedule remain",
+   "The term of the new loan is always 20 years",
+   "Five years of interest has been forgiven",
+   "The lender counts only the payments left to the renewal date",
+   "Fewer months raise the rate to the new APR"
+  ],
+  "answer": 0,
+  "explanation": "Five years (60 payments) are done, so the balance has 300 - 60 = 240 months to run on the original schedule. Using 300 months would stretch the loan past its original payoff and understate the payment.",
+  "source": "generated",
+  "ref": "S-HO refi 0925"
+ },
+ {
+  "id": "q06-1049",
+  "concept": "c06-refinancing",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 3,
+  "stem": "After refinancing at a lower rate, a homeowner can take a lower payment or keep paying the old payment. How do the two compare?",
+  "options": [
+   "Keeping the old payment raises the balance owed",
+   "Both choices pay the loan off at the same date",
+   "A lower payment lowers total interest more",
+   "Keeping the payment pays the loan off sooner",
+   "Keeping the old payment requires a higher rate"
+  ],
+  "answer": 3,
+  "explanation": "At a lower rate the same payment covers more principal each month, so the balance is cleared earlier and less interest is paid. Taking the lower payment keeps the payoff date but frees up monthly cash.",
+  "source": "generated",
+  "ref": "S-HO refi 0925"
+ },
+ {
+  "id": "q06-1050",
+  "concept": "c06-refinancing",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A homeowner's $250,000 Canadian mortgage has a balance of $180,000 with 15 years left. She refinances the balance as a new Canadian mortgage at 3.6% per annum, monthly payments over those 15 years. What is the new monthly payment?",
+  "options": [
+   "$1,295.65",
+   "$1,796.22",
+   "$908.21",
+   "$535.99",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "The correct payment is $1,293.28, which is not listed: r = 1.018^(1/6) - 1 = 0.297774% per month, N = 180. $1,295.65 uses APR/12; $1,796.22 re-spreads the original principal; $908.21 uses the original 300-month amortization; $535.99 is interest only.",
+  "source": "generated",
+  "ref": "S-HO refi 0925"
+ },
+ {
+  "id": "q06-1051",
+  "concept": "c06-refinancing",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Aspen Ridge Homes' owner has a $300,000 Canadian mortgage at 3.9% per annum, monthly payments, 25-year amortization. After 3 years she refinances the balance at 2.4% per annum for the remaining 22 years. What is the new monthly payment? Answer in $ (keep numbers unrounded).",
+  "answer": 1351.56,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.1
+  },
+  "check": "(((300000*((1.0195)**(1/6)-1)/(1-(1+((1.0195)**(1/6)-1))**-300))*(1-(1+((1.0195)**(1/6)-1))**-264)/((1.0195)**(1/6)-1))*((1.012)**(1/6)-1)/(1-(1+((1.012)**(1/6)-1))**-264))",
+  "steps": [
+   {
+    "label": "Old monthly rate (%)",
+    "value": 0.32239,
+    "check": "((1.0195)**(1/6)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "Old payment",
+    "value": 1561.84,
+    "check": "(300000*((1.0195)**(1/6)-1)/(1-(1+((1.0195)**(1/6)-1))**-300))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   },
+   {
+    "label": "Balance after 36 payments (PV of 264 left)",
+    "value": 277338.8,
+    "check": "((300000*((1.0195)**(1/6)-1)/(1-(1+((1.0195)**(1/6)-1))**-300))*(1-(1+((1.0195)**(1/6)-1))**-264)/((1.0195)**(1/6)-1))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "New monthly rate (%)",
+    "value": 0.199007,
+    "check": "((1.012)**(1/6)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "New payment",
+    "value": 1351.56,
+    "check": "(((300000*((1.0195)**(1/6)-1)/(1-(1+((1.0195)**(1/6)-1))**-300))*(1-(1+((1.0195)**(1/6)-1))**-264)/((1.0195)**(1/6)-1))*((1.012)**(1/6)-1)/(1-(1+((1.012)**(1/6)-1))**-264))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.1
+    }
+   }
+  ],
+  "solution": [
+   "r_old = 1.0195^(1/6) - 1 = 0.322390%; PMT_old = $1,561.84",
+   "Balance = PV of 264 payments = $277,338.80",
+   "r_new = 1.012^(1/6) - 1 = 0.199007%",
+   "PMT_new = balance x r_new/(1 - (1 + r_new)^-264) = $1,351.56"
+  ],
+  "keystrokes": [
+   "N = 264, I/Y = r_old, PMT = old payment, CPT PV; then I/Y = r_new, CPT PMT"
+  ],
+  "errors": [
+   {
+    "id": "original-balance",
+    "label": "Re-spread the original $300,000 at the new rate",
+    "value": 1462.0,
+    "check": "(300000*((1.012)**(1/6)-1)/(1-(1+((1.012)**(1/6)-1))**-264))",
+    "explain": "The new loan is the balance owed after 3 years, not the original principal."
+   },
+   {
+    "id": "wrong-n-annuity",
+    "label": "Used 300 months for the new loan",
+    "value": 1228.62,
+    "check": "(((300000*((1.0195)**(1/6)-1)/(1-(1+((1.0195)**(1/6)-1))**-300))*(1-(1+((1.0195)**(1/6)-1))**-264)/((1.0195)**(1/6)-1))*((1.012)**(1/6)-1)/(1-(1+((1.012)**(1/6)-1))**-300))",
+    "explain": "Only 22 years (264 months) remain on the amortization."
+   },
+   {
+    "id": "cdn-divided-by-12",
+    "label": "New rate as 2.4%/12",
+    "value": 1353.18,
+    "check": "(((300000*((1.0195)**(1/6)-1)/(1-(1+((1.0195)**(1/6)-1))**-300))*(1-(1+((1.0195)**(1/6)-1))**-264)/((1.0195)**(1/6)-1))*(0.024/12)/(1-(1+0.024/12)**-264))",
+    "explain": "Canadian mortgages compound semi-annually; take the sixth root of 1 + APR/2."
+   }
+  ],
+  "explanation": "Old rate and payment give the balance; the balance is then spread over the remaining 264 months at the new monthly rate.",
+  "source": "generated",
+  "ref": "S-HO refi 0925"
+ },
+ {
+  "id": "q06-1052",
+  "concept": "c06-fisher-real-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "An investor's account grows 6% in dollars during a year in which prices rise 2.5%. She computes 1.06/1.025 - 1 = 3.4146%. Which rate has she found?",
+  "options": [
+   "The real rate of return",
+   "The nominal rate of return",
+   "The effective annual rate",
+   "The inflation rate",
+   "The periodic rate"
+  ],
+  "answer": 0,
+  "explanation": "Dividing the dollar growth factor by the price growth factor gives the growth of purchasing power: R_REAL = (1 + R_NOM)/(1 + R_INF) - 1.",
+  "source": "generated",
+  "ref": "L02C s7-8"
+ },
+ {
+  "id": "q06-1053",
+  "concept": "c06-fisher-real-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 3,
+  "stem": "'Nominal' has two unrelated meanings in the lectures. Which pair of descriptions is correct?",
+  "options": [
+   "APR is nominal vs real; a dollar return is nominal vs effective",
+   "Both meanings refer to compounding frequency",
+   "APR is nominal vs effective; dollar return, nominal vs real",
+   "Both meanings refer to adjusting for inflation",
+   "A nominal rate is always lower than the real rate"
+  ],
+  "answer": 2,
+  "explanation": "A nominal APR (stated rate with compounding periods) contrasts with an effective rate; a nominal return (in dollars) contrasts with a real return (in purchasing power). The two uses are unrelated.",
+  "source": "generated",
+  "ref": "L02C s7; 12 Review"
+ },
+ {
+  "id": "q06-1054",
+  "concept": "c06-fisher-real-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about the relationship between nominal, real and inflation rates is NOT correct?",
+  "options": [
+   "(1 + R_NOM) = (1 + R_INF)(1 + R_REAL)",
+   "R_REAL is close to R_NOM - R_INF when rates are small",
+   "The real rate is the growth of purchasing power",
+   "R_REAL is below R_NOM when inflation is positive",
+   "R_REAL = R_NOM - R_INF exactly at any size"
+  ],
+  "answer": 4,
+  "explanation": "Subtraction is only an approximation: with 10% nominal and 3% inflation it gives 7.0000% but the exact real rate is 6.7961%. The professor marks the approximation wrong when four decimals are asked.",
+  "source": "generated",
+  "ref": "L02C s7-8"
+ },
+ {
+  "id": "q06-1055",
+  "concept": "c06-fisher-real-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A one-year deposit pays 3.2% per annum while inflation is 4.1%. The real rate is -0.8646%. What does the negative sign mean?",
+  "options": [
+   "The bank charges the depositor interest",
+   "Purchasing power falls over the year",
+   "The deposit loses dollars at year end",
+   "The nominal rate is below the effective rate",
+   "Inflation is below the nominal rate"
+  ],
+  "answer": 1,
+  "explanation": "R_REAL = 1.032/1.041 - 1 = -0.8646%: the dollars grow, but prices grow faster, so the account's purchasing power falls by about 0.86%. Nominal dollars are not lost.",
+  "source": "generated",
+  "ref": "L02C s8"
+ },
+ {
+  "id": "q06-1056",
+  "concept": "c06-fisher-real-rate",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "An investor wants to earn a real return of 4.5% per annum while inflation is 3.4% per annum. What nominal rate is needed? Answer in % per annum to 4 decimals.",
+  "answer": 8.053,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.0005
+  },
+  "check": "(1.045*1.034-1)*100",
+  "steps": [
+   {
+    "label": "Growth factor needed = 1.045 x 1.034",
+    "value": 1.08053,
+    "check": "1.045*1.034",
+    "unit": "",
+    "tolerance": {
+     "abs": 1e-06
+    }
+   },
+   {
+    "label": "Nominal rate",
+    "value": 8.053,
+    "check": "(1.045*1.034-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   }
+  ],
+  "solution": [
+   "(1 + R_NOM) = (1 + R_INF)(1 + R_REAL) = 1.034 x 1.045 = 1.080530",
+   "R_NOM = 8.0530%"
+  ],
+  "keystrokes": [
+   "1.034 × 1.045 = 1.08053, − 1 = 0.080530"
+  ],
+  "errors": [
+   {
+    "id": "simple-fisher",
+    "label": "Added the rates",
+    "value": 7.9,
+    "check": "(0.045+0.034)*100",
+    "explain": "Adding the rates ignores that the real return itself must keep up with inflation: the cross term 4.5% x 3.4% is missing."
+   },
+   {
+    "id": "fisher-inverted",
+    "label": "Divided instead of multiplied",
+    "value": 1.0638,
+    "check": "(1.045/1.034-1)*100",
+    "explain": "R_NOM requires multiplying by 1 + R_INF; dividing gives a rate lower than the real rate."
+   },
+   {
+    "id": "multiplied-fisher",
+    "label": "Multiplied the rates themselves",
+    "value": 0.153,
+    "check": "0.045*0.034*100",
+    "explain": "The rates are combined as growth factors (1 + R), not by multiplying the rates."
+   }
+  ],
+  "explanation": "Nominal growth = real growth x price growth: 1.045 x 1.034 - 1 = 8.0530%.",
+  "source": "generated",
+  "ref": "TB 7.7 Q&P 13"
+ },
+ {
+  "id": "q06-1057",
+  "concept": "c06-real-cash-flows",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A project forecast states a payment of $40,000 'in today's dollars' for each of the next ten years. What kind of cash flow is this?",
+  "options": [
+   "A nominal cash flow",
+   "A pure discount cash flow",
+   "An effective cash flow",
+   "A deflated discount rate",
+   "A real cash flow"
+  ],
+  "answer": 4,
+  "explanation": "A cash flow measured in today's purchasing power is real. A nominal cash flow is the number of dollars actually paid in the future; CF_real,i = CF_nominal,i/(1 + R_INF)^i.",
+  "source": "generated",
+  "ref": "L02C s10-11"
+ },
+ {
+  "id": "q06-1058",
+  "concept": "c06-real-cash-flows",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How do the present value of a nominal cash-flow stream discounted at the nominal rate and of the same stream in real terms discounted at the real rate compare?",
+  "options": [
+   "The real approach is larger",
+   "They are equal",
+   "The nominal approach is larger",
+   "They differ by the rate of inflation",
+   "They are equal only when inflation is zero"
+  ],
+  "answer": 1,
+  "explanation": "Both approaches remove inflation exactly once: the nominal stream is discounted at R_NOM, the real stream at R_REAL = (1 + R_NOM)/(1 + R_INF) - 1. The lecture example gives $13.75M both ways.",
+  "source": "generated",
+  "ref": "L02C s11"
+ },
+ {
+  "id": "q06-1059",
+  "concept": "c06-real-cash-flows",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which pairing of cash flows and discount rate is NOT consistent?",
+  "options": [
+   "Nominal cash flows discounted at the nominal rate",
+   "Real cash flows discounted at the real rate",
+   "Real cash flows inflated to nominal, then discounted at the nominal rate",
+   "Nominal cash flows discounted at the real rate",
+   "Nominal cash flows deflated to real, then discounted at the real rate"
+  ],
+  "answer": 3,
+  "explanation": "Cash flows and the discount rate must be in the same units. Nominal flows already contain inflation, so a real rate (which excludes it) would overvalue them. The other three pairings are consistent.",
+  "source": "generated",
+  "ref": "L02C s11"
+ },
+ {
+  "id": "q06-1060",
+  "concept": "c06-real-cash-flows",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why should real cash flows be discounted at the real rate and not the nominal rate?",
+  "options": [
+   "Real flows already exclude inflation",
+   "The nominal rate is always too low for real flows",
+   "Real flows have no time value of money",
+   "Inflation applies only to nominal flows after discounting",
+   "The nominal rate would be applied twice to the real flows"
+  ],
+  "answer": 0,
+  "explanation": "A nominal rate includes compensation for inflation. Applying it to flows that are already in today's dollars removes inflation twice, understating their PV. The matching rate for real flows is the real rate.",
+  "source": "generated",
+  "ref": "L02C s10-11"
+ },
+ {
+  "id": "q06-1061",
+  "concept": "c06-real-cash-flows",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "An analyst discounts nominal cash flows (inflation included) at the real rate, by mistake. What happens to the present value?",
+  "options": [
+   "It is understated",
+   "It is correct if inflation is below 5%",
+   "It is overstated",
+   "It is unchanged if the flows are annuities",
+   "It is understated by exactly the inflation rate"
+  ],
+  "answer": 2,
+  "explanation": "The real rate is lower than the nominal rate, and a lower discount rate gives a higher PV. Because nominal flows already carry inflation, the result counts the effect of inflation as value.",
+  "source": "generated",
+  "ref": "L02C s11"
+ },
+ {
+  "id": "q06-1062",
+  "concept": "c06-real-cash-flows",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Nipawin Mines expects to pay a manager $60,000 (nominal) at the end of 12 years. Inflation is 2.8% per annum. What is that payment worth in today's dollars?",
+  "options": [
+   "$43,075.85",
+   "$83,573.51",
+   "$44,910.18",
+   "$39,840.00",
+   "$58,365.76"
+  ],
+  "answer": 0,
+  "explanation": "CF_real = 60,000/1.028^12 = $43,075.85. $83,573.51 inflates instead of deflating; $44,910.18 uses simple interest for inflation (it compounds); $39,840.00 subtracts 33.6%; $58,365.76 deflates by one year only.",
+  "source": "generated",
+  "ref": "L02C s10"
+ },
+ {
+  "id": "q06-1063",
+  "concept": "c06-real-cash-flows",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Kelsey Foods expects three annual payments, each worth $30,000 in today's dollars (real cash flows), starting one year from now. The nominal discount rate is 8% per annum and inflation is 2.5% per annum. What is the present value? Answer in $.",
+  "answer": 81140.59,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(30000*(1-(1+(1.08/1.025-1))**-3)/(1.08/1.025-1))",
+  "steps": [
+   {
+    "label": "Real rate = 1.08/1.025 - 1 (%)",
+    "value": 5.3659,
+    "check": "(1.08/1.025-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "PV of the real annuity at the real rate",
+    "value": 81140.59,
+    "check": "(30000*(1-(1+(1.08/1.025-1))**-3)/(1.08/1.025-1))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "R_REAL = 1.08/1.025 - 1 = 5.3659%",
+   "PV = 30,000 x [1 - 1.053659^-3]/0.053659 = $81,140.59"
+  ],
+  "keystrokes": [
+   "1.08 ÷ 1.025 - 1 = 0.053659 (store), N = 3, I/Y = 5.3659, PMT = -30000, CPT PV"
+  ],
+  "errors": [
+   {
+    "id": "nominal-real-mix",
+    "label": "Discounted real flows at the nominal 8%",
+    "value": 77312.91,
+    "check": "(30000*(1-1.08**-3)/0.08)",
+    "explain": "Real flows must be discounted at the real rate; 8% includes inflation that the flows already exclude."
+   },
+   {
+    "id": "simple-fisher",
+    "label": "Real rate as 8% - 2.5%",
+    "value": 80938.0,
+    "check": "(30000*(1-1.055**-3)/0.055)",
+    "explain": "The real rate is the ratio 1.08/1.025 - 1 = 5.3659%, not the difference."
+   },
+   {
+    "id": "discounted-twice",
+    "label": "Deflated and discounted at nominal",
+    "value": 73695.66,
+    "check": "(30000/(1.025*1.08)+30000/(1.025*1.08)**2+30000/(1.025*1.08)**3)",
+    "explain": "The flows are already real; deflating them again removes inflation twice."
+   }
+  ],
+  "explanation": "Real cash flows are discounted at the real rate; the result equals the PV of the inflated nominal flows at 8%.",
+  "source": "generated",
+  "ref": "L02C s10-11; TB 7.7"
+ },
+ {
+  "id": "q06-1064",
+  "concept": "c06-real-cash-flows",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Hearthstone Savings pays 5.2% per annum, compounded annually, on a $1,000 deposit held for four years. Inflation is 2.1% per annum over the period. What is the deposit's maturity value in today's dollars? Answer in $.",
+  "answer": 1127.09,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "1000*(1.052/1.021)**4",
+  "steps": [
+   {
+    "label": "Nominal maturity value",
+    "value": 1224.79,
+    "check": "1000*1.052**4",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   },
+   {
+    "label": "Deflated by 1.021^4",
+    "value": 1127.09,
+    "check": "1000*1.052**4/1.021**4",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "Nominal value = 1,000 x 1.052^4 = $1,224.79",
+   "Real value = 1,224.79/1.021^4 = 1,224.79/1.086683 = $1,127.09",
+   "Or grow $1,000 at the real rate: 1,000 x (1.052/1.021)^4 = $1,127.09"
+  ],
+  "keystrokes": [
+   "1.052 y^x 4 × 1000 = 1224.79",
+   "÷ (1.021 y^x 4) = 1127.09"
+  ],
+  "errors": [
+   {
+    "id": "nominal-real-mix",
+    "label": "Reported the nominal value",
+    "value": 1224.79,
+    "check": "1000*1.052**4",
+    "explain": "The $1,224.87 is in future dollars; in today's dollars it buys less."
+   },
+   {
+    "id": "simple-fisher",
+    "label": "Used a 3.1% real rate",
+    "value": 1129.89,
+    "check": "1000*1.031**4",
+    "explain": "The real rate is 1.052/1.021 - 1 = 3.0362%, not 5.2% - 2.1%."
+   },
+   {
+    "id": "deflated-once",
+    "label": "Deflated by one year of inflation only",
+    "value": 1199.6,
+    "check": "1000*1.052**4/1.021",
+    "explain": "Inflation compounds over all four years, so divide by 1.021^4."
+   }
+  ],
+  "explanation": "Deflate the nominal future value by the price growth over four years, or equivalently grow $1,000 at the real rate 1.052/1.021 - 1.",
+  "source": "generated",
+  "ref": "TB 7.7"
+ },
+ {
+  "id": "q06-1065",
+  "concept": "c06-yield-curve",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A bond-like contract pays $400 at the end of year 1, $400 at the end of year 2 and $5,400 at the end of year 3. The spot (pure discount) rates are 2.8% for 1 year, 3.4% for 2 years and 3.9% for 3 years, per annum. What is its present value? Answer in $.",
+  "answer": 5577.69,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "(400/1.028+400/1.034**2+5400/1.039**3)",
+  "steps": [
+   {
+    "label": "PV of year 1 flow",
+    "value": 389.11,
+    "check": "400/1.028",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   },
+   {
+    "label": "PV of year 2 flow",
+    "value": 374.13,
+    "check": "400/1.034**2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   },
+   {
+    "label": "PV of year 3 flow",
+    "value": 4814.45,
+    "check": "5400/1.039**3",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   },
+   {
+    "label": "Total PV",
+    "value": 5577.69,
+    "check": "(400/1.028+400/1.034**2+5400/1.039**3)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "Each flow is discounted at the spot rate of its own maturity",
+   "PV = 400/1.028 + 400/1.034^2 + 5,400/1.039^3 = 389.11 + 374.13 + 4,814.45 = $5,577.69"
+  ],
+  "keystrokes": [
+   "400 ÷ 1.028 = 389.11",
+   "400 ÷ 1.034 y^x 2 = 374.13",
+   "5400 ÷ 1.039 y^x 3 = 4814.45; add"
+  ],
+  "errors": [
+   {
+    "id": "one-rate-for-all",
+    "label": "Discounted every flow at the 3-year rate",
+    "value": 5569.98,
+    "check": "(400/1.039+400/1.039**2+5400/1.039**3)",
+    "explain": "Each flow has its own spot rate; one rate for all maturities misprices the early flows."
+   },
+   {
+    "id": "one-rate-for-all-short",
+    "label": "Discounted every flow at the 1-year rate",
+    "value": 5738.28,
+    "check": "(400/1.028+400/1.028**2+5400/1.028**3)",
+    "explain": "The 1-year rate applies only to the year-1 flow."
+   },
+   {
+    "id": "undiscounted-sum",
+    "label": "Added the cash flows",
+    "value": 6200.0,
+    "check": "(400+400+5400)",
+    "explain": "Money received later is worth less today; the flows must be discounted."
+   }
+  ],
+  "explanation": "Discounting with the yield curve uses R_t for the cash flow at time t.",
+  "source": "generated",
+  "ref": "L02C s17-19"
+ },
+ {
+  "id": "q06-1066",
+  "concept": "c06-yield-curve",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A four-year pure discount (zero) bond with a $1,000 face value sells for $872.40. What spot rate for 4 years does the price imply? Answer in % per annum to 4 decimals.",
+  "answer": 3.4716,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.0005
+  },
+  "check": "((1000/872.40)**(1/4)-1)*100",
+  "steps": [
+   {
+    "label": "Growth over four years = 1000/872.40",
+    "value": 1.146263,
+    "check": "1000/872.40",
+    "unit": "",
+    "tolerance": {
+     "abs": 1e-05
+    }
+   },
+   {
+    "label": "Spot rate R4",
+    "value": 3.4716,
+    "check": "((1000/872.40)**(1/4)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   }
+  ],
+  "solution": [
+   "872.40 x (1 + R4)^4 = 1,000",
+   "R4 = (1000/872.40)^(1/4) - 1 = 3.4716%"
+  ],
+  "keystrokes": [
+   "N = 4, PV = -872.40, FV = 1000, PMT = 0, CPT I/Y"
+  ],
+  "errors": [
+   {
+    "id": "simple-rate",
+    "label": "Total growth divided by 4",
+    "value": 3.6566,
+    "check": "(1000/872.40-1)/4*100",
+    "explain": "Interest compounds, so the per-annum rate is a fourth root of the growth, not an average of simple returns."
+   },
+   {
+    "id": "total-return",
+    "label": "Reported the four-year return",
+    "value": 14.6263,
+    "check": "(1000/872.40-1)*100",
+    "explain": "That is the return over 4 years; the spot rate is stated per annum."
+   },
+   {
+    "id": "wrong-root",
+    "label": "Took the cube root",
+    "value": 4.6554,
+    "check": "((1000/872.40)**(1/3)-1)*100",
+    "explain": "There are four years of compounding, so the root is 1/4."
+   }
+  ],
+  "explanation": "A zero bond's yield is its spot rate: R_t = (FV/PV)^(1/t) - 1.",
+  "source": "generated",
+  "ref": "L02C s13-17"
+ },
+ {
+  "id": "q06-1067",
+  "concept": "c06-yield-curve",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Denman Utilities will receive $500 in one year and $1,500 in three years. The spot rates are 3.0% for 1 year and 4.5% for 3 years, per annum. What is the present value of the two flows?",
+  "options": [
+   "$1,792.91",
+   "$1,858.15",
+   "$1,825.09",
+   "$2,000.00",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "The correct PV is 500/1.03 + 1,500/1.045^3 = $485.44 + $1,314.44 = $1,799.88, which is not listed. $1,792.91 uses the 3-year rate for both flows; $1,858.15 uses the 1-year rate for both; $1,825.09 uses the average of the two rates; $2,000.00 does not discount at all.",
+  "source": "generated",
+  "ref": "L02C s17"
+ },
+ {
+  "id": "q06-1068",
+  "concept": "c06-yield-curve",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A four-year pure discount bond pays $1,000 at maturity. The 4-year spot rate is 4.2% per annum. What is its price?",
+  "options": [
+   "$856.16",
+   "$959.69",
+   "$848.26",
+   "$921.01",
+   "$1,178.88"
+  ],
+  "answer": 2,
+  "explanation": "Price = 1,000/1.042^4 = $848.26. $856.16 discounts with simple interest; $959.69 discounts one year only; $921.01 discounts two years only; $1,178.88 grows the face value instead of discounting it.",
+  "source": "generated",
+  "ref": "L02C s13"
+ },
+ {
+  "id": "q06-1069",
+  "concept": "c06-yield-curve",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why is an inverted yield curve often read as a possible warning of recession?",
+  "options": [
+   "Long bonds are always riskier in a recession",
+   "Short rates fall below long rates in every downturn",
+   "Governments stop issuing long bonds in recessions",
+   "Inflation is always expected to be zero",
+   "Falling short rates are expected ahead"
+  ],
+  "answer": 4,
+  "explanation": "Under the expectations explanation, a curve that slopes down means investors expect short rates to fall, which usually happens when the economy weakens. It is a signal, not a certainty; the lecture says 'may predict'.",
+  "source": "generated",
+  "ref": "L02C s13-14"
+ },
+ {
+  "id": "q06-1070",
+  "concept": "c06-yield-curve",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "According to the expectations theory, an upward-sloping yield curve means that investors expect what?",
+  "options": [
+   "Short-term rates to fall in the future",
+   "Short-term rates to rise",
+   "Short-term rates to stay exactly unchanged",
+   "Long bonds to default more often",
+   "No liquidity premium on long bonds"
+  ],
+  "answer": 1,
+  "explanation": "Under the expectations theory the long rate is an average of today's and expected future short rates, so a rising curve means rising short rates are expected. The liquidity preference explanation adds a premium on top.",
+  "source": "generated",
+  "ref": "L02C s14-16"
+ },
+ {
+  "id": "q06-1071",
+  "concept": "c06-yield-curve",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A pension fund buys only 30-year bonds to match its liabilities, while a bank buys only 1-year bills; yields at each maturity are set by different groups of investors. Which explanation of the curve's shape is this?",
+  "options": [
+   "Liquidity preference (a premium for long maturities)",
+   "Expectations theory (long rates average expected short rates)",
+   "The Fisher effect (nominal = real plus inflation)",
+   "Market segmentation (preferred habitat)",
+   "Pure discount pricing (each flow at its own rate)"
+  ],
+  "answer": 3,
+  "explanation": "When investors stay within preferred maturities, supply and demand set each rate separately: market segmentation or preferred habitat. Liquidity preference adds a premium for tying money up; expectations ties long rates to expected short rates.",
+  "source": "generated",
+  "ref": "L02C s14"
+ },
+ {
+  "id": "q06-1072",
+  "concept": "c06-forward-rates",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "An analyst uses today's one-year and two-year spot rates to find the one-year rate that can be locked in now for the second year. What is this rate called?",
+  "options": [
+   "A spot rate",
+   "A forward rate",
+   "An effective periodic rate",
+   "A real rate",
+   "An internal rate of return"
+  ],
+  "answer": 1,
+  "explanation": "A forward rate F_AB is the rate from time A to B implied by today's spot rates: (1 + R_B)^B = (1 + R_A)^A (1 + F_AB)^(B - A). It is fixed by today's prices, not by guessing.",
+  "source": "generated",
+  "ref": "L02C s15"
+ },
+ {
+  "id": "q06-1073",
+  "concept": "c06-forward-rates",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 3,
+  "stem": "What is the difference between a forward rate and the future spot rate?",
+  "options": [
+   "They are always equal in every market",
+   "The forward rate is always the lower of the two",
+   "The spot rate is implied by today's curve; the forward rate is unknown",
+   "A forward is implied now; the future spot is unknown",
+   "The forward rate is a nominal rate; the spot rate is real"
+  ],
+  "answer": 3,
+  "explanation": "A forward rate is fixed today from observed spot rates. The spot rate that will prevail later is not known. The expectations theory says they are equal on average; liquidity preference says forwards include a premium.",
+  "source": "generated",
+  "ref": "L02C s15-16"
+ },
+ {
+  "id": "q06-1074",
+  "concept": "c06-forward-rates",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why can the one-year forward rate from year 1 to year 2 not be found as R2 - R1?",
+  "options": [
+   "R2 is earned in both years, with compounding",
+   "Spot rates are never comparable across years",
+   "The difference of two rates is always negative",
+   "Forward rates are simple interest rates",
+   "R2 is a nominal rate and R1 is real"
+  ],
+  "answer": 0,
+  "explanation": "R2 is a per-annum rate earned in each of the two years, with interest on interest: (1 + R2)^2 = (1 + R1)(1 + F12). Removing the first year means dividing growth factors, so F12 = (1 + R2)^2/(1 + R1) - 1, which is close to 2R2 - R1, not R2 - R1 (with 3% and 4%: 5.0097%, not 1%).",
+  "source": "generated",
+  "ref": "L02C s15"
+ },
+ {
+  "id": "q06-1075",
+  "concept": "c06-forward-rates",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "The two-year spot rate is 4.0% per annum and the one-year spot rate is 3.0%. What does the implied forward rate for year 2 tell an investor?",
+  "options": [
+   "It is the rate the central bank will set next year",
+   "It is the average of 3.0% and 4.0%",
+   "It makes rolling over equal to the two-year bond",
+   "It is the rate the investor will certainly earn in year 2",
+   "It is lower than 3.0%"
+  ],
+  "answer": 2,
+  "explanation": "The forward rate (about 5.01%) makes investing for 2 years at 4.0% equal to investing 1 year at 3.0% and then rolling over at the forward rate. It is above both spot rates here because the curve slopes up. It is a break-even rate, not a promise.",
+  "source": "generated",
+  "ref": "L02C s15-16"
+ },
+ {
+  "id": "q06-1076",
+  "concept": "c06-forward-rates",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "The two-year spot rate is 4.0% per annum and the three-year spot rate is 4.7% per annum. What is the one-year forward rate from year 2 to year 3?",
+  "options": [
+   "0.7000%",
+   "6.6131%",
+   "4.3500%",
+   "4.7000%",
+   "6.1142%"
+  ],
+  "answer": 4,
+  "explanation": "(1.047)^3 = (1.04)^2 (1 + F23), so F23 = 1.147731/1.0816 - 1 = 6.1142%. 0.7000% is R3 - R2; 6.6131% subtracts the growth factors (1.147731 - 1.0816) instead of dividing them; 4.3500% averages the spot rates; 4.7000% is just R3.",
+  "source": "generated",
+  "ref": "L02C s15"
+ },
+ {
+  "id": "q06-1077",
+  "concept": "c06-forward-rates",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "The two-year spot rate is 3.5% per annum and the four-year spot rate is 4.3% per annum. What is the forward rate per annum for the two years from year 2 to year 4?",
+  "options": [
+   "5.1062%",
+   "0.8000%",
+   "10.4731%",
+   "5.2365%",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "(1.043)^4 = (1.035)^2 (1 + F)^2, so F = (1.043^4/1.035^2)^(1/2) - 1 = 1.087849/1.035 - 1 = 5.1062% per annum. 0.8000% is R4 - R2; 10.4731% is the two-year total, not the annual rate; 5.2365% halves that two-year total instead of taking the square root.",
+  "source": "generated",
+  "ref": "L02C s15"
+ },
+ {
+  "id": "q06-1078",
+  "concept": "c06-forward-rates",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "The one-year spot rate is 2.2% per annum and the two-year spot rate is 3.1% per annum (both effective). What is the one-year forward rate for the second year? Answer in % per annum to 4 decimals.",
+  "answer": 4.0079,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.0005
+  },
+  "check": "(1.031**2/1.022-1)*100",
+  "steps": [
+   {
+    "label": "Two-year growth factor 1.031^2",
+    "value": 1.062961,
+    "check": "1.031**2",
+    "unit": "",
+    "tolerance": {
+     "abs": 1e-06
+    }
+   },
+   {
+    "label": "Forward rate F12",
+    "value": 4.0079,
+    "check": "(1.031**2/1.022-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   }
+  ],
+  "solution": [
+   "(1 + R2)^2 = (1 + R1)(1 + F12)",
+   "F12 = 1.031^2/1.022 - 1 = 1.062961/1.022 - 1 = 4.0079%"
+  ],
+  "keystrokes": [
+   "1.031 x² = 1.062961, ÷ 1.022 = 1.040079, − 1 = 0.040079"
+  ],
+  "errors": [
+   {
+    "id": "rate-difference",
+    "label": "R2 - R1",
+    "value": 0.9,
+    "check": "(3.1-2.2)",
+    "explain": "The forward rate is a ratio of growth factors, not a difference of the spot rates."
+   },
+   {
+    "id": "ignored-interest-on-interest",
+    "label": "2 x R2 - R1",
+    "value": 4.0,
+    "check": "(2*3.1-2.2)",
+    "explain": "Doubling R2 ignores compounding; the exact forward is slightly different."
+   },
+   {
+    "id": "average-rate",
+    "label": "Average of the spot rates",
+    "value": 2.65,
+    "check": "(3.1+2.2)/2",
+    "explain": "The forward rate is not an average of the spot rates."
+   }
+  ],
+  "explanation": "Roll-over equals direct investment: F12 = (1 + R2)^2/(1 + R1) - 1.",
+  "source": "generated",
+  "ref": "L02C s15-16"
+ },
+ {
+  "id": "q06-1079",
+  "concept": "c06-forward-rates",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Money-market rates (simple interest, actual/365): 90 days at 2.0% APR and 270 days at 2.9% APR. What 180-day forward rate, starting in 90 days, is implied? Answer as an APR in % per annum to 4 decimals.",
+  "answer": 3.3336,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "365/180*((1+0.029*270/365)/(1+0.02*90/365)-1)*100",
+  "steps": [
+   {
+    "label": "Growth to day 270 = 1 + 0.029 x 270/365",
+    "value": 1.021452,
+    "check": "1+0.029*270/365",
+    "unit": "",
+    "tolerance": {
+     "abs": 1e-06
+    }
+   },
+   {
+    "label": "Growth to day 90 = 1 + 0.02 x 90/365",
+    "value": 1.004932,
+    "check": "1+0.02*90/365",
+    "unit": "",
+    "tolerance": {
+     "abs": 1e-06
+    }
+   },
+   {
+    "label": "Forward APR for 180 days",
+    "value": 3.3336,
+    "check": "365/180*((1+0.029*270/365)/(1+0.02*90/365)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "(1 + 0.029 x 270/365) = (1 + 0.02 x 90/365)(1 + F x 180/365)",
+   "F = 365/180 x (1.0214521/1.0049315 - 1) = 365/180 x 0.0164395 = 3.3336%"
+  ],
+  "keystrokes": [
+   "1 + 0.029 × 270 ÷ 365 = 1.021452",
+   "1 + 0.02 × 90 ÷ 365 = 1.004932",
+   "ratio − 1, × 365 ÷ 180"
+  ],
+  "errors": [
+   {
+    "id": "rate-difference",
+    "label": "2.9% - 2.0%",
+    "value": 0.9,
+    "check": "(2.9-2.0)",
+    "explain": "The forward rate comes from a ratio of growth factors and must be annualised over its own days."
+   },
+   {
+    "id": "forgot-annualising",
+    "label": "Left the 180-day rate un-annualised",
+    "value": 1.6439,
+    "check": "((1+0.029*270/365)/(1+0.02*90/365)-1)*100",
+    "explain": "The ratio gives the return over 180 days; multiply by 365/180 to state it as an APR."
+   },
+   {
+    "id": "compounded-mm-rate",
+    "label": "Compounded the money-market rates",
+    "value": 3.353,
+    "check": "((1.029**(270/365)/1.02**(90/365))**(365/180)-1)*100",
+    "explain": "Money-market rates under a year are simple-interest APRs, not effective annual rates."
+   }
+  ],
+  "explanation": "Money-market rates use simple interest with actual days over 365: the forward is 365/180 x (ratio of growth factors - 1).",
+  "source": "generated",
+  "ref": "HW 0910 p4; L02C"
+ },
+ {
+  "id": "q06-1080",
+  "concept": "c06-loan-payment",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 1,
+  "stem": "A borrower enters PV = 18,000, N = 60, I/Y = 0.5 and FV = 0 on a financial calculator and computes PMT = -347.99. What does the negative sign mean?",
+  "options": [
+   "The loan balance falls below zero",
+   "The monthly rate is negative",
+   "The loan was entered as a payment",
+   "Interest is being refunded each month",
+   "It is cash paid out by the borrower"
+  ],
+  "answer": 4,
+  "explanation": "Calculators use a sign convention: cash received (the loan, PV = +18,000) is positive, cash paid (the payments) is negative. The size of the payment is $347.99 per month.",
+  "source": "generated",
+  "ref": "L02B s5-7"
+ }
+]

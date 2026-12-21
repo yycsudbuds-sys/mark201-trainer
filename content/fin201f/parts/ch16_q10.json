@@ -1,0 +1,944 @@
+[
+ {
+  "id": "q16-1001",
+  "concept": "c16-capital-structure",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Northfield Ltd. issues $20 million of bonds and uses all of the cash to repurchase its own shares. Its assets, operations and projects are unchanged. What has the firm done?",
+  "options": [
+   "Increased its operating leverage",
+   "Made a positive-NPV investment",
+   "Lowered its financial leverage",
+   "Raised its financial leverage",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Swapping equity for debt changes the capital structure (a recapitalisation) and raises financial leverage: more debt per dollar of equity. Operating leverage concerns fixed operating costs (chapter 11) and is untouched, and no new project was bought, so there is no NPV from an investment.",
+  "source": "generated",
+  "ref": "L09 s3-6"
+ },
+ {
+  "id": "q16-1002",
+  "concept": "c16-capital-structure",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly contrasts the weights used in capital structure analysis with the balance sheet?",
+  "options": [
+   "Weights use market values, whereas A = L + E uses book values",
+   "Weights use book values, because the balance sheet is audited and reliable",
+   "Weights use the market value of debt but the book value of equity",
+   "Weights use par values of shares and face values of the bonds issued",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "The professor's weights w_D = D/V and w_E = E/V come from market values (V = D + E), because the WACC is a market-based required return. The accounting identity A = L + E is a book-value statement, so book weights would misstate how much each investor group has actually put in at today's prices.",
+  "source": "generated",
+  "ref": "L09 s4-5"
+ },
+ {
+  "id": "q16-1003",
+  "concept": "c16-capital-structure",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Pinecrest Ltd. is financed with 35% debt and 65% equity at market values. What is its debt-equity ratio D/E?",
+  "options": [
+   "0.350",
+   "0.538",
+   "0.650",
+   "1.857",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "D/E = (D/V)/(E/V) = 0.35/0.65 = 0.538. Using 0.35 treats the debt weight as the ratio to equity; 0.65 is the equity weight; 1.857 turns the ratio upside down (E/D).",
+  "source": "generated",
+  "ref": "S9 s2"
+ },
+ {
+  "id": "q16-1004",
+  "concept": "c16-capital-structure",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Alder Holdings has a debt-equity ratio of 1.25 at market values. What fraction of its firm value is equity (E/V)?",
+  "options": [
+   "55.6%",
+   "80.0%",
+   "125.0%",
+   "225.0%",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "E/V = 1/(1 + D/E) = 1/2.25 = 44.4%, which is not listed. The 55.6% is the debt weight D/V = 1.25/2.25; 80% is E/D = 1/1.25; 125% is D/E itself; 225% is 1 + D/E, the denominator before dividing.",
+  "source": "generated",
+  "ref": "S9 s2"
+ },
+ {
+  "id": "q16-1005",
+  "concept": "c16-capital-structure",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 3,
+  "stem": "Which statement about capital structure is NOT correct?",
+  "options": [
+   "With market-value weights, the debt and equity weights always add to 1",
+   "Raising the debt-equity ratio always raises the debt weight D/V",
+   "Minimising the WACC and maximising firm value are the same goal",
+   "A firm financed 40% with debt has a debt-equity ratio of 0.40",
+   "Financial leverage means using debt in the capital structure"
+  ],
+  "answer": 3,
+  "explanation": "40% debt means D/V = 0.40, so D/E = 0.40/0.60 = 0.667, not 0.40. D/V and D/E are different numbers except at zero debt. The other statements are true: weights sum to 1, D/V = (D/E)/(1 + D/E) rises with D/E, and a lower WACC means a higher value.",
+  "source": "generated",
+  "ref": "L09 s3-6"
+ },
+ {
+  "id": "q16-1006",
+  "concept": "c16-capital-structure",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why is the capital structure that maximises firm value also the one that minimises the WACC?",
+  "options": [
+   "A lower WACC discounts the same cash flows to a higher value",
+   "Shareholders prefer a low WACC because it raises dividends directly",
+   "Debt is always cheaper than equity, so more debt always lowers the WACC",
+   "Both measures are accounting figures that move together by definition",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "The firm's cash flows do not change when only the financing mix changes, and the WACC is the discount rate applied to them, so V rises exactly when the WACC falls. 'Debt is always cheaper' is wrong as a reason: with bankruptcy and agency costs the WACC eventually rises again, yet the two optima still coincide.",
+  "source": "generated",
+  "ref": "L09 s49-53"
+ },
+ {
+  "id": "q16-1007",
+  "concept": "c16-capital-structure",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Vale Ltd. issues new shares and uses all of the proceeds to repay bonds. Its assets are unchanged. Which set of changes follows?",
+  "options": [
+   "D/E falls, D/V falls and the equity weight rises",
+   "D/E rises, D/V falls and the equity weight rises",
+   "D/E falls, D/V falls and the equity weight falls",
+   "D/E rises, D/V rises and the equity weight falls"
+  ],
+  "answer": 0,
+  "explanation": "Less debt and more equity lowers both D/E and D/V, and because w_D + w_E = 1 the equity weight must rise. The other combinations break that identity or move D/E and D/V in opposite directions, which cannot happen since D/V = (D/E)/(1 + D/E) is increasing in D/E.",
+  "source": "generated",
+  "ref": "L09 s3-6"
+ },
+ {
+  "id": "q16-1008",
+  "concept": "c16-capital-structure",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "The principle that a firm's investment decisions can be made without regard to its owners' personal preferences, and so separately from its financing decisions, is called:",
+  "options": [
+   "Homemade leverage",
+   "The pecking order",
+   "Fisher separation",
+   "The static trade-off",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Fisher separation says the investment decision (which projects have positive NPV) is separate from the owners' preferences and hence from the financing decision. Homemade leverage is investors replicating or undoing the firm's debt themselves; the pecking order and static trade-off are theories of how firms choose financing.",
+  "source": "generated",
+  "ref": "L09 s55"
+ },
+ {
+  "id": "q16-1009",
+  "concept": "c16-capital-structure",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Tern Industries reports book values of debt $50M and equity $60M. At market values its bonds are worth $42M and its shares $98M. What debt weight D/V belongs in its WACC?",
+  "options": [
+   "30.0%",
+   "45.5%",
+   "42.9%",
+   "70.0%",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "WACC weights use market values: V = 42 + 98 = $140M and D/V = 42/140 = 30.0%. The 45.5% uses the book values (50/110); 42.9% is D/E at market values (42/98); 70% is the equity weight.",
+  "source": "generated",
+  "ref": "L09 s4-5"
+ },
+ {
+  "id": "q16-1010",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A treasurer wants the level of EBIT at which a levered plan and an all-equity plan give shareholders exactly the same EPS. This EBIT is called the:",
+  "options": [
+   "Accounting break-even sales level",
+   "Financial break-even point (NPV = 0)",
+   "Break-even (indifference) EBIT",
+   "Cash break-even operating level",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The break-even or indifference EBIT is where EPS is equal under the two capital structures. Accounting, cash and financial break-even (chapter 11) are about project sales levels where profit, cash flow or NPV is zero, not about comparing financing plans.",
+  "source": "generated",
+  "ref": "TB 16.2"
+ },
+ {
+  "id": "q16-1011",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Dunmore Ltd. is all-equity with 10,000 shares at $20. An alternative plan borrows $80,000 at 10% and repurchases shares at $20. Ignoring taxes, what is the break-even EBIT between the two plans?",
+  "options": [
+   "$8,000",
+   "$12,000",
+   "$20,000",
+   "$13,333",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The levered plan has 6,000 shares and $8,000 of interest. EBIT/10,000 = (EBIT - 8,000)/6,000 gives EBIT = $20,000, which is also 10% of the $200,000 firm value. $8,000 is the interest alone; $12,000 multiplies the interest by the 6,000 levered shares instead of the 10,000 all-equity shares; $13,333 divides by the 6,000 remaining shares instead of the 4,000-share difference.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 4"
+ },
+ {
+  "id": "q16-1012",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "A firm in a world with no taxes borrows to repurchase shares, and its expected EPS rises. Which statement correctly separates EPS from share value?",
+  "options": [
+   "Higher EPS must lift the price, because earnings are what shareholders buy",
+   "Expected EPS rises, but so does its risk, so the price is unchanged",
+   "The price falls, since fewer shares outstanding means less equity value",
+   "The price rises by the same percentage as the rise in EPS"
+  ],
+  "answer": 1,
+  "explanation": "The extra EPS is compensation for the extra financial risk that leverage puts on the remaining shares, so the share price (and firm value) is unchanged under MM with no taxes. The price does not rise with EPS, and a fall in equity value is exactly offset by the cash paid out to the sellers.",
+  "source": "generated",
+  "ref": "L09 s11-20"
+ },
+ {
+  "id": "q16-1013",
+  "concept": "c16-mm1-no-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "An investor wants a levered position, so she borrows on her own account and uses the loan to buy shares of an all-equity firm. What is this called?",
+  "options": [
+   "A leveraged buyout",
+   "A seasoned equity offering",
+   "Homemade leverage",
+   "A cash-out to shareholders",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Creating leverage by borrowing personally is homemade leverage, the arbitrage tool behind MM Proposition I. A leveraged buyout is a firm-level transaction, and the other two are share issues and payouts that have nothing to do with the investor's own borrowing.",
+  "source": "generated",
+  "ref": "L09 s15"
+ },
+ {
+  "id": "q16-1014",
+  "concept": "c16-mm1-no-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following is NOT implied by Modigliani and Miller Proposition I without taxes?",
+  "options": [
+   "The WACC does not change when the debt-equity ratio changes",
+   "A debt-financed buyback leaves the share price unchanged",
+   "Firm value is the same however the cash flows are split between debt and equity",
+   "Shifting from equity to cheaper debt raises firm value",
+   "Investors can create or undo leverage on their own account"
+  ],
+  "answer": 3,
+  "explanation": "Under MM I (no taxes) value is independent of leverage, so replacing equity with cheaper debt does not raise V: the equity just becomes riskier and its required return rises. The other four statements are all consequences of the same arbitrage argument.",
+  "source": "generated",
+  "ref": "L09 s11-20"
+ },
+ {
+  "id": "q16-1015",
+  "concept": "c16-mm1-no-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Calloway Ltd. is all-equity with 5,000 shares at $40 each. With no taxes it borrows $60,000 and uses all of it to repurchase shares. What is the share price after the buyback?",
+  "options": [
+   "$28.00",
+   "$40.00",
+   "$57.14",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "V is still $200,000 under MM I, so equity falls to $140,000 and 3,500 shares remain: $140,000/3,500 = $40.00. $28.00 forgets that shares left the market (140,000/5,000); $57.14 divides the whole firm value, including the debt, by the remaining shares.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 5"
+ },
+ {
+  "id": "q16-1016",
+  "concept": "c16-mm1-no-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Firm L has $300,000 of debt at 8% and $500,000 of equity. Firm U has identical operations, no debt, and is worth $800,000; there are no taxes. An investor holds 4% of L's shares. How can she get the same cash flows from U?",
+  "options": [
+   "Buy $32,000 of U and lend $12,000 at 8%",
+   "Buy $20,000 of U and borrow nothing",
+   "Buy $32,000 of U, borrowing $12,000",
+   "Buy $32,000 of U and borrow nothing",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Her 4% of L's equity costs $20,000 and is exposed to 4% of L's debt ($12,000). Buying 4% of U costs $32,000, so she must borrow $12,000 to replicate L's leverage, leaving a net outlay of $20,000. Lending would unlever her instead, and buying $20,000 of U with no loan gives a less risky payoff than L's shares.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 8"
+ },
+ {
+  "id": "q16-1017",
+  "concept": "c16-mm1-no-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly contrasts MM Proposition I without taxes and with corporate taxes?",
+  "options": [
+   "Without taxes V_L = V_U; with taxes V_L = V_U + D x T_C",
+   "Without taxes V_L rises with D; with taxes V_L = V_U",
+   "In both worlds V_L = V_U + D x T_C",
+   "With taxes V_L falls as D rises, because interest is a cost"
+  ],
+  "answer": 0,
+  "explanation": "With no taxes the pie size is fixed and leverage only slices it differently. With corporate tax the government's slice shrinks by T_C x interest, so value rises by the present value of that shield, D x T_C.",
+  "source": "generated",
+  "ref": "L09 s22-31"
+ },
+ {
+  "id": "q16-1018",
+  "concept": "c16-mm2-no-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A line plots the cost of equity against D/E with intercept k_U and slope (k_U - k_D), while the WACC stays at k_U. Which result is this?",
+  "options": [
+   "MM Proposition I without taxes",
+   "MM Proposition II without taxes",
+   "MM Proposition I with corporate taxes",
+   "The pecking-order theory",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "A cost of equity that rises linearly with leverage while the WACC is constant is MM Proposition II in a world without taxes. Proposition I is about firm value, not the cost of equity, and the with-tax version has a (1 - T_C) factor and a falling WACC.",
+  "source": "generated",
+  "ref": "L09 s17-20"
+ },
+ {
+  "id": "q16-1019",
+  "concept": "c16-mm2-no-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "Debt is cheaper than equity. Why does replacing equity with debt not lower the WACC when there are no taxes?",
+  "options": [
+   "Debtholders raise their required return on debt by exactly the amount the firm saved",
+   "The remaining equity is riskier, so k_E rises just enough to offset the saving",
+   "The weight of equity rises as debt is added, which offsets the savings",
+   "In practice the cost of debt is no lower than the cost of equity for most firms"
+  ],
+  "answer": 1,
+  "explanation": "The same business risk is spread over fewer equity dollars, so k_E rises by (k_U - k_D) D/E, which exactly cancels the saving from the cheaper debt: WACC = k_U. The cost of debt does not have to change, and the equity weight actually falls as debt is added.",
+  "source": "generated",
+  "ref": "L09 s17-20"
+ },
+ {
+  "id": "q16-1020",
+  "concept": "c16-mm2-no-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "After a recapitalisation a firm's cost of equity rises from 11.0% to 12.6%, but its WACC stays at 9.0% (no taxes). What does this show?",
+  "options": [
+   "Shareholders are worse off, because their required return went up",
+   "The firm's business risk has risen with the new debt",
+   "Higher k_E is compensation for financial risk, not a loss",
+   "The new debt must be riskier than the old debt",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Under MM II the higher k_E is the price of the extra financial risk, and it exactly offsets the cheaper debt, so the WACC (the return the firm's assets must earn, set by business risk) and the firm's value are unchanged. A higher required return alone says nothing about shareholder wealth.",
+  "source": "generated",
+  "ref": "L09 s17-20"
+ },
+ {
+  "id": "q16-1021",
+  "concept": "c16-mm2-no-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly separates business risk from financial risk?",
+  "options": [
+   "Business risk comes from operations and sets k_U; financial risk comes from debt",
+   "Business risk comes from the use of debt financing; financial risk comes from the firm's operations",
+   "Both depend only on the debt-equity ratio",
+   "Financial risk sets k_U; business risk sets the (k_U - k_D) D/E term"
+  ],
+  "answer": 0,
+  "explanation": "Business risk is the risk of the assets and sets k_U (and the asset beta). Financial risk is the extra risk equity bears because of debt and is the (k_U - k_D) D/E term in MM II, which depends only on D/E and the gap between k_U and k_D.",
+  "source": "generated",
+  "ref": "L09 s17-20"
+ },
+ {
+  "id": "q16-1022",
+  "concept": "c16-mm2-no-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about MM Proposition II without taxes is NOT correct?",
+  "options": [
+   "The cost of equity rises linearly with D/E",
+   "The cost of equity equals k_U for a firm with no debt",
+   "The WACC rises with D/E because both k_E and k_D rise",
+   "The slope of the k_E line against D/E is (k_U - k_D)",
+   "At D/E = 1 the cost of equity is 2 k_U - k_D"
+  ],
+  "answer": 2,
+  "explanation": "The WACC stays constant at k_U: rising k_E is offset by the shift of weight toward the cheaper debt. The other statements are all correct, including k_E = k_U + (k_U - k_D)(1) = 2 k_U - k_D at D/E = 1.",
+  "source": "generated",
+  "ref": "L09 s17-20"
+ },
+ {
+  "id": "q16-1023",
+  "concept": "c16-mm2-no-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Firms P and Q have the same k_U = 12% and no taxes. P can borrow at 5% and Q at 8%. Both use D/E = 0.5. Which pair gives their costs of equity?",
+  "options": [
+   "P 14.0%, Q 15.5%",
+   "P 15.5%, Q 14.0%",
+   "P 12.0%, Q 12.0%",
+   "P 19.0%, Q 16.0%"
+  ],
+  "answer": 1,
+  "explanation": "k_E = k_U + (k_U - k_D) D/E: P = 12 + 7 x 0.5 = 15.5%; Q = 12 + 4 x 0.5 = 14.0%. Cheaper debt means a bigger gap, so the equity of the firm with the cheaper debt carries the larger premium. The swapped pair reverses that; 19.0 and 16.0 use D/E = 1 instead of 0.5.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 9"
+ },
+ {
+  "id": "q16-1024",
+  "concept": "c16-mm2-no-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "formula",
+  "difficulty": 2,
+  "stem": "With no taxes, which expression gives the cost of equity of a levered firm?",
+  "options": [
+   "k_U - (k_U - k_D) D/E",
+   "k_U + (k_U - k_D) D/V",
+   "k_U + (1 - T_C)(k_U - k_D) D/E",
+   "k_U + (k_U - k_D) D/E",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "MM II without taxes is k_E = k_U + (k_U - k_D) D/E: it uses D/E, not D/V, adds the premium, and has no (1 - T_C) factor because T_C = 0.",
+  "source": "generated",
+  "ref": "L09 s17-20"
+ },
+ {
+  "id": "q16-1025",
+  "concept": "c16-beta-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "The beta that reflects only the business risk of a firm's operations, as if the firm had no debt, is the:",
+  "options": [
+   "Equity (levered) beta",
+   "Debt beta",
+   "Asset beta",
+   "Portfolio beta",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The asset beta (beta_A, or beta_U) measures business risk only. The equity beta adds financial risk from leverage, and the debt beta is the systematic risk of the bonds, usually assumed zero.",
+  "source": "generated",
+  "ref": "L09 s19, s36"
+ },
+ {
+  "id": "q16-1026",
+  "concept": "c16-beta-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly contrasts a firm's asset beta and its equity beta when it has debt?",
+  "options": [
+   "The asset beta is higher, because it includes the debt's risk as well",
+   "The two are equal whatever the debt-equity ratio",
+   "The equity beta is higher: it adds financial risk to business risk",
+   "The equity beta is lower, because debt is cheaper than equity"
+  ],
+  "answer": 2,
+  "explanation": "With safe debt, beta_E = beta_A (1 + D/E) > beta_A: the same business risk is carried by a smaller equity base. The asset beta is the value-weighted average of the debt and equity betas, so it lies below the equity beta.",
+  "source": "generated",
+  "ref": "L09 s19, s36"
+ },
+ {
+  "id": "q16-1027",
+  "concept": "c16-beta-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does a firm's equity beta rise as it borrows more, even though its assets are unchanged?",
+  "options": [
+   "Lenders demand a higher beta on every bond they hold, which passes to shares",
+   "Debt is cheaper than equity, so the weighted average beta of the firm falls",
+   "Debtholders' claim is (nearly) fixed, so equity bears the asset risk",
+   "Interest payments make the firm's sales more volatile from year to year",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Debtholders take a (nearly) fixed claim, so the equity absorbs the swings in asset value. beta_A = (D/V) beta_D + (E/V) beta_E with beta_D near 0 gives beta_E = beta_A/(E/V), which increases as E/V falls.",
+  "source": "generated",
+  "ref": "L09 s19"
+ },
+ {
+  "id": "q16-1028",
+  "concept": "c16-beta-leverage",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Westbrook Ltd. is a pure-play comparable with an equity beta of 1.62, a debt-equity ratio of 0.80 and a tax rate of 30%. Lakeshore Ltd., in the same business and taxed at 30%, will use a debt-equity ratio of 0.25. Assuming risk-free debt, what equity beta should Lakeshore use? Answer as a number (no units), to four decimals.",
+  "answer": 1.2202,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "1.62/(1+0.7*0.8)*(1+0.7*0.25)",
+  "steps": [
+   {
+    "label": "Unlevered beta beta_U = beta_E/(1 + (1 - T) D/E)",
+    "value": 1.0385,
+    "check": "1.62/(1+0.7*0.8)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Relevered beta at D/E = 0.25",
+    "value": 1.2202,
+    "check": "1.62/(1+0.7*0.8)*(1+0.7*0.25)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "beta_U = 1.62 / (1 + 0.70 x 0.80) = 1.62 / 1.56 = 1.03846",
+   "beta_E = 1.03846 x (1 + 0.70 x 0.25) = 1.03846 x 1.175 = 1.2202"
+  ],
+  "keystrokes": [
+   "0.70 x 0.80 + 1 = 1.56",
+   "1.62 / 1.56 = 1.03846",
+   "1 + 0.70 x 0.25 = 1.175",
+   "1.03846 x 1.175 = 1.2202"
+  ],
+  "errors": [
+   {
+    "id": "beta-no-tax-formula",
+    "label": "Used the no-tax formula (no 1 - T)",
+    "value": 1.125,
+    "check": "1.62/(1+0.8)*(1+0.25)",
+    "explain": "Taxes are given, so the factor is (1 - T) D/E, not D/E."
+   },
+   {
+    "id": "ignored-unlevering",
+    "label": "Relevered the comparable's equity beta without unlevering",
+    "value": 1.9035,
+    "check": "1.62*(1+0.7*0.25)",
+    "explain": "The comparable's beta already contains its own leverage; remove it first."
+   },
+   {
+    "id": "beta-direction",
+    "label": "Relevered by dividing",
+    "value": 0.8838,
+    "check": "1.62/(1+0.7*0.8)/(1+0.7*0.25)",
+    "explain": "Unlevering divides; relevering multiplies."
+   }
+  ],
+  "explanation": "Unlever with the comparable's own D/E, then relever with the target's D/E: 1.62 -> 1.0385 -> 1.2202.",
+  "source": "generated",
+  "ref": "L09 s36"
+ },
+ {
+  "id": "q16-1029",
+  "concept": "c16-beta-leverage",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Pennant Ltd. has an equity beta of 1.5 and a debt beta of 0.2. At market values it is financed 40% with debt and 60% with equity. What is its asset beta? Answer as a number (no units).",
+  "answer": 0.98,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "0.4*0.2+0.6*1.5",
+  "steps": [
+   {
+    "label": "Asset beta = (D/V) beta_D + (E/V) beta_E",
+    "value": 0.98,
+    "check": "0.4*0.2+0.6*1.5",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "beta_A = (D/V) beta_D + (E/V) beta_E",
+   "beta_A = 0.40 x 0.2 + 0.60 x 1.5 = 0.08 + 0.90 = 0.98"
+  ],
+  "keystrokes": [
+   "0.4 x 0.2 = 0.08",
+   "0.6 x 1.5 = 0.90",
+   "0.08 + 0.90 = 0.98"
+  ],
+  "errors": [
+   {
+    "id": "weights-swapped",
+    "label": "Swapped the weights",
+    "value": 0.72,
+    "check": "0.6*0.2+0.4*1.5",
+    "explain": "Debt's weight multiplies the debt beta and equity's weight multiplies the equity beta."
+   },
+   {
+    "id": "forgot-debt-term",
+    "label": "Dropped the debt term (beta_D treated as 0)",
+    "value": 0.9,
+    "check": "0.6*1.5",
+    "explain": "The debt beta is given as 0.2, so the shortcut beta_D = 0 does not apply."
+   },
+   {
+    "id": "unweighted-average",
+    "label": "Simple average of the two betas",
+    "value": 0.85,
+    "check": "(1.5+0.2)/2",
+    "explain": "The asset beta is a value-weighted, not a simple, average."
+   }
+  ],
+  "explanation": "The asset beta is the value-weighted average of the debt and equity betas: 0.98.",
+  "source": "generated",
+  "ref": "L09 s19"
+ },
+ {
+  "id": "q16-1030",
+  "concept": "c16-beta-leverage",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A comparable firm in the same business as ours has an equity beta of 1.2 and a debt-equity ratio of 0.5; there are no taxes and debt is risk-free. We will use a debt-equity ratio of 1.0. With a risk-free rate of 3% per annum and a market risk premium of 6%, what is our cost of equity? Answer in %.",
+  "answer": 12.6,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "(0.03+1.2/(1+0.5)*(1+1.0)*0.06)*100",
+  "steps": [
+   {
+    "label": "Asset beta = 1.2/(1 + 0.5)",
+    "value": 0.8,
+    "check": "1.2/(1+0.5)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.05
+    }
+   },
+   {
+    "label": "Our equity beta = beta_A (1 + 1.0)",
+    "value": 1.6,
+    "check": "1.2/(1+0.5)*(1+1.0)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.05
+    }
+   },
+   {
+    "label": "Cost of equity by CAPM (%)",
+    "value": 12.6,
+    "check": "(0.03+1.2/(1+0.5)*(1+1.0)*0.06)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "beta_A = 1.2 / (1 + 0.5) = 0.80",
+   "beta_E = 0.80 x (1 + 1.0) = 1.60",
+   "k_E = 3% + 1.60 x 6% = 12.6%"
+  ],
+  "keystrokes": [
+   "1.2 / 1.5 = 0.8",
+   "0.8 x 2 = 1.6",
+   "3 + 1.6 x 6 = 12.6"
+  ],
+  "errors": [
+   {
+    "id": "used-comparable-beta",
+    "label": "Used the comparable's equity beta unchanged",
+    "value": 10.2,
+    "check": "(0.03+1.2*0.06)*100",
+    "explain": "The comparable's leverage differs from ours, so its beta must be unlevered and relevered."
+   },
+   {
+    "id": "unlevered-only",
+    "label": "Stopped at the asset beta",
+    "value": 7.8,
+    "check": "(0.03+0.8*0.06)*100",
+    "explain": "That is the cost of capital for an all-equity firm, not for our D/E of 1.0."
+   },
+   {
+    "id": "beta-direction",
+    "label": "Relevered by dividing",
+    "value": 5.4,
+    "check": "(0.03+0.8/(1+1.0)*0.06)*100",
+    "explain": "Levering up multiplies the asset beta by (1 + D/E)."
+   }
+  ],
+  "explanation": "Unlever to 0.80, relever at D/E = 1.0 to 1.60, then use the CAPM: 12.6%.",
+  "source": "generated",
+  "ref": "L09 s36; L08 CAPM"
+ },
+ {
+  "id": "q16-1031",
+  "concept": "c16-beta-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A firm has an equity beta of 1.8 and a debt-equity ratio of 0.5. Its debt is risk-free and there are no taxes. What is its asset beta?",
+  "options": [
+   "0.90",
+   "1.35",
+   "1.80",
+   "2.70",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "beta_A = beta_E/(1 + D/E) = 1.8/1.5 = 1.20, which is not listed. 0.90 subtracts D/E from 1 instead of dividing; 1.35 divides by 1 + D/V; 1.80 is the unchanged equity beta; 2.70 relevers instead of unlevering.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 22"
+ },
+ {
+  "id": "q16-1032",
+  "concept": "c16-beta-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "An unlevered beta of 0.90 belongs to a business whose firm will use a debt-equity ratio of 1.5. Risk-free debt, corporate tax rate 40%. What is the equity beta?",
+  "options": [
+   "1.44",
+   "1.71",
+   "1.35",
+   "2.25",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "beta_E = beta_U (1 + (1 - T) D/E) = 0.90 x (1 + 0.6 x 1.5) = 0.90 x 1.9 = 1.71. Using T instead of 1 - T gives 1.44; omitting the tax shield effect (no-tax formula) gives 2.25; 1.35 drops the 1 (0.90 x 1.5).",
+  "source": "generated",
+  "ref": "L09 s36"
+ },
+ {
+  "id": "q16-1033",
+  "concept": "c16-beta-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A firm's equity beta is exactly equal to its asset beta, and its debt beta is zero. What does that tell you?",
+  "options": [
+   "Its debt is very risky",
+   "Its equity is risk-free",
+   "Its tax rate is zero",
+   "It has no debt",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "With beta_D = 0, beta_E = beta_A (1 + D/E), which equals beta_A only if D/E = 0: the firm has no debt. A tax rate of zero would remove the (1 - T) factor but not the leverage effect, and risk-free equity would have a beta of 0.",
+  "source": "generated",
+  "ref": "L09 s19"
+ },
+ {
+  "id": "q16-1034",
+  "concept": "c16-beta-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A firm wants a beta for a new division and has found a pure-play comparable with a different debt-equity ratio. What is the correct procedure?",
+  "options": [
+   "Use the comparable's equity beta directly, because the business risk is the same",
+   "Relever the comparable's equity beta at the target D/E, then unlever it",
+   "Unlever the comparable's beta at its own D/E, then relever at the target D/E",
+   "Unlever at the target D/E, then relever at the comparable's D/E"
+  ],
+  "answer": 2,
+  "explanation": "Business risk is in the asset beta. Strip out the comparable's own leverage (using its D/E) and then apply the division's target leverage. Using the equity beta directly mixes in the comparable's financial risk; the other orders use the wrong D/E at each step.",
+  "source": "generated",
+  "ref": "L09 s36"
+ },
+ {
+  "id": "q16-1035",
+  "concept": "c16-beta-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 3,
+  "stem": "Which statement about beta and leverage is NOT correct?",
+  "options": [
+   "With risk-free debt and no taxes, beta_E = beta_A (1 + D/E)",
+   "The asset beta is a value-weighted average of the debt and equity betas",
+   "Adding debt lowers the equity beta, because debt is cheaper than equity",
+   "With taxes and zero debt beta, beta_E = beta_U (1 + (1 - T) D/E)",
+   "The equity beta rises with D/E even if the assets are unchanged"
+  ],
+  "answer": 2,
+  "explanation": "Adding debt raises the equity beta: the cheaper financing is more than offset in risk terms by the extra leverage that remaining equity carries. The other four statements restate the formulas on the sheet and their consequence.",
+  "source": "generated",
+  "ref": "L09 s19, s36"
+ },
+ {
+  "id": "q16-1036",
+  "concept": "c16-interest-tax-shield",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A firm's tax bill is lower every year by 30% of the interest it pays on its bonds. This saving is called the:",
+  "options": [
+   "CCA tax shield",
+   "Interest tax shield",
+   "Capital gains exclusion",
+   "Dividend tax credit",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Interest is deductible, so each dollar of interest saves T_C dollars of tax: that is the interest tax shield. The CCA shield comes from deductible depreciation, not financing.",
+  "source": "generated",
+  "ref": "L09 s21-24"
+ },
+ {
+  "id": "q16-1037",
+  "concept": "c16-interest-tax-shield",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly distinguishes the yearly interest tax saving from the value of the shield on permanent debt?",
+  "options": [
+   "The yearly saving is D x T_C and the value is k_D x D x T_C",
+   "The yearly saving is k_D x D x T_C and the value is D x T_C",
+   "The yearly saving is k_D x D x (1 - T_C) and the value is D x (1 - T_C)",
+   "They are the same number whatever the interest rate"
+  ],
+  "answer": 1,
+  "explanation": "The annual saving is the interest k_D D times T_C. For permanent debt this perpetuity is discounted at k_D, so the value is k_D D T_C / k_D = D T_C. Swapping them confuses a yearly flow with a stock of value.",
+  "source": "generated",
+  "ref": "L09 s22-25"
+ },
+ {
+  "id": "q16-1038",
+  "concept": "c16-interest-tax-shield",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "For permanent debt D at interest rate k_D and corporate tax rate T_C, which statement is NOT correct?",
+  "options": [
+   "The annual tax shield is k_D x D x T_C",
+   "The present value of the shield is D x T_C",
+   "Borrowing an extra amount of debt adds that amount times T_C of value",
+   "The present value of the shield rises when k_D rises",
+   "The shield is a perpetuity discounted at k_D"
+  ],
+  "answer": 3,
+  "explanation": "A higher k_D raises the annual shield but also the rate at which it is discounted, so k_D cancels and the present value stays D x T_C. The other statements are correct.",
+  "source": "generated",
+  "ref": "L09 s22-25"
+ },
+ {
+  "id": "q16-1039",
+  "concept": "c16-interest-tax-shield",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A tax-paying firm has $40 million of permanent debt at 6% and a corporate tax rate of 25%. What is the present value of its interest tax shield?",
+  "options": [
+   "$0.6 million",
+   "$2.4 million",
+   "$10.0 million",
+   "$30.0 million",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "PV = D x T_C = 40 x 25% = $10.0 million. $0.6M is the annual tax saving (2.4 x 25%); $2.4M is the yearly interest, not the shield; $30M multiplies by (1 - T_C), which is the debt's after-tax cost, not the shield.",
+  "source": "generated",
+  "ref": "L09 s22-25"
+ },
+ {
+  "id": "q16-1040",
+  "concept": "c16-interest-tax-shield",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Gridiron Ltd. has $60 million of permanent debt at 5% and a tax rate of 32%. It repays $15 million of that debt. By how much does the value of its interest tax shield change?",
+  "options": [
+   "-$0.24 million",
+   "+$4.8 million",
+   "-$10.2 million",
+   "-$4.8 million",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "The change in the shield's value is Delta D x T_C = -15 x 0.32 = -$4.8 million. -$0.24M is the change in the yearly saving (15 x 5% x 32%); -$10.2M multiplies by (1 - T_C); +$4.8M gets the sign wrong because less debt means a smaller shield.",
+  "source": "generated",
+  "ref": "L09 s22-25"
+ }
+]

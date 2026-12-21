@@ -1,5 +1,6 @@
 // Castra: the camp. Your legionary, rank, flame and water clock; one call to action; the shields on the palisade;
 // a peek at the war table; your legion on the parade ground; the campaign plan as a marching route.
+import { partsSection } from './parts.js';
 import { h, ring, fmtPct } from '../ui.js';
 import { icon } from '../icons.js';
 import { readiness, masteryLevel, dueCount, levelForXp } from '../engine.js';
@@ -86,7 +87,8 @@ export function render(app) {
     ground);
 
   const plan = planSection(app);
-  return h('div', { class: 'stack', style: { gap: '1.6rem' } }, hero, modes, legion, plan);
+  const parts = app.pack.parts ? partsSection(app) : null;   // an exam weighted by part (FIN 201 Final)
+  return h('div', { class: 'stack', style: { gap: '1.6rem' } }, hero, parts, modes, legion, plan);
 }
 
 function headline(r, counts, app) {

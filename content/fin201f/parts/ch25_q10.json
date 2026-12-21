@@ -1,0 +1,1024 @@
+[
+ {
+  "id": "q25-1001",
+  "concept": "c25-calls-puts",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why can the writer of a call lose far more than the premium received, while the holder of the call can never lose more than the premium paid?",
+  "options": [
+   "The holder must exercise whenever the call is in the money",
+   "The premium is refunded to the holder if the call expires worthless",
+   "The writer must sell at the strike whatever the share price does",
+   "The writer's premium is paid only when the holder exercises"
+  ],
+  "answer": 2,
+  "explanation": "Only the holder has a choice: the holder can let the call lapse and lose at most the premium, while the writer must sell at K even if the share has soared, so the writer's loss has no upper limit. The holder is never forced to exercise, and nothing is refunded.",
+  "source": "generated",
+  "ref": "L07 options"
+ },
+ {
+  "id": "q25-1002",
+  "concept": "c25-calls-puts",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "Shares of Aurora Paper trade at $27 and you expect a sharp fall. You want a position whose payoff grows as the price falls and that carries no obligation to trade. Which position fits?",
+  "options": [
+   "Long call",
+   "Short put",
+   "Short call",
+   "Long put",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "A long put gives the right to sell at K, so its payoff K − S rises as the share falls, and the holder may walk away. A short put also bets on a rise and carries an obligation to buy; a short call has an obligation and its payoff never increases when the price falls.",
+  "source": "generated",
+  "ref": "L07 s24"
+ },
+ {
+  "id": "q25-1003",
+  "concept": "c25-calls-puts",
+  "also": [],
+  "type": "tf",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "The holder of a put option is obliged to sell the underlying at the strike price whenever the price at expiry is below the strike.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "The holder of a put has a right to sell, not an obligation: the holder exercises only if that is worthwhile. The obligation to buy at the strike (if the put is exercised) belongs to the writer.",
+  "source": "generated",
+  "ref": "L07 s24"
+ },
+ {
+  "id": "q25-1004",
+  "concept": "c25-calls-puts",
+  "also": [
+   "c25-profit"
+  ],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You wrote 5 contracts of a call on Bow Valley Hardware (100 shares each) at a premium of $1.80 per share, and the calls expire out of the money. What is your profit?",
+  "options": [
+   "$9.00",
+   "−$900",
+   "$900",
+   "$180",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The writer keeps the premium when the holder walks away: 5 × 100 × $1.80 = $900. $9.00 forgets the 100 shares per contract, $180 forgets the number of contracts, and the sign is positive because the writer is the one who receives the premium.",
+  "source": "generated",
+  "ref": "L07 s26"
+ },
+ {
+  "id": "q25-1005",
+  "concept": "c25-calls-puts",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "A long call and a short put both gain when the share price rises. How do they differ?",
+  "options": [
+   "The long call carries an obligation to buy the shares at K; the short put does not",
+   "The short put's gain is capped at its premium, but the call's is not",
+   "The short put has an unlimited gain because the writer receives its premium",
+   "The long call is profitable only if the share price at expiry falls below K"
+  ],
+  "answer": 1,
+  "explanation": "The short put's best outcome is keeping the premium, whereas a long call's profit grows without limit as the price rises. The obligation is on the put's writer, not the call's holder, so saying the long call carries an obligation reverses the two.",
+  "source": "generated",
+  "ref": "L07 s28"
+ },
+ {
+  "id": "q25-1006",
+  "concept": "c25-calls-puts",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Which instrument obliges both parties to trade at a fixed price on a future date and costs nothing to enter?",
+  "options": [
+   "Long call",
+   "Short put",
+   "Long put",
+   "Written call",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "That description is a forward contract, which is not among the choices. Every option position involves a premium, and each option gives a right to one side only: the holder chooses, and the writer is obliged.",
+  "source": "generated",
+  "ref": "L07 s20"
+ },
+ {
+  "id": "q25-1007",
+  "concept": "c25-calls-puts",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does the holder of an option pay a premium to the writer?",
+  "options": [
+   "It is a deposit that the writer must return to the holder if the option expires unexercised",
+   "It pays the writer for the obligation, while the holder keeps the choice",
+   "It is paid only if the holder decides to exercise the option at expiry",
+   "It is the first instalment of the strike price, paid when the option is bought"
+  ],
+  "answer": 1,
+  "explanation": "The holder gets a right with no obligation, so the writer must be paid for taking the other side of that asymmetry. The premium is paid up front, is not refunded, and is not part of the strike price.",
+  "source": "generated",
+  "ref": "L07 s24"
+ },
+ {
+  "id": "q25-1008",
+  "concept": "c25-calls-puts",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Tess's payoff diagram at expiry is never positive and falls without limit as the share price rises. Which position is it?",
+  "options": [
+   "Short call",
+   "Long call",
+   "Short put",
+   "Long put",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "A short call pays −max(S_T − K, 0): zero below K, then more negative with every dollar the share rises. A short put also never pays positively, but its loss is limited to K because the share cannot fall below zero.",
+  "source": "generated",
+  "ref": "L07 s26"
+ },
+ {
+  "id": "q25-1009",
+  "concept": "c25-contracts-quotes",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Cascadia Brewing shares trade at $41.20. Its March 40 call (100 shares per contract) is quoted at $2.35. You buy 7 contracts. How much do you pay, ignoring commissions? Answer in $.",
+  "answer": 1645.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "7*100*2.35",
+  "steps": [
+   {
+    "label": "Cost of one contract: 100 × 2.35",
+    "value": 235.0,
+    "check": "100*2.35",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Cost of 7 contracts",
+    "value": 1645.0,
+    "check": "7*100*2.35",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "One contract covers 100 shares: 100 × $2.35 = $235",
+   "Seven contracts: 7 × $235 = $1,645"
+  ],
+  "keystrokes": [
+   "100 × 2.35 = 235",
+   "× 7 = 1645"
+  ],
+  "errors": [
+   {
+    "id": "forgot-contract-size",
+    "label": "Quoted price times contracts only",
+    "value": 16.45,
+    "check": "7*2.35",
+    "explain": "The quote is per share; a contract covers 100 shares."
+   },
+   {
+    "id": "forgot-number-of-contracts",
+    "label": "Priced a single contract",
+    "value": 235.0,
+    "check": "100*2.35",
+    "explain": "You bought 7 contracts, not one."
+   },
+   {
+    "id": "price-as-total",
+    "label": "Used the per-share quote",
+    "value": 2.35,
+    "check": "2.35",
+    "explain": "The $2.35 is a price per share, not the cost of the position."
+   }
+  ],
+  "explanation": "Cost = premium per share × 100 shares per contract × number of contracts = 2.35 × 100 × 7 = $1,645.",
+  "source": "generated",
+  "ref": "L07 s30"
+ },
+ {
+  "id": "q25-1010",
+  "concept": "c25-contracts-quotes",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A crude oil option contract covers 1,000 barrels. The quoted premium is $3.15 per barrel. How much do four contracts cost, ignoring commissions? Answer in $.",
+  "answer": 12600.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "4*1000*3.15",
+  "steps": [
+   {
+    "label": "Cost of one contract: 1000 × 3.15",
+    "value": 3150.0,
+    "check": "1000*3.15",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Cost of 4 contracts",
+    "value": 12600.0,
+    "check": "4*1000*3.15",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "One contract: 1,000 × $3.15 = $3,150",
+   "Four contracts: 4 × $3,150 = $12,600"
+  ],
+  "keystrokes": [
+   "1000 × 3.15 = 3150",
+   "× 4 = 12600"
+  ],
+  "errors": [
+   {
+    "id": "stock-contract-size",
+    "label": "Assumed 100 units per contract",
+    "value": 1260.0,
+    "check": "4*100*3.15",
+    "explain": "A crude oil contract covers 1,000 barrels, not the 100 shares of a stock option."
+   },
+   {
+    "id": "forgot-contract-size",
+    "label": "Quoted price times contracts only",
+    "value": 12.6,
+    "check": "4*3.15",
+    "explain": "The quote is per barrel; each contract covers 1,000 barrels."
+   },
+   {
+    "id": "forgot-number-of-contracts",
+    "label": "Priced a single contract",
+    "value": 3150.0,
+    "check": "1000*3.15",
+    "explain": "You bought four contracts."
+   }
+  ],
+  "explanation": "Cost = $3.15 per barrel × 1,000 barrels × 4 contracts = $12,600. The contract size depends on the underlying: 1,000 barrels here, usually 100 shares for stocks.",
+  "source": "generated",
+  "ref": "PRAC q15"
+ },
+ {
+  "id": "q25-1011",
+  "concept": "c25-contracts-quotes",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A trader spent $4,960 buying calls on Okanagan Cider at a quoted price of $1.60 per share (100 shares per contract), ignoring commissions. How many contracts did she buy?",
+  "answer": 31.0,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "4960/(100*1.60)",
+  "steps": [
+   {
+    "label": "Cost of one contract: 100 × 1.60",
+    "value": 160.0,
+    "check": "100*1.60",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Number of contracts",
+    "value": 31.0,
+    "check": "4960/(100*1.60)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "One contract costs 100 × $1.60 = $160",
+   "Contracts = $4,960 / $160 = 31"
+  ],
+  "keystrokes": [
+   "100 × 1.60 = 160",
+   "4960 ÷ 160 = 31"
+  ],
+  "errors": [
+   {
+    "id": "forgot-contract-size",
+    "label": "Divided by the per-share price only",
+    "value": 3100.0,
+    "check": "4960/1.60",
+    "explain": "That counts shares, not contracts: 3,100 shares is 31 contracts of 100."
+   },
+   {
+    "id": "size-only",
+    "label": "Divided by the contract size only",
+    "value": 49.6,
+    "check": "4960/100",
+    "explain": "The price of the option also matters: each contract costs 100 × $1.60."
+   }
+  ],
+  "explanation": "Each contract costs 100 × $1.60 = $160, so $4,960 buys 4,960/160 = 31 contracts (3,100 shares' worth of calls).",
+  "source": "generated",
+  "ref": "L07 s30"
+ },
+ {
+  "id": "q25-1012",
+  "concept": "c25-contracts-quotes",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "You write 9 contracts of a put on a stock (100 shares per contract) quoted at $0.95 per share. How much premium do you receive?",
+  "options": [
+   "$8.55",
+   "$95.00",
+   "−$855",
+   "$855",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Premium received = 9 × 100 × $0.95 = $855. $8.55 forgets the 100 shares, $95 forgets the nine contracts, and the writer receives (not pays) the premium, so the sign is positive.",
+  "source": "generated",
+  "ref": "L07 s30"
+ },
+ {
+  "id": "q25-1013",
+  "concept": "c25-contracts-quotes",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A hedger wants calls covering 2,400 shares of Pembina Grain, quoted at $0.60 per share (100 shares per contract). What is the total cost?",
+  "options": [
+   "$14.40",
+   "$60.00",
+   "$1,440",
+   "$144,000"
+  ],
+  "answer": 2,
+  "explanation": "2,400 shares is 24 contracts, and 24 × 100 × $0.60 = $1,440. $14.40 uses 24 contracts at $0.60 and forgets the 100 shares, and $60 is a single contract.",
+  "source": "generated",
+  "ref": "L07 s30"
+ },
+ {
+  "id": "q25-1014",
+  "concept": "c25-contracts-quotes",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "You paid $17,100 for crude oil calls quoted at $2.85 per barrel. Each contract covers 1,000 barrels. How many contracts did you buy?",
+  "options": [
+   "6,000",
+   "60",
+   "6",
+   "17.1",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "$17,100 / $2.85 = 6,000 barrels, which is 6 contracts of 1,000 barrels. 6,000 is the number of barrels, not contracts, and 60 wrongly treats a contract as 100 barrels.",
+  "source": "generated",
+  "ref": "PRAC q15"
+ },
+ {
+  "id": "q25-1015",
+  "concept": "c25-contracts-quotes",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A quote line reads: 'Aug 45 Put 2.30, volume 840, open interest 5,120'. Which number is the strike price?",
+  "options": [
+   "45",
+   "2.30",
+   "840",
+   "5,120",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "The 45 is the strike (the price at which the put can be exercised). The 2.30 is the premium per share, 840 is the number of contracts traded today and 5,120 is the number outstanding.",
+  "source": "generated",
+  "ref": "L07 s29"
+ },
+ {
+  "id": "q25-1016",
+  "concept": "c25-contracts-quotes",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why do exchanges list options with standardised sizes, strikes and expiry dates?",
+  "options": [
+   "Identical premiums are then guaranteed for every strike price and expiry date",
+   "Identical contracts trade easily and can be offset through a clearing house",
+   "Standard terms ensure that writers can never lose more than the premium",
+   "Standard terms make every listed option certain to expire in the money"
+  ],
+  "answer": 1,
+  "explanation": "Standardisation makes contracts interchangeable, so they are liquid, a writer can close out by buying a similar contract, and the clearing house can guarantee performance. It fixes the terms, not the prices, and it does nothing to cap a writer's loss.",
+  "source": "generated",
+  "ref": "L07 s31"
+ },
+ {
+  "id": "q25-1017",
+  "concept": "c25-contracts-quotes",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "The broker of an exchange-traded put writer asks her to add funds to her margin account after the share falls. What is the purpose of margin?",
+  "options": [
+   "It repays the holder the premium if the put is not exercised at expiry",
+   "It is the extra premium the writer owes to the holder when the share falls",
+   "It lowers the strike price that the writer would have to pay if exercised",
+   "It assures the clearing house the writer can meet the obligation"
+  ],
+  "answer": 3,
+  "explanation": "The writer is the party who might fail to perform, so the writer posts margin and the clearing house takes on the counterparty risk. Margin is a security deposit: it is neither the premium nor a change in the strike.",
+  "source": "generated",
+  "ref": "L07 s31"
+ },
+ {
+  "id": "q25-1018",
+  "concept": "c25-contracts-quotes",
+  "also": [],
+  "type": "tf",
+  "angle": "contrast",
+  "difficulty": 1,
+  "stem": "The strike price in an option quote is the price the holder pays to buy the option.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "The strike is the price at which the underlying can be bought (call) or sold (put) if the option is exercised. The price paid for the option itself is the premium.",
+  "source": "generated",
+  "ref": "L07 s29"
+ },
+ {
+  "id": "q25-1019",
+  "concept": "c25-american-european",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Which description fits a Bermudan option?",
+  "options": [
+   "It can be exercised on any day up to and including expiry",
+   "It can be exercised on certain specified dates only",
+   "It can be exercised only after an initial waiting period",
+   "It can be exercised only on the expiry date itself"
+  ],
+  "answer": 1,
+  "explanation": "A Bermudan option sits between the two standard styles: exercise is allowed on certain dates only. Any day up to expiry describes an American option, after a delay a Canary option, and at expiry only a European option.",
+  "source": "generated",
+  "ref": "L07 s27"
+ },
+ {
+  "id": "q25-1020",
+  "concept": "c25-american-european",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Which description fits a Canary option?",
+  "options": [
+   "It can be exercised on any trading day before expiry arrives",
+   "It can be exercised on a few set dates each year only",
+   "It can be exercised only after an initial waiting period",
+   "It can be exercised only on the expiry date itself",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "A Canary option cannot be exercised until an initial delay has passed, and can be exercised afterwards. Any day is American, certain dates is Bermudan and expiry only is European.",
+  "source": "generated",
+  "ref": "L07 s27"
+ },
+ {
+  "id": "q25-1021",
+  "concept": "c25-american-european",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A call on Rideau Steel can be exercised only on its expiry date, 20 June. What is its exercise style?",
+  "options": [
+   "American",
+   "Bermudan",
+   "Canary",
+   "European",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Exercise at expiry only is the definition of a European option. American would allow any earlier day, and the name has nothing to do with where the option is traded.",
+  "source": "generated",
+  "ref": "L07 s27"
+ },
+ {
+  "id": "q25-1022",
+  "concept": "c25-american-european",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "A hedging contract lets Calgary Wind Power exercise only on the 1st and 15th of each month until December. What style is it?",
+  "options": [
+   "American",
+   "Canary",
+   "European",
+   "Bermudan",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Exercise on a limited set of dates before expiry is a Bermudan option. It is not American (any day) or European (expiry only), and a Canary option has an initial delay instead of set dates.",
+  "source": "generated",
+  "ref": "L07 s27"
+ },
+ {
+  "id": "q25-1023",
+  "concept": "c25-american-european",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A trader wants the freedom to exercise a put on any day if bad news about Kodiak Mining arrives next month. Which style should she buy?",
+  "options": [
+   "European",
+   "Canary",
+   "Bermudan",
+   "American"
+  ],
+  "answer": 3,
+  "explanation": "Only an American option can be exercised on any day up to expiry. A European put would force her to wait for expiry, and Bermudan and Canary options restrict the dates.",
+  "source": "generated",
+  "ref": "L07 s27"
+ },
+ {
+  "id": "q25-1024",
+  "concept": "c25-american-european",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly separates an option's exercise style from where it trades?",
+  "options": [
+   "An American-style option can be listed on a European exchange",
+   "A European-style option can be listed only in Europe",
+   "American-style options can be exercised only in North America",
+   "European options are named for the currency of the strike"
+  ],
+  "answer": 0,
+  "explanation": "The labels describe when exercise is allowed, not geography. An American-style option can trade in Frankfurt and a European-style option in Toronto.",
+  "source": "generated",
+  "ref": "L07 s27"
+ },
+ {
+  "id": "q25-1025",
+  "concept": "c25-american-european",
+  "also": [],
+  "type": "tf",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "A European option cannot be sold to another investor before its expiry date.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "Exercise style limits when the holder may exercise, not whether the holder may sell the option. A European option can be traded at any time and is simply exercised only at expiry.",
+  "source": "generated",
+  "ref": "L07 s27"
+ },
+ {
+  "id": "q25-1026",
+  "concept": "c25-american-european",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "An American call and a European call on the same share have the same strike and expiry. The European call is quoted at $6.70 and the American call at $6.10. What does this show?",
+  "options": [
+   "Nothing unusual, because European options are worth more than American ones",
+   "Normal, because the American call's price falls by the cost of its early exercise right",
+   "An arbitrage: the American call has every European right, so it cannot be cheaper",
+   "Nothing can be said about the two prices without knowing the volatility"
+  ],
+  "answer": 2,
+  "explanation": "An American option holds every right of the European option plus the right to exercise early, so it is worth at least as much. Buying the cheaper American call and selling the dearer European call locks in a gain. Volatility affects both prices equally.",
+  "source": "generated",
+  "ref": "L07 s27"
+ },
+ {
+  "id": "q25-1027",
+  "concept": "c25-american-european",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Kodiak Mining shares trade at $44 and pay no dividends. An AMERICAN put on the shares has a $50 strike and six months to expiry, and the continuously compounded risk-free rate is 4%. What is the lowest price at which this put can trade without offering an arbitrage?",
+  "options": [
+   "$5.01",
+   "$6.00",
+   "$7.01",
+   "$0.00",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "An American put can be exercised at once for K − S = 50 − 44 = $6.00, so it can never trade below $6.00: if it did, you could buy the put and the share and exercise immediately for a riskless gain. That is stricter than the European bound Ke^(−rT) − S = 50e^(−0.02) − 44 = $5.01, which applies when exercise must wait until expiry. Compounding the strike forward gives $7.01, and $0 is only the floor every option shares.",
+  "source": "generated",
+  "ref": "L07 s50"
+ },
+ {
+  "id": "q25-1028",
+  "concept": "c25-american-european",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "In a binomial tree for a European put with K = $50, the share is $44 at the down node and the discounted expected value of continuing is $5.40. What is the put's value at that node?",
+  "options": [
+   "$6.00",
+   "$11.40",
+   "$0.60",
+   "$5.40",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "A European holder cannot exercise before expiry, so the node is worth the continuation value of $5.40. $6.00 is the early-exercise value, which only an American holder may take.",
+  "source": "generated",
+  "ref": "L07 s27"
+ },
+ {
+  "id": "q25-1029",
+  "concept": "c25-american-european",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "When a European option is priced on a binomial tree, why is exercise checked only at the final nodes?",
+  "options": [
+   "Early exercise is never valuable for any kind of option",
+   "The risk-neutral probability is zero at every node before expiry",
+   "A European holder has no right to exercise before expiry",
+   "Share prices at the earlier nodes cannot be observed or modelled"
+  ],
+  "answer": 2,
+  "explanation": "The style of the contract fixes the exercise dates, so for a European option only expiry matters. For an American option, early exercise can be worth more and must be tested at every node.",
+  "source": "generated",
+  "ref": "L07 s27"
+ },
+ {
+  "id": "q25-1030",
+  "concept": "c25-american-european",
+  "also": [],
+  "type": "mc",
+  "angle": "formula",
+  "difficulty": 2,
+  "stem": "The Black–Scholes formula on the formula sheet prices options of which exercise style?",
+  "options": [
+   "Bermudan",
+   "American, with early exercise checked daily",
+   "European",
+   "Canary"
+  ],
+  "answer": 2,
+  "explanation": "The sheet's Black–Scholes formula assumes exercise only at expiry, so it prices European options. American options need a binomial tree that checks early exercise at each step.",
+  "source": "generated",
+  "ref": "L07 s56"
+ },
+ {
+  "id": "q25-1031",
+  "concept": "c25-moneyness",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Boreal Telecom shares trade at $39.60 and its $45 put is quoted at $7.10. What is the put's time value per share? Answer in $.",
+  "answer": 1.7,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "7.10-(45-39.60)",
+  "steps": [
+   {
+    "label": "Intrinsic value: 45 − 39.60",
+    "value": 5.4,
+    "check": "45-39.60",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Time value: premium − intrinsic",
+    "value": 1.7,
+    "check": "7.10-(45-39.60)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "The put is in the money: intrinsic value = K − S = 45 − 39.60 = $5.40",
+   "Time value = 7.10 − 5.40 = $1.70"
+  ],
+  "keystrokes": [
+   "45 − 39.60 = 5.40",
+   "7.10 − 5.40 = 1.70"
+  ],
+  "errors": [
+   {
+    "id": "price-as-time-value",
+    "label": "Treated the whole premium as time value",
+    "value": 7.1,
+    "check": "7.10",
+    "explain": "An in-the-money put also has intrinsic value."
+   },
+   {
+    "id": "call-formula-for-put",
+    "label": "Used S − K for the put",
+    "value": 12.5,
+    "check": "7.10-(39.60-45)",
+    "explain": "A put's intrinsic value is K − S; S − K is negative and the intrinsic value is never negative."
+   },
+   {
+    "id": "intrinsic-as-time-value",
+    "label": "Reported the intrinsic value",
+    "value": 5.4,
+    "check": "45-39.60",
+    "explain": "That is what exercise pays now, not the extra the market charges for time."
+   }
+  ],
+  "explanation": "Time value = premium − intrinsic value = 7.10 − (45 − 39.60) = $1.70.",
+  "source": "generated",
+  "ref": "L07 s32"
+ },
+ {
+  "id": "q25-1032",
+  "concept": "c25-moneyness",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Coast Mountain Lumber shares trade at $62.30. Its $60 call is quoted at $4.85. What is the total time value of 8 contracts of 100 shares? Answer in $.",
+  "answer": 2040.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "8*100*(4.85-(62.30-60))",
+  "steps": [
+   {
+    "label": "Intrinsic value per share: 62.30 − 60",
+    "value": 2.3,
+    "check": "62.30-60",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Time value per share",
+    "value": 2.55,
+    "check": "4.85-(62.30-60)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Time value of 8 contracts",
+    "value": 2040.0,
+    "check": "8*100*(4.85-(62.30-60))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Intrinsic value = 62.30 − 60 = $2.30",
+   "Time value = 4.85 − 2.30 = $2.55 per share",
+   "8 contracts: 8 × 100 × 2.55 = $2,040"
+  ],
+  "keystrokes": [
+   "62.30 − 60 = 2.30",
+   "4.85 − 2.30 = 2.55",
+   "× 800 = 2040"
+  ],
+  "errors": [
+   {
+    "id": "forgot-contract-size",
+    "label": "Time value per share",
+    "value": 2.55,
+    "check": "4.85-(62.30-60)",
+    "explain": "The question asks for 8 contracts of 100 shares."
+   },
+   {
+    "id": "call-put-swapped",
+    "label": "Used K − S for the call",
+    "value": 5720.0,
+    "check": "8*100*(4.85+(62.30-60))",
+    "explain": "A call's intrinsic value is S − K = +2.30; subtracting a negative inflated the time value."
+   },
+   {
+    "id": "premium-as-time-value",
+    "label": "Used the whole premium",
+    "value": 3880.0,
+    "check": "8*100*4.85",
+    "explain": "The call is in the money, so part of the premium is intrinsic value."
+   }
+  ],
+  "explanation": "A call's intrinsic value is S − K = $2.30; time value = 4.85 − 2.30 = $2.55 per share; × 800 shares = $2,040.",
+  "source": "generated",
+  "ref": "L07 s32"
+ },
+ {
+  "id": "q25-1033",
+  "concept": "c25-moneyness",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A put with K = $30 on a share trading at $34.20 is quoted at $0.70. What is its time value per share?",
+  "options": [
+   "$4.90",
+   "$0",
+   "$3.50",
+   "$0.70",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "The put is out of the money (S > K), so its intrinsic value is max(30 − 34.20, 0) = 0 and the whole $0.70 is time value. $4.90 lets the intrinsic value go negative (−$4.20), which is not allowed.",
+  "source": "generated",
+  "ref": "L07 s32"
+ },
+ {
+  "id": "q25-1034",
+  "concept": "c25-moneyness",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A call with K = $70 on a share trading at $76.50 is quoted at $8.20. What are its intrinsic value and time value per share?",
+  "options": [
+   "Intrinsic $8.20; time value $0",
+   "Intrinsic $6.50; time value $14.70",
+   "Intrinsic $1.70; time value $6.50",
+   "Intrinsic $6.50; time value $1.70"
+  ],
+  "answer": 3,
+  "explanation": "Intrinsic value = 76.50 − 70 = $6.50, and time value = 8.20 − 6.50 = $1.70. Treating the whole price as intrinsic value forgets the time value, and adding the two numbers instead of subtracting gives $14.70.",
+  "source": "generated",
+  "ref": "L07 s32"
+ },
+ {
+  "id": "q25-1035",
+  "concept": "c25-moneyness",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "A $50 call on a share trading at $50 has time left to expiry. Which statement about it is NOT correct?",
+  "options": [
+   "It is at the money today",
+   "Its intrinsic value is zero today",
+   "Its whole price is time value today",
+   "Exercising now would earn a gain"
+  ],
+  "answer": 3,
+  "explanation": "Exercising an at-the-money call pays S − K = 0, so there is no gain from exercising. Because the intrinsic value is zero, the option's whole price is time value, reflecting the chance that the share rises before expiry.",
+  "source": "generated",
+  "ref": "L07 s32"
+ },
+ {
+  "id": "q25-1036",
+  "concept": "c25-moneyness",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "A share trades at $41. Its $45 call is quoted at $0.85 and its $45 put at $5.20. Which reading is correct?",
+  "options": [
+   "Call: $0.85 intrinsic. Put: $5.20 time value",
+   "Call: −$4 intrinsic. Put: $5.20 intrinsic",
+   "Call: $4 intrinsic, $0.85 time value. Put: all time value",
+   "Call: all time value. Put: $4 intrinsic, $1.20 time value"
+  ],
+  "answer": 3,
+  "explanation": "The call is out of the money (41 < 45), so its $0.85 is all time value. The put is in the money: intrinsic value 45 − 41 = $4 and time value 5.20 − 4 = $1.20. Intrinsic value is never negative.",
+  "source": "generated",
+  "ref": "L07 s32"
+ },
+ {
+  "id": "q25-1037",
+  "concept": "c25-moneyness",
+  "also": [],
+  "type": "tf",
+  "angle": "formula",
+  "difficulty": 1,
+  "stem": "An out-of-the-money option has a negative intrinsic value.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "Intrinsic value is max(S − K, 0) for a call and max(K − S, 0) for a put, so it is zero (not negative) when the option is out of the money. The whole premium is then time value.",
+  "source": "generated",
+  "ref": "L07 s32"
+ },
+ {
+  "id": "q25-1038",
+  "concept": "c25-moneyness",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "You paid $4.10 for a $60 call. At expiry the share is $62. Which statement is correct?",
+  "options": [
+   "Exercising pays $2.00, so the loss is $2.10 instead of $4.10",
+   "Exercising is not worthwhile, because the option cost more than it pays",
+   "Exercising gives a profit of $2.00, because the option is in the money",
+   "Letting the call expire is better, because the premium is already spent"
+  ],
+  "answer": 0,
+  "explanation": "The $4.10 premium is sunk, so the only question is whether exercising adds value: it pays 62 − 60 = $2, cutting the loss from $4.10 to $2.10. In the money does not mean profitable, but it does mean exercise.",
+  "source": "generated",
+  "ref": "L07 s33"
+ },
+ {
+  "id": "q25-1039",
+  "concept": "c25-payoffs",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "At expiry, a position's payoff is zero for every share price below $40 and rises dollar for dollar above $40. Which position is it?",
+  "options": [
+   "Long put with K = $40",
+   "Short call with K = $40",
+   "Long call with K = $40",
+   "Short put with K = $40",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Zero below K and S_T − K above K is max(S_T − K, 0), a long call. The short call is the mirror image (zero, then falling), and the puts pay when the price is below K.",
+  "source": "generated",
+  "ref": "L07 s26"
+ },
+ {
+  "id": "q25-1040",
+  "concept": "c25-payoffs",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "At expiry the share price is well below the strike. Compare the payoffs (before premiums) of a long put and a short call with the same strike K.",
+  "options": [
+   "The put pays zero; the short call pays S_T − K to the holder",
+   "Both pay K − S_T to their owners",
+   "Both pay zero because neither is exercised",
+   "The put pays K − S_T; the short call pays zero"
+  ],
+  "answer": 3,
+  "explanation": "Below K the long put pays K − S_T and the short call is not exercised, so it pays nothing. Both positions gain from a falling price once the premium is considered, but only the put has a payoff that increases when S_T falls.",
+  "source": "generated",
+  "ref": "L07 s26"
+ }
+]

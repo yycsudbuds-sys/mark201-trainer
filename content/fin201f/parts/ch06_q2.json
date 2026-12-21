@@ -1,0 +1,1632 @@
+[
+ {
+  "id": "q06-041",
+  "concept": "c06-apr-ear",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Investment A pays $900 at the end of every month for 10 years into an account earning 6.6% compounded monthly. Investment B is a lump sum invested today at 6.2% compounded continuously for the same 10 years. How much must you put into B today for it to be worth as much as A after 10 years? Answer in $.",
+  "answer": 81979.51,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(900/(0.066/12)*((1+0.066/12)**120-1))*exp(-0.062*10)",
+  "steps": [
+   {
+    "label": "FV of A after 120 months",
+    "value": 152394.0,
+    "check": "(900/(0.066/12)*((1+0.066/12)**120-1))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Lump sum for B = FV_A × e^(−0.062 × 10)",
+    "value": 81979.51,
+    "check": "(900/(0.066/12)*((1+0.066/12)**120-1))*exp(-0.062*10)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "FV_A = 900 × [(1 + 0.066/12)^120 − 1]/(0.066/12) = $152,394.00",
+   "Continuous compounding: FV = PV × e^(qT), so PV = 152,394.00 × e^(−0.062 × 10) = 152,394.00 × 0.537944 = $81,979.51"
+  ],
+  "keystrokes": [
+   "N = 120, I/Y = 6.6 ÷ 12, PMT = −900, PV = 0, CPT FV → 152394.00",
+   "0.62 +/− e^x = 0.537944;  × 152394.00 = 81979.51"
+  ],
+  "errors": [
+   {
+    "id": "continuous-as-ear",
+    "label": "Discounted at 6.2% per annum effective",
+    "value": 83506.97,
+    "check": "(900/(0.066/12)*((1+0.066/12)**120-1))/1.062**10",
+    "explain": "Continuous compounding at 6.2% is an EAR of e^0.062 − 1 = 6.40%, so the discount factor is e^(−0.62)."
+   },
+   {
+    "id": "wrong-m",
+    "label": "Discounted with monthly compounding",
+    "value": 82110.46,
+    "check": "(900/(0.066/12)*((1+0.066/12)**120-1))/(1+0.062/12)**120",
+    "explain": "B compounds continuously, not monthly."
+   },
+   {
+    "id": "wrong-rate",
+    "label": "Discounted at A's rate",
+    "value": 78765.04,
+    "check": "(900/(0.066/12)*((1+0.066/12)**120-1))*exp(-0.066*10)",
+    "explain": "B earns 6.2%, so discount at B's rate."
+   }
+  ],
+  "explanation": "Value A at year 10 ($152,394.00), then discount at B's continuous rate: 152,394.00 × e^(−0.62) = $81,979.51. Continuous compounding gives the highest EAR for a stated rate, so B needs the least money up front.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 49"
+ },
+ {
+  "id": "q06-042",
+  "concept": "c06-apr-ear",
+  "also": [
+   "c06-loan-payment"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A finance company quotes 16.2% on one-year loans: borrow $15,000, owe $2,430 of interest, and repay the $17,430 total in 12 equal monthly instalments of $1,452.50. Is the rate really 16.2%? Find the monthly rate, the APR that would legally have to be quoted, and the EAR. Answer the EAR in % per annum to 4 decimals.",
+  "answer": 32.7522,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "((1.023890394)**12-1)*100",
+  "steps": [
+   {
+    "label": "Monthly rate R (CPT I/Y with PV = 15000, PMT = −1452.50, N = 12), %",
+    "value": 2.389039,
+    "check": "2.3890394",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Check: PV of 12 instalments at R ($)",
+    "value": 15000.0,
+    "check": "1452.5/0.023890394*(1-1.023890394**-12)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1.0
+    }
+   },
+   {
+    "label": "APR = 12 × R",
+    "value": 28.6685,
+    "check": "12*2.3890394",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "EAR = (1 + R)^12 − 1",
+    "value": 32.7522,
+    "check": "((1.023890394)**12-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "Solve 15,000 = 1,452.50/R × [1 − 1/(1 + R)^12]: R = 2.389039% per month",
+   "APR = 12 × 2.389039% = 28.6685%",
+   "EAR = 1.02389039^12 − 1 = 32.7522%. The 16.2% 'add-on' rate charges interest on the full $15,000 all year although the balance falls every month."
+  ],
+  "keystrokes": [
+   "N = 12, PV = 15000, PMT = −1452.50, FV = 0, CPT I/Y → 2.389039",
+   "× 12 = 28.6685 (APR);  1.02389039 y^x 12 − 1 → 32.7522%"
+  ],
+  "errors": [
+   {
+    "id": "quoted-add-on-rate",
+    "label": "Accepted the quoted 16.2%",
+    "value": 16.2,
+    "check": "16.2",
+    "explain": "Add-on interest is charged on the original amount for the whole year, so the true rate is much higher."
+   },
+   {
+    "id": "apr-for-ear",
+    "label": "Gave the APR",
+    "value": 28.6685,
+    "check": "12*2.3890394",
+    "explain": "28.6685% is the APR; the EAR compounds the monthly rate."
+   }
+  ],
+  "explanation": "With add-on interest you pay interest on $15,000 for a full year while repaying it monthly. The monthly IRR is 2.389%, so the legal APR is 28.6685% and the EAR 32.7522%, about double the advertised 16.2%.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 51"
+ },
+ {
+  "id": "q06-043",
+  "concept": "c06-amortization-table",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Kestrel Supply borrows $64,000 for five years at 6.5% per annum, repaid in equal annual instalments. Using an amortization schedule, find the interest in year 3 and the total interest over the loan. Enter the steps; answer the total interest in $.",
+  "answer": 13003.05,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "5*(64000*0.065/(1-1.065**-5))-64000",
+  "steps": [
+   {
+    "label": "Annual payment",
+    "value": 15400.61,
+    "check": "(64000*0.065/(1-1.065**-5))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Balance after year 2",
+    "value": 40788.14,
+    "check": "64000*1.065**2-(64000*0.065/(1-1.065**-5))*2.065",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Interest in year 3 = 6.5% × that balance",
+    "value": 2651.23,
+    "check": "0.065*(64000*1.065**2-(64000*0.065/(1-1.065**-5))*2.065)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Total interest = 5 × PMT − 64,000",
+    "value": 13003.05,
+    "check": "5*(64000*0.065/(1-1.065**-5))-64000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.02
+    }
+   }
+  ],
+  "solution": [
+   "PMT = 64,000 × 0.065/(1 − 1.065^−5) = $15,400.61",
+   "Year 1: interest 4,160.00, principal 11,240.61, balance 52,759.39; Year 2: interest 3,429.36, principal 11,971.25, balance 40,788.14",
+   "Year 3: interest = 0.065 × 40,788.14 = $2,651.23",
+   "Total interest = 5 × 15,400.61 − 64,000 = $13,003.05 (4,160.00 + 3,429.36 + 2,651.23 + 1,822.52 + 939.94)"
+  ],
+  "keystrokes": [
+   "N = 5, I/Y = 6.5, PV = 64000, FV = 0, CPT PMT → −15400.61",
+   "2nd AMORT: P1 = 3, P2 = 3 → INT = 2651.23;  P1 = 1, P2 = 5 → INT = 13003.05"
+  ],
+  "errors": [
+   {
+    "id": "equal-principal-schedule",
+    "label": "Used equal principal repayments",
+    "value": 12480.0,
+    "check": "0.065*(64000+51200+38400+25600+12800)",
+    "explain": "That is the interest when $12,800 of principal is repaid each year; this loan has equal payments."
+   },
+   {
+    "id": "original-balance",
+    "label": "Charged interest on $64,000 every year",
+    "value": 20800.0,
+    "check": "5*0.065*64000",
+    "explain": "Interest each year is on the falling opening balance."
+   }
+  ],
+  "explanation": "With equal payments of $15,400.61 the interest falls each year (year 3: $2,651.23). Total interest is simply the payments minus the principal, $13,003.05, more than an equal-principal schedule because principal is repaid more slowly at first.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 55"
+ },
+ {
+  "id": "q06-044",
+  "concept": "c06-loan-types",
+  "also": [
+   "c06-amortization-table"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Suppose Kestrel Supply's $64,000, five-year, 6.5% loan instead repays $12,800 of principal each year plus interest on the opening balance. What is the year-3 payment, and what is the total interest over the loan? Answer the total interest in $.",
+  "answer": 12480.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "0.065*(64000+51200+38400+25600+12800)",
+  "steps": [
+   {
+    "label": "Opening balance in year 3",
+    "value": 38400.0,
+    "check": "64000-2*12800",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Interest in year 3",
+    "value": 2496.0,
+    "check": "0.065*(64000-2*12800)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Total payment in year 3",
+    "value": 15296.0,
+    "check": "12800+0.065*(64000-2*12800)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Total interest over 5 years",
+    "value": 12480.0,
+    "check": "0.065*(64000+51200+38400+25600+12800)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Opening balances: 64,000; 51,200; 38,400; 25,600; 12,800",
+   "Year 3: interest = 0.065 × 38,400 = $2,496; payment = 12,800 + 2,496 = $15,296",
+   "Total interest = 0.065 × (64,000 + 51,200 + 38,400 + 25,600 + 12,800) = 0.065 × 192,000 = $12,480"
+  ],
+  "keystrokes": [
+   "64000 − 2 × 12800 = 38400;  × 0.065 = 2496;  + 12800 = 15296",
+   "192000 × 0.065 = 12480"
+  ],
+  "errors": [
+   {
+    "id": "equal-payment-schedule",
+    "label": "Used the equal-payment schedule",
+    "value": 13003.05,
+    "check": "5*(64000*0.065/(1-1.065**-5))-64000",
+    "explain": "$13,003.05 is the total interest with equal annual payments; here principal falls by $12,800 each year."
+   },
+   {
+    "id": "original-balance",
+    "label": "Charged interest on $64,000 every year",
+    "value": 20800.0,
+    "check": "5*0.065*64000",
+    "explain": "Interest is on the opening balance, which falls by $12,800 a year."
+   }
+  ],
+  "explanation": "With equal principal repayments the payment falls each year (year 3: $15,296) and total interest is $12,480, less than the $13,003.05 of the equal-payment loan because the balance is paid down faster early on.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 56"
+ },
+ {
+  "id": "q06-045",
+  "concept": "c06-loan-types",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You arrange to borrow $30,000 for one year at 13.5% 'discount interest': the lender deducts the $4,050 of interest up front, hands you $25,950, and you repay $30,000 in one year. What rate are you really paying? Answer in % per annum to 4 decimals.",
+  "answer": 15.6069,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "(30000/25950-1)*100",
+  "steps": [
+   {
+    "label": "Cash received = 30,000 − 4,050",
+    "value": 25950.0,
+    "check": "30000-0.135*30000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Effective rate = 30,000/25,950 − 1",
+    "value": 15.6069,
+    "check": "(30000/25950-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "You receive PV = $25,950 and repay FV = $30,000 in one year: a pure discount loan",
+   "R = FV/PV − 1 = 30,000/25,950 − 1 = 15.6069% p.a."
+  ],
+  "keystrokes": [
+   "30000 ÷ 25950 = 1.156069",
+   "− 1 → 15.6069%"
+  ],
+  "errors": [
+   {
+    "id": "quoted-rate",
+    "label": "Accepted the quoted 13.5%",
+    "value": 13.5,
+    "check": "13.5",
+    "explain": "The interest is taken from the cash you receive, so you pay $4,050 for the use of only $25,950."
+   },
+   {
+    "id": "average-balance",
+    "label": "Divided the interest by the average of the two amounts",
+    "value": 14.4772,
+    "check": "4050/((30000+25950)/2)*100",
+    "explain": "The rate is the interest relative to the cash you actually received."
+   }
+  ],
+  "explanation": "Discount interest turns the loan into a pure discount loan: you get $25,950 now and pay back $30,000. The true rate is 30,000/25,950 − 1 = 15.6069%, not 13.5%.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 60"
+ },
+ {
+  "id": "q06-046",
+  "concept": "c06-refinancing",
+  "also": [
+   "c06-loan-types"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Coulee Bank quotes a one-year $10,000 loan at 8.9% plus 1.5 points. A point is 1% of the loan amount, paid to the lender up front, and the loan is repaid with 8.9% interest after one year. What rate are you actually paying? Answer in % per annum to 4 decimals.",
+  "answer": 10.5584,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "(10000*1.089/(10000-150)-1)*100",
+  "steps": [
+   {
+    "label": "Cash received = 10,000 − 1.5% × 10,000",
+    "value": 9850.0,
+    "check": "10000-0.015*10000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Repayment after one year",
+    "value": 10890.0,
+    "check": "10000*1.089",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Effective rate",
+    "value": 10.5584,
+    "check": "(10000*1.089/(10000-150)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "Points paid up front = 0.015 × 10,000 = $150, so you receive $9,850",
+   "You repay 10,000 × 1.089 = $10,890",
+   "R = 10,890/9,850 − 1 = 10.5584% p.a."
+  ],
+  "keystrokes": [
+   "10890 ÷ 9850 = 1.105584",
+   "− 1 → 10.5584%"
+  ],
+  "errors": [
+   {
+    "id": "points-added",
+    "label": "Added the points to the rate",
+    "value": 10.4,
+    "check": "8.9+1.5",
+    "explain": "Points reduce the cash you receive; the rate must be computed on $9,850."
+   },
+   {
+    "id": "quoted-rate",
+    "label": "Ignored the points",
+    "value": 8.9,
+    "check": "8.9",
+    "explain": "The $150 paid up front is part of the cost of borrowing."
+   }
+  ],
+  "explanation": "Points are an up-front cost: you receive $9,850 and repay $10,890, so the effective rate is 10.5584%, above both 8.9% and 8.9% + 1.5%.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 62"
+ },
+ {
+  "id": "q06-047",
+  "concept": "c06-refinancing",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A one-year loan is quoted at 11% plus 2.5 points (each point is 1% of the loan, paid up front). What is the effective rate, and does it depend on the size of the loan?",
+  "options": [
+   "13.8462%, and it is the same for any loan size",
+   "13.8462%, but it falls as the loan gets larger",
+   "11.0000%, because points are a fee and not interest",
+   "13.5000%, and it is the same for any loan size"
+  ],
+  "answer": 0,
+  "explanation": "For every $1 borrowed you receive $0.975 and repay $1.11, so the rate is 1.11/0.975 − 1 = 13.8462%. Both amounts scale with the loan, so the size cancels out. Adding the points to the rate (13.5%) ignores that they reduce the cash received.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 63"
+ },
+ {
+  "id": "q06-048",
+  "concept": "c06-refinancing",
+  "also": [
+   "c06-canadian-mortgage"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "You will borrow $380,000 on a 30-year Canadian mortgage (semi-annual compounding, monthly payments). The lender offers 5.2%, or 4.9% if you pay points up front (1 point = 1% of the loan). If you keep the mortgage for the full 30 years, how many points, at most, would you pay? Answer in points to 4 decimals.",
+  "answer": 3.2903,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "(380000-(380000*(1.0245**(1/6)-1)/(1-1.0245**(-60)))/(1.026**(1/6)-1)*(1-1.026**(-60)))/380000*100",
+  "steps": [
+   {
+    "label": "Monthly rate at 5.2% (%)",
+    "value": 0.428712,
+    "check": "(1.026**(1/6)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "Monthly rate at 4.9% (%)",
+    "value": 0.404226,
+    "check": "(1.0245**(1/6)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "Payment at 4.9%",
+    "value": 2005.39,
+    "check": "(380000*(1.0245**(1/6)-1)/(1-1.0245**(-60)))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Value of those payments at the 5.2% rate",
+    "value": 367496.73,
+    "check": "(380000*(1.0245**(1/6)-1)/(1-1.0245**(-60)))/(1.026**(1/6)-1)*(1-1.026**(-60))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1.0
+    }
+   },
+   {
+    "label": "Maximum points = (380,000 − value)/380,000 × 100",
+    "value": 3.2903,
+    "check": "(380000-(380000*(1.0245**(1/6)-1)/(1-1.0245**(-60)))/(1.026**(1/6)-1)*(1-1.026**(-60)))/380000*100",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "r(5.2%) = 1.026^(1/6) − 1 = 0.428712% per month; r(4.9%) = 1.0245^(1/6) − 1 = 0.404226% per month",
+   "Payment at 4.9%: 380,000 × 0.00404226/(1 − 1.00404226^−360) = $2,005.39",
+   "At the 5.2% rate those payments are worth 2,005.39/0.00428712 × (1 − 1.00428712^−360) = $367,496.73: a 5.2% lender would lend only that much for them",
+   "Points worth paying = 380,000 − 367,496.73 = $12,503.27 = 3.2903% of the loan, so at most 3.2903 points"
+  ],
+  "keystrokes": [
+   "1.0245 y^x (1 ÷ 6) − 1 = 0.00404226;  N = 360, PV = 380000, CPT PMT → −2005.39",
+   "I/Y = 0.428712, CPT PV → 367496.73;  (380000 − 367496.73) ÷ 3800 = 3.2903"
+  ],
+  "errors": [
+   {
+    "id": "cdn-divided-by-12",
+    "label": "Used APR/12 monthly rates",
+    "value": 3.348,
+    "check": "(380000-(380000*(0.049/12)/(1-(1+0.049/12)**-360))/(0.052/12)*(1-(1+0.052/12)**-360))/380000*100",
+    "explain": "Canadian mortgage rates compound semi-annually; the monthly rate is (1 + APR/2)^(1/6) − 1."
+   },
+   {
+    "id": "undiscounted-savings",
+    "label": "Added up the payment savings without discounting",
+    "value": 6.4638,
+    "check": "((380000*(1.026**(1/6)-1)/(1-1.026**(-60)))-(380000*(1.0245**(1/6)-1)/(1-1.0245**(-60))))*360/380000*100",
+    "explain": "Savings spread over 30 years are worth much less today; discount them at the loan rate."
+   }
+  ],
+  "explanation": "Buying the rate down is worth the PV, at the 5.2% rate, of the lower payments: the 4.9% payments are worth $367,496.73 to a 5.2% lender, so the most you would pay up front is $12,503.27, or 3.2903 points.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 64"
+ },
+ {
+  "id": "q06-049",
+  "concept": "c06-refinancing",
+  "also": [
+   "c06-canadian-mortgage"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "You will borrow $380,000 on a 30-year Canadian mortgage (semi-annual compounding, monthly payments) at 5.2%, or at 4.9% if you pay points up front (1 point = 1% of the loan). You expect to sell the house after 8 years and repay the remaining balance then. What is the maximum number of points you would pay now? Answer in points to 4 decimals.",
+  "answer": 1.8045,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "(380000-((380000*(1.0245**(1/6)-1)/(1-1.0245**(-60)))/(1.026**(1/6)-1)*(1-1.026**(-16))+((380000*(1.0245**(1/6)-1)/(1-1.0245**(-60)))/(1.0245**(1/6)-1)*(1-1.0245**(-44)))*1.026**(-16)))/380000*100",
+  "steps": [
+   {
+    "label": "Payment at 4.9%",
+    "value": 2005.39,
+    "check": "(380000*(1.0245**(1/6)-1)/(1-1.0245**(-60)))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Balance at 4.9% after 96 payments",
+    "value": 325085.99,
+    "check": "((380000*(1.0245**(1/6)-1)/(1-1.0245**(-60)))/(1.0245**(1/6)-1)*(1-1.0245**(-44)))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1.0
+    }
+   },
+   {
+    "label": "Value at 5.2% of 96 payments plus that balance",
+    "value": 373143.01,
+    "check": "((380000*(1.0245**(1/6)-1)/(1-1.0245**(-60)))/(1.026**(1/6)-1)*(1-1.026**(-16))+((380000*(1.0245**(1/6)-1)/(1-1.0245**(-60)))/(1.0245**(1/6)-1)*(1-1.0245**(-44)))*1.026**(-16))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1.0
+    }
+   },
+   {
+    "label": "Maximum points",
+    "value": 1.8045,
+    "check": "(380000-((380000*(1.0245**(1/6)-1)/(1-1.0245**(-60)))/(1.026**(1/6)-1)*(1-1.026**(-16))+((380000*(1.0245**(1/6)-1)/(1-1.0245**(-60)))/(1.0245**(1/6)-1)*(1-1.0245**(-44)))*1.026**(-16)))/380000*100",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "Monthly rates: 0.404226% (4.9%) and 0.428712% (5.2%); payment at 4.9% = $2,005.39",
+   "After 96 payments the 4.9% balance is the PV of the 264 payments left: $325,085.99",
+   "What you will pay on the 4.9% loan (96 payments, then the balance) is worth, at 5.2%: 2,005.39/0.00428712 × (1 − 1.00428712^−96) + 325,085.99/1.00428712^96 = $373,143.01",
+   "Maximum points = (380,000 − 373,143.01)/380,000 = 1.8045% → 1.8045 points"
+  ],
+  "keystrokes": [
+   "N = 264, I/Y = 0.404226, PMT = −2005.39, CPT PV → 325085.99",
+   "N = 96, I/Y = 0.428712, PMT = −2005.39, FV = −325085.99, CPT PV → 373143.01"
+  ],
+  "errors": [
+   {
+    "id": "forgot-balance",
+    "label": "Counted only the 96 payment savings",
+    "value": 1.4106,
+    "check": "((380000*(1.026**(1/6)-1)/(1-1.026**(-60)))/(1.026**(1/6)-1)*(1-1.026**(-16))-(380000*(1.0245**(1/6)-1)/(1-1.0245**(-60)))/(1.026**(1/6)-1)*(1-1.026**(-16)))/380000*100",
+    "explain": "The 4.9% loan also leaves a smaller balance to repay at year 8; include it."
+   },
+   {
+    "id": "full-term-horizon",
+    "label": "Valued the savings over 30 years",
+    "value": 3.2903,
+    "check": "(380000-(380000*(1.0245**(1/6)-1)/(1-1.0245**(-60)))/(1.026**(1/6)-1)*(1-1.026**(-60)))/380000*100",
+    "explain": "You keep the loan for only 8 years, so savings after year 8 do not count."
+   }
+  ],
+  "explanation": "Over 8 years you pay 96 lower payments and then a lower balance. Valued at the 5.2% rate, that package is worth $373,143.01, so the buy-down is worth $6,856.99 or 1.8045 points, much less than over the full 30 years.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 65"
+ },
+ {
+  "id": "q06-050",
+  "concept": "c06-refinancing",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You owe $12,000 on a card charging 19.9% APR (monthly compounding) and pay $300 a month. If you move the balance to a card at 9.9% APR and keep the same $300 payment, how many months earlier is it cleared? Enter the months on each card; answer the difference to 2 decimals.",
+  "answer": 17.45,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "ln(1/(1-12000*0.199/12/300))/ln(1+0.199/12)-(ln(1/(1-12000*0.099/12/300))/ln(1+0.099/12))",
+  "steps": [
+   {
+    "label": "Months to pay off at 19.9% APR",
+    "value": 66.19,
+    "check": "ln(1/(1-12000*0.199/12/300))/ln(1+0.199/12)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Months to pay off at 9.9% APR",
+    "value": 48.74,
+    "check": "ln(1/(1-12000*0.099/12/300))/ln(1+0.099/12)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Months saved",
+    "value": 17.45,
+    "check": "ln(1/(1-12000*0.199/12/300))/ln(1+0.199/12)-(ln(1/(1-12000*0.099/12/300))/ln(1+0.099/12))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.02
+    }
+   }
+  ],
+  "solution": [
+   "Old card: R = 19.9%/12 = 1.658333%; N = ln[1/(1 − 12,000 × 0.01658333/300)]/ln(1.01658333) = 66.19 months",
+   "New card: R = 9.9%/12 = 0.825%; N = ln[1/(1 − 12,000 × 0.00825/300)]/ln(1.00825) = 48.74 months",
+   "Months saved = 66.19 − 48.74 = 17.45 months"
+  ],
+  "keystrokes": [
+   "I/Y = 19.9 ÷ 12, PV = 12000, PMT = −300, FV = 0, CPT N → 66.19",
+   "I/Y = 9.9 ÷ 12, CPT N → 48.74"
+  ],
+  "errors": [
+   {
+    "id": "ignored-interest",
+    "label": "Divided the balance by the payment for both cards",
+    "value": 0.0,
+    "check": "12000/300-12000/300",
+    "explain": "Without interest both cards take 40 months; interest is what makes them differ."
+   },
+   {
+    "id": "apr-as-ear",
+    "label": "Treated the annual rates as EARs",
+    "value": 13.92,
+    "check": "ln(1/(1-12000*(1.199**(1/12)-1)/300))/ln(1.199**(1/12))-ln(1/(1-12000*(1.099**(1/12)-1)/300))/ln(1.099**(1/12))",
+    "explain": "Card rates are APRs with monthly compounding: divide by 12."
+   }
+  ],
+  "explanation": "Solve each card for N with the same $300 payment: 66.19 months at 1.658333% a month versus 48.74 months at 0.825%, so the transfer saves 17.45 months.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 69"
+ },
+ {
+  "id": "q06-051",
+  "concept": "c06-refinancing",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "You can leave a $12,000 credit-card balance at 19.9% APR, or move it to a card at 9.9% APR that adds a 3% transfer fee to the balance ($12,360). Both compound monthly and you pay $300 a month either way. How many months sooner is the balance paid off with the new card?",
+  "options": [
+   "15.64 months",
+   "17.45 months",
+   "1.81 months",
+   "19.23 months",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Old card: 66.19 months. New card on $12,360 at 0.825% a month: N = ln[1/(1 − 12,360 × 0.00825/300)]/ln(1.00825) = 50.55 months. Saving = 66.19 − 50.55 = 15.64 months. 17.45 months ignores the fee; 1.81 months is only the extra time the fee costs; 19.23 months subtracts the fee from the balance instead of adding it.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 69"
+ },
+ {
+  "id": "q06-052",
+  "concept": "c06-balance-outstanding",
+  "also": [
+   "c06-canadian-mortgage"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Peace River Farms arranges a $1,850,000 Canadian mortgage on farmland at 5.4% (semi-annual compounding), with monthly payments over a 30-year amortization. The mortgage has a seven-year balloon: the balance must be paid off after 84 payments. How big will the balloon payment be? Answer in $.",
+  "answer": 1638041.67,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1.0
+  },
+  "check": "(1850000*(1.027**(1/6)-1)/(1-1.027**(-60)))/(1.027**(1/6)-1)*(1-1.027**(-46))",
+  "steps": [
+   {
+    "label": "Monthly rate = (1 + 5.4%/2)^(1/6) − 1 (%)",
+    "value": 0.445019,
+    "check": "(1.027**(1/6)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "Monthly payment (N = 360)",
+    "value": 10319.41,
+    "check": "(1850000*(1.027**(1/6)-1)/(1-1.027**(-60)))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Balloon = PV of the 276 payments left",
+    "value": 1638041.67,
+    "check": "(1850000*(1.027**(1/6)-1)/(1-1.027**(-60)))/(1.027**(1/6)-1)*(1-1.027**(-46))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1.0
+    }
+   }
+  ],
+  "solution": [
+   "r = 1.027^(1/6) − 1 = 0.445019% per month",
+   "PMT = 1,850,000 × 0.00445019/(1 − 1.00445019^−360) = $10,319.41",
+   "After 84 payments, 276 are left: balloon = 10,319.41/0.00445019 × (1 − 1.00445019^−276) = $1,638,041.67"
+  ],
+  "keystrokes": [
+   "1.027 y^x (1 ÷ 6) − 1 = 0.00445019;  N = 360, PV = 1850000, CPT PMT → −10319.41",
+   "N = 276, FV = 0, CPT PV → 1638041.67"
+  ],
+  "errors": [
+   {
+    "id": "cdn-divided-by-12",
+    "label": "Used 5.4%/12 per month",
+    "value": 1639942.14,
+    "check": "(1850000*(0.054/12)/(1-(1+0.054/12)**-360))/(0.054/12)*(1-(1+0.054/12)**-276)",
+    "explain": "A Canadian mortgage's monthly rate comes from semi-annual compounding."
+   },
+   {
+    "id": "paid-count-for-remaining",
+    "label": "PV of the 84 payments made",
+    "value": 721923.02,
+    "check": "(1850000*(1.027**(1/6)-1)/(1-1.027**(-60)))/(1.027**(1/6)-1)*(1-1.027**(-14))",
+    "explain": "The balloon is the PV of the 276 payments that will no longer be made."
+   },
+   {
+    "id": "ignored-interest",
+    "label": "Subtracted 84 payments from the principal",
+    "value": 983169.82,
+    "check": "1850000-84*(1850000*(1.027**(1/6)-1)/(1-1.027**(-60)))",
+    "explain": "Most of each early payment is interest, so the balance falls much less."
+   }
+  ],
+  "explanation": "A balloon is the balance still owed: the PV of the 276 remaining payments at the Canadian monthly rate, $1,638,041.67. After seven years less than 12% of the principal has been repaid.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 71"
+ },
+ {
+  "id": "q06-053",
+  "concept": "c06-periodic-rate",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A court finds for a former employee of Ridgeback Ltd. and awards back salary of $48,000 for the year before last and $51,000 for the year just ended, salary of $54,000 a year for the next five years, $120,000 in damages and $15,000 in legal costs. Salary is paid in equal amounts at the end of each month, and the interest rate is an EAR of 6.2%. What lump sum settles the award today? Answer in $.",
+  "answer": 472436.74,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(4000*0.062/(1.062**(1/12)-1)*1.062)+(4250*0.062/(1.062**(1/12)-1))+(4500/(1.062**(1/12)-1)*(1-1.062**-5))+135000",
+  "steps": [
+   {
+    "label": "Monthly rate = 1.062^(1/12) − 1 (%)",
+    "value": 0.502541,
+    "check": "(1.062**(1/12)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "Back pay from two years ago, valued today",
+    "value": 52408.84,
+    "check": "(4000*0.062/(1.062**(1/12)-1)*1.062)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Back pay from last year, valued today",
+    "value": 52433.51,
+    "check": "(4250*0.062/(1.062**(1/12)-1))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "PV of five years of future monthly salary",
+    "value": 232594.39,
+    "check": "(4500/(1.062**(1/12)-1)*(1-1.062**-5))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Settlement = sum + 120,000 + 15,000",
+    "value": 472436.74,
+    "check": "(4000*0.062/(1.062**(1/12)-1)*1.062)+(4250*0.062/(1.062**(1/12)-1))+(4500/(1.062**(1/12)-1)*(1-1.062**-5))+135000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "r = 1.062^(1/12) − 1 = 0.502541% per month (an EAR is never divided by 12)",
+   "Two years ago: 12 × $4,000; FV at that year-end = 4,000 × (1.062 − 1)/r = $49,349.19; grown one more year: × 1.062 = $52,408.84",
+   "Last year: 12 × $4,250; FV today = 4,250 × 0.062/r = $52,433.51",
+   "Future: PV of 60 × $4,500 = 4,500/r × (1 − 1.062^−5) = $232,594.39",
+   "Total = 52,408.84 + 52,433.51 + 232,594.39 + 120,000 + 15,000 = $472,436.74"
+  ],
+  "keystrokes": [
+   "1.062 y^x (1 ÷ 12) − 1 = 0.00502541 (store as r)",
+   "N = 12, I/Y = 0.502541, PMT = −4000, CPT FV → 49349.19;  × 1.062",
+   "N = 12, PMT = −4250, CPT FV → 52433.51;  N = 60, PMT = −4500, FV = 0, CPT PV → 232594.39"
+  ],
+  "errors": [
+   {
+    "id": "ear-divided-by-12",
+    "label": "Used 6.2%/12 as the monthly rate",
+    "value": 471661.91,
+    "check": "4000*((1+0.062/12)**12-1)/(0.062/12)*(1+0.062/12)**12+4250*((1+0.062/12)**12-1)/(0.062/12)+4500/(0.062/12)*(1-(1+0.062/12)**-60)+135000",
+    "explain": "6.2% is an EAR, so the monthly rate is 1.062^(1/12) − 1."
+   },
+   {
+    "id": "back-pay-not-compounded",
+    "label": "Added back pay at face value",
+    "value": 466594.39,
+    "check": "48000+51000+(4500/(1.062**(1/12)-1)*(1-1.062**-5))+135000",
+    "explain": "Past salary is owed with interest from when it should have been paid."
+   },
+   {
+    "id": "annual-not-monthly",
+    "label": "Treated salaries as annual lump sums",
+    "value": 463211.36,
+    "check": "48000*1.062+51000+54000/0.062*(1-1.062**-5)+135000",
+    "explain": "Salary arrives monthly, so use the monthly rate and monthly payments."
+   }
+  ],
+  "explanation": "Convert the EAR to a monthly rate (0.502541%), grow the back pay to today, discount the future salary, and add the fixed amounts: $472,436.74.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 61"
+ },
+ {
+  "id": "q06-054",
+  "concept": "c06-periodic-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A court award adds back pay of about $100,000 (compounded forward to today) to future salary of $270,000 spread over the next five years (discounted to today), plus fixed amounts. As the plaintiff, would you rather the court used a higher or a lower interest rate?",
+  "options": [
+   "A higher rate, because every part of the award, past and future, grows at that rate",
+   "A lower rate, because the larger future salary is discounted at it",
+   "A higher rate, because the back pay is compounded at that rate",
+   "It makes no difference, because the fixed amounts dominate"
+  ],
+  "answer": 1,
+  "explanation": "A higher rate raises the value of the back pay (compounded forward) but lowers the PV of the future salary (discounted). The future salary is the bigger and longer piece, so its loss dominates: the plaintiff prefers a lower rate. The fixed amounts do not depend on the rate at all.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 61"
+ },
+ {
+  "id": "q06-055",
+  "concept": "c06-fisher-real-rate",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Economists at Prairie Bank estimate a real rate of 1.8% per annum and expected inflation of 2.9% per annum. What nominal yield should a one-year Government of Canada treasury bill offer? Answer in % per annum to 4 decimals.",
+  "answer": 4.7522,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "(1.018*1.029-1)*100",
+  "steps": [
+   {
+    "label": "1 + R_NOM = (1 + R_REAL)(1 + R_INF)",
+    "value": 1.047522,
+    "check": "1.018*1.029",
+    "unit": "",
+    "tolerance": {
+     "abs": 1e-06
+    }
+   },
+   {
+    "label": "R_NOM",
+    "value": 4.7522,
+    "check": "(1.018*1.029-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "(1 + R_NOM) = (1 + R_INF)(1 + R_REAL) = 1.029 × 1.018 = 1.047522",
+   "R_NOM = 4.7522% p.a."
+  ],
+  "keystrokes": [
+   "1.018 × 1.029 = 1.047522",
+   "− 1 → 4.7522%"
+  ],
+  "errors": [
+   {
+    "id": "simple-fisher",
+    "label": "Added the two rates",
+    "value": 4.7,
+    "check": "1.8+2.9",
+    "explain": "Adding drops the cross term 1.8% × 2.9%; the exact relation multiplies growth factors."
+   },
+   {
+    "id": "fisher-inverted",
+    "label": "Divided the growth factors",
+    "value": 1.0806,
+    "check": "(1.029/1.018-1)*100",
+    "explain": "To go from real to nominal, multiply by (1 + R_INF); dividing removes inflation instead."
+   }
+  ],
+  "explanation": "Nominal rates compensate for inflation by compounding: 1.018 × 1.029 − 1 = 4.7522%. The quick sum 4.7% is the textbook's approximation, not the answer.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 13"
+ },
+ {
+  "id": "q06-056",
+  "concept": "c06-fisher-real-rate",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A fund at Kananaskis Asset Management returned 10.85% last year while consumer prices rose 3.15%. What was the fund's real return? Answer in % per annum to 4 decimals.",
+  "answer": 7.4649,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "(1.1085/1.0315-1)*100",
+  "steps": [
+   {
+    "label": "R_REAL = (1 + R_NOM)/(1 + R_INF) − 1",
+    "value": 7.4649,
+    "check": "(1.1085/1.0315-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "R_REAL = 1.1085/1.0315 − 1 = 1.0746486 − 1 = 7.4649% p.a."
+  ],
+  "keystrokes": [
+   "1.1085 ÷ 1.0315 = 1.0746486",
+   "− 1 → 7.4649%"
+  ],
+  "errors": [
+   {
+    "id": "simple-fisher",
+    "label": "Subtracted inflation",
+    "value": 7.7,
+    "check": "10.85-3.15",
+    "explain": "7.70% is only the approximation."
+   },
+   {
+    "id": "fisher-inverted",
+    "label": "Divided the wrong way",
+    "value": -6.9463,
+    "check": "(1.0315/1.1085-1)*100",
+    "explain": "Purchasing power grows by (1 + R_NOM)/(1 + R_INF)."
+   },
+   {
+    "id": "multiplied-fisher",
+    "label": "Multiplied the growth factors",
+    "value": 14.3418,
+    "check": "(1.1085*1.0315-1)*100",
+    "explain": "Multiplying adds inflation instead of removing it."
+   }
+  ],
+  "explanation": "Divide, don't subtract: 1.1085/1.0315 − 1 = 7.4649%. The subtraction shortcut (7.70%) overstates the real return by about a quarter point.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 15"
+ },
+ {
+  "id": "q06-057",
+  "concept": "c06-fisher-real-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "One-year treasury bills yield 4.3% per annum and inflation is running at 2.6% per annum. Which pair gives the approximate real rate and then the exact real rate?",
+  "options": [
+   "1.6569% approximate, 1.7000% exact",
+   "1.7000% approximate, 7.0118% exact",
+   "1.7000% approximate, 1.6569% exact",
+   "1.7000% both ways, since the cross term is zero",
+   "6.9000% approximate, 7.0118% exact"
+  ],
+  "answer": 2,
+  "explanation": "Approximate: 4.3% − 2.6% = 1.70%. Exact: 1.043/1.026 − 1 = 1.6569%. The exact real rate is a little lower because the approximation ignores the cross term. 7.0118% multiplies the growth factors and 6.90% adds the rates, both adding inflation instead of removing it. The cross term is small but never zero when both rates are positive.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 12"
+ },
+ {
+  "id": "q06-058",
+  "concept": "c06-fisher-real-rate",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A bond fund is expected to return 11.4% next year. An analyst at Harbourfront Capital forecasts its real return at 7.5%. What inflation forecast is built into her numbers? Answer in % per annum to 4 decimals.",
+  "answer": 3.6279,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "(1.114/1.075-1)*100",
+  "steps": [
+   {
+    "label": "R_INF = (1 + R_NOM)/(1 + R_REAL) − 1",
+    "value": 3.6279,
+    "check": "(1.114/1.075-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "(1 + R_NOM) = (1 + R_INF)(1 + R_REAL), so R_INF = 1.114/1.075 − 1 = 3.6279% p.a."
+  ],
+  "keystrokes": [
+   "1.114 ÷ 1.075 = 1.036279",
+   "− 1 → 3.6279%"
+  ],
+  "errors": [
+   {
+    "id": "simple-fisher",
+    "label": "Subtracted the real rate",
+    "value": 3.9,
+    "check": "11.4-7.5",
+    "explain": "3.9% is the approximation; the relation multiplies growth factors."
+   },
+   {
+    "id": "multiplied-fisher",
+    "label": "Multiplied the growth factors",
+    "value": 19.755,
+    "check": "(1.114*1.075-1)*100",
+    "explain": "Solve for inflation by dividing 1.114 by 1.075."
+   }
+  ],
+  "explanation": "The Fisher relation can be solved for any one of the three rates: R_INF = 1.114/1.075 − 1 = 3.6279%.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 14"
+ },
+ {
+  "id": "q06-059",
+  "concept": "c06-real-cash-flows",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Your retirement goal is $1.8 million of today's purchasing power, 35 years from now. Your portfolio earns 9.6% per annum nominal and inflation is 3.2% per annum. What constant real (today's-dollar) deposit at each year-end reaches the goal? Answer in $ (today's dollars).",
+  "answer": 15472.76,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "1800000*(1.096/1.032-1)/((1+(1.096/1.032-1))**35-1)",
+  "steps": [
+   {
+    "label": "Real rate = 1.096/1.032 − 1",
+    "value": 6.2016,
+    "check": "(1.096/1.032-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Real annual deposit = FV × R_REAL/[(1 + R_REAL)^35 − 1]",
+    "value": 15472.76,
+    "check": "1800000*(1.096/1.032-1)/((1+(1.096/1.032-1))**35-1)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "The goal is in real dollars, so work in real terms: R_REAL = 1.096/1.032 − 1 = 6.2016% p.a.",
+   "FV of a 35-year annuity: 1,800,000 = PMT × [(1.062016)^35 − 1]/0.062016",
+   "PMT = $15,472.76 per year in today's dollars (each nominal deposit is this amount grown by 3.2% a year)"
+  ],
+  "keystrokes": [
+   "1.096 ÷ 1.032 − 1 = 0.0620155 → I/Y = 6.20155",
+   "N = 35, FV = 1800000, PV = 0, CPT PMT → −15472.76"
+  ],
+  "errors": [
+   {
+    "id": "nominal-real-mix",
+    "label": "Used the nominal rate on the real target",
+    "value": 7279.38,
+    "check": "1800000*0.096/(1.096**35-1)",
+    "explain": "A real goal must be matched with real deposits and the real rate."
+   },
+   {
+    "id": "simple-fisher",
+    "label": "Used 9.6% − 3.2% as the real rate",
+    "value": 14827.9,
+    "check": "1800000*0.064/(1.064**35-1)",
+    "explain": "The real rate is 1.096/1.032 − 1 = 6.2016%, not 6.4%."
+   },
+   {
+    "id": "level-nominal-deposit",
+    "label": "Found a level nominal deposit for the nominal goal",
+    "value": 21922.19,
+    "check": "1800000*1.032**35*0.096/(1.096**35-1)",
+    "explain": "That is a constant nominal deposit; the question asks for a constant real deposit."
+   }
+  ],
+  "explanation": "Keep everything real: a real goal, real deposits and the real rate 6.2016% give $15,472.76 a year in today's dollars. Using the nominal 9.6% with a real goal understates the saving needed by half.",
+  "source": "generated",
+  "ref": "TB 7 Q&P 31"
+ },
+ {
+  "id": "q06-060",
+  "concept": "c06-fisher-real-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "In which situation would an investor reasonably focus on an investment's nominal return rather than its real return?",
+  "options": [
+   "When the money must cover a payment fixed in dollars, like a loan",
+   "When inflation is expected to be high and rising over the period",
+   "When the investment horizon is long, such as saving for retirement",
+   "When she wants to know how much more she will be able to buy"
+  ],
+  "answer": 0,
+  "explanation": "Real returns measure purchasing power, which is what matters for spending. If the money is earmarked for a payment fixed in dollars (a loan balance, a contract price), what counts is the number of dollars, the nominal return. High inflation and long horizons make real returns more important, not less.",
+  "source": "generated",
+  "ref": "TB 7 CTQ 7"
+ },
+ {
+  "id": "q06-061",
+  "concept": "c06-yield-curve",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "The textbook separates the term structure of interest rates from the Treasury yield curve. How do the two differ?",
+  "options": [
+   "The term structure plots coupon bond yields; the yield curve uses pure discount bonds",
+   "The term structure includes default premiums; the yield curve excludes them",
+   "The term structure uses real rates; the yield curve uses nominal rates",
+   "There is no difference: both terms describe coupon bond yields",
+   "The term structure uses pure discount bonds; the yield curve plots coupon bond yields"
+  ],
+  "answer": 4,
+  "explanation": "The textbook defines the term structure with default-free pure discount bonds of each maturity and the Treasury yield curve with coupon-bond yields, so the two are almost the same thing. The professor's lecture plots pure discount rates directly and calls that the yield curve. Both are nominal and both use default-free government debt, so neither carries default premiums.",
+  "source": "generated",
+  "ref": "TB 7 CTQ 10"
+ },
+ {
+  "id": "q06-062",
+  "concept": "c06-yield-curve",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "A corporate bond's yield can be built up from the real rate of interest plus several premiums. Which of the following is NOT one of those components?",
+  "options": [
+   "The real rate of interest",
+   "A premium for expected future inflation",
+   "A premium for default risk",
+   "A premium for the bond's coupon rate",
+   "A premium for lack of liquidity"
+  ],
+  "answer": 3,
+  "explanation": "The textbook lists six components: the real rate plus premiums for expected inflation, interest rate risk, default risk, taxability and lack of liquidity. The coupon rate is a feature of the bond, not a premium in its yield.",
+  "source": "generated",
+  "ref": "TB 7 s7.7c"
+ },
+ {
+  "id": "q06-063",
+  "concept": "c06-apr-ear",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Would borrowers be better served if lenders had to quote EARs rather than APRs?",
+  "options": [
+   "No: the APR already includes compounding, so the two always agree",
+   "Probably: the EAR includes compounding, so loans compare directly",
+   "No: the EAR understates the true cost when compounding is frequent",
+   "Yes: an EAR is always lower, so borrowers see smaller numbers"
+  ],
+  "answer": 1,
+  "explanation": "An APR is the periodic rate times the number of periods, so it leaves out compounding and understates the cost whenever compounding is more frequent than yearly. EARs put loans with different compounding on the same footing. The EAR is never lower than the APR, and the APR does not include compounding.",
+  "source": "generated",
+  "ref": "TB 6 CTQ 7"
+ },
+ {
+  "id": "q06-064",
+  "concept": "c06-yield-curve",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 1,
+  "stem": "The yield curve inverts: one-year government rates rise above ten-year rates. According to the lecture, what may this signal?",
+  "options": [
+   "Strong expected growth, because long-term lending is in demand",
+   "That the liquidity premium on long-term bonds has grown larger",
+   "A coming recession, with high demand for short-term funds",
+   "Rising expected inflation over the next ten years",
+   "That long-term bonds have become riskier than short-term bonds"
+  ],
+  "answer": 2,
+  "explanation": "The professor calls the upward-sloping curve normal and warns that an inverted curve may predict a recession because of high demand for short-term funds. A larger liquidity premium, rising expected inflation or riskier long-term bonds would all push long rates up, steepening the curve rather than inverting it.",
+  "source": "generated",
+  "ref": "L02C s14"
+ },
+ {
+  "id": "q06-065",
+  "concept": "c06-yield-curve",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "An analyst at Chinook Pension Fund says: 'Investors demand a higher rate to tie their money up for ten years than for one year, so long rates sit above short rates even when no change in rates is expected.' Which explanation of the yield curve is she using?",
+  "options": [
+   "Expectations theory",
+   "Market segmentation (preferred habitat) theory",
+   "The Fisher relation",
+   "Liquidity preference theory"
+  ],
+  "answer": 3,
+  "explanation": "A premium for giving up liquidity over a longer term is the liquidity preference (illiquidity premium) explanation. Expectations theory explains the slope by expected future short rates; market segmentation treats short and long markets as independent; the Fisher relation links nominal, real and inflation rates and says nothing about maturity.",
+  "source": "generated",
+  "ref": "L02C s15"
+ },
+ {
+  "id": "q06-066",
+  "concept": "c06-yield-curve",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Saskatoon Hydro will pay $250,000 at the end of each of the next three years. The yield curve gives spot (pure discount) rates of 3.1% for one year, 3.6% for two years and 4.0% for three years, all per annum effective. What is the PV of the three payments? Answer in $.",
+  "answer": 697659.47,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "250000/1.031+250000/1.036**2+250000/1.04**3",
+  "steps": [
+   {
+    "label": "Year 1 PV = 250,000/1.031",
+    "value": 242483.03,
+    "check": "250000/1.031",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Year 2 PV = 250,000/1.036^2",
+    "value": 232927.36,
+    "check": "250000/1.036**2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Year 3 PV = 250,000/1.040^3",
+    "value": 222249.09,
+    "check": "250000/1.04**3",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Total PV",
+    "value": 697659.47,
+    "check": "250000/1.031+250000/1.036**2+250000/1.04**3",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Discount each cash flow at the spot rate for its own maturity: PV = CF1/(1 + R1) + CF2/(1 + R2)^2 + CF3/(1 + R3)^3",
+   "= 250,000/1.031 + 250,000/1.036^2 + 250,000/1.04^3 = 242,483.03 + 232,927.36 + 222,249.09",
+   "= $697,659.47"
+  ],
+  "keystrokes": [
+   "250000 ÷ 1.031 = 242483.03",
+   "250000 ÷ 1.036 x² = 232927.36",
+   "250000 ÷ 1.04 y^x 3 = 222249.09;  sum = 697659.47"
+  ],
+  "errors": [
+   {
+    "id": "one-rate-for-all",
+    "label": "Discounted everything at the 3-year rate",
+    "value": 693772.76,
+    "check": "250000/0.04*(1-1.04**-3)",
+    "explain": "Each cash flow has its own spot rate; 4% applies only to the year-3 payment."
+   },
+   {
+    "id": "short-rate-for-all",
+    "label": "Discounted everything at the 1-year rate",
+    "value": 705795.44,
+    "check": "250000/0.031*(1-1.031**-3)",
+    "explain": "The one-year rate applies only to the first payment."
+   }
+  ],
+  "explanation": "With a yield curve each cash flow is discounted at its own spot rate: $697,659.47. A single rate understates (4%) or overstates (3.1%) the value; the single rate that reproduces $697,659.47 is the IRR of the stream.",
+  "source": "generated",
+  "ref": "L02C s18; formula sheet"
+ },
+ {
+  "id": "q06-067",
+  "concept": "c06-forward-rates",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "The one-year spot rate is 3% and the two-year spot rate is 4%, both per annum effective. What one-year rate, starting in one year, is implied by these rates (the forward rate F12)? Answer in % per annum to 4 decimals.",
+  "answer": 5.0097,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "(1.04**2/1.03-1)*100",
+  "steps": [
+   {
+    "label": "Growth over two years = 1.04^2",
+    "value": 1.0816,
+    "check": "1.04**2",
+    "unit": "",
+    "tolerance": {
+     "abs": 1e-06
+    }
+   },
+   {
+    "label": "Forward rate = 1.04^2/1.03 − 1",
+    "value": 5.0097,
+    "check": "(1.04**2/1.03-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "Indifference: invest for two years at 4% or for one year at 3% and roll over at F12",
+   "(1.04)^2 = (1.03)(1 + F12), so F12 = 1.0816/1.03 − 1 = 5.0097% p.a."
+  ],
+  "keystrokes": [
+   "1.04 x² = 1.0816",
+   "÷ 1.03 = 1.050097;  − 1 → 5.0097%"
+  ],
+  "errors": [
+   {
+    "id": "rate-difference",
+    "label": "Subtracted the spot rates",
+    "value": 1.0,
+    "check": "4-3",
+    "explain": "A forward rate is not the gap between two spot rates."
+   },
+   {
+    "id": "arithmetic-forward",
+    "label": "Used 2 × 4% − 3%",
+    "value": 5.0,
+    "check": "2*4-3",
+    "explain": "Close, but the exact forward rate divides growth factors: 1.04^2/1.03 − 1."
+   },
+   {
+    "id": "used-long-spot",
+    "label": "Assumed next year's rate equals the 2-year rate",
+    "value": 4.0,
+    "check": "4",
+    "explain": "The two-year rate averages this year's 3% with next year's rate, so next year's rate must be above 4%."
+   }
+  ],
+  "explanation": "Going direct for two years must equal rolling over: 1.04^2 = 1.03 × (1 + F12), so F12 = 5.0097%. Under the expectations theory an upward-sloping curve implies forward rates above today's spot rates.",
+  "source": "generated",
+  "ref": "L02C s15-16"
+ },
+ {
+  "id": "q06-068",
+  "concept": "c06-loan-types",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A Government of Canada treasury bill is bought today for less than its face value and pays only the face value at maturity, with no interest payments in between. Which loan type is it?",
+  "options": [
+   "An interest-only loan",
+   "An amortizing loan with equal payments",
+   "A pure discount loan",
+   "An amortizing loan with equal principal payments",
+   "A perpetuity"
+  ],
+  "answer": 2,
+  "explanation": "A single repayment at maturity with no interim payments is a pure discount loan: the price is PV = FV/(1 + R)^N. An interest-only loan (like most bonds) pays interest each period; amortizing loans repay principal along the way; a perpetuity pays for ever and never repays a face value.",
+  "source": "generated",
+  "ref": "TB 6.4"
+ },
+ {
+  "id": "q06-069",
+  "concept": "c06-loan-types",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Pembina Developments borrows $250,000 for four years on an interest-only loan at 7.2% per annum (annual payments). What is the final payment at the end of year 4?",
+  "options": [
+   "$18,000.00",
+   "$330,155.97",
+   "$74,140.55",
+   "$250,000.00",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "Interest-only: each year the firm pays 0.072 × 250,000 = $18,000 of interest, and at the end it repays the principal plus the last year's interest, $268,000, which is not listed. $330,155.97 is the pure discount repayment 250,000 × 1.072^4; $74,140.55 is the equal annual payment of an amortizing loan; $18,000 forgets the principal; $250,000 forgets the last year's interest.",
+  "source": "generated",
+  "ref": "TB 6.4"
+ },
+ {
+  "id": "q06-070",
+  "concept": "c06-balance-outstanding",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "Why do 'FV of the loan minus FV of the payments made' and 'PV of the payments still to come' give the same balance outstanding?",
+  "options": [
+   "Because both methods ignore the interest charged during the loan",
+   "Because the payments made and the payments left are always equal in number",
+   "Because the calculator rounds both answers to the nearest cent",
+   "Because the loan's PV equals the PV of all its payments at the loan rate"
+  ],
+  "answer": 3,
+  "explanation": "At the loan rate, the amount borrowed equals the PV of all N payments. Split those payments into the k already made and the N − k still to come; moving everything to date k shows that what is left over from the loan (grown) equals the PV of the remaining payments. Both methods include interest, and k need not equal N − k.",
+  "source": "generated",
+  "ref": "L02B s25-26"
+ },
+ {
+  "id": "q06-071",
+  "concept": "c06-amortization-table",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 1,
+  "stem": "In a fixed-payment loan, why does the interest part of each payment fall over time while the amortization part rises?",
+  "options": [
+   "Interest is charged on the balance, which falls with every payment",
+   "The lender lowers the interest rate as the loan gets older",
+   "Interest is a fixed share of the payment, set when the loan starts",
+   "Later payments are larger, so more of each one goes to principal"
+  ],
+  "answer": 0,
+  "explanation": "Interest each period is R × the opening balance. Each payment repays some principal, so the balance and the next interest charge fall, and with a fixed payment more is left over to amortize. The rate and the payment stay the same throughout.",
+  "source": "generated",
+  "ref": "L02B s20-21"
+ },
+ {
+  "id": "q06-072",
+  "concept": "c06-canadian-mortgage",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 1,
+  "stem": "Your bank quotes a Canadian mortgage at 5.4% per annum with monthly payments. Which reading of the 5.4% is correct?",
+  "options": [
+   "0.45% effective per month, because the quoted rate is simply divided by 12",
+   "0.90% effective per month, because the rate is divided by 6",
+   "5.4% effective per year, so the monthly rate is 1.054^(1/12) − 1",
+   "2.7% effective per six months, so the monthly rate is 1.027^(1/6) − 1"
+  ],
+  "answer": 3,
+  "explanation": "Canadian mortgages are quoted with semi-annual compounding by law: 5.4%/2 = 2.7% per six months, so the monthly rate is 1.027^(1/6) − 1 = 0.4450%. Dividing by 12 assumes monthly compounding; dividing by 6 has no meaning; treating 5.4% as the EAR would be right only if the quote were effective.",
+  "source": "generated",
+  "ref": "L02A s34; S-REV wk4"
+ },
+ {
+  "id": "q06-073",
+  "concept": "c06-forward-rates",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about forward rates is NOT correct?",
+  "options": [
+   "A forward rate is implied by today's spot rates",
+   "The forward rate from year 1 to year 2 equals R2 − R1",
+   "Expectations theory treats forward rates as expected future spot rates",
+   "An upward-sloping curve implies forward rates above today's short rate",
+   "Investing direct or rolling over at the forward rate gives the same amount"
+  ],
+  "answer": 1,
+  "explanation": "The forward rate solves (1 + R2)^2 = (1 + R1)(1 + F12); it is not the difference between the spot rates. The other statements describe forward rates correctly: they are implied by today's curve, expectations theory reads them as expected future rates, and they make the two strategies equal.",
+  "source": "generated",
+  "ref": "L02C s15-16"
+ },
+ {
+  "id": "q06-074",
+  "concept": "c06-real-cash-flows",
+  "also": [
+   "c06-fisher-real-rate"
+  ],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A project's cash flows are forecast in real terms (today's dollars). The nominal discount rate is 9% per annum and expected inflation is 2% per annum. At what rate should the real cash flows be discounted?",
+  "options": [
+   "6.8627%",
+   "9.0000%",
+   "7.0000%",
+   "11.1800%",
+   "2.0000%"
+  ],
+  "answer": 0,
+  "explanation": "Real cash flows go with the real rate: 1.09/1.02 − 1 = 6.8627%. Discounting them at the nominal 9% undervalues the project; 7% is the subtraction approximation; 11.18% (1.09 × 1.02 − 1) adds inflation instead of removing it; 2% is the inflation rate itself, not a discount rate.",
+  "source": "generated",
+  "ref": "L02C s10-11"
+ },
+ {
+  "id": "q06-075",
+  "concept": "c06-periodic-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A savings plan earns an effective annual rate of 9% and you deposit money every month. What effective monthly rate should go into the annuity formula?",
+  "options": [
+   "0.7500%",
+   "0.7207%",
+   "1.5000%",
+   "0.7363%"
+  ],
+  "answer": 1,
+  "explanation": "The monthly rate must compound back to 9% a year: 1.09^(1/12) − 1 = 0.7207%. 9%/12 = 0.75% divides an effective rate, which overstates it; 0.7363% (1.045^(1/6) − 1) wrongly applies the Canadian mortgage rule to a rate that is already effective; 1.5% divides 9% by 6.",
+  "source": "generated",
+  "ref": "S-REV wk4 s36"
+ }
+]

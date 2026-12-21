@@ -1,0 +1,1789 @@
+[
+ {
+  "id": "q25-041",
+  "concept": "c25-calls-puts",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 1,
+  "stem": "Which statement correctly compares the potential profit of a call holder with that of a put holder?",
+  "options": [
+   "Call: unlimited; put: at most the strike minus the premium",
+   "Put: unlimited; call: at most the strike minus the premium",
+   "Both unlimited, since the premium is the only possible loss",
+   "Both limited to the premium that the holder paid"
+  ],
+  "answer": 0,
+  "explanation": "A call's payoff S_T − K grows without limit as the price rises. A put's payoff K − S_T is largest when the price falls to zero, so its profit can never exceed K minus the premium. Buy a call if you expect a rise and a put if you expect a fall; the premium caps the holder's LOSS, not the profit.",
+  "source": "generated",
+  "ref": "TB 25 CTQ 1"
+ },
+ {
+  "id": "q25-042",
+  "concept": "c25-calls-puts",
+  "also": [],
+  "type": "fill",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Complete the sentence: 'The writer of a put option _____ a specified asset at a fixed price for a fixed length of time.'",
+  "options": [
+   "pays money for the right to buy",
+   "receives money for the obligation to buy",
+   "receives money for the obligation to sell",
+   "pays money for the right to sell"
+  ],
+  "answer": 1,
+  "explanation": "The put writer sells the put, so receives the premium, and must buy the asset at the strike if the holder exercises (the holder has the right to sell). 'Pays for the right to sell' describes the put's buyer.",
+  "source": "generated",
+  "ref": "TB 25 CTQ 2"
+ },
+ {
+  "id": "q25-043",
+  "concept": "c25-calls-puts",
+  "also": [],
+  "type": "fill",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Complete the sentence: 'The writer of a call option _____ a specified asset at a fixed price for a fixed length of time.'",
+  "options": [
+   "pays money for the right, but not the obligation, to buy",
+   "receives money for the obligation to buy",
+   "pays money for the right to sell",
+   "receives money for the obligation to sell"
+  ],
+  "answer": 3,
+  "explanation": "The call writer collects the premium and must sell (deliver) the asset at the strike if the holder chooses to buy. 'Pays for the right to buy' is the call holder; 'receives money for the obligation to buy' is the put writer.",
+  "source": "generated",
+  "ref": "TB 25 CTQ 2"
+ },
+ {
+  "id": "q25-044",
+  "concept": "c25-moneyness",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "What is the intrinsic value of a call option, and how is it interpreted?",
+  "options": [
+   "S − PV(K): the lowest price any call can have before expiry",
+   "Premium − max(S − K, 0): the value of waiting to exercise",
+   "max(S − K, 0): what the call would be worth if it expired now",
+   "max(K − S, 0): what the call would be worth if it expired now",
+   "S − K, which turns negative once the call is out of the money"
+  ],
+  "answer": 2,
+  "explanation": "Intrinsic value is the payoff from exercising immediately, max(S − K, 0): the call's value if it were about to expire. max(K − S, 0) is a put's intrinsic value; premium minus intrinsic value is the time value; S − Ke^(−rT) is the European lower bound, not the intrinsic value.",
+  "source": "generated",
+  "ref": "TB 25 CTQ 3"
+ },
+ {
+  "id": "q25-045",
+  "concept": "c25-payoffs",
+  "also": [],
+  "type": "mc",
+  "angle": "formula",
+  "difficulty": 1,
+  "stem": "What is a put option worth at maturity, and what does that imply for its intrinsic value?",
+  "options": [
+   "max(S_T − K, 0); its intrinsic value is S − K",
+   "max(K − S_T, 0); its intrinsic value is max(K − S, 0)",
+   "K − S_T, which can be negative; its intrinsic value is K",
+   "The premium paid; its intrinsic value is the premium"
+  ],
+  "answer": 1,
+  "explanation": "At maturity a put pays K − S_T if the price is below the strike and nothing otherwise: max(K − S_T, 0). Intrinsic value is by definition the value if the option expired now, so a put's intrinsic value is max(K − S, 0). The holder's payoff is never negative because the put can be left unexercised.",
+  "source": "generated",
+  "ref": "TB 25 CTQ 4"
+ },
+ {
+  "id": "q25-046",
+  "concept": "c25-bounds-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Harbourfront Ltd shares trade at $64. A call on the shares with a $45 strike, expiring today, is offered at $15. What should you do?",
+  "options": [
+   "Write the call and buy the share for a riskless $4 a share",
+   "Buy the call, exercise at $45 and sell the share at $64",
+   "Nothing: $15 is close enough to the call's fair value",
+   "Buy the share and a put, locking in $4 a share",
+   "Short the share and write the call, collecting $15 a share now"
+  ],
+  "answer": 1,
+  "explanation": "The call's intrinsic value is 64 − 45 = $19, but it costs only $15: below the lower bound C ≥ S − K. Buy it for $15, pay $45 to exercise, and sell the share for $64, a riskless 64 − 45 − 15 = $4 a share. Writing the call would mean selling something worth $19 for $15.",
+  "source": "generated",
+  "ref": "TB 25 CTQ 5"
+ },
+ {
+  "id": "q25-047",
+  "concept": "c25-bounds-arbitrage",
+  "also": [
+   "c25-contracts-quotes"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Harbourfront Ltd shares trade at $64 and a call with a $45 strike expiring today is offered at $15. You exploit the mispricing with one contract (100 shares). What riskless profit do you lock in? Answer in $.",
+  "answer": 400.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(64-45-15)*100",
+  "steps": [
+   {
+    "label": "Intrinsic value per share: S − K",
+    "value": 19.0,
+    "check": "64-45",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Riskless profit per share: (S − K) − C",
+    "value": 4.0,
+    "check": "64-45-15",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Per contract (× 100)",
+    "value": 400.0,
+    "check": "(64-45-15)*100",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Buy the call for $15, exercise it for $45, sell the share for $64",
+   "Profit per share = 64 − 45 − 15 = $4; one contract covers 100 shares: $400"
+  ],
+  "keystrokes": [
+   "64 − 45 − 15 = 4; × 100 = 400"
+  ],
+  "errors": [
+   {
+    "id": "forgot-contract-size",
+    "label": "Gave the profit per share",
+    "value": 4.0,
+    "check": "64-45-15",
+    "explain": "One contract covers 100 shares."
+   },
+   {
+    "id": "ignored-call-cost",
+    "label": "Forgot the $15 paid for the call",
+    "value": 1900.0,
+    "check": "(64-45)*100",
+    "explain": "The intrinsic value is $19 a share, but the call costs $15 of it."
+   },
+   {
+    "id": "premium-as-profit",
+    "label": "Counted the premium as the profit",
+    "value": 1500.0,
+    "check": "15*100",
+    "explain": "You pay the premium here; the gain is the intrinsic value minus that cost."
+   }
+  ],
+  "explanation": "A call trading below its intrinsic value is an arbitrage: buy, exercise and sell at once for a riskless $4 a share, $400 per contract.",
+  "source": "generated",
+  "ref": "TB 25 CTQ 5"
+ },
+ {
+  "id": "q25-048",
+  "concept": "c25-volatility-value",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does an increase in the risk of a share raise the value of a put option on it?",
+  "options": [
+   "Riskier shares earn higher expected returns, which lifts the expected payoff of every option written on them",
+   "Extra downside raises the put's payoffs; extra upside cannot push them below zero",
+   "A riskier share has a higher beta, which lowers the put's required return",
+   "The put's intrinsic value rises at once because the share price falls"
+  ],
+  "answer": 1,
+  "explanation": "A put pays more the further the price falls below K, but its payoff stops at zero however high the price goes. Spreading the distribution therefore adds to the put's good outcomes without adding bad ones, and the same asymmetry raises call values. Higher risk does not change today's share price, so intrinsic value is not what rises, and option values depend on total volatility, not on beta.",
+  "source": "generated",
+  "ref": "TB 25 CTQ 6"
+ },
+ {
+  "id": "q25-049",
+  "concept": "c25-volatility-value",
+  "also": [],
+  "type": "tf",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "True or false: unsystematic risk is irrelevant to the value of a share because it can be diversified away, so it is also irrelevant to the value of a call option on that share.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "False. A share's expected return depends only on systematic risk, but an option's value depends on the total volatility σ of the underlying, unsystematic part included: a wider spread of possible prices raises the call's expected payoff because its downside stops at zero.",
+  "source": "generated",
+  "ref": "TB 25 CTQ 7"
+ },
+ {
+  "id": "q25-050",
+  "concept": "c25-determinants",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "A share sells for $30, and a call and a put on it both have $30 strikes and the same expiry. Which is likely to sell for more?",
+  "options": [
+   "The put, because shares fall more often than they rise",
+   "Neither: at the money, the call and the put must always cost exactly the same amount",
+   "The put, because it pays off sooner when the share drops",
+   "The put, because investors pay more for insurance than for speculation",
+   "The call, because its upside is unlimited and the put's is capped at $30"
+  ],
+  "answer": 4,
+  "explanation": "The textbook's answer: the call, whose potential profit is unlimited, while the put can pay at most $30. A second reason: with positive interest rates the call holder pays K later, which is worth something, whereas the put holder receives K later. At-the-money calls and puts are not forced to be equal in price.",
+  "source": "generated",
+  "ref": "TB 25 CTQ 8"
+ },
+ {
+  "id": "q25-051",
+  "concept": "c25-determinants",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "The interest rate on T-bills suddenly and unexpectedly rises. All other things being the same, what happens to option values?",
+  "options": [
+   "Calls and puts both rise",
+   "Calls fall and puts rise",
+   "Calls and puts both fall",
+   "Calls rise and puts are unaffected",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "None of these. A call is a deferred purchase: a higher rate lowers the present value of the strike paid later, so calls RISE. A put holder receives the strike later, so its present value falls and puts FALL. Puts are affected, and only time and volatility move calls and puts in the same direction.",
+  "source": "generated",
+  "ref": "TB 25 CTQ 9"
+ },
+ {
+  "id": "q25-052",
+  "concept": "c25-eso",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 1,
+  "stem": "You own shares in Cariboo Guitar Company, which has just launched an employee stock option plan. How might the plan benefit you as a shareholder?",
+  "options": [
+   "It raises cash at once, because employees must pay the exercise price when the options are granted",
+   "It guarantees employees a fixed bonus, which cuts their risk-taking",
+   "It lets the firm stop paying wages to its senior managers",
+   "It aligns employees with shareholders and attracts talent without cash now"
+  ],
+  "answer": 3,
+  "explanation": "ESOs pay off only if the share price rises, aligning employees with shareholders and lowering agency costs; they also need no cash up front, so a cash-strapped firm can attract talent with them. Employees do not pay for ESOs, the payoff is not fixed, and options supplement rather than replace wages.",
+  "source": "generated",
+  "ref": "TB 25 CTQ 11"
+ },
+ {
+  "id": "q25-053",
+  "concept": "c25-bounds-arbitrage",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Shares of Ironwood Fabricating sell for $63, and there is no chance they will be worth less than $55 in one year. One-year T-bills yield 3.2%. Using the textbook's method for a call that is certain to finish in the money, what is a one-year call with a $50 strike worth? Answer in $.",
+  "answer": 14.55,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "63-50/1.032",
+  "steps": [
+   {
+    "label": "Present value of the strike K/(1 + Rf)",
+    "value": 48.4496,
+    "check": "50/1.032",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "C0 = S0 − K/(1 + Rf)",
+    "value": 14.5504,
+    "check": "63-50/1.032",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "The share cannot end below $55, so a $50 call is certain to finish in the money",
+   "Buying the call and investing PV(K) replicates the share, so C0 = S0 − K/(1 + Rf) = 63 − 50/1.032 = 63 − 48.4496 = $14.55",
+   "Its intrinsic value is 63 − 50 = $13; the professor notes this formula assumes zero volatility"
+  ],
+  "keystrokes": [
+   "50 ÷ 1.032 = 48.4496",
+   "63 − 48.4496 = 14.5504"
+  ],
+  "errors": [
+   {
+    "id": "intrinsic-as-price",
+    "label": "Used the intrinsic value S − K",
+    "value": 13.0,
+    "check": "63-50",
+    "explain": "Before expiry the call is worth S minus the PRESENT value of K, which exceeds S − K."
+   },
+   {
+    "id": "pv-wrong-direction",
+    "label": "Grew the strike instead of discounting it",
+    "value": 11.4,
+    "check": "63-50*1.032",
+    "explain": "The strike is paid in a year, so divide by 1.032."
+   },
+   {
+    "id": "discounted-share",
+    "label": "Discounted the share price instead of the strike",
+    "value": 11.05,
+    "check": "63/1.032-50",
+    "explain": "S0 is already today's value; only the strike paid later is discounted."
+   }
+  ],
+  "explanation": "When the call cannot finish out of the money, call + PV(K) replicates the share, so C0 = S0 − K/(1 + Rf) = $14.55.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 1"
+ },
+ {
+  "id": "q25-054",
+  "concept": "c25-moneyness",
+  "also": [
+   "c25-bounds-arbitrage"
+  ],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Shares of Ironwood Fabricating sell for $63 and cannot be worth less than $55 in a year; T-bills yield 3.2%. For a one-year call with a $40 strike, what are the call's value (textbook certain-in-the-money method) and its intrinsic value?",
+  "options": [
+   "Value $23.00; intrinsic value $24.24",
+   "Value $21.72; intrinsic value $23.00",
+   "Value $24.24; intrinsic value $24.24",
+   "Value $23.00; intrinsic value $23.00",
+   "Value $24.24; intrinsic value $23.00"
+  ],
+  "answer": 4,
+  "explanation": "Value: C0 = 63 − 40/1.032 = 63 − 38.76 = $24.24. Intrinsic value: max(63 − 40, 0) = $23.00. Growing the strike (63 − 40 × 1.032) gives $21.72; swapping the two numbers confuses the call's price with what exercising pays now.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 1"
+ },
+ {
+  "id": "q25-055",
+  "concept": "c25-bounds-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "Shares of Ironwood Fabricating sell for $63 and cannot be worth less than $55 in a year. What is a one-year put with a $50 strike worth, and what is its intrinsic value?",
+  "options": [
+   "Worth $13 with intrinsic value $13",
+   "Worth PV of $50 with intrinsic value $0",
+   "Worth $0 with intrinsic value $0",
+   "Worth $0 with intrinsic value $13"
+  ],
+  "answer": 2,
+  "explanation": "The share cannot finish below $55, so a $50 put can never finish in the money: it is worth $0. Today S = $63 > K = $50, so its intrinsic value max(K − S, 0) is also $0. $13 is the CALL's intrinsic value.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 1"
+ },
+ {
+  "id": "q25-056",
+  "concept": "c25-moneyness",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Tamarack Energy (TMK) shares trade at $72. Its $70-strike options (American, 100 shares per contract) are quoted: calls Mar $1.60, Apr $4.10, Jul $5.80, Oct $7.25; puts Mar $0.55, Apr $1.20, Jul $2.95, Oct $2.70. Are the TMK calls in the money, and what is the intrinsic value of a TMK call?",
+  "options": [
+   "No; $0 per share",
+   "Yes; $72 per share",
+   "Yes; $1.60 per share",
+   "Yes; $2 per share",
+   "No; $2 per share"
+  ],
+  "answer": 3,
+  "explanation": "A call is in the money when S > K: 72 > 70, so yes, and each call's intrinsic value is max(72 − 70, 0) = $2 per share whatever its expiry month. $72 is the share price and $1.60 is the March call's quoted premium, not the value of exercising.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 2"
+ },
+ {
+  "id": "q25-057",
+  "concept": "c25-moneyness",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "Tamarack Energy (TMK) shares trade at $72. Its $70-strike options (American, 100 shares per contract) are quoted: calls Mar $1.60, Apr $4.10, Jul $5.80, Oct $7.25; puts Mar $0.55, Apr $1.20, Jul $2.95, Oct $2.70. Are the TMK puts in the money, and what is a put's intrinsic value?",
+  "options": [
+   "Yes; $2 per share",
+   "No; $0 per share",
+   "No; −$2 per share",
+   "Yes; $0.55 per share"
+  ],
+  "answer": 1,
+  "explanation": "A put is in the money when S < K. Here 72 > 70, so the puts are out of the money and their intrinsic value is max(70 − 72, 0) = $0; intrinsic value is never negative. The puts' prices are pure time value.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 2"
+ },
+ {
+  "id": "q25-058",
+  "concept": "c25-bounds-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Tamarack Energy (TMK) shares trade at $72. Its $70-strike options (American, 100 shares per contract) are quoted: calls Mar $1.60, Apr $4.10, Jul $5.80, Oct $7.25; puts Mar $0.55, Apr $1.20, Jul $2.95, Oct $2.70. Which two quotes are clearly mispriced?",
+  "options": [
+   "The March put and the October call",
+   "The March call and the July put",
+   "The April call and the April put",
+   "The March call and the October put",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "The March call at $1.60 is below its $2 intrinsic value (buy, exercise, sell). The October put at $2.70 is cheaper than the July put at $2.95, yet an American put with more time can never be worth less. The other quotes rise with time to expiry, as they should.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 2"
+ },
+ {
+  "id": "q25-059",
+  "concept": "c25-bounds-arbitrage",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Tamarack Energy (TMK) shares trade at $72. Its $70-strike options (American, 100 shares per contract) are quoted: calls Mar $1.60, Apr $4.10, Jul $5.80, Oct $7.25; puts Mar $0.55, Apr $1.20, Jul $2.95, Oct $2.70. You buy one March call contract, exercise it immediately and sell the shares. What riskless profit do you make? Answer in $.",
+  "answer": 40.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(72-70-1.60)*100",
+  "steps": [
+   {
+    "label": "Profit per share: (S − K) − C",
+    "value": 0.4,
+    "check": "72-70-1.60",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Per contract (× 100)",
+    "value": 40.0,
+    "check": "(72-70-1.60)*100",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Pay $1.60 for the call, pay $70 to exercise, sell at $72: 72 − 70 − 1.60 = $0.40 a share",
+   "× 100 shares = $40"
+  ],
+  "keystrokes": [
+   "72 − 70 − 1.60 = 0.40; × 100 = 40"
+  ],
+  "errors": [
+   {
+    "id": "forgot-contract-size",
+    "label": "Gave the profit per share",
+    "value": 0.4,
+    "check": "72-70-1.60",
+    "explain": "Options trade in contracts of 100 shares."
+   },
+   {
+    "id": "forgot-premium",
+    "label": "Ignored the call's cost",
+    "value": 200.0,
+    "check": "(72-70)*100",
+    "explain": "The $1.60 premium comes out of the $2 intrinsic value."
+   },
+   {
+    "id": "premium-sign",
+    "label": "Added the premium",
+    "value": 360.0,
+    "check": "(72-70+1.60)*100",
+    "explain": "You pay the premium when you buy the call."
+   }
+  ],
+  "explanation": "An American call priced below its intrinsic value can be bought and exercised at once: $0.40 a share, $40 a contract. The call should sell for at least $2.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 2"
+ },
+ {
+  "id": "q25-060",
+  "concept": "c25-bounds-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Tamarack Energy (TMK) shares trade at $72. Its $70-strike options (American, 100 shares per contract) are quoted: calls Mar $1.60, Apr $4.10, Jul $5.80, Oct $7.25; puts Mar $0.55, Apr $1.20, Jul $2.95, Oct $2.70. At a minimum, what should the October put sell for?",
+  "options": [
+   "$2.70",
+   "$0.00",
+   "$2.95",
+   "$1.20",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "An American put with a later expiry gives every right the July put gives, plus more time, so it must cost at least as much as the July put, $2.95. If not, sell the July put at $2.95 and buy the October put at $2.70: you collect $0.30 a share today and the October put covers any exercise of the July put. Its intrinsic value of $0 is a weaker bound.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 2"
+ },
+ {
+  "id": "q25-061",
+  "concept": "c25-contracts-quotes",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Larchmont Software trades at $52. Its $50-strike options (100 shares per contract) are quoted: calls Jan $2.65, Mar $3.40, May $4.85, Aug $6.10; puts Jan $0.45, Mar $1.35, May $2.80, Aug $4.10. You buy 12 contracts of the January 50 call. How much do you pay, ignoring commissions? Answer in $.",
+  "answer": 3180.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "12*100*2.65",
+  "steps": [
+   {
+    "label": "Cost = contracts × 100 × premium",
+    "value": 3180.0,
+    "check": "12*100*2.65",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "12 contracts × 100 shares × $2.65 = $3,180"
+  ],
+  "keystrokes": [
+   "12 × 100 × 2.65 = 3180"
+  ],
+  "errors": [
+   {
+    "id": "forgot-contract-size",
+    "label": "Ignored the 100 shares per contract",
+    "value": 31.8,
+    "check": "12*2.65",
+    "explain": "Quotes are per share; each contract covers 100 shares."
+   },
+   {
+    "id": "used-strike",
+    "label": "Multiplied the strike instead of the premium",
+    "value": 60000.0,
+    "check": "12*100*50",
+    "explain": "The strike is what you would pay on exercise, not the option's price."
+   },
+   {
+    "id": "one-contract",
+    "label": "Priced one contract only",
+    "value": 265.0,
+    "check": "100*2.65",
+    "explain": "You bought 12 contracts."
+   }
+  ],
+  "explanation": "Option prices are quoted per share and trade in 100-share contracts: 12 × 100 × $2.65 = $3,180.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 3"
+ },
+ {
+  "id": "q25-062",
+  "concept": "c25-payoffs",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Larchmont Software trades at $52. Its $50-strike options (100 shares per contract) are quoted: calls Jan $2.65, Mar $3.40, May $4.85, Aug $6.10; puts Jan $0.45, Mar $1.35, May $2.80, Aug $4.10. You hold 12 contracts of the January 50 call. On the expiration date Larchmont trades at $57. What is your options position worth? Answer in $.",
+  "answer": 8400.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "12*100*(57-50)",
+  "steps": [
+   {
+    "label": "Payoff per share max(S_T − K, 0)",
+    "value": 7.0,
+    "check": "57-50",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Value of 12 contracts",
+    "value": 8400.0,
+    "check": "12*100*(57-50)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Each call pays max(57 − 50, 0) = $7 a share",
+   "12 × 100 × $7 = $8,400"
+  ],
+  "keystrokes": [
+   "57 − 50 = 7; × 1200 = 8400"
+  ],
+  "errors": [
+   {
+    "id": "profit-not-payoff",
+    "label": "Subtracted the premium (gave the profit)",
+    "value": 5220.0,
+    "check": "12*100*(57-50)-12*100*2.65",
+    "explain": "The position's value at expiry is the payoff; profit would subtract the $3,180 cost."
+   },
+   {
+    "id": "forgot-contract-size",
+    "label": "Gave the payoff per share",
+    "value": 7.0,
+    "check": "57-50",
+    "explain": "12 contracts × 100 shares."
+   },
+   {
+    "id": "call-put-swap",
+    "label": "Used the put payoff",
+    "value": 0.0,
+    "check": "12*100*0",
+    "explain": "A call pays S_T − K when the share ends above the strike."
+   }
+  ],
+  "explanation": "At expiry each call is worth its payoff, $7 a share, so 1,200 calls are worth $8,400 (a profit of $5,220 after the $3,180 cost).",
+  "source": "generated",
+  "ref": "TB 25 Q&P 3"
+ },
+ {
+  "id": "q25-063",
+  "concept": "c25-payoffs",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Larchmont Software trades at $52. Its $50-strike options (100 shares per contract) are quoted: calls Jan $2.65, Mar $3.40, May $4.85, Aug $6.10; puts Jan $0.45, Mar $1.35, May $2.80, Aug $4.10. You hold 12 contracts of the January 50 call, bought for $3,180. At expiry Larchmont trades at $51. What are the contracts worth, and should you exercise?",
+  "options": [
+   "$0; let them expire, because the overall result is a loss",
+   "$1,200; do not exercise, because it is less than the premium",
+   "$1,200; exercise, because the premium is already spent",
+   "−$1,980; let them expire to limit the loss",
+   "$3,180; options keep the value you paid for them until expiry"
+  ],
+  "answer": 2,
+  "explanation": "Each call pays 51 − 50 = $1, so 1,200 calls are worth $1,200, and exercising recovers that $1,200. The $3,180 premium is sunk: letting the calls expire would turn a $1,980 loss into a $3,180 loss. An option's value at expiry is never negative.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 3"
+ },
+ {
+  "id": "q25-064",
+  "concept": "c25-profit",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Larchmont Software trades at $52. Its $50-strike options (100 shares per contract) are quoted: calls Jan $2.65, Mar $3.40, May $4.85, Aug $6.10; puts Jan $0.45, Mar $1.35, May $2.80, Aug $4.10. You buy 12 contracts of the August 50 put. What is your maximum possible gain, net of what you paid? Answer in $.",
+  "answer": 55080.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "12*100*50-12*100*4.10",
+  "steps": [
+   {
+    "label": "Cost of the puts: 12 × 100 × 4.10",
+    "value": 4920.0,
+    "check": "12*100*4.10",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Largest payoff (share falls to $0): 12 × 100 × 50",
+    "value": 60000.0,
+    "check": "12*100*50",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Maximum gain = payoff − cost",
+    "value": 55080.0,
+    "check": "12*100*50-12*100*4.10",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Cost = 12 × 100 × $4.10 = $4,920",
+   "The put pays most if Larchmont falls to $0: 12 × 100 × $50 = $60,000",
+   "Maximum gain = $60,000 − $4,920 = $55,080"
+  ],
+  "keystrokes": [
+   "12 × 100 × 4.10 = 4920",
+   "12 × 100 × 50 = 60000; − 4920 = 55080"
+  ],
+  "errors": [
+   {
+    "id": "forgot-premium",
+    "label": "Ignored the cost of the puts",
+    "value": 60000.0,
+    "check": "12*100*50",
+    "explain": "The question asks for the gain net of the $4,920 paid."
+   },
+   {
+    "id": "used-share-price",
+    "label": "Used the share price instead of the strike",
+    "value": 57480.0,
+    "check": "12*100*52-12*100*4.10",
+    "explain": "A put pays K − S_T, so at most K = $50 a share."
+   },
+   {
+    "id": "forgot-contract-size",
+    "label": "Gave the gain per share",
+    "value": 45.9,
+    "check": "50-4.10",
+    "explain": "12 contracts of 100 shares."
+   }
+  ],
+  "explanation": "A long put's best case is the share going to zero: payoff K per share. Net of the premium the maximum gain is (50 − 4.10) × 1,200 = $55,080.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 3"
+ },
+ {
+  "id": "q25-065",
+  "concept": "c25-profit",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Larchmont Software trades at $52. Its $50-strike options (100 shares per contract) are quoted: calls Jan $2.65, Mar $3.40, May $4.85, Aug $6.10; puts Jan $0.45, Mar $1.35, May $2.80, Aug $4.10. You bought 12 contracts of the August 50 put. On the expiration date Larchmont trades at $43. What is your net gain? Answer in $.",
+  "answer": 3480.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "12*100*(50-43)-12*100*4.10",
+  "steps": [
+   {
+    "label": "Payoff: 12 × 100 × (50 − 43)",
+    "value": 8400.0,
+    "check": "12*100*(50-43)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Net gain = payoff − cost",
+    "value": 3480.0,
+    "check": "12*100*(50-43)-12*100*4.10",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Payoff = 12 × 100 × (50 − 43) = $8,400",
+   "Net gain = $8,400 − $4,920 = $3,480"
+  ],
+  "keystrokes": [
+   "50 − 43 = 7; × 1200 = 8400; − 4920 = 3480"
+  ],
+  "errors": [
+   {
+    "id": "payoff-not-profit",
+    "label": "Gave the payoff, not the net gain",
+    "value": 8400.0,
+    "check": "12*100*(50-43)",
+    "explain": "Subtract the $4,920 paid for the puts."
+   },
+   {
+    "id": "premium-sign",
+    "label": "Added the premium",
+    "value": 13320.0,
+    "check": "12*100*(50-43)+12*100*4.10",
+    "explain": "The premium was paid, so it reduces the gain."
+   },
+   {
+    "id": "call-put-swap",
+    "label": "Treated the options as calls",
+    "value": -4920.0,
+    "check": "0-12*100*4.10",
+    "explain": "Puts pay K − S_T when the share ends below the strike."
+   }
+  ],
+  "explanation": "Net gain = payoff − premium = 1,200 × (50 − 43) − 1,200 × 4.10 = $3,480.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 3"
+ },
+ {
+  "id": "q25-066",
+  "concept": "c25-profit",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Larchmont Software trades at $52. Its $50-strike options (100 shares per contract) are quoted: calls Jan $2.65, Mar $3.40, May $4.85, Aug $6.10; puts Jan $0.45, Mar $1.35, May $2.80, Aug $4.10. Instead of buying, you WRITE 12 contracts of the August 50 put. At expiry Larchmont trades at $45. What is your net gain or loss? Answer in $ (negative for a loss).",
+  "answer": -1080.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "12*100*4.10-12*100*(50-45)",
+  "steps": [
+   {
+    "label": "Premium received: 12 × 100 × 4.10",
+    "value": 4920.0,
+    "check": "12*100*4.10",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Payoff owed to the holders: 12 × 100 × (50 − 45)",
+    "value": 6000.0,
+    "check": "12*100*(50-45)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Net = premium − payoff",
+    "value": -1080.0,
+    "check": "12*100*4.10-12*100*(50-45)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "You received 12 × 100 × $4.10 = $4,920",
+   "The puts are exercised: you buy at $50 shares worth $45, losing 12 × 100 × $5 = $6,000",
+   "Net = $4,920 − $6,000 = −$1,080 (a loss)"
+  ],
+  "keystrokes": [
+   "12 × 100 × 4.10 = 4920",
+   "12 × 100 × 5 = 6000; 4920 − 6000 = −1080"
+  ],
+  "errors": [
+   {
+    "id": "holder-view",
+    "label": "Took the holder's side",
+    "value": 1080.0,
+    "check": "12*100*(50-45)-12*100*4.10",
+    "explain": "The writer's result is the holder's with the sign flipped."
+   },
+   {
+    "id": "payoff-only",
+    "label": "Ignored the premium received",
+    "value": -6000.0,
+    "check": "0-12*100*(50-45)",
+    "explain": "The writer keeps the $4,920 premium."
+   },
+   {
+    "id": "premium-only",
+    "label": "Assumed the writer keeps the whole premium",
+    "value": 4920.0,
+    "check": "12*100*4.10",
+    "explain": "At $45 the puts are in the money and will be exercised against you."
+   }
+  ],
+  "explanation": "Writer's profit = premium received − payoff owed = $4,920 − $6,000 = −$1,080.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 3"
+ },
+ {
+  "id": "q25-067",
+  "concept": "c25-profit",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Larchmont Software trades at $52. Its $50-strike options (100 shares per contract) are quoted: calls Jan $2.65, Mar $3.40, May $4.85, Aug $6.10; puts Jan $0.45, Mar $1.35, May $2.80, Aug $4.10. You write the August 50 put. Ignoring transaction costs and the time value of money, at what share price at expiry do you break even? Answer in $.",
+  "answer": 45.9,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "50-4.10",
+  "steps": [
+   {
+    "label": "Break-even S_T = K − premium",
+    "value": 45.9,
+    "check": "50-4.10",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "The writer keeps $4.10 and pays K − S_T: profit = 4.10 − (50 − S_T) = 0 when S_T = 50 − 4.10 = $45.90",
+   "Above $45.90 the writer profits; below it the writer loses"
+  ],
+  "keystrokes": [
+   "50 − 4.10 = 45.90"
+  ],
+  "errors": [
+   {
+    "id": "call-break-even",
+    "label": "Added the premium to the strike",
+    "value": 54.1,
+    "check": "50+4.10",
+    "explain": "K + premium is a call's break-even; a put's is K − premium."
+   },
+   {
+    "id": "used-share-price",
+    "label": "Started from today's share price",
+    "value": 47.9,
+    "check": "52-4.10",
+    "explain": "The payoff depends on the strike, not today's price."
+   },
+   {
+    "id": "premium-as-price",
+    "label": "Gave the premium",
+    "value": 4.1,
+    "check": "4.10",
+    "explain": "The break-even is a share price, K − premium."
+   }
+  ],
+  "explanation": "A put (held or written) breaks even where the payoff equals the premium: S_T = K − P = $45.90.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 3"
+ },
+ {
+  "id": "q25-068",
+  "concept": "c25-profit",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 1,
+  "stem": "Larchmont Software trades at $52. Its $50-strike options (100 shares per contract) are quoted: calls Jan $2.65, Mar $3.40, May $4.85, Aug $6.10; puts Jan $0.45, Mar $1.35, May $2.80, Aug $4.10. You wrote 12 contracts of the August 50 put. At expiry Larchmont trades at $53. What is your result?",
+  "options": [
+   "A loss of $3,600",
+   "A gain of $1,320",
+   "Zero: the options cancel out",
+   "A loss of $1,080",
+   "A gain of $4,920"
+  ],
+  "answer": 4,
+  "explanation": "At $53 the $50 puts are out of the money, so the holders let them expire and the writer keeps the whole premium, 12 × 100 × $4.10 = $4,920. A put writer's gain is capped at the premium. A $3,600 figure treats the puts as calls ((53 − 50) × 1,200); a $1,080 loss is the result at a $45 share price.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 3"
+ },
+ {
+  "id": "q25-069",
+  "concept": "c25-hedge-ratio",
+  "also": [
+   "c25-binomial-one-step"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Selkirk Minerals shares sell for $58 and will be worth either $49 or $72 in one year. One-year T-bills yield 4.5%. Replicate the share with T-bills and calls (strike $55, one year): how many calls replicate one share, and what is each call worth? Answer the call price in $.",
+  "answer": 8.21,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(58-49/1.045)/((72-49)/(72-55))",
+  "steps": [
+   {
+    "label": "ΔS = S_u − S_d",
+    "value": 23.0,
+    "check": "72-49",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "ΔC = C_u − C_d",
+    "value": 17.0,
+    "check": "(72-55)-0",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Calls per share ΔS/ΔC",
+    "value": 1.352941,
+    "check": "(72-49)/(72-55)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Invest PV of the low price: 49/1.045",
+    "value": 46.89,
+    "check": "49/1.045",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "C0 = (S0 − 49/1.045)/(ΔS/ΔC)",
+    "value": 8.2118,
+    "check": "(58-49/1.045)/((72-49)/(72-55))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "C_u = 72 − 55 = 17; C_d = 0. ΔS = 23 and ΔC = 17, so 23/17 = 1.352941 calls replicate one share (the inverse of Δ = 17/23)",
+   "T-bills costing 49/1.045 = 46.8900 pay $49 for sure; the calls add $23 in the up state",
+   "S0 = 1.352941 × C0 + 46.8900 → C0 = (58 − 46.8900)/1.352941 = $8.21",
+   "Check: u = 72/58, d = 49/58, p = (1.045 − 0.844828)/(1.241379 − 0.844828) = 0.504783; C0 = 0.504783 × 17/1.045 = $8.21"
+  ],
+  "keystrokes": [
+   "49 ÷ 1.045 = 46.8900",
+   "58 − 46.8900 = 11.1100",
+   "23 ÷ 17 = 1.352941; 11.1100 ÷ 1.352941 = 8.2117"
+  ],
+  "errors": [
+   {
+    "id": "delta-inverted",
+    "label": "Divided by ΔC/ΔS instead of ΔS/ΔC",
+    "value": 15.03,
+    "check": "(58-49/1.045)/((72-55)/(72-49))",
+    "explain": "It takes 23/17 calls (more than one) to replicate one share, because each call moves only $17 when the share moves $23."
+   },
+   {
+    "id": "forgot-discount",
+    "label": "Did not discount the low price",
+    "value": 6.65,
+    "check": "(58-49)/((72-49)/(72-55))",
+    "explain": "The T-bills that pay $49 in a year cost 49/1.045 today."
+   },
+   {
+    "id": "certain-itm-formula",
+    "label": "Used S0 − K/(1 + Rf)",
+    "value": 5.37,
+    "check": "58-55/1.045",
+    "explain": "That shortcut works only if the call cannot finish out of the money; here it can (the share may fall to $49)."
+   }
+  ],
+  "explanation": "Textbook replication: T-bills paying the low price plus ΔS/ΔC calls duplicate one share, so C0 = (S0 − PV(S_d))/(ΔS/ΔC) = $8.21, the same as the risk-neutral value.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 4"
+ },
+ {
+  "id": "q25-070",
+  "concept": "c25-binomial-one-step",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "Selkirk Minerals shares sell for $58 and will be worth either $49 or $72 in one year; T-bills yield 4.5%. In this two-outcome model, what is a one-year call with a $75 strike worth?",
+  "options": [
+   "$8.21, the same as the $55 call",
+   "$2.87, the strike minus the high price, discounted",
+   "−$13.77, the share minus the PV of the strike",
+   "$1.44, half the shortfall to the strike, discounted",
+   "$0, because neither possible price exceeds $75"
+  ],
+  "answer": 4,
+  "explanation": "Both possible prices ($49 and $72) are below the $75 strike, so the call pays nothing in either state and is worth $0 in this model; S0 − K/(1 + Rf) = 58 − 71.77 = −$13.77 is negative, and a call can never be worth less than zero. In practice the range of prices is not known for certain, so a real option like this would still have a small positive value.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 4"
+ },
+ {
+  "id": "q25-071",
+  "concept": "c25-hedge-ratio",
+  "also": [
+   "c25-contracts-quotes"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A one-year call contract (100 shares) on Okanagan Cider sells for $1,060. In one year the shares will be worth $58 or $77. The strike is $65 and the risk-free rate is 4%. What must the share price be today? Answer in $.",
+  "answer": 72.55,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "10.60*(77-58)/(77-65)+58/1.04",
+  "steps": [
+   {
+    "label": "Call price per share: 1,060/100",
+    "value": 10.6,
+    "check": "1060/100",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "C_u = 77 − 65 (C_d = 0)",
+    "value": 12.0,
+    "check": "77-65",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Calls per share ΔS/ΔC",
+    "value": 1.583333,
+    "check": "(77-58)/(77-65)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "PV of the low price 58/1.04",
+    "value": 55.7692,
+    "check": "58/1.04",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "S0 = (ΔS/ΔC)·C0 + PV(S_d)",
+    "value": 72.5526,
+    "check": "10.60*(77-58)/(77-65)+58/1.04",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "C0 = $1,060/100 = $10.60 per share; C_u = 12, C_d = 0",
+   "ΔS/ΔC = 19/12 = 1.583333 calls plus T-bills paying $58 replicate one share",
+   "S0 = 1.583333 × 10.60 + 58/1.04 = 16.7833 + 55.7692 = $72.55"
+  ],
+  "keystrokes": [
+   "1060 ÷ 100 = 10.60",
+   "19 ÷ 12 × 10.60 = 16.7833",
+   "58 ÷ 1.04 = 55.7692; + 16.7833 = 72.5526"
+  ],
+  "errors": [
+   {
+    "id": "forgot-contract-size",
+    "label": "Used $1,060 as the price per share",
+    "value": 1734.1,
+    "check": "1060*(77-58)/(77-65)+58/1.04",
+    "explain": "The quote is for a 100-share contract: $10.60 per share."
+   },
+   {
+    "id": "delta-inverted",
+    "label": "Used ΔC/ΔS calls per share",
+    "value": 62.46,
+    "check": "10.60*(77-65)/(77-58)+58/1.04",
+    "explain": "A share moves $19 while a call moves $12, so 19/12 calls are needed."
+   },
+   {
+    "id": "forgot-discount",
+    "label": "Did not discount the low price",
+    "value": 74.78,
+    "check": "10.60*(77-58)/(77-65)+58",
+    "explain": "T-bills paying $58 in a year cost 58/1.04 today."
+   }
+  ],
+  "explanation": "Reverse the replication: one share = 19/12 calls + T-bills paying $58, so S0 = 1.583333 × $10.60 + $55.77 = $72.55.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 5"
+ },
+ {
+  "id": "q25-072",
+  "concept": "c25-bounds-arbitrage",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Glacier Ridge shares sell for $47. A one-year call has a $52 strike and the risk-free rate is 4%. The textbook formula C0 = max[S0 − K/(1 + Rf), 0] gives zero. What minimum return must the share earn over the year for the call to finish in the money? Answer in %.",
+  "answer": 10.64,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "(52-47)/47*100",
+  "steps": [
+   {
+    "label": "S0 − K/(1 + Rf)",
+    "value": -3.0,
+    "check": "47-52/1.04",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Minimum return = (K − S0)/S0",
+    "value": 10.64,
+    "check": "(52-47)/47*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "S0 − K/(1 + Rf) = 47 − 52/1.04 = 47 − 50 = −3, so the formula gives max(−3, 0) = $0",
+   "To finish in the money the share must rise from $47 to more than $52: (52 − 47)/47 = 10.64%, well above the 4% risk-free rate"
+  ],
+  "keystrokes": [
+   "52 − 47 = 5; ÷ 47 = 0.106383 → 10.64%"
+  ],
+  "errors": [
+   {
+    "id": "used-pv-strike",
+    "label": "Measured the rise to the PV of the strike",
+    "value": 6.38,
+    "check": "(52/1.04-47)/47*100",
+    "explain": "The share must exceed the strike itself ($52) at expiry."
+   },
+   {
+    "id": "divided-by-strike",
+    "label": "Divided by the strike",
+    "value": 9.62,
+    "check": "(52-47)/52*100",
+    "explain": "A return is measured on the starting price, $47."
+   },
+   {
+    "id": "risk-free-as-answer",
+    "label": "Gave the risk-free rate",
+    "value": 4.0,
+    "check": "4",
+    "explain": "The question asks how much the SHARE must rise, not the T-bill rate."
+   }
+  ],
+  "explanation": "The share needs a 10.64% rise just to reach the strike. The professor's caveat: the zero value assumes no volatility; a real call like this has positive value.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 13"
+ },
+ {
+  "id": "q25-073",
+  "concept": "c25-bounds-arbitrage",
+  "also": [
+   "c25-volatility-value"
+  ],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "For a one-year $52 call on a $47 share with a 4% risk-free rate, the textbook's formula C0 = max[S0 − K/(1 + Rf), 0] says the call 'isn't worth anything'. How would the professor qualify that conclusion?",
+  "options": [
+   "Agreed: a call that is out of the money today is always worthless, whatever its expiry",
+   "The call must be worth its intrinsic value of $5",
+   "The zero assumes no volatility; with volatility the call has value",
+   "The call is worth K/(1 + Rf) − S0 = $3, its time value"
+  ],
+  "answer": 2,
+  "explanation": "Lecture 07: the Ross formula C0 = S0 − K/(1 + Rf)^T assumes zero volatility, which the professor calls simplistic. With volatility the share might rise above $52, and because the call's downside stops at zero, that chance gives it a positive price. Its intrinsic value is max(47 − 52, 0) = $0, not $5.",
+  "source": "generated",
+  "ref": "TB 25 Q&P 13"
+ },
+ {
+  "id": "q25-074",
+  "concept": "c25-bounds-arbitrage",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 3,
+  "stem": "A share sells for $61 and will be worth either $66 or $75 in one year. The risk-free rate is 5%. What does S0 − K/(1 + Rf) give for a one-year call with a $66 strike, and what does that reveal?",
+  "options": [
+   "$0, since the call can never finish in the money",
+   "$8.57, the up-state payoff discounted at 5%",
+   "−$1.86, revealing an arbitrage: the share earns at least 8.2% for sure",
+   "$4.29, half the up-state payoff, discounted",
+   "−$1.86, which just means the call is worthless and investors should ignore it"
+  ],
+  "answer": 2,
+  "explanation": "61 − 66/1.05 = 61 − 62.86 = −$1.86. A negative call value is impossible, and it means more than 'worthless': it signals that the share is mispriced. Its worst return is (66 − 61)/61 = 8.2%, above the 5% risk-free rate, so borrowing at 5% to buy the share earns a riskless profit. The call can finish in the money (at $75), so $0 is wrong.",
+  "source": "generated",
+  "ref": "TB US24 Q&P 17"
+ },
+ {
+  "id": "q25-075",
+  "concept": "c25-black-scholes",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Use Black–Scholes to value a European call on Thunder Bay Robotics shares: share price $64, strike $58, six months to expiry, volatility 40% per annum and risk-free rate 4% per annum, both continuously compounded. Use the N(x) table. Answer in $.",
+  "answer": 10.95,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.1
+  },
+  "check": "64*(0.7123+0.017*(0.7157-0.7123))-58*exp(-0.04*0.5)*(0.6064+0.7328*(0.6103-0.6064))",
+  "steps": [
+   {
+    "label": "σ√T",
+    "value": 0.282843,
+    "check": "0.4*sqrt(0.5)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "d1",
+    "value": 0.5602,
+    "check": "(ln(64/58)+(0.04+0.4**2/2)*0.5)/(0.4*sqrt(0.5))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "d2 = d1 − σ√T",
+    "value": 0.2773,
+    "check": "((ln(64/58)+(0.04+0.4**2/2)*0.5)/(0.4*sqrt(0.5))-0.4*sqrt(0.5))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "N(d1)",
+    "value": 0.7124,
+    "check": "(0.7123+0.017*(0.7157-0.7123))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.002
+    }
+   },
+   {
+    "label": "N(d2)",
+    "value": 0.6093,
+    "check": "(0.6064+0.7328*(0.6103-0.6064))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.002
+    }
+   },
+   {
+    "label": "PV of strike K·e^(−rT)",
+    "value": 56.8515,
+    "check": "58*exp(-0.04*0.5)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "C = S·N(d1) − K·e^(−rT)·N(d2)",
+    "value": 10.9537,
+    "check": "64*(0.7123+0.017*(0.7157-0.7123))-58*exp(-0.04*0.5)*(0.6064+0.7328*(0.6103-0.6064))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.1
+    }
+   }
+  ],
+  "solution": [
+   "σ√T = 0.40 × √0.5 = 0.282843",
+   "d1 = [ln(64/58) + (0.04 + 0.08)(0.5)]/0.282843 = (0.098440 + 0.06)/0.282843 = 0.5602",
+   "d2 = 0.5602 − 0.2828 = 0.2773",
+   "N(d1) = 0.7124; N(d2) = 0.6093 (table, interpolated)",
+   "K·e^(−rT) = 58 × e^(−0.02) = 56.8515",
+   "C = 64 × 0.7124 − 56.8515 × 0.6093 = $10.95"
+  ],
+  "keystrokes": [
+   "64 ÷ 58 = LN → 0.098440",
+   "0.4 x² ÷ 2 + 0.04 = 0.12; × 0.5 = 0.06; + 0.098440 = 0.158440",
+   "÷ 0.282843 = d1; − 0.282843 = d2",
+   "0.04 × 0.5 = 0.02, +/− 2nd e^x × 58 = PV(K)",
+   "64 × N(d1) − PV(K) × N(d2)"
+  ],
+  "errors": [
+   {
+    "id": "forgot-discount",
+    "label": "Used K instead of K·e^(−rT)",
+    "value": 10.25,
+    "check": "64*(0.7123+0.017*(0.7157-0.7123))-58*(0.6064+0.7328*(0.6103-0.6064))",
+    "explain": "The strike is paid at expiry, so it is discounted: K·e^(−rT)."
+   },
+   {
+    "id": "no-sqrt-t",
+    "label": "Used σT instead of σ√T",
+    "value": 9.18,
+    "check": "64*(0.7852+0.22*(0.7881-0.7852))-58*exp(-0.04*0.5)*(0.7224+0.22*(0.7257-0.7224))",
+    "explain": "Volatility scales with √T: σ√T = 0.4 × √0.5."
+   },
+   {
+    "id": "sigma-not-squared",
+    "label": "Used σ/2 instead of σ²/2 in d1",
+    "value": 10.83,
+    "check": "64*(0.7794+0.2302*(0.7823-0.7794))-58*exp(-0.04*0.5)*(0.6844+0.946*(0.6879-0.6844))",
+    "explain": "d1's drift term is r + σ²/2 = 0.04 + 0.08."
+   },
+   {
+    "id": "intrinsic-as-price",
+    "label": "Gave the intrinsic value",
+    "value": 6.0,
+    "check": "64-58",
+    "explain": "Before expiry a call is worth more than S − K because of time and volatility."
+   }
+  ],
+  "explanation": "Black–Scholes with the table: d1 and d2, N(d1) and N(d2), then C = S·N(d1) − Ke^(−rT)·N(d2).",
+  "source": "generated",
+  "ref": "TB 25 A1"
+ },
+ {
+  "id": "q25-076",
+  "concept": "c25-black-scholes",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Kootenay Pharma shares sell for $31. A European call has a strike of $36 and expires in three months. Volatility is 35% per annum and the risk-free rate is 5% per annum, both continuously compounded. Using Black–Scholes and the N(x) table, what is the call worth? Answer in $.",
+  "answer": 0.72,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.06
+  },
+  "check": "31*(1-(0.7549+0.5538*(0.7580-0.7549)))-36*exp(-0.05*0.25)*(1-(0.8078+0.0538*(0.8106-0.8078)))",
+  "steps": [
+   {
+    "label": "d1",
+    "value": -0.6955,
+    "check": "(ln(31/36)+(0.05+0.35**2/2)*0.25)/(0.35*sqrt(0.25))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "d2",
+    "value": -0.8705,
+    "check": "((ln(31/36)+(0.05+0.35**2/2)*0.25)/(0.35*sqrt(0.25))-0.35*sqrt(0.25))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "N(d1) = 1 − N(−d1)",
+    "value": 0.2434,
+    "check": "(1-(0.7549+0.5538*(0.7580-0.7549)))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.002
+    }
+   },
+   {
+    "label": "N(d2) = 1 − N(−d2)",
+    "value": 0.192,
+    "check": "(1-(0.8078+0.0538*(0.8106-0.8078)))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.002
+    }
+   },
+   {
+    "label": "C",
+    "value": 0.717,
+    "check": "31*(1-(0.7549+0.5538*(0.7580-0.7549)))-36*exp(-0.05*0.25)*(1-(0.8078+0.0538*(0.8106-0.8078)))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.06
+    }
+   }
+  ],
+  "solution": [
+   "σ√T = 0.35 × 0.5 = 0.175; ln(31/36) = −0.149532",
+   "d1 = [−0.149532 + (0.05 + 0.06125)(0.25)]/0.175 = -0.6955; d2 = -0.8705",
+   "Both are negative: N(d1) = 1 − N(0.6955) = 0.2434; N(d2) = 1 − N(0.8705) = 0.1920",
+   "C = 31 × 0.2434 − 36e^(−0.0125) × 0.1920 = $0.72"
+  ],
+  "keystrokes": [
+   "31 ÷ 36 = LN → −0.149532",
+   "0.35 x² ÷ 2 + 0.05 = 0.11125; × 0.25 = 0.027813; + ln = −0.121719; ÷ 0.175 = d1",
+   "Table: N(0.69), N(0.70) and interpolate; subtract from 1"
+  ],
+  "errors": [
+   {
+    "id": "nd-sign",
+    "label": "Read N(d) for a negative d as N(|d|)",
+    "value": -5.27,
+    "check": "31*(0.7549+0.5538*(0.7580-0.7549))-36*exp(-0.05*0.25)*(0.8078+0.0538*(0.8106-0.8078))",
+    "explain": "For x < 0 use N(x) = 1 − N(−x); a deep out-of-the-money call has small N values."
+   },
+   {
+    "id": "forgot-discount",
+    "label": "Used K instead of K·e^(−rT)",
+    "value": 0.63,
+    "check": "31*(1-(0.7549+0.5538*(0.7580-0.7549)))-36*(1-(0.8078+0.0538*(0.8106-0.8078)))",
+    "explain": "Discount the strike continuously."
+   },
+   {
+    "id": "no-sqrt-t",
+    "label": "Used σT instead of σ√T",
+    "value": 0.07,
+    "check": "31*(1-(0.9177+0.1077*(0.9192-0.9177)))-36*exp(-0.05*0.25)*(1-(0.9292+0.8577*(0.9306-0.9292)))",
+    "explain": "σ√T = 0.35 × √0.25 = 0.175."
+   }
+  ],
+  "explanation": "An out-of-the-money call gives negative d1 and d2, so read N from the table as 1 − N(|d|). The call is cheap because the share must rise more than 16% in three months.",
+  "source": "generated",
+  "ref": "TB 25 A1"
+ },
+ {
+  "id": "q25-077",
+  "concept": "c25-black-scholes",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "In the Black–Scholes model, what is a six-month European call worth if the share price is $121, the strike is $113, the risk-free rate is 6% per annum continuously compounded and the share's volatility is zero?",
+  "options": [
+   "$8.00",
+   "$11.34",
+   "$0.00",
+   "$121.00",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "With σ = 0, d1 and d2 go to +∞, so N(d1) = N(d2) = 1 and C = S − Ke^(−rT) = 121 − 113e^(−0.03) = 121 − 109.66 = $11.34. This is the textbook's 'no-risk' call value. $8.00 ignores discounting; $121 is the infinite-volatility limit.",
+  "source": "generated",
+  "ref": "TB 25 A1(h)"
+ },
+ {
+  "id": "q25-078",
+  "concept": "c25-black-scholes",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Which change, on its own, makes the Black–Scholes value of a call equal to the share price S?",
+  "options": [
+   "Volatility falls to zero",
+   "The strike becomes infinitely large",
+   "Volatility becomes infinitely large",
+   "The share price falls to zero",
+   "The risk-free rate falls to zero"
+  ],
+  "answer": 2,
+  "explanation": "As σ → ∞, d1 → +∞ and d2 → −∞, so N(d1) = 1, N(d2) = 0 and C = S (a call can never be worth more than the share). σ = 0 gives S − PV(K); an infinite strike or a zero share price gives 0; r = 0 just stops the discounting of K.",
+  "source": "generated",
+  "ref": "TB 25 A1(i)"
+ },
+ {
+  "id": "q25-079",
+  "concept": "c25-black-scholes",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Mistral Wind Energy shares sell for $57. Use Black–Scholes to price a European PUT with a $55 strike and four months to expiry. Volatility is 55% per annum and the risk-free rate is 3% per annum, both continuously compounded. Use the N(x) table. Answer in $.",
+  "answer": 5.83,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.2
+  },
+  "check": "55*exp(-0.03*(4/12))*(0.5040+0.4797*(0.5080-0.5040))-57*(1-(0.6179+0.2746*(0.6217-0.6179)))",
+  "steps": [
+   {
+    "label": "T in years",
+    "value": 0.3333,
+    "check": "4/12",
+    "unit": "years",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "d1",
+    "value": 0.3027,
+    "check": "(ln(57/55)+(0.03+0.55**2/2)*(4/12))/(0.55*sqrt((4/12)))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "d2",
+    "value": -0.0148,
+    "check": "((ln(57/55)+(0.03+0.55**2/2)*(4/12))/(0.55*sqrt((4/12)))-0.55*sqrt((4/12)))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "N(−d1)",
+    "value": 0.3811,
+    "check": "(1-(0.6179+0.2746*(0.6217-0.6179)))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.002
+    }
+   },
+   {
+    "label": "N(−d2)",
+    "value": 0.5059,
+    "check": "(0.5040+0.4797*(0.5080-0.5040))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.002
+    }
+   },
+   {
+    "label": "P = K·e^(−rT)·N(−d2) − S·N(−d1)",
+    "value": 5.8284,
+    "check": "55*exp(-0.03*(4/12))*(0.5040+0.4797*(0.5080-0.5040))-57*(1-(0.6179+0.2746*(0.6217-0.6179)))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.2
+    }
+   }
+  ],
+  "solution": [
+   "T = 4/12 = 0.333333; σ√T = 0.55 × √0.333333 = 0.317543",
+   "d1 = [ln(57/55) + (0.03 + 0.15125)(0.333333)]/0.317543 = 0.3027; d2 = -0.0148",
+   "N(−d1) = 1 − N(d1) = 0.3811; N(−d2) = 0.5059",
+   "P = 55e^(−0.01) × 0.5059 − 57 × 0.3811 = $5.83"
+  ],
+  "keystrokes": [
+   "57 ÷ 55 = LN → 0.035718",
+   "0.55 x² ÷ 2 + 0.03 = 0.18125; × 0.333333 = 0.060417; + 0.035718 = 0.096135; ÷ 0.317543 = d1",
+   "N(−d1) = 1 − N(d1); N(−d2) = 1 − N(d2) (d2 < 0 here, so N(−d2) > 0.5)",
+   "55 × e^(−0.01) × N(−d2) − 57 × N(−d1)"
+  ],
+  "errors": [
+   {
+    "id": "call-put-swap",
+    "label": "Priced the call instead",
+    "value": 8.38,
+    "check": "57*(0.6179+0.2746*(0.6217-0.6179))-55*exp(-0.03*(4/12))*(1-(0.5040+0.4797*(0.5080-0.5040)))",
+    "explain": "The put formula uses N(−d2) and N(−d1): P = Ke^(−rT)N(−d2) − SN(−d1)."
+   },
+   {
+    "id": "forgot-discount",
+    "label": "Used K instead of K·e^(−rT)",
+    "value": 6.11,
+    "check": "55*(0.5040+0.4797*(0.5080-0.5040))-57*(1-(0.6179+0.2746*(0.6217-0.6179)))",
+    "explain": "The strike received at expiry must be discounted."
+   },
+   {
+    "id": "no-sqrt-t",
+    "label": "Used σT instead of σ√T",
+    "value": 2.86,
+    "check": "55*exp(-0.03*(4/12))*(1-(0.6331+0.1038*(0.6368-0.6331)))-57*(1-(0.6985+0.4371*(0.7019-0.6985)))",
+    "explain": "σ√T = 0.55 × √(1/3)."
+   }
+  ],
+  "explanation": "Black–Scholes put: same d1 and d2 as the call, then P = Ke^(−rT)·N(−d2) − S·N(−d1).",
+  "source": "generated",
+  "ref": "TB US25 Q&P 7"
+ },
+ {
+  "id": "q25-080",
+  "concept": "c25-hedge-ratio",
+  "also": [
+   "c25-black-scholes"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Carleton Biotech shares sell for $66. A European call has a $64 strike and nine months to expiry; volatility is 45% per annum and the risk-free rate is 4% per annum, both continuously compounded. What is the call's delta, N(d1)? Answer to four decimals.",
+  "answer": 0.6371,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.002
+  },
+  "check": "(0.6368+0.0796*(0.6406-0.6368))",
+  "steps": [
+   {
+    "label": "σ√T",
+    "value": 0.389711,
+    "check": "0.45*sqrt(0.75)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "d1",
+    "value": 0.3508,
+    "check": "(ln(66/64)+(0.04+0.45**2/2)*0.75)/(0.45*sqrt(0.75))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Delta = N(d1)",
+    "value": 0.6371,
+    "check": "(0.6368+0.0796*(0.6406-0.6368))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.002
+    }
+   }
+  ],
+  "solution": [
+   "σ√T = 0.45 × √0.75 = 0.389711",
+   "d1 = [ln(66/64) + (0.04 + 0.10125)(0.75)]/0.389711 = (0.030772 + 0.105938)/0.389711 = 0.3508",
+   "Delta = N(0.3508) = 0.6371: the call gains about $0.64 per $1 rise in the share; a put's delta is N(d1) − 1 = −0.3629"
+  ],
+  "keystrokes": [
+   "66 ÷ 64 = LN → 0.030772",
+   "0.45 x² ÷ 2 + 0.04 = 0.14125; × 0.75 = 0.105938; + 0.030772 = 0.136710",
+   "0.75 √x × 0.45 = 0.389711; ÷ → d1; table → N(d1)"
+  ],
+  "errors": [
+   {
+    "id": "used-n-d2",
+    "label": "Gave N(d2)",
+    "value": 0.48,
+    "check": "(1-(0.5120+0.8916*(0.5160-0.5120)))",
+    "explain": "N(d2) is the risk-neutral probability of exercise; the hedge ratio is N(d1)."
+   },
+   {
+    "id": "put-delta",
+    "label": "Gave the put's delta",
+    "value": -0.36,
+    "check": "(0.6368+0.0796*(0.6406-0.6368))-1",
+    "explain": "A call's delta is positive, between 0 and 1."
+   },
+   {
+    "id": "d1-as-delta",
+    "label": "Gave d1 itself",
+    "value": 0.35,
+    "check": "(ln(66/64)+(0.04+0.45**2/2)*0.75)/(0.45*sqrt(0.75))",
+    "explain": "Delta is the table value N(d1), not d1."
+   }
+  ],
+  "explanation": "In Black–Scholes the call's hedge ratio is N(d1): hold N(d1) shares per call to hedge (or short them against a long call).",
+  "source": "generated",
+  "ref": "TB US25 Q&P 8"
+ }
+]

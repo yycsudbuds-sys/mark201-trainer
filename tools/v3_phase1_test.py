@@ -41,7 +41,8 @@ try:
         else:
             pg.wait_for_selector(".course-card[data-status]", timeout=20000); pg.wait_for_timeout(1200)
             st = pg.evaluate("[...document.querySelectorAll('.course-card')].map(c => [c.dataset.course, c.dataset.status, c.textContent.includes('Campaign complete'), /\\bpast\\b/i.test(c.textContent)])")
-        check("past exam: every course says its campaign is complete, none says 'past'", len(st) == 3 and all(s[1] == "complete" and s[2] and not s[3] for s in st), st)
+        sat = [s for s in st if s[0] != "fin201f"]   # the three courses whose exams are over (the FIN 201 Final is dated separately)
+        check("past exam: every course says its campaign is complete, none says 'past'", len(st) == 4 and len(sat) == 3 and all(s[1] == "complete" and s[2] and not s[3] for s in sat) and not any(s[3] for s in st), st)
         open_course(pg, "mark201")
         check("past exam: no countdown chip in the header, no 'Exam day'", pg.locator(".clepsydra, .v-hud [data-exam]").count() == 0 and "exam day" not in pg.locator("header, .topbar, .hud, body").first.inner_text().lower()[:4000], pg.locator(".clepsydra, .v-hud [data-exam]").count())
 

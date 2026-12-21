@@ -1,0 +1,1147 @@
+{
+ "chapter": 25,
+ "title": "Options",
+ "topics": [
+  {
+   "id": "t25-1",
+   "order": 1,
+   "title": "Option basics: rights, positions and contracts",
+   "summary": "An option is a right, not an obligation: a call to buy and a put to sell the underlying at the strike price by the expiry date. The holder pays a premium for that right and the writer takes on the obligation. This topic covers the four positions, how exchange contracts and quotes work, exercise styles, and whether an option is in, at or out of the money.",
+   "concepts": [
+    "c25-calls-puts",
+    "c25-contracts-quotes",
+    "c25-american-european",
+    "c25-moneyness"
+   ]
+  },
+  {
+   "id": "t25-2",
+   "order": 2,
+   "title": "Payoffs, profits and strategies",
+   "summary": "At expiry an option is worth its payoff, max(S − K, 0) for a call and max(K − S, 0) for a put, and the writer gets the negative of that. Profit subtracts the premium paid (or adds the premium received). Combining options with each other or with the underlying gives insurance (protective puts, covered calls) or speculative bets (spreads, straddles, strangles).",
+   "concepts": [
+    "c25-payoffs",
+    "c25-profit",
+    "c25-hedging-insurance",
+    "c25-speculation-strategies"
+   ]
+  },
+  {
+   "id": "t25-3",
+   "order": 3,
+   "title": "What an option is worth: determinants, volatility and bounds",
+   "summary": "Six inputs drive an option's price: the underlying price, strike, time to expiry, risk-free rate, volatility and dividends. Volatility is special because the holder keeps the upside and walks away from the downside, so more volatility makes both calls and puts more valuable. Arbitrage keeps prices inside simple bounds.",
+   "concepts": [
+    "c25-determinants",
+    "c25-volatility-value",
+    "c25-bounds-arbitrage"
+   ]
+  },
+  {
+   "id": "t25-4",
+   "order": 4,
+   "title": "Binomial option pricing",
+   "summary": "The binomial model lets the underlying move up by u or down by d each step. With the professor's convention (u = e^(σ√ΔT), d = 1/u, a = (1 + EAR)^ΔT, p = (a − d)/(u − d)) you find the payoffs at expiry and work backwards, discounting each step by a, then multiply by the contract size. This is the 10-mark question on the practice final.",
+   "concepts": [
+    "c25-binomial-setup",
+    "c25-binomial-one-step",
+    "c25-binomial-two-step",
+    "c25-hedge-ratio"
+   ]
+  },
+  {
+   "id": "t25-5",
+   "order": 5,
+   "title": "Black–Scholes and options inside the firm",
+   "summary": "The Black–Scholes–Merton formula prices a European option in continuous time using d1, d2 and the cumulative normal table; it is printed on the formula sheet. Employee stock options are long-dated call options that firms grant to align employees with shareholders.",
+   "concepts": [
+    "c25-black-scholes",
+    "c25-eso"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "c25-calls-puts",
+   "topic": "t25-1",
+   "term": "Calls and puts: holder (long) and writer (short)",
+   "definition": "A call is the right, but not the obligation, to buy a set quantity of the underlying at the strike price K by the expiry date; a put is the same right to sell. The holder (long) buys the option and pays the premium; the writer (short) receives the premium and must sell (short call) or buy (short put) if the holder exercises.",
+   "explain": "Only the holder has a choice. The professor's 'get it right' list: long call, you hold the right to buy; short call, you wrote a call and may be forced to sell; long put, you hold the right to sell; short put, you wrote a put and may be forced to buy. Buy a call if you expect the price to rise and a put if you expect it to fall. Options are a zero-sum game: the holder's gain is the writer's loss. Unlike a forward or future (an obligation that costs nothing to enter), an option costs a premium and gives a choice.",
+   "example": "You buy one call on 100 Prairie Rail shares, K = $40, premium $2.50 per share ($250). At expiry the share is $46: you exercise, buy at $40, and the call pays $6 × 100 = $600, a profit of $600 − $250 = $350. The writer received $250 and loses $600 − $250 = $350.",
+   "contrast": "Call (right to buy) vs put (right to sell); holder, buyer or long (pays the premium, has the choice) vs writer, seller or short (receives the premium, carries the obligation). A short put is not a long call: both gain when the price rises, but the short put's gain is capped at the premium. An option vs a forward or future: the option holder may walk away; a forward party must trade.",
+   "trap": "'Seller of a put' means the writer, who must BUY if the put is exercised; writing a call obliges you to SELL. Exam options swap 'right' with 'obligation' and 'pays' with 'receives'. A long call has unlimited potential profit; a long put's profit is limited because the price cannot fall below zero.",
+   "mnemonic": "Call: call it in (buy). Put: put it to them (sell). The holder has the choice, the writer has the chore.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "The four option positions (professor's 'get it right')",
+    "head": [
+     "Position",
+     "What you did",
+     "Premium",
+     "What you may have to do"
+    ],
+    "rows": [
+     [
+      "Long call",
+      "Bought the right to buy",
+      "Paid",
+      "Nothing: you choose whether to buy at K"
+     ],
+     [
+      "Short call",
+      "Wrote (sold) a call",
+      "Received",
+      "Sell at K if the holder exercises"
+     ],
+     [
+      "Long put",
+      "Bought the right to sell",
+      "Paid",
+      "Nothing: you choose whether to sell at K"
+     ],
+     [
+      "Short put",
+      "Wrote (sold) a put",
+      "Received",
+      "Buy at K if the holder exercises"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c25-contracts-quotes",
+   "topic": "t25-1",
+   "term": "Option contracts, quotes and contract size",
+   "definition": "An option contract specifies the underlying (and its quality), the quantity (contract size), call or put, settlement (cash or physical), the strike, the expiry date and the exercise style. It does not specify the premium, which is set by trading. Exchange quotes give the premium per unit (per share, per barrel), so cost = premium × units per contract × number of contracts.",
+   "explain": "Exchange-traded options (ETOs) are standardised and cleared through a clearing house, which bears the counterparty risk; the writer must post margin. OTC options are negotiated privately and customised, and the holder bears the writer's counterparty risk. A stock option contract is usually on 100 shares; the practice final's Brent crude option is on 1,000 barrels. A quote lists expiry, strike, last price, volume (contracts traded today) and open interest (contracts outstanding). Read names backwards: a 'gold futures option' is an option on gold futures.",
+   "example": "Maple Telecom trades at $31.40 and its March 30 put is quoted at $1.15. Buying 8 contracts of 100 shares costs 8 × 100 × $1.15 = $920 and gives the right to sell 800 shares at $30 at any time up to the March expiry.",
+   "contrast": "Quoted price per share vs cost per contract (× 100); volume (today's trades) vs open interest (contracts outstanding); ETO (standardised, clearing house, writer posts margin) vs OTC (customised, the holder bears counterparty risk). The strike is part of the contract; the premium is not.",
+   "trap": "Forgetting to multiply by the contract size (100 shares, or 1,000 barrels in the practice final) or by the number of contracts. The strike column is the exercise price, not the option's price. The professor: think of an option contract like a share certificate or a bond, whose terms are fixed but whose price is not.",
+   "mnemonic": "Price per unit × units per contract × contracts.",
+   "formula": "Cost = premium per unit × units per contract × number of contracts",
+   "given": false,
+   "archetypes": [
+    "QUOTE"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "OTC options vs exchange-traded options (lecture 07)",
+    "head": [
+     "Feature",
+     "OTC option",
+     "Exchange-traded option"
+    ],
+    "rows": [
+     [
+      "How traded",
+      "Privately, over the counter",
+      "Through an exchange"
+     ],
+     [
+      "Terms",
+      "Customised, negotiated",
+      "Standardised"
+     ],
+     [
+      "Security",
+      "None for the holder; writer may agree collateral",
+      "None for the holder; margin for the writer"
+     ],
+     [
+      "Counterparty risk",
+      "Borne by the holder",
+      "Borne by the clearing house"
+     ],
+     [
+      "Exit for the writer",
+      "Hard: write a new offsetting contract",
+      "Easy: buy a similar contract to close out"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c25-american-european",
+   "topic": "t25-1",
+   "term": "Exercise style: American, European, Bermudan, Canary",
+   "definition": "An American option can be exercised on any day up to and including the expiry date; a European option only at expiry. Two exotic styles: Bermudan (exercise on certain days only) and Canary (exercise only after an initial delay).",
+   "explain": "Exercise style is part of the contract specification. An American option has every right a European one has, plus more, so it is worth at least as much as an otherwise identical European option. Most exchange-traded stock options are American. The binomial model can check for early exercise at every step; the Black–Scholes formula on the sheet prices European options. The practice final prices a European call, so exercise is checked only at the last step.",
+   "example": "Two calls on Brent crude with K = $85 expire in 8 months. The European call can be exercised only at month 8; the American call on any day before then. If the European call is worth $6.70 per barrel, the American call must be worth at least $6.70, because an extra right cannot have negative value.",
+   "contrast": "The names are not geography: an American option can trade in Europe and vice versa. American (any day) vs Bermudan (certain days) vs Canary (after a delay) vs European (expiry only). Exercise style vs settlement method (cash vs physical delivery).",
+   "trap": "Saying a European option is worth more, or that 'American' means traded in the United States. For American puts the bound P ≥ K − S always holds (early exercise can pay); European bounds use the present value of K. The Black–Scholes formula assumes European exercise.",
+   "mnemonic": "American = Any day; European = Expiry only.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Exercise styles (lecture 07)",
+    "head": [
+     "Style",
+     "When the holder may exercise"
+    ],
+    "rows": [
+     [
+      "American",
+      "Any day up to expiry"
+     ],
+     [
+      "Bermudan",
+      "Certain days only"
+     ],
+     [
+      "Canary",
+      "Only after an initial delay"
+     ],
+     [
+      "European",
+      "At expiry only"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c25-moneyness",
+   "topic": "t25-1",
+   "term": "Moneyness, intrinsic value and time value",
+   "definition": "Moneyness compares the underlying price S with the strike K. A call is in the money (ITM) if S > K, at the money (ATM) if S = K and out of the money (OTM) if S < K; a put is the reverse. Intrinsic value is what immediate exercise would pay: max(S − K, 0) for a call, max(K − S, 0) for a put. Time value = option price − intrinsic value.",
+   "explain": "ITM means the holder would exercise; OTM means the holder would not. Before expiry an option usually trades above its intrinsic value because there is still time, and volatility, for it to move further into the money. That excess is the time value; it shrinks to zero at expiry, when the option is worth exactly its intrinsic value. About 85% of exchange-traded options expire worthless (OTM), so premiums are set to cover the occasional large payout.",
+   "example": "S = $52. The $50 call trades at $4.10: ITM, intrinsic value $2, time value $2.10. The $50 put trades at $1.40: OTM, intrinsic value $0, so all $1.40 is time value.",
+   "contrast": "Intrinsic value (what exercise pays now) vs time value (the rest of the premium) vs payoff (the intrinsic value at expiry) vs profit (payoff minus premium). A call that is ITM corresponds to a put with the same strike being OTM.",
+   "trap": "Calling a put ITM when S > K (that is the call). Intrinsic value is never negative. ITM does not mean profitable: a call $2 in the money that cost $4.10 still loses money if exercised now.",
+   "mnemonic": "Call: S above K is good. Put: S below K is good.",
+   "formula": "Call intrinsic = max(S − K, 0); put intrinsic = max(K − S, 0); time value = premium − intrinsic value",
+   "given": false,
+   "archetypes": [
+    "INTRINSIC"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Moneyness at a glance",
+    "head": [
+     "",
+     "S > K",
+     "S = K",
+     "S < K"
+    ],
+    "rows": [
+     [
+      "Call",
+      "In the money",
+      "At the money",
+      "Out of the money"
+     ],
+     [
+      "Put",
+      "Out of the money",
+      "At the money",
+      "In the money"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c25-payoffs",
+   "topic": "t25-2",
+   "term": "Payoffs at expiry for the four option positions",
+   "definition": "The payoff is the option's value at expiry, ignoring the premium: long call max(S_T − K, 0); short call −max(S_T − K, 0); long put max(K − S_T, 0); short put −max(K − S_T, 0).",
+   "explain": "A long call's payoff is zero below K and rises dollar for dollar above K (the 'hockey stick'); a long put's payoff is K − S_T below K and zero above. The writer's payoff is the mirror image and is never positive, because the writer is paid only through the premium up front. Multiply by the units per contract and the number of contracts for a position's total payoff.",
+   "example": "K = $60. If S_T = $80: long call +$20, short call −$20, both puts $0. If S_T = $45: long put +$15, short put −$15, both calls $0. On a 100-share contract the long put pays $1,500.",
+   "contrast": "Payoff (value at expiry) vs profit (payoff minus premium paid, or plus premium received). Long put payoff (K − S_T) vs short call payoff (−(S_T − K)): both gain when the price falls, but only the long put has a limited downside.",
+   "trap": "Including the premium (that is profit, not payoff); writing S_T − K for a put; dropping the max(…, 0) so a holder's payoff goes negative; giving the writer a positive payoff. A long put's largest possible payoff is K (if S_T = 0); a long call's payoff is unlimited.",
+   "mnemonic": "Holder: max(…, 0), never negative. Writer: minus the holder's payoff.",
+   "formula": "Long call max(S_T − K, 0); long put max(K − S_T, 0); short position = −(long payoff)",
+   "given": false,
+   "archetypes": [
+    "PAYOFF"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Payoffs with K = $60",
+    "head": [
+     "S_T",
+     "Long call",
+     "Short call",
+     "Long put",
+     "Short put"
+    ],
+    "rows": [
+     [
+      "$35",
+      "$0",
+      "$0",
+      "$25",
+      "−$25"
+     ],
+     [
+      "$50",
+      "$0",
+      "$0",
+      "$10",
+      "−$10"
+     ],
+     [
+      "$60",
+      "$0",
+      "$0",
+      "$0",
+      "$0"
+     ],
+     [
+      "$65",
+      "$5",
+      "−$5",
+      "$0",
+      "$0"
+     ],
+     [
+      "$80",
+      "$20",
+      "−$20",
+      "$0",
+      "$0"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c25-profit",
+   "topic": "t25-2",
+   "term": "Profit = payoff − premium, and the break-even price",
+   "definition": "Profit on an option = payoff at expiry − premium paid for a holder, or premium received − payoff for a writer (the course ignores the time value of money here). The break-even S_T is K + premium for a long call and K − premium for a long put.",
+   "explain": "The holder's maximum loss is the premium, because the option can be thrown away; the writer's maximum gain is the premium. A long call's profit is unlimited; a long put's maximum profit is K − premium (if S_T falls to zero); a short call's loss is unlimited. The professor's slide: Profit = Payoff − Premium Paid (or + Premium Received).",
+   "example": "You bought a $50 call for $1 and exercise when the share is at $55: payoff $5, profit $5 − $1 = $4. A $38 put bought for $3.56 breaks even at S_T = 38 − 3.56 = $34.44, and its maximum profit (S_T = 0) is also $34.44 per share.",
+   "contrast": "Profit vs payoff (the payoff ignores the premium). A call's break-even adds the premium to K; a put's subtracts it. The writer's profit is the holder's profit with the sign flipped (zero-sum).",
+   "trap": "Answering the payoff ($5) instead of the profit ($4); adding the premium for a holder; using K − C as a call's break-even; forgetting × 100 shares × number of contracts. An option can be in the money and still show a loss when its payoff is smaller than the premium.",
+   "mnemonic": "The payoff pays; the profit subtracts what you paid.",
+   "formula": "Long: profit = payoff − premium; short: profit = premium − payoff; call break-even = K + C; put break-even = K − P",
+   "given": false,
+   "archetypes": [
+    "PROFIT"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c25-hedging-insurance",
+   "topic": "t25-2",
+   "term": "Options as insurance: protective puts, covered calls and hedgers",
+   "definition": "Hedging uses options to reduce an exposure you already have. A protective put (own the asset, buy a put) sets a floor under its value, like insurance; a covered call (own the asset, write a call on it) earns the premium but caps the upside.",
+   "explain": "A hedger has a genuine interest in the underlying and pays to reduce risk; a speculator takes the other side and expects to profit on average, setting premiums above their average losses. A grain farmer worried about low prices buys puts (or goes short futures); an airline worried about rising fuel costs buys crude oil calls (or goes long futures). A protective put's profit diagram looks like a long call's, and a covered call's looks like a short put's. Protection is expensive: you give up gains and dividends, and in CAPM terms your β heads towards 0, so your expected return falls towards the risk-free rate.",
+   "example": "Buy a share at $50 and a $55 put for $8: worst profit 55 − 50 − 8 = −$3, break-even $58. Buy a share at $50 and write a $56 call for $4: best profit 56 − 50 + 4 = $10, break-even $46. A $0.40 put giving 10 days of protection on a $44.66 share costs 0.40/44.66 = 0.9%, about 32% per annum annualised.",
+   "contrast": "Protective put (floor, keeps the upside, costs a premium) vs covered call (earns a premium, caps the upside, no floor). Hedger (has the exposure, pays to shed risk) vs speculator (no exposure, paid for bearing risk) vs arbitrageur (riskless profit from mispricing). An option hedge keeps favourable outcomes; a futures hedge locks in the price both ways and costs no premium.",
+   "trap": "The farmer (a seller of grain) buys PUTS, not calls; the airline (a buyer of fuel) buys CALLS. A covered call gives no protection below the purchase price minus the premium. Insurance is not free: the premium is the price of the risk you transfer.",
+   "mnemonic": "Own it and fear a fall? Buy a put. Own it and happy to sell higher? Write a call.",
+   "formula": "Protective put: minimum profit = K − S0 − P; covered call: maximum profit = K − S0 + C",
+   "given": false,
+   "archetypes": [
+    "STRATEGY"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Two hedges from lecture 07 (share bought at $50)",
+    "head": [
+     "Strategy",
+     "Option",
+     "Best case",
+     "Worst case",
+     "Break-even",
+     "Looks like"
+    ],
+    "rows": [
+     [
+      "Covered call",
+      "Write $56 call for $4",
+      "+$10",
+      "−$46 (share worthless)",
+      "$46",
+      "Short put"
+     ],
+     [
+      "Protective put",
+      "Buy $55 put for $8",
+      "Unlimited",
+      "−$3",
+      "$58",
+      "Long call"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c25-speculation-strategies",
+   "topic": "t25-2",
+   "term": "Speculation: leverage, spreads, straddles and strangles",
+   "definition": "Speculators use options to increase exposure in the hope of profit. Spreads combine options of one type: vertical (same expiry, different strikes), horizontal or calendar (same strike, different expiries) and diagonal (both differ). Combinations mix calls and puts: a straddle uses a call and a put with the same strike and expiry; a strangle uses different strikes.",
+   "explain": "Options give leverage: the same dollars buy exposure to many more units than buying the asset, so gains and losses are magnified, yet a holder can lose no more than the premium. A long straddle profits from a large move in either direction (you expect movement but not its direction); a short straddle profits if the price stays near the strike and loses if it moves far away. Exchanges list contracts only where hedging demand exists; speculators supply liquidity and help price discovery.",
+   "example": "Write a $19 put for $2 and a $19 call for $3 (short straddle): you receive $5, the maximum profit is $5 at S_T = $19, and the break-evens are 19 − 5 = $14 and 19 + 5 = $24. Buy a $40 call for $4.20 and write a $50 call for $1.10 (vertical spread): net cost $3.10, maximum profit 10 − 3.10 = $6.90.",
+   "contrast": "Straddle (same strike) vs strangle (different strikes); long straddle (a bet on volatility) vs short straddle (a bet on calm); vertical vs horizontal (calendar) vs diagonal spreads; speculation (raises exposure) vs hedging (reduces exposure) vs arbitrage (riskless).",
+   "trap": "Mixing up the spreads: vertical means the strikes differ (on a quote grid strikes run down the page), horizontal means the expiries differ. A straddle's break-evens are K ± the TOTAL premium, not K ± one premium. Leverage magnifies losses too: an out-of-the-money call can lose 100% of its cost.",
+   "mnemonic": "Vertical: up and down the strike column. Horizontal: across the expiry months.",
+   "formula": "Straddle break-evens = K ± (call premium + put premium)",
+   "given": false,
+   "archetypes": [
+    "STRADDLE"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Speculative strategies (lecture 07 examples)",
+    "head": [
+     "Strategy",
+     "Example legs",
+     "View"
+    ],
+    "rows": [
+     [
+      "Vertical spread",
+      "Long Oct $40 call, short Oct $50 call",
+      "Moderate rise"
+     ],
+     [
+      "Horizontal (calendar) spread",
+      "Short Oct $40 call, long Nov $40 call",
+      "Time decay of the near option"
+     ],
+     [
+      "Diagonal spread",
+      "Long Oct $40 call, short Dec $50 call",
+      "Mix of the two"
+     ],
+     [
+      "Long straddle",
+      "Long Oct $40 call, long Oct $40 put",
+      "Big move, direction unknown"
+     ],
+     [
+      "Strangle",
+      "Long Oct $44 call, long Oct $36 put",
+      "Big move, different strikes"
+     ],
+     [
+      "Short straddle",
+      "Write call and put, same strike",
+      "Price stays near the strike"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c25-determinants",
+   "topic": "t25-3",
+   "term": "Determinants of option value: S, K, T, r, σ and dividends",
+   "definition": "An option's price depends on the underlying price S0, the strike K, the time to expiry T, the risk-free rate r, the volatility σ and expected dividends. Higher S raises calls and lowers puts; higher K lowers calls and raises puts; longer T and higher σ raise both; higher r raises calls and lowers puts; dividends lower calls and raise puts.",
+   "explain": "A call is a deferred purchase at K: a higher S or a lower K makes it worth more, and a higher r lowers the present value of the K you pay later, so calls gain while puts (which receive K later) lose. More time and more volatility both raise the chance of a large favourable move while losses stay limited to zero, so calls and puts both gain. Dividends lower the share price when paid, hurting calls and helping puts. The professor compares the put strike to car insurance: a higher strike is like a smaller deductible, so it costs more.",
+   "example": "Northcrest Mining options with K = $40: if the share rises from $38 to $41, its calls gain and its puts lose. If expected volatility rises from 25% to 35% with the share unchanged, the $40 call and the $40 put both become more valuable.",
+   "contrast": "The two 'both up' factors (T and σ) vs the opposite-sign factors (S, r and dividends move calls and puts in opposite directions; so does K, the other way round). Option prices depend on total volatility σ, not on beta or the share's expected return.",
+   "trap": "Saying higher volatility helps calls but hurts puts (practice final question 3: both become more valuable). Saying a higher r lowers call values because 'higher rates lower asset values'. The textbook notes a European put's response to T can be ambiguous; the professor teaches that a longer T raises both, and that is the exam answer.",
+   "mnemonic": "Time and volatility help everyone; S and r help calls; K and dividends help puts.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Effect of an increase in each input (lecture 07)",
+    "head": [
+     "Increase in",
+     "Call value",
+     "Put value",
+     "Why"
+    ],
+    "rows": [
+     [
+      "Underlying price S0",
+      "Up",
+      "Down",
+      "Calls buy, puts sell at a fixed K"
+     ],
+     [
+      "Strike K",
+      "Down",
+      "Up",
+      "Higher purchase price; higher sale price"
+     ],
+     [
+      "Time to expiry T",
+      "Up",
+      "Up",
+      "More chance of a favourable outcome"
+     ],
+     [
+      "Risk-free rate r",
+      "Up",
+      "Down",
+      "Lower PV of the K paid (call) or received (put)"
+     ],
+     [
+      "Volatility σ",
+      "Up",
+      "Up",
+      "Bigger upside, downside still floored at zero"
+     ],
+     [
+      "Dividends",
+      "Down",
+      "Up",
+      "Dividends reduce the share price"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c25-volatility-value",
+   "topic": "t25-3",
+   "term": "Volatility creates option value (and real options)",
+   "definition": "Because the holder can walk away, an option's payoff is asymmetric: favourable outcomes are kept and unfavourable ones are cut off at zero. A wider distribution of the underlying (higher σ) therefore raises the expected payoff of both calls and puts. Real investments carry embedded options (to abandon, to expand) that volatility also makes more valuable.",
+   "explain": "In the professor's put-payoff sketch, a low-volatility distribution sits mostly where the put pays nothing; a high-volatility distribution puts more probability far below the strike, where the put pays a lot, while the extra probability far above the strike costs the holder nothing. The same logic holds for calls. What matters is total volatility σ, including unsystematic risk that diversification removes for shareholders. Implied volatility is the σ that makes a pricing model reproduce an observed option price; plotted against strike it usually forms a 'smile', higher for deep in-the-money and deep out-of-the-money options.",
+   "example": "One step of one year, S = K = $100, EAR 5%. With σ = 20%: u = 1.2214, d = 0.8187, p = 0.5743, call $12.11, put $7.35. With σ = 40%: u = 1.4918, d = 0.6703, p = 0.4622, call $21.65, put $16.89. Doubling σ raised both prices.",
+   "contrast": "For a shareholder, extra total risk is not rewarded (only β is); for an option holder, extra σ raises value. Real options (on projects: abandon is like a put, expand is like a call) vs financial options (calls and puts on traded assets). Historical volatility (from past returns) vs implied volatility (backed out of a market price).",
+   "trap": "Choosing 'calls more valuable, puts less valuable' when volatility rises. Believing unsystematic risk is irrelevant to an option because it is diversifiable (false: option value depends on total σ). Ignoring embedded options understates a project's NPV.",
+   "mnemonic": "Upside kept, downside capped: more spread, more value.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c25-bounds-arbitrage",
+   "topic": "t25-3",
+   "term": "Price bounds and arbitrage",
+   "definition": "With no dividends, arbitrage keeps option prices within bounds: a call is worth no more than the share (C ≤ S) and no less than zero or S − Ke^(−rT) for a European call (S − K for an American call); a European put is worth no more than Ke^(−rT) and no less than zero or Ke^(−rT) − S, and an American put is worth at least K − S.",
+   "explain": "If a bound is broken there is a riskless profit (an arbitrage), so in liquid markets you will not see violations. A call priced below S − K can be bought and exercised at once and the share sold. Bounds are broad limits, not a price; the binomial and Black–Scholes models give the price. The Ross textbook values a call that is certain to finish in the money as C0 = S0 − E/(1 + Rf)^t; the professor points out that this assumes zero volatility and is simplistic, because volatility adds value.",
+   "example": "S = $47 and an American call with K = $40 trades at $6.20, below its intrinsic value of $7: buy the call for $6.20, exercise for $40 and sell the share for $47, a riskless $0.80 per share. A one-year call with K = $30 on a $45 share that cannot end below $35, Rf = 4%: C0 = 45 − 30/1.04 = $16.15.",
+   "contrast": "Lower bound (the no-arbitrage floor) vs fair price (from a model); intrinsic value S − K vs the European bound S − Ke^(−rT), which is higher when r > 0. Upper bounds: S for a call; the present value of K for a European put (K for an American put).",
+   "trap": "Believing an option can stay priced below its intrinsic value (that is an arbitrage). A longer-dated American option priced below a shorter-dated one with the same strike is mispriced. Using the Ross zero-volatility formula when the option could finish out of the money. Put–call parity (S + P = C + PV(K)) is in the textbook but neither in the lectures nor on the formula sheet.",
+   "mnemonic": "A call never costs more than the share; a put never more than the strike.",
+   "formula": "European call: max(0, S − Ke^(−rT)) ≤ C ≤ S; European put: max(0, Ke^(−rT) − S) ≤ P ≤ Ke^(−rT)",
+   "given": false,
+   "archetypes": [
+    "BOUNDS"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "list",
+    "title": "Bounds from lecture 07 (no dividends)",
+    "items": [
+     "European calls: C ≥ 0, C ≤ S, C ≥ S − Ke^(−rT)",
+     "American calls: also C ≥ S − K (less strict)",
+     "European puts: P ≥ 0, P ≤ Ke^(−rT), P ≥ Ke^(−rT) − S",
+     "American puts: also P ≥ K − S (more strict)"
+    ]
+   }
+  },
+  {
+   "id": "c25-binomial-setup",
+   "topic": "t25-4",
+   "term": "Binomial inputs: ΔT, u, d, a and p (the professor's convention)",
+   "definition": "Split the time to expiry T (in years) into N steps of ΔT = T/N. Each step the price moves up by u = e^(σ√ΔT) or down by d = 1/u = e^(−σ√ΔT). The growth factor per step is a = (1 + EAR)^ΔT, equivalently e^(r ΔT) with r = ln(1 + EAR). The risk-neutral probability of an up move is p = (a − d)/(u − d).",
+   "explain": "σ is the annual volatility with continuous compounding; the square root of ΔT scales it to one step. The rate must also be per step: compound the EAR for ΔT years rather than using the annual rate. p is not a real-world probability; it is the probability under which the underlying earns the risk-free rate, which is why discounting at a is correct. The model needs d < a < u, so 0 < p < 1. When a question gives the up and down prices directly, u = S_u/S0 and d = S_d/S0.",
+   "example": "6 months, 2 steps, σ = 25%, EAR 5%: ΔT = 0.25; u = e^(0.25 × √0.25) = e^0.125 = 1.133148; d = 1/u = 0.882497; a = 1.05^0.25 = 1.012272; p = (1.012272 − 0.882497)/(1.133148 − 0.882497) = 0.517752.",
+   "contrast": "a (growth per step, from the risk-free rate) vs u (up factor, from σ); an EAR (use a = (1 + EAR)^ΔT) vs a continuously compounded r (use a = e^(rΔT)); p (risk-neutral) vs the real-world chance of a rise, which is never needed.",
+   "trap": "Using T instead of ΔT inside u; using the annual 1 + EAR as a; treating an EAR as continuous (e^(0.04/3) instead of 1.04^(1/3)); computing d as 2 − u instead of 1/u; using p = 0.5. Carry six or more significant figures: the professor writes u = 1.1891099 and p = 0.494605.",
+   "mnemonic": "Up by e^(σ√ΔT), down by its inverse, grow by a, weight by p.",
+   "formula": "ΔT = T/N; u = e^(σ√ΔT); d = 1/u; a = (1 + EAR)^ΔT = e^(rΔT); p = (a − d)/(u − d)",
+   "given": true,
+   "archetypes": [
+    "BINOM-PARAMS"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c25-binomial-one-step",
+   "topic": "t25-4",
+   "term": "One-step binomial price (calls and puts)",
+   "definition": "With one step to expiry, find the two terminal prices S_u = S0·u and S_d = S0·d, the option payoffs there (call: max(S − K, 0); put: max(K − S, 0)) and discount their risk-neutral expectation: C0 = [p·C_u + (1 − p)·C_d]/a, which is the formula sheet's [p·C_u + (1 − p)·C_d]·e^(−rΔT).",
+   "explain": "The price is today's value of the expected payoff using p, discounted at the risk-free growth factor a. The replicating portfolio (Δ units of the underlying plus borrowing) gives exactly the same price, which is why no real-world probabilities or risk premiums are needed. Multiply the per-unit price by the contract size (and the number of contracts) at the end.",
+   "example": "Share $40, European call K = $42, 6 months, one step, σ = 30%, EAR 6%: u = e^(0.3√0.5) = 1.236311, d = 0.808858, a = 1.06^0.5 = 1.029563, p = 0.516326. S_u = 49.4524, so C_u = 7.4524; S_d = 32.3543, so C_d = 0. C0 = 0.516326 × 7.4524/1.029563 = $3.7374. The $42 put: P_d = 9.6457, P0 = 0.483674 × 9.6457/1.029563 = $4.5314.",
+   "contrast": "One step (discount once) vs two steps (work back node by node, discounting at every step). The call pays at the up node; the put pays at the down node. Discount at a (risk-free), never at the share's required return.",
+   "trap": "Forgetting to discount; attaching p to the down state; using the up-node payoff for a put; forgetting the contract size; using the annual a when the step is shorter than a year.",
+   "mnemonic": "Payoffs at the end, weight by p, divide by a.",
+   "formula": "C0 = [p·C_u + (1 − p)·C_d]/a; P0 = [p·P_u + (1 − p)·P_d]/a",
+   "given": true,
+   "archetypes": [
+    "BINOMIAL1"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c25-binomial-two-step",
+   "topic": "t25-4",
+   "term": "Two-step binomial price and backward induction",
+   "definition": "With two steps, the terminal prices are S0·u², S0·u·d = S0 (because d = 1/u) and S0·d². Compute the payoffs there, then work backwards: C_u = [p·C_uu + (1 − p)·C_ud]/a, C_d = [p·C_ud + (1 − p)·C_dd]/a and finally C0 = [p·C_u + (1 − p)·C_d]/a. Multiply by the contract size.",
+   "explain": "This is the 10-mark question on the practice final, and partial marks go to each piece of working: ΔT, u, d, a, p, the price tree, the terminal payoffs, the intermediate option values and the final price. For a European option, exercise is checked only at the end. A node whose later payoffs are all zero is worth zero, which shortens the work (in the practice final C_d = 0). The lecture notes that a tree can also model early exercise at any step, but no worked example does this; the exam's binomial question prices a European option.",
+   "example": "Share $50, European call K = $52 on 100 shares, 6 months, 2 steps, σ = 30%, EAR 5%: ΔT = 0.25, u = 1.161834, d = 0.860708, a = 1.012272, p = 0.503325. S_uu = 67.4929, so C_uu = 15.4929; S_ud = 50, so C_ud = 0; C_dd = 0. C_u = 0.503325 × 15.4929/1.012272 = 7.7034; C_d = 0; C0 = 0.503325 × 7.7034/1.012272 = $3.8303 per share, × 100 = $383.03.",
+   "contrast": "Two steps (ΔT = T/2, discount twice) vs one step over the whole period (a coarser, different price). Per-unit price vs contract price. The middle terminal node S0·u·d equals S0 exactly.",
+   "trap": "Using T rather than T/2 in u or a; discounting the two-step expectation only once; forgetting × 1,000 barrels (the practice final's answer is $6,701.25, not $6.70); rounding u or p to two decimals early.",
+   "mnemonic": "End payoffs, back one step, back again, then scale up.",
+   "formula": "C_u = [p·C_uu + (1 − p)·C_ud]/a; C_d = [p·C_ud + (1 − p)·C_dd]/a; C0 = [p·C_u + (1 − p)·C_d]/a",
+   "given": true,
+   "archetypes": [
+    "BINOMIAL2"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Practice final Q15 tree (Brent, S = $80, K = $85, per barrel)",
+    "head": [
+     "Node",
+     "Price",
+     "Call value"
+    ],
+    "rows": [
+     [
+      "uu",
+      "$113.1186",
+      "$28.1186 (payoff)"
+     ],
+     [
+      "ud",
+      "$80.0000",
+      "$0 (payoff)"
+     ],
+     [
+      "dd",
+      "$56.5778",
+      "$0 (payoff)"
+     ],
+     [
+      "u",
+      "$95.1288",
+      "$13.72697"
+     ],
+     [
+      "d",
+      "$67.2772",
+      "$0"
+     ],
+     [
+      "today",
+      "$80.0000",
+      "$6.701247 × 1,000 = $6,701.25"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c25-hedge-ratio",
+   "topic": "t25-4",
+   "term": "Hedge ratio (delta) and the replicating portfolio",
+   "definition": "The hedge ratio Δ = (C_U − C_D)/(S_U − S_D) is the number of units of the underlying whose value changes like one option. Holding Δ units of the underlying plus risk-free borrowing (or lending) B, with B = (C_U − Δ·S_U)/a, replicates the option, so C0 = Δ·S0 + B.",
+   "explain": "By the law of one price, a portfolio with the same payoffs as the option must cost the same, which gives the option price without real-world probabilities. Delta also tells you how much the option's value changes per $1 change in the underlying: options over $1 of underlying hedge $Δ of it. A call's delta lies between 0 and 1, a put's between −1 and 0. In Black–Scholes, N(d1) is the call's delta. Delta changes with the underlying price and with time, so a delta hedge must be rebalanced.",
+   "example": "Share $40, S_U = $50, S_D = $32, call K = $42, a = 1.03: C_U = 8, C_D = 0, Δ = 8/18 = 0.4444; B = (8 − 0.4444 × 50)/1.03 = −$13.81 (borrowing); C0 = 0.4444 × 40 − 13.81 = $3.97. Delta hedge: holding calls on $25 of underlying with Δ = 0.4, short $10 of the underlying.",
+   "contrast": "Δ = ΔC/ΔS (units of the underlying per option) vs the textbook's ΔS/ΔC (options needed to replicate one share, = 1/Δ). Delta (slope with respect to S, on the formula sheet) vs the other Greeks (gamma, theta, vega: not tested). N(d1) (delta) vs N(d2) (risk-neutral probability of exercise).",
+   "trap": "Inverting the ratio; forgetting that B is negative (borrowing) for a call; not discounting B; using one price change instead of the range S_U − S_D. To be delta neutral while holding calls you short the underlying, because calls have positive delta.",
+   "mnemonic": "Delta is rise over run: change in the option over change in the share.",
+   "formula": "Δ = (C_U − C_D)/(S_U − S_D); B = (C_U − Δ·S_U)/a; C0 = Δ·S0 + B",
+   "given": true,
+   "archetypes": [
+    "DELTA"
+   ],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c25-black-scholes",
+   "topic": "t25-5",
+   "term": "Black–Scholes–Merton price with the N(d) table",
+   "definition": "For a European option on a non-dividend asset: d1 = [ln(S/K) + (r + σ²/2)T]/(σ√T), d2 = d1 − σ√T, C = S·N(d1) − Ke^(−rT)·N(d2) and P = Ke^(−rT)·N(−d2) − S·N(−d1), with r and σ continuously compounded and N(x) the cumulative standard normal from the table (N(−x) = 1 − N(x)).",
+   "explain": "Black–Scholes is the continuous-time limit of the binomial model. Compute d1 and d2 to four decimals, read N from the table with interpolation and discount K continuously. If the rate is given as an EAR, convert it first: r = ln(1 + EAR) (Seminar 8). N(d1) is the hedge ratio and N(d2) is the risk-neutral probability of exercise. The Ross textbook writes E/(1 + Rf)^T instead of Ke^(−rT); the two agree when r = ln(1 + Rf). The derivation and the higher Greeks are not tested.",
+   "example": "S = $48, K = $50, T = 0.5, σ = 35%, r = 4% continuous: d1 = [ln(0.96) + (0.04 + 0.06125)(0.5)]/(0.35√0.5) = 0.0396; d2 = 0.0396 − 0.2475 = −0.2079. N(d1) = 0.5158 and N(d2) = 1 − 0.5824 = 0.4176. C = 48(0.5158) − 50e^(−0.02)(0.4176) = $4.29; P = 50e^(−0.02)(0.5824) − 48(0.4842) = $5.30.",
+   "contrast": "Black–Scholes (continuous time, one formula, European exercise) vs binomial (discrete steps, can model early exercise). Continuous r with e^(−rT) vs an EAR with (1 + R)^(−T). σ²/2 in the numerator of d1 vs σ√T in its denominator.",
+   "trap": "Using an EAR as r inside e^(−rT); forgetting √T; writing σ instead of σ²/2; reading N(−x) as −N(x); leaving T in months. Limiting cases: σ → 0 gives C = S − PV(K) if that is positive; σ → ∞, K = 0 or T → ∞ give C = S; S = 0 gives C = 0.",
+   "mnemonic": "d2 = d1 − σ√T; C = S·N(d1) − PV(K)·N(d2).",
+   "formula": "d1 = [ln(S/K) + (r + σ²/2)T]/(σ√T); d2 = d1 − σ√T; C = S·N(d1) − Ke^(−rT)·N(d2); P = Ke^(−rT)·N(−d2) − S·N(−d1)",
+   "given": true,
+   "archetypes": [
+    "BSM"
+   ],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c25-eso",
+   "topic": "t25-5",
+   "term": "Employee stock options (ESOs)",
+   "definition": "An employee stock option is a call option that a firm grants to an employee, giving the right to buy the firm's shares at a fixed exercise price for a fixed period, typically about 10 years, after a vesting period (often up to three years) during which it cannot be exercised and is forfeited if the employee leaves.",
+   "explain": "ESOs differ from traded options: they cannot be sold, they last much longer and they vest. Firms grant them to align employees' interests with shareholders' (lowering agency costs) and because they need no cash up front, which helps cash-poor firms attract talent. They are usually granted at the money (zero intrinsic value, yet valuable because of the long life). Repricing underwater options is controversial, since it rewards failure and weakens incentives; backdating grant dates to pick a low strike became a scandal in 2006. Because option value rises with volatility, ESO holders may favour riskier projects.",
+   "example": "An analyst at Sundance Robotics receives 10,000 ESOs at the money, K = $24, vesting in 3 years. After vesting the share is $31: intrinsic value (31 − 24) × 10,000 = $70,000. Had the share fallen to $15, the options would be underwater, and repricing them to K = $15 would hand over value without any improvement in performance.",
+   "contrast": "ESO (granted, not transferable, about 10 years, vesting, usually new shares) vs exchange-traded call (bought, tradable, months to expiry, no vesting, existing shares). Repricing (lowering the strike of existing options) vs regular new grants (fresh at-the-money options).",
+   "trap": "Assuming an at-the-money ESO is worthless because its intrinsic value is zero (its time value over 10 years is large). Thinking ESOs are free to shareholders: no cash leaves at grant, but exercise below the market price transfers value from existing shareholders. ESOs are in the outline's reading (section 25.4) but not in the lecture slides, so they are a low priority.",
+   "mnemonic": "An ESO is a long call you earn, cannot sell, and must wait for.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 1,
+   "figure": null
+  }
+ ],
+ "activities": [
+  {
+   "id": "a25-01",
+   "type": "order",
+   "concept": "c25-binomial-two-step",
+   "title": "The 10-mark binomial question, step by step",
+   "prompt": "Put the steps of a two-step binomial price for a European call in the order you would write them on the exam.",
+   "items": [
+    "Convert the time to expiry to years and find ΔT = T/N",
+    "Compute u = e^(σ√ΔT) and d = 1/u",
+    "Compute the growth factor per step a = (1 + EAR)^ΔT",
+    "Compute p = (a − d)/(u − d)",
+    "Build the price tree: S0·u, S0·d, then S0·u², S0, S0·d²",
+    "Find the call payoffs at the three terminal nodes",
+    "Work back one step: C_u and C_d, each discounted by a",
+    "Work back again to C0, discounted by a",
+    "Multiply the per-unit price by the contract size"
+   ],
+   "explanation": "The parameters come first (ΔT, then u and d, then a, then p because p needs a, u and d). Then the tree runs forward to expiry and the option values run backwards to today. The contract size (1,000 barrels in the practice final) is applied last, giving $6,701.25 rather than $6.70."
+  },
+  {
+   "id": "a25-02",
+   "type": "sort",
+   "concept": "c25-determinants",
+   "title": "Which way do calls and puts move?",
+   "prompt": "Sort each change (all else equal) by its effect on option values.",
+   "buckets": [
+    "Calls up, puts down",
+    "Calls down, puts up",
+    "Calls up and puts up"
+   ],
+   "items": [
+    {
+     "text": "The share price rises",
+     "bucket": 0
+    },
+    {
+     "text": "The risk-free rate rises",
+     "bucket": 0
+    },
+    {
+     "text": "You choose a lower strike price",
+     "bucket": 0
+    },
+    {
+     "text": "You choose a higher strike price",
+     "bucket": 1
+    },
+    {
+     "text": "The share price falls",
+     "bucket": 1
+    },
+    {
+     "text": "A large dividend is expected before expiry",
+     "bucket": 1
+    },
+    {
+     "text": "The risk-free rate falls",
+     "bucket": 1
+    },
+    {
+     "text": "Volatility of the underlying rises",
+     "bucket": 2
+    },
+    {
+     "text": "The time to expiry is longer",
+     "bucket": 2
+    }
+   ],
+   "explanation": "S, r and dividends push calls and puts in opposite directions (r and S help calls; dividends help puts), and so does the strike (a higher K helps puts). Time and volatility raise both, because they widen the range of outcomes while losses stay floored at zero."
+  },
+  {
+   "id": "a25-03",
+   "type": "match",
+   "concept": "c25-payoffs",
+   "title": "Position and payoff at expiry",
+   "prompt": "Match each position with its payoff at expiry (S_T is the price at expiry, K the strike, S0 the purchase price).",
+   "pairs": [
+    {
+     "left": "Long call",
+     "right": "max(S_T − K, 0)"
+    },
+    {
+     "left": "Short call",
+     "right": "−max(S_T − K, 0)"
+    },
+    {
+     "left": "Long put",
+     "right": "max(K − S_T, 0)"
+    },
+    {
+     "left": "Short put",
+     "right": "−max(K − S_T, 0)"
+    },
+    {
+     "left": "Long underlying (profit)",
+     "right": "S_T − S0"
+    },
+    {
+     "left": "Long call (profit)",
+     "right": "max(S_T − K, 0) − premium"
+    }
+   ],
+   "explanation": "Holders' payoffs are never negative because of the max with zero; writers get the negative of the holder's payoff and keep the premium. Profit subtracts the premium paid from the payoff."
+  },
+  {
+   "id": "a25-04",
+   "type": "match",
+   "concept": "c25-speculation-strategies",
+   "title": "Name that strategy",
+   "prompt": "Match each set of positions with the name of the strategy.",
+   "pairs": [
+    {
+     "left": "Own the share, write a call on it",
+     "right": "Covered call"
+    },
+    {
+     "left": "Own the share, buy a put on it",
+     "right": "Protective put"
+    },
+    {
+     "left": "Long Oct $40 call, short Oct $50 call",
+     "right": "Vertical spread"
+    },
+    {
+     "left": "Short Oct $40 call, long Nov $40 call",
+     "right": "Horizontal (calendar) spread"
+    },
+    {
+     "left": "Long Oct $40 call, short Dec $50 call",
+     "right": "Diagonal spread"
+    },
+    {
+     "left": "Long Oct $40 call, long Oct $40 put",
+     "right": "Long straddle"
+    },
+    {
+     "left": "Long Oct $44 call, long Oct $36 put",
+     "right": "Strangle"
+    },
+    {
+     "left": "Write a call and a put with the same strike",
+     "right": "Short straddle"
+    }
+   ],
+   "explanation": "Covered calls and protective puts pair an option with the underlying you hold (hedging). Spreads use one option type: vertical changes the strike, horizontal changes the expiry, diagonal changes both. Straddles use a call and a put at one strike; strangles use different strikes."
+  },
+  {
+   "id": "a25-05",
+   "type": "sort",
+   "concept": "c25-moneyness",
+   "title": "In, at or out of the money?",
+   "prompt": "Sort each option by its moneyness today.",
+   "buckets": [
+    "In the money",
+    "At the money",
+    "Out of the money"
+   ],
+   "items": [
+    {
+     "text": "Call, K = $40, share at $46",
+     "bucket": 0
+    },
+    {
+     "text": "Put, K = $40, share at $33",
+     "bucket": 0
+    },
+    {
+     "text": "Put, K = $85, Brent at $80",
+     "bucket": 0
+    },
+    {
+     "text": "Call, K = $25, share at $25",
+     "bucket": 1
+    },
+    {
+     "text": "Put, K = $60, share at $60",
+     "bucket": 1
+    },
+    {
+     "text": "Call, K = $85, Brent at $80",
+     "bucket": 2
+    },
+    {
+     "text": "Put, K = $40, share at $46",
+     "bucket": 2
+    },
+    {
+     "text": "Call, K = $50, share at $44",
+     "bucket": 2
+    }
+   ],
+   "explanation": "A call is in the money when S > K and a put when S < K; S = K is at the money for both. The practice final's $85 Brent call with Brent at $80 is out of the money today, yet it is still worth $6.70 a barrel because of time and volatility."
+  },
+  {
+   "id": "a25-06",
+   "type": "match",
+   "concept": "c25-binomial-setup",
+   "title": "Symbols in option pricing",
+   "prompt": "Match each symbol with its meaning.",
+   "pairs": [
+    {
+     "left": "ΔT",
+     "right": "Length of one step in years (T/N)"
+    },
+    {
+     "left": "u",
+     "right": "Up factor per step, e^(σ√ΔT)"
+    },
+    {
+     "left": "d",
+     "right": "Down factor per step, 1/u"
+    },
+    {
+     "left": "a",
+     "right": "Risk-free growth factor per step, (1 + EAR)^ΔT"
+    },
+    {
+     "left": "p",
+     "right": "Risk-neutral probability of an up move"
+    },
+    {
+     "left": "Δ",
+     "right": "Hedge ratio: units of underlying per option"
+    },
+    {
+     "left": "N(d1)",
+     "right": "Black–Scholes delta of a call"
+    },
+    {
+     "left": "N(d2)",
+     "right": "Risk-neutral probability the call is exercised"
+    },
+    {
+     "left": "σ",
+     "right": "Annual volatility with continuous compounding"
+    }
+   ],
+   "explanation": "u and d come from σ and the step length; a comes from the risk-free rate and the step length; p combines them. Δ is the slope of the option value against the underlying, and in Black–Scholes it equals N(d1)."
+  }
+ ],
+ "formulas": [
+  {
+   "id": "f25-call-payoff",
+   "name": "Call payoff at expiry",
+   "formula": "Long call: max(S_T − K, 0); short call: −max(S_T − K, 0)",
+   "given": false,
+   "concepts": [
+    "c25-payoffs",
+    "c25-moneyness"
+   ],
+   "when": "Value of a call at expiry, or a call's intrinsic value at any time (use S instead of S_T).",
+   "trap": "The payoff ignores the premium; the writer's payoff is never positive."
+  },
+  {
+   "id": "f25-put-payoff",
+   "name": "Put payoff at expiry",
+   "formula": "Long put: max(K − S_T, 0); short put: −max(K − S_T, 0)",
+   "given": false,
+   "concepts": [
+    "c25-payoffs",
+    "c25-moneyness"
+   ],
+   "when": "Value of a put at expiry, or its intrinsic value at any time.",
+   "trap": "K minus S, not S minus K; the largest possible payoff is K."
+  },
+  {
+   "id": "f25-profit",
+   "name": "Option profit and break-even",
+   "formula": "Holder: profit = payoff − premium; writer: profit = premium − payoff; call break-even S_T = K + C; put break-even S_T = K − P",
+   "given": false,
+   "concepts": [
+    "c25-profit"
+   ],
+   "when": "Any question that asks for profit, gain, loss or break-even rather than payoff.",
+   "trap": "Subtract the premium for a holder; multiply by units per contract and contracts."
+  },
+  {
+   "id": "f25-time-value",
+   "name": "Intrinsic and time value",
+   "formula": "Time value = option price − intrinsic value",
+   "given": false,
+   "concepts": [
+    "c25-moneyness"
+   ],
+   "when": "Splitting a quoted premium into what exercise would pay now and the rest.",
+   "trap": "Intrinsic value is never negative, so an OTM option's whole price is time value."
+  },
+  {
+   "id": "f25-contract-cost",
+   "name": "Cost of option contracts",
+   "formula": "Cost = premium per unit × units per contract × number of contracts",
+   "given": false,
+   "concepts": [
+    "c25-contracts-quotes"
+   ],
+   "when": "Turning a quoted per-share (or per-barrel) premium into dollars.",
+   "trap": "Stock contracts are usually 100 shares; the practice final's crude contract is 1,000 barrels."
+  },
+  {
+   "id": "f25-hedges",
+   "name": "Covered call and protective put extremes",
+   "formula": "Covered call: maximum profit = K − S0 + C, break-even = S0 − C; protective put: minimum profit = K − S0 − P, break-even = S0 + P",
+   "given": false,
+   "concepts": [
+    "c25-hedging-insurance"
+   ],
+   "when": "Profit limits of a hedged position held to expiry.",
+   "trap": "The covered call's premium is received (added); the protective put's premium is paid (subtracted)."
+  },
+  {
+   "id": "f25-straddle",
+   "name": "Straddle break-evens",
+   "formula": "Break-evens = K ± (call premium + put premium)",
+   "given": false,
+   "concepts": [
+    "c25-speculation-strategies"
+   ],
+   "when": "Long or short straddle held to expiry.",
+   "trap": "Use the total premium of both options, on both sides of K."
+  },
+  {
+   "id": "f25-bounds",
+   "name": "No-arbitrage bounds (no dividends)",
+   "formula": "max(0, S − Ke^(−rT)) ≤ C ≤ S; max(0, Ke^(−rT) − S) ≤ P ≤ Ke^(−rT); American: C ≥ S − K, P ≥ K − S",
+   "given": false,
+   "concepts": [
+    "c25-bounds-arbitrage"
+   ],
+   "when": "Checking whether a quoted price allows an arbitrage.",
+   "trap": "Bounds are limits, not a price."
+  },
+  {
+   "id": "f25-ross-certain",
+   "name": "Ross: call certain to finish in the money",
+   "formula": "C0 = S0 − E/(1 + Rf)^t",
+   "given": false,
+   "concepts": [
+    "c25-bounds-arbitrage"
+   ],
+   "when": "Textbook problems where the share cannot end below the strike.",
+   "trap": "Assumes zero volatility; the professor calls it simplistic. If S0 < E/(1 + Rf)^t this gives zero (or an arbitrage), not a negative price."
+  },
+  {
+   "id": "f25-u-d",
+   "name": "Binomial up and down factors",
+   "formula": "u = e^(σ√ΔT); d = 1/u = e^(−σ√ΔT); ΔT = T/N",
+   "given": true,
+   "concepts": [
+    "c25-binomial-setup"
+   ],
+   "when": "Every binomial question that gives a volatility σ.",
+   "trap": "Use the step length ΔT, not the whole T; d is 1/u, not 2 − u."
+  },
+  {
+   "id": "f25-growth-a",
+   "name": "Growth factor per step",
+   "formula": "a = (1 + EAR)^ΔT = e^(rΔT), with r = ln(1 + EAR)",
+   "given": false,
+   "concepts": [
+    "c25-binomial-setup",
+    "c25-binomial-one-step"
+   ],
+   "when": "Converting the quoted risk-free rate to one binomial step.",
+   "trap": "An EAR is compounded with a power; only a continuous rate goes in the exponent."
+  },
+  {
+   "id": "f25-p",
+   "name": "Risk-neutral probability",
+   "formula": "p = (a − d)/(u − d) = (e^(rΔT) − d)/(u − d)",
+   "given": true,
+   "concepts": [
+    "c25-binomial-setup"
+   ],
+   "when": "Weighting the up and down values in every binomial back-step.",
+   "trap": "p is not the real-world probability and is not 0.5."
+  },
+  {
+   "id": "f25-binomial-back",
+   "name": "Binomial back-step",
+   "formula": "C = [p·C_u + (1 − p)·C_d]·e^(−rΔT) = [p·C_u + (1 − p)·C_d]/a; same for puts",
+   "given": true,
+   "concepts": [
+    "c25-binomial-one-step",
+    "c25-binomial-two-step"
+   ],
+   "when": "Each step backwards through the tree.",
+   "trap": "Discount at every step, and finish by multiplying by the contract size."
+  },
+  {
+   "id": "f25-delta",
+   "name": "Hedge ratio",
+   "formula": "Δ = (C_U − C_D)/(S_U − S_D)",
+   "given": true,
+   "concepts": [
+    "c25-hedge-ratio"
+   ],
+   "when": "Replicating portfolios and delta hedging.",
+   "trap": "Option change over share change, not the reverse."
+  },
+  {
+   "id": "f25-replicate",
+   "name": "Replicating portfolio",
+   "formula": "B = (C_U − Δ·S_U)/a; C0 = Δ·S0 + B",
+   "given": false,
+   "concepts": [
+    "c25-hedge-ratio"
+   ],
+   "when": "Pricing an option from Δ shares and risk-free borrowing (Seminar 8).",
+   "trap": "B is negative (borrowing) for a call and must be discounted."
+  },
+  {
+   "id": "f25-d1-d2",
+   "name": "Black–Scholes d1 and d2",
+   "formula": "d1 = [ln(S/K) + (r + σ²/2)T]/(σ√T); d2 = d1 − σ√T",
+   "given": true,
+   "concepts": [
+    "c25-black-scholes"
+   ],
+   "when": "Before reading N(d1) and N(d2) from the table.",
+   "trap": "σ² over 2 in the numerator, σ√T in the denominator; T in years; r continuous."
+  },
+  {
+   "id": "f25-bs-call",
+   "name": "Black–Scholes call",
+   "formula": "C = S·N(d1) − Ke^(−rT)·N(d2)",
+   "given": true,
+   "concepts": [
+    "c25-black-scholes"
+   ],
+   "when": "European call on a non-dividend asset.",
+   "trap": "Discount K continuously; with an EAR use r = ln(1 + EAR) or K/(1 + EAR)^T."
+  },
+  {
+   "id": "f25-bs-put",
+   "name": "Black–Scholes put",
+   "formula": "P = Ke^(−rT)·N(−d2) − S·N(−d1)",
+   "given": true,
+   "concepts": [
+    "c25-black-scholes"
+   ],
+   "when": "European put on a non-dividend asset.",
+   "trap": "N(−x) = 1 − N(x), not −N(x)."
+  },
+  {
+   "id": "f25-n-negative",
+   "name": "Normal table for negative x",
+   "formula": "N(x) = 1 − N(−x) for x < 0; interpolate between table entries",
+   "given": true,
+   "concepts": [
+    "c25-black-scholes"
+   ],
+   "when": "Reading N(d) when d is negative or has more than two decimals.",
+   "trap": "The table sheet only lists x ≥ 0."
+  }
+ ]
+}

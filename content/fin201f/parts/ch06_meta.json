@@ -1,0 +1,835 @@
+{
+ "chapter": 6,
+ "title": "Loans, amortization, interest rates and inflation",
+ "topics": [
+  {
+   "id": "t06-1",
+   "order": 1,
+   "title": "Loans and amortization",
+   "summary": "A loan with fixed payments is an ordinary annuity: the amount borrowed is the PV, the loan is paid off when FV = 0. Each payment is part interest (rate × what you still owe) and part amortization (principal repaid), and the balance still owed at any date is the PV of the payments left. These are the calculations the Midterm 1 practice paper and review asked for.",
+   "concepts": [
+    "c06-loan-types",
+    "c06-loan-payment",
+    "c06-amortization-table",
+    "c06-balance-outstanding"
+   ]
+  },
+  {
+   "id": "t06-2",
+   "order": 2,
+   "title": "Quoted and effective interest rates",
+   "summary": "An APR is a quoted (nominal) annual rate; the EAR is what you actually earn or pay after compounding. Every TVM calculation needs the effective rate for one payment period, so the skill is converting between APR, EAR and the periodic rate, including when payments and compounding happen at different frequencies.",
+   "concepts": [
+    "c06-apr-ear",
+    "c06-periodic-rate"
+   ]
+  },
+  {
+   "id": "t06-3",
+   "order": 3,
+   "title": "Canadian mortgages and refinancing",
+   "summary": "Canadian mortgage rates are, by law, APRs with semi-annual compounding even though payments are monthly, so the monthly rate is (1 + APR/2)^(1/6) − 1. The amortization period sets the payment, the term says when the balance is renewed, and refinancing puts the balance still owed onto a new rate.",
+   "concepts": [
+    "c06-canadian-mortgage",
+    "c06-refinancing"
+   ]
+  },
+  {
+   "id": "t06-4",
+   "order": 4,
+   "title": "Inflation: nominal and real",
+   "summary": "Inflation is an interest rate on prices and compounds like any other rate: (1 + R_NOM) = (1 + R_INF)(1 + R_REAL). Real cash flows are in today's dollars; discount them at the real rate, or discount nominal cash flows at the nominal rate, and you get the same value.",
+   "concepts": [
+    "c06-fisher-real-rate",
+    "c06-real-cash-flows"
+   ]
+  },
+  {
+   "id": "t06-5",
+   "order": 5,
+   "title": "Yield curve and forward rates",
+   "summary": "The yield curve plots pure discount (spot) rates against maturity. Upward sloping is normal, inverted may signal a recession, and three theories (liquidity preference, market segmentation, expectations) together explain the shape. Each cash flow can be discounted at its own spot rate, and forward rates are the future rates implied by today's curve.",
+   "concepts": [
+    "c06-yield-curve",
+    "c06-forward-rates"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "c06-loan-types",
+   "topic": "t06-1",
+   "term": "Loan types: pure discount, interest-only and amortizing",
+   "definition": "A pure discount loan repays one lump sum FV at maturity, so the borrower receives PV = FV/(1 + R)^N today. An interest-only loan pays R × principal each period and the whole principal at the end. An amortizing loan repays principal along the way, usually with one fixed payment PMT each period (an ordinary annuity), or with a fixed principal reduction plus interest on the balance.",
+   "explain": "All three are the same time-value equation with a different repayment pattern. The lectures concentrate on the fixed-payment amortizing loan (car loans, mortgages). Treasury bills are pure discount loans and most bonds are interest-only loans, which is why bonds reuse these ideas. A loan that is only partly amortized ends with a balloon payment equal to the balance still owed.",
+   "example": "$10,000 for 3 years at 8% per annum. Pure discount: one payment of 10,000 × 1.08^3 = $12,597.12 at year 3. Interest-only: $800, $800, then $10,800. Equal-payment amortizing: PMT = 10,000 × 0.08/(1 − 1.08^−3) = $3,880.34 each year.",
+   "contrast": "Equal-payment amortization keeps the payment fixed (interest falls, principal portion rises); equal-principal amortization keeps the principal reduction fixed, so the total payment falls each year and total interest is lower. Discount interest (interest deducted up front) is a pure discount loan in disguise: the true rate is FV/PV − 1 on the cash actually received, above the quoted rate.",
+   "trap": "Over one period a pure discount loan and an interest-only loan are the same thing. With discount interest or points the borrower receives less than the face amount, so the rate must be computed on the cash received. Interest-only means the final payment is the principal plus the last period's interest, not the principal alone.",
+   "mnemonic": "Discount: all at the end. Interest-only: interest, then principal. Amortizing: a bit of principal every time.",
+   "formula": "Pure discount: PV = FV/(1 + R)^N · Interest-only: payment = R × principal, principal back at N · Amortizing: PV = PMT/R × [1 − 1/(1 + R)^N]",
+   "given": true,
+   "archetypes": [
+    "LOANTYPE"
+   ],
+   "weight": 1,
+   "figure": {
+    "type": "table",
+    "title": "$10,000, 3 years, 8% per annum: three repayment patterns",
+    "head": [
+     "Year",
+     "Pure discount",
+     "Interest-only",
+     "Equal payments"
+    ],
+    "rows": [
+     [
+      "1",
+      "$0",
+      "$800.00",
+      "$3,880.34"
+     ],
+     [
+      "2",
+      "$0",
+      "$800.00",
+      "$3,880.34"
+     ],
+     [
+      "3",
+      "$12,597.12",
+      "$10,800.00",
+      "$3,880.34"
+     ],
+     [
+      "Total interest",
+      "$2,597.12",
+      "$2,400.00",
+      "$1,641.01"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c06-loan-payment",
+   "topic": "t06-1",
+   "term": "Loan payment (and solving a loan for N or R)",
+   "definition": "A fixed-payment loan is an ordinary annuity with PV = amount borrowed, N = number of payments, R = effective rate per payment period and FV = 0, so PMT = PV × R/[1 − 1/(1 + R)^N]. Solved for N it gives the time to pay off a balance; solved for R (trial and error, or CPT I/Y on the calculator) it gives the rate the lender is really charging, the loan's IRR.",
+   "explain": "Match R and N to the payment period: monthly payments need a monthly effective rate and N in months. A dealer plan with a final lump sum enters that balloon as FV. The APR being offered is 12 × the monthly IRR, and offers are compared by their EARs. The calculator needs opposite signs: PV positive (you receive the loan), PMT and FV negative.",
+   "example": "Professor's monthly car loan: $20,000 at 4% per annum with monthly payments and compounding over 5 years. R = 0.04/12 = 0.333333% per month, N = 60, PMT = 20,000 × 0.00333333/(1 − 1.00333333^−60) = $368.33 per month.",
+   "contrast": "Loan payment (solve PMT from a PV) versus a savings plan (solve PMT from an FV target). Ordinary annuity (loan payments at the end of each period) versus annuity due (rent or lease at the start). Solving for PMT has a formula; solving for R has none and must be found by trial and error.",
+   "trap": "Using the annual rate with monthly N, or N in years; dividing an annual payment by 12; leaving out the balloon (FV) of a dealer plan; using a rate quoted as an EAR as if it were monthly APR/12; reporting the monthly IRR or the APR when the EAR is asked.",
+   "mnemonic": "Same period for R, N and PMT.",
+   "formula": "PV = PMT/R × [1 − 1/(1 + R)^N], so PMT = PV × R/[1 − 1/(1 + R)^N];  with a balloon FV: PV = PMT/R × [1 − 1/(1 + R)^N] + FV/(1 + R)^N",
+   "given": true,
+   "archetypes": [
+    "LOANPMT",
+    "LOANIRR"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c06-amortization-table",
+   "topic": "t06-1",
+   "term": "Amortization table: interest and principal in each payment",
+   "definition": "Each fixed payment splits into interest = R × opening balance and amortization (principal repaid) = PMT − interest; the closing balance = opening balance − amortization, and it becomes the next period's opening balance.",
+   "explain": "Amortization is the write-down of a liability, as depreciation is the write-down of an asset: each payment kills off a bit of the principal. Because the balance falls, the interest part of every later payment falls and the amortization part rises, which is why extra early payments cut a lot of time off a mortgage. Exam questions ask for the interest or the amortization in one particular payment, often the second.",
+   "example": "Midterm 1 practice q12: $17,000 at 1.78% per month, PMT $372.25. Payment 1: interest 0.0178 × 17,000 = $302.60, amortization $69.65, balance $16,930.35. Payment 2: interest 0.0178 × 16,930.35 = $301.36, amortization 372.25 − 301.36 = $70.89.",
+   "contrast": "Interest portion (falls over time) versus amortization portion (rises); the payment itself stays fixed. In an equal-principal schedule the amortization is fixed and the payment falls instead. Amortization reduces a liability; depreciation reduces an asset.",
+   "trap": "Answering the interest when the amortization is asked (or the reverse); charging the second payment's interest on the original principal; using an annual rate on a monthly loan; reading the wrong row. A leftover cent in the last row is rounding, not an error.",
+   "mnemonic": "Interest first (R × what you owe); the rest kills principal.",
+   "formula": "Interest_t = R × Balance_{t−1};  Amortization_t = PMT − Interest_t;  Balance_t = Balance_{t−1} − Amortization_t",
+   "given": false,
+   "archetypes": [
+    "AMORT"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "Professor's annual car loan: $30,000, 6% per annum, PMT $7,121.89",
+    "head": [
+     "Year",
+     "Opening balance",
+     "Interest (6% × opening)",
+     "Amortization (PMT − interest)",
+     "Closing balance"
+    ],
+    "rows": [
+     [
+      "1",
+      "30,000.00",
+      "1,800.00",
+      "5,321.89",
+      "24,678.11"
+     ],
+     [
+      "2",
+      "24,678.11",
+      "1,480.69",
+      "5,641.20",
+      "19,036.91"
+     ],
+     [
+      "3",
+      "19,036.91",
+      "1,142.21",
+      "5,979.68",
+      "13,057.23"
+     ],
+     [
+      "4",
+      "13,057.23",
+      "783.43",
+      "6,338.46",
+      "6,718.77"
+     ],
+     [
+      "5",
+      "6,718.77",
+      "403.13",
+      "6,718.76",
+      "0.01 (rounding)"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c06-balance-outstanding",
+   "topic": "t06-1",
+   "term": "Balance outstanding after k payments (payout and balloon)",
+   "definition": "The balance still owed after k of N payments is the PV, at the loan rate, of the N − k payments still to come: Balance_k = PMT/R × [1 − 1/(1 + R)^(N−k)]. Equivalently it is the amount borrowed grown for k periods minus the payments made, each grown to the same date.",
+   "explain": "This is the professor's short-cut for early termination of a loan: it gives the payout figure, a balloon payment or the balance to refinance without building the whole amortization table. Looking at the first k periods (compute FV) or at the last N − k periods (compute PV) gives the same number, and it matches the closing balance in the table.",
+   "example": "$30,000 at 6% per annum, five annual payments of $7,121.89. After 3 years: (a) FV with PV = 30,000, PMT = −7,121.89, R = 6%, N = 3 gives $13,057.22; (b) PV of the last two payments: 7,121.89/0.06 × (1 − 1.06^−2) = $13,057.22.",
+   "contrast": "Balance outstanding (PV of the payments still to come) versus payments left in total ((N − k) × PMT, which ignores interest) versus principal repaid so far (amount borrowed − balance).",
+   "trap": "Discounting the k payments already made instead of the N − k left; subtracting k × PMT from the principal (ignores interest and overstates the paydown); counting years instead of months on a monthly loan; on a Canadian mortgage, forgetting the semi-annual-compounding monthly rate.",
+   "mnemonic": "What you still owe = PV of what you still have to pay.",
+   "formula": "Balance_k = PMT/R × [1 − 1/(1 + R)^(N−k)] = PV(1 + R)^k − PMT × [(1 + R)^k − 1]/R",
+   "given": true,
+   "archetypes": [
+    "BALANCE"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c06-apr-ear",
+   "topic": "t06-2",
+   "term": "APR versus EAR (quoted versus effective annual rates)",
+   "definition": "An APR is a nominal annual rate: the effective rate per compounding period times the M periods per year, so R = APR/M. The EAR is the effective annual rate actually earned or paid after compounding: EAR = (1 + APR/M)^M − 1, and back again APR = M[(1 + EAR)^(1/M) − 1].",
+   "explain": "In finance we always compute with an effective rate for the compounding period. '12% per annum with monthly compounding' (APR), '1% per month' (effective periodic rate) and '12.68% per annum' (EAR) describe the same deal. Compare loans or deposits by their EARs, never by APRs with different M. As M grows without limit (continuous compounding) the EAR approaches e^APR − 1.",
+   "example": "12% APR monthly: R = 1% per month, EAR = 1.01^12 − 1 = 12.68%. To earn a 12% EAR with monthly compounding a bank must pay APR = 12 × (1.12^(1/12) − 1) = 11.3866%. 5% per annum with daily compounding: EAR = (1 + 0.05/365)^365 − 1 = 5.1267%.",
+   "contrast": "Nominal (APR) versus effective (EAR) is a different idea from nominal versus real (inflation). APR = R × M is simple multiplication; EAR compounds. An APY is the same thing as an EAR.",
+   "trap": "Using an APR as if it were effective; dividing an EAR by M to get a periodic rate; assuming the highest quoted rate is best (a lower APR with more frequent compounding can have a higher EAR). A legally quoted consumer APR understates the true cost whenever compounding is more frequent than yearly. The continuous-compounding formula e^q − 1 is not on the formula sheet.",
+   "mnemonic": "APR divides, EAR compounds.",
+   "formula": "R = APR/M;  EAR = (1 + APR/M)^M − 1;  APR = M[(1 + EAR)^(1/M) − 1];  continuous: EAR = e^APR − 1",
+   "given": true,
+   "archetypes": [
+    "EAR"
+   ],
+   "weight": 3,
+   "figure": {
+    "type": "table",
+    "title": "10% APR at different compounding frequencies",
+    "head": [
+     "Compounding",
+     "M",
+     "Rate per period",
+     "EAR"
+    ],
+    "rows": [
+     [
+      "Annual",
+      "1",
+      "10%",
+      "10.0000%"
+     ],
+     [
+      "Semi-annual",
+      "2",
+      "5%",
+      "10.2500%"
+     ],
+     [
+      "Quarterly",
+      "4",
+      "2.5%",
+      "10.3813%"
+     ],
+     [
+      "Monthly",
+      "12",
+      "0.8333%",
+      "10.4713%"
+     ],
+     [
+      "Daily",
+      "365",
+      "0.0274%",
+      "10.5156%"
+     ],
+     [
+      "Continuous",
+      "∞",
+      "—",
+      "10.5171%"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c06-periodic-rate",
+   "topic": "t06-2",
+   "term": "Effective periodic rate when payments and compounding differ",
+   "definition": "The effective periodic rate R is the rate for one payment period that compounds to the same EAR: R = (1 + EAR)^(1/M) − 1 for M payment periods per year, or R = (1 + APR/m)^(m/M) − 1 when the rate compounds m times a year but payments come M times a year.",
+   "explain": "TVM formulas need R per payment period. If the compounding and payment periods match, R = APR/M. If they do not (a rate given as an EAR, quarterly compounding with monthly deposits, semi-annual mortgage compounding with monthly payments), convert through the EAR or take the fractional power directly; both methods give the same R.",
+   "example": "8% APR compounded quarterly with monthly cash flows (revision seminar). Method 1: EAR = 1.02^4 − 1 = 8.2432%, then R = 1.082432^(1/12) − 1 = 0.662271% per month. Method 2: one month is 1/3 of a quarter, so R = 1.02^(1/3) − 1 = 0.662271% per month.",
+   "contrast": "Effective periodic rate (compounds, so it uses roots) versus APR/M (valid only when the APR's compounding period equals the payment period). EAR/12 is never a monthly effective rate.",
+   "trap": "Dividing an EAR by 12 (10.8%/12 = 0.9% instead of 0.8583%); using a quarterly rate with N in months; converting the rate but not N (or N but not the rate).",
+   "mnemonic": "Different periods? Go through the EAR or take a root.",
+   "formula": "R = (1 + EAR)^(1/M) − 1 = (1 + APR/m)^(m/M) − 1",
+   "given": false,
+   "archetypes": [
+    "EPR"
+   ],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c06-canadian-mortgage",
+   "topic": "t06-3",
+   "term": "Canadian mortgages: semi-annual compounding, monthly payments",
+   "definition": "By law a Canadian mortgage rate is an APR with semi-annual compounding, whatever the payment frequency. A quoted rate of APR means APR/2 effective per six months, so the effective monthly rate is r = (1 + APR/2)^(1/6) − 1 (the same as EAR = (1 + APR/2)^2 − 1 followed by r = (1 + EAR)^(1/12) − 1).",
+   "explain": "The monthly payment is PV × r/[1 − (1 + r)^−N] with N = amortization years × 12. The amortization period (often 25 or 30 years) sets the payment; the term (often 3 or 5 years) is how long the rate is fixed, and at the end of the term the outstanding principal balance (PV of the remaining payments) is renewed or refinanced. The rule applies only to mortgages: car loans and other loans may use any compounding.",
+   "example": "Revision seminar: $100,000 at 8.5%, 30-year amortization. r = 1.0425^(1/6) − 1 = 0.696106% per month, N = 360, PMT = $758.54. At the end of a 3-year term the balance is the PV of the 324 payments left: $97,455.72.",
+   "contrast": "The same 8.5% is 0.696106% per month as a Canadian mortgage but 0.708333% per month if quoted with monthly compounding (US style). Amortization period (sets the payment) versus term (when the balance is due for renewal).",
+   "trap": "Dividing the APR by 12 or by 6; taking the sixth root of 1 + APR instead of 1 + APR/2; using the term instead of the amortization period as N for the payment; treating a car loan as if the semi-annual rule applied to it.",
+   "mnemonic": "Halve it, then take the sixth root.",
+   "formula": "r = (1 + APR/2)^(1/6) − 1;  EAR = (1 + APR/2)^2 − 1",
+   "given": false,
+   "archetypes": [
+    "CDNMORT"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "One quoted rate, two monthly rates (8.5% per annum)",
+    "head": [
+     "Quoted as",
+     "Six-month rate",
+     "Monthly rate",
+     "EAR"
+    ],
+    "rows": [
+     [
+      "Canadian mortgage (semi-annual)",
+      "4.25%",
+      "0.696106%",
+      "8.6806%"
+     ],
+     [
+      "Monthly-compounded APR",
+      "—",
+      "0.708333%",
+      "8.8391%"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c06-refinancing",
+   "topic": "t06-3",
+   "term": "Refinancing, points and balance transfers",
+   "definition": "Refinancing puts the balance still owed onto a new rate: (1) old periodic rate; (2) balance = PV of the remaining old payments at the old rate; (3) new periodic rate; (4) new payment on that balance over the months left. Points are up-front fees (1 point = 1% of the loan) that buy a lower rate; the most worth paying is the PV, at the higher rate, of what the lower rate saves while you keep the loan: the lower payments and, if you sell or repay early, the lower balance you repay then.",
+   "explain": "A lower rate on the same balance over the same months lowers the payment. Points are worth paying only if they cost less than the PV of what they save, so a short holding period makes them worth less. Moving a credit-card balance to a lower-rate card while keeping the same payment shortens the payoff time (solve for N). Points also raise the effective rate on a short loan because you receive less cash than you repay interest on.",
+   "example": "Seminar handout: $399,000 at 2.36%, 25 years, PMT $1,759.69; after 5 years refinance at 0.71% for the remaining 20 years. r_old = 1.0118^(1/6) − 1 = 0.195707%; balance = PV of 240 payments = $336,749.02; r_new = 1.00355^(1/6) − 1 = 0.059079%; PMT_new = $1,505.36.",
+   "contrast": "Refinancing (new rate on today's balance) versus renewal at the end of a term (the same calculation, but scheduled) versus a prepayment (pays part of the balance). Paying points up front versus accepting a higher rate: compare on the cash actually received.",
+   "trap": "Putting the new payment on the original principal instead of the current balance; using 300 instead of the 240 months left; dividing a Canadian APR by 12; rounding the monthly rate early (moves the answer by cents); adding points to the quoted rate instead of reducing the cash received.",
+   "mnemonic": "Old rate, balance, new rate, new payment.",
+   "formula": "Balance = PMT_old/r_old × [1 − (1 + r_old)^−N_left];  PMT_new = Balance × r_new/[1 − (1 + r_new)^−N_left]",
+   "given": false,
+   "archetypes": [
+    "REFI"
+   ],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c06-fisher-real-rate",
+   "topic": "t06-4",
+   "term": "Nominal versus real interest rates (Fisher relation)",
+   "definition": "The nominal rate R_NOM is the growth in dollars; the real rate R_REAL is the growth in purchasing power. They are linked by compounding, not subtraction: (1 + R_NOM) = (1 + R_INF) × (1 + R_REAL), so R_REAL = (1 + R_NOM)/(1 + R_INF) − 1.",
+   "explain": "Inflation is itself an interest rate on prices and follows the finance compounding style: the professor says do NOT use simple interest. R_NOM − R_INF is only an approximation because it drops the cross term R_REAL × R_INF. Market rates are quoted in nominal terms. The word 'nominal' has two unrelated meanings: nominal versus effective (APR) and nominal versus real (inflation).",
+   "example": "Invest $1,000 at 10% while inflation is 3%: the $1,100 buys 1,100/1,030 = 1.067961 times as much, so R_REAL = 6.7961% per annum, close to but not equal to 7%. A real rate of 1.8% with 2.9% inflation needs R_NOM = 1.018 × 1.029 − 1 = 4.7522%.",
+   "contrast": "Exact Fisher (divide the growth factors) versus the approximation (subtract the rates). Nominal versus real (inflation) versus nominal versus effective (compounding frequency).",
+   "trap": "Subtracting inflation from the nominal rate; inverting the ratio; multiplying when you should divide. Answer boxes go to four decimals, so the approximation is marked wrong.",
+   "mnemonic": "Divide, don't subtract.",
+   "formula": "(1 + R_NOM) = (1 + R_INF)(1 + R_REAL);  R_REAL = (1 + R_NOM)/(1 + R_INF) − 1",
+   "given": true,
+   "archetypes": [
+    "FISHER"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c06-real-cash-flows",
+   "topic": "t06-4",
+   "term": "Real versus nominal cash flows and purchasing power",
+   "definition": "A nominal cash flow is measured in future dollars; a real cash flow is the same amount in today's dollars: CF_real,i = CF_nominal,i/(1 + R_INF)^i. Discount nominal cash flows at the nominal rate or real cash flows at the real rate; both give the same PV.",
+   "explain": "Real terms measure purchasing power: how many units of goods the money can buy. A cash flow that grows at the inflation rate is constant in real terms, so it can be valued as a level perpetuity or annuity at the real rate. Mixing the two (nominal cash flows at a real rate, or real cash flows at a nominal rate) is the classic error.",
+   "example": "Midterm 1 practice q10: money for 457.3216 crypto units is deposited at 7.05% while the crypto price rises at 3.46% inflation. R_REAL = 1.0705/1.0346 − 1 = 3.46994%, so units now = 457.3216 × 1.0346994 = 473.1904. Lecture: $1M today plus a stream growing at 2% inflation, R = 10%: nominal 1.02/(0.10 − 0.02) + 1 = $13.75M; real 1/0.0784314 + 1 = $13.75M.",
+   "contrast": "Real cash flow (today's dollars, discount at R_REAL) versus nominal cash flow (future dollars, discount at R_NOM). A level real stream is a growing nominal stream with g = R_INF.",
+   "trap": "Discounting real cash flows at the nominal rate (undervalues them) or nominal cash flows at the real rate (overvalues them); deflating with the wrong exponent i; forgetting the payment made today in a perpetuity due.",
+   "mnemonic": "Match the money to the rate: nominal with nominal, real with real.",
+   "formula": "CF_real,i = CF_nominal,i/(1 + R_INF)^i;  PV = Σ CF_nominal,i/(1 + R_NOM)^i = Σ CF_real,i/(1 + R_REAL)^i",
+   "given": true,
+   "archetypes": [
+    "REALCF"
+   ],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c06-yield-curve",
+   "topic": "t06-5",
+   "term": "Yield curve and term structure of interest rates",
+   "definition": "The yield curve plots pure discount (zero or spot) rates R_t against maturity t; its shape is upward sloping, flat or downward sloping (inverted). Each cash flow can be discounted at its own maturity's spot rate: PV = CF1/(1 + R1)^1 + CF2/(1 + R2)^2 + …; the single rate that gives the same PV is the IRR, or yield, of those cash flows.",
+   "explain": "Upward sloping is normal: we demand higher rates for longer terms. An inverted curve may predict a recession (high demand for short-term funds). Three explanations of the shape, in practice combined: liquidity preference (an illiquidity premium for tying money up longer), market segmentation or preferred habitat (short and long markets are independent), and expectations theory with forward rates. The level of rates is influenced by inflation and real rates, government policy, and market supply and demand.",
+   "example": "Spot rates R1 = 3% and R2 = 4%: $100 in one year and $1,100 in two years are worth 100/1.03 + 1,100/1.04^2 = 97.09 + 1,017.01 = $1,114.10. The single yield giving $1,114.10 is about 3.95%, close to R2 because most of the money arrives in year 2.",
+   "contrast": "A spot (zero) rate belongs to one maturity; the IRR or yield summarizes a whole pattern of cash flows. Theories of the shape (three) versus influences on the level (inflation, policy, supply and demand). Textbook usage: the term structure uses default-free pure discount bonds while the yield curve plots coupon-bond yields; the lecture plots pure discount rates.",
+   "trap": "Discounting every cash flow at one spot rate; calling an inverted curve normal; claiming one theory alone explains the curve (the professor: a combination of all three).",
+   "mnemonic": "One maturity, one spot rate.",
+   "formula": "PV = CF1/(1 + R1)^1 + CF2/(1 + R2)^2 + CF3/(1 + R3)^3 + …",
+   "given": true,
+   "archetypes": [
+    "SPOTDCF"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "list",
+    "title": "Three explanations of the yield curve's shape (in practice, all three together)",
+    "items": [
+     "Liquidity preference (illiquidity premium): a higher rate is required to tie up money for longer",
+     "Market segmentation (preferred habitat): short-term and long-term markets are independent",
+     "Expectations theory: long rates reflect expected future short rates (forward rates)"
+    ]
+   }
+  },
+  {
+   "id": "c06-forward-rates",
+   "topic": "t06-5",
+   "term": "Forward rates and the expectations theory",
+   "definition": "The forward rate F_AB is the rate from time A to time B, implied now, that makes investing directly to B equal to investing to A and rolling over: (1 + R_B)^B = (1 + R_A)^A × (1 + F_AB)^(B−A). For money-market rates under one year the professor uses simple interest with day counts: (1 + R_B × d_B/365) = (1 + R_A × d_A/365) × (1 + F × (d_B − d_A)/365).",
+   "explain": "Under the expectations theory, long rates reflect expected future short rates, so an upward-sloping curve implies forward rates above today's short rate. A forward rate is solved from the indifference equation; it is not the difference between two spot rates.",
+   "example": "60 days at 2.5% APR and 180 days at 3.25% APR (GIC rates): 1 + 0.0325 × 180/365 = (1 + 0.025 × 60/365)(1 + F × 120/365), so F = 365/120 × (1.0160274/1.0041096 − 1) = 3.6102% per annum APR for 120 days.",
+   "contrast": "Forward rate (a future period, implied today) versus spot rate (starting today). Money-market version (simple interest, days/365) versus the whole-year compound version.",
+   "trap": "Subtracting or averaging the spot rates; using 180 instead of 120 days for the forward period; compounding a money-market rate that is quoted as a simple APR.",
+   "mnemonic": "Go direct or roll over: the forward rate makes them equal.",
+   "formula": "(1 + R_B)^B = (1 + R_A)^A (1 + F_AB)^(B−A);  money market: (1 + R_B d_B/365) = (1 + R_A d_A/365)(1 + F (d_B − d_A)/365)",
+   "given": false,
+   "archetypes": [
+    "FORWARD"
+   ],
+   "weight": 2,
+   "figure": null
+  }
+ ],
+ "activities": [
+  {
+   "id": "a06-01",
+   "type": "order",
+   "concept": "c06-amortization-table",
+   "title": "Build one row of an amortization table",
+   "prompt": "Put the steps for one row of a fixed-payment amortization table in order.",
+   "items": [
+    "Take the opening balance (the previous row's closing balance)",
+    "Interest = R × opening balance",
+    "Amortization = PMT − interest",
+    "Closing balance = opening balance − amortization",
+    "Carry the closing balance to the next row's opening balance"
+   ],
+   "explanation": "Interest is always charged on what you owe at the start of the period; whatever is left of the fixed payment repays principal, and the reduced balance starts the next row."
+  },
+  {
+   "id": "a06-02",
+   "type": "order",
+   "concept": "c06-refinancing",
+   "title": "Refinance a Canadian mortgage",
+   "prompt": "Put the steps for finding the new monthly payment after refinancing in order.",
+   "items": [
+    "Old monthly rate: r_old = (1 + APR_old/2)^(1/6) − 1",
+    "Count the payments left: N = remaining years × 12",
+    "Balance today = PV of the old payments left at r_old",
+    "New monthly rate: r_new = (1 + APR_new/2)^(1/6) − 1",
+    "New payment = balance × r_new/[1 − (1 + r_new)^−N]"
+   ],
+   "explanation": "The balance still owed is valued with the old loan's rate and payments; only then is it re-spread over the months left at the new rate."
+  },
+  {
+   "id": "a06-03",
+   "type": "sort",
+   "concept": "c06-apr-ear",
+   "title": "Effective or quoted?",
+   "prompt": "Sort each rate: can it go straight into a TVM formula for its own period, or must it be converted first?",
+   "buckets": [
+    "Effective rate (use directly for its period)",
+    "Quoted nominal rate (convert first)"
+   ],
+   "items": [
+    {
+     "text": "EAR of 6.17% per annum",
+     "bucket": 0
+    },
+    {
+     "text": "APY of 4.07% on a savings account",
+     "bucket": 0
+    },
+    {
+     "text": "1.2% per month on a credit card balance",
+     "bucket": 0
+    },
+    {
+     "text": "6% per annum with annual compounding",
+     "bucket": 0
+    },
+    {
+     "text": "12% per annum with monthly compounding",
+     "bucket": 1
+    },
+    {
+     "text": "A 5.4% Canadian mortgage rate",
+     "bucket": 1
+    },
+    {
+     "text": "A car loan at 7% APR, monthly payments",
+     "bucket": 1
+    },
+    {
+     "text": "8% APR compounded quarterly",
+     "bucket": 1
+    }
+   ],
+   "explanation": "EARs, APYs and stated per-period rates are already effective for their period. Any APR with more than one compounding period a year (including every Canadian mortgage rate) must be divided by M, or converted through the EAR, before use. An annually compounded rate is its own EAR."
+  },
+  {
+   "id": "a06-04",
+   "type": "match",
+   "concept": "c06-periodic-rate",
+   "title": "Which conversion?",
+   "prompt": "Match each situation with the calculation that gives the rate you need.",
+   "pairs": [
+    {
+     "left": "Monthly rate from 12% APR compounded monthly",
+     "right": "R = 0.12/12"
+    },
+    {
+     "left": "EAR from 12% APR compounded monthly",
+     "right": "(1 + 0.12/12)^12 − 1"
+    },
+    {
+     "left": "APR (monthly) that gives a 12% EAR",
+     "right": "12 × (1.12^(1/12) − 1)"
+    },
+    {
+     "left": "Monthly rate on a 12% Canadian mortgage",
+     "right": "(1 + 0.12/2)^(1/6) − 1"
+    },
+    {
+     "left": "Monthly rate from an EAR of 12%",
+     "right": "1.12^(1/12) − 1"
+    },
+    {
+     "left": "EAR of 12% compounded continuously",
+     "right": "e^0.12 − 1"
+    },
+    {
+     "left": "Real rate from 12% nominal and 3% inflation",
+     "right": "1.12/1.03 − 1"
+    }
+   ],
+   "explanation": "Divide an APR by M only when the compounding and payment periods match; otherwise go through the EAR with powers and roots. Canadian mortgages halve the APR first. Inflation is removed by dividing growth factors, never by subtracting."
+  },
+  {
+   "id": "a06-05",
+   "type": "sort",
+   "concept": "c06-fisher-real-rate",
+   "title": "On the formula sheet or memorise?",
+   "prompt": "Sort each formula: is it printed on the exam formula sheet, or must you remember it?",
+   "buckets": [
+    "Printed on the formula sheet",
+    "Memorise (or derive)"
+   ],
+   "items": [
+    {
+     "text": "EAR = (1 + APR/M)^M − 1",
+     "bucket": 0
+    },
+    {
+     "text": "APR = M[(1 + EAR)^(1/M) − 1]",
+     "bucket": 0
+    },
+    {
+     "text": "(1 + R_nominal) = (1 + R_inflation)(1 + R_real)",
+     "bucket": 0
+    },
+    {
+     "text": "$CF_real = $CF_nominal/(1 + R_inflation)^i",
+     "bucket": 0
+    },
+    {
+     "text": "PV = PMT/R × [1 − 1/(1 + R)^N]",
+     "bucket": 0
+    },
+    {
+     "text": "Canadian monthly rate (1 + APR/2)^(1/6) − 1",
+     "bucket": 1
+    },
+    {
+     "text": "Interest_t = R × opening balance",
+     "bucket": 1
+    },
+    {
+     "text": "Forward rate (1 + R_B)^B = (1 + R_A)^A (1 + F)^(B−A)",
+     "bucket": 1
+    },
+    {
+     "text": "Continuous compounding EAR = e^q − 1",
+     "bucket": 1
+    }
+   ],
+   "explanation": "The Midterm 1 block of the formula sheet prints the TVM, annuity, rate-conversion and inflation formulas. The Canadian mortgage rule, the amortization-table logic, the forward-rate equation and continuous compounding are not printed."
+  },
+  {
+   "id": "a06-06",
+   "type": "match",
+   "concept": "c06-yield-curve",
+   "title": "Reading the yield curve",
+   "prompt": "Match each statement with the yield-curve idea it describes.",
+   "pairs": [
+    {
+     "left": "Investors want a higher rate to tie up money for longer",
+     "right": "Liquidity preference theory"
+    },
+    {
+     "left": "Short-term and long-term markets are independent",
+     "right": "Market segmentation (preferred habitat)"
+    },
+    {
+     "left": "Long rates reflect expected future short rates",
+     "right": "Expectations theory"
+    },
+    {
+     "left": "Long rates above short rates",
+     "right": "Upward sloping: the normal shape"
+    },
+    {
+     "left": "Short rates above long rates",
+     "right": "Inverted: may predict a recession"
+    },
+    {
+     "left": "Each cash flow discounted at its own maturity's rate",
+     "right": "Spot (zero) rate discounting"
+    }
+   ],
+   "explanation": "The professor lists three theories that together explain the shape, calls upward sloping normal, and warns that an inverted curve may predict a recession. Spot rates let each cash flow carry its own discount rate."
+  }
+ ],
+ "formulas": [
+  {
+   "id": "f06-annuity",
+   "name": "Loan as an ordinary annuity",
+   "formula": "PV = PMT/R × [1 − 1/(1 + R)^N]",
+   "given": true,
+   "concepts": [
+    "c06-loan-payment",
+    "c06-loan-types"
+   ],
+   "when": "Any fixed-payment loan: PV is the amount borrowed and FV = 0.",
+   "trap": "R and N must be for the payment period (monthly rate with N in months)."
+  },
+  {
+   "id": "f06-payment",
+   "name": "Loan payment",
+   "formula": "PMT = PV × R/[1 − 1/(1 + R)^N]",
+   "given": false,
+   "concepts": [
+    "c06-loan-payment"
+   ],
+   "when": "Find the fixed payment that pays off PV in N periods; rearranged from the printed annuity formula.",
+   "trap": "Dividing an annual payment by 12 is not the monthly payment."
+  },
+  {
+   "id": "f06-annuity-fv",
+   "name": "Annuity plus a final lump sum",
+   "formula": "PV = PMT/R × [1 − 1/(1 + R)^N] + FV/(1 + R)^N",
+   "given": true,
+   "concepts": [
+    "c06-loan-payment",
+    "c06-balance-outstanding"
+   ],
+   "when": "Loans with a balloon, or the balance remaining after N payments (printed as the bond formula).",
+   "trap": "On the calculator FV takes the same sign as PMT when both are paid by the borrower."
+  },
+  {
+   "id": "f06-balance",
+   "name": "Balance after k payments",
+   "formula": "Balance_k = PMT/R × [1 − 1/(1 + R)^(N−k)]",
+   "given": false,
+   "concepts": [
+    "c06-balance-outstanding",
+    "c06-refinancing",
+    "c06-canadian-mortgage"
+   ],
+   "when": "Payout figure, balloon, end-of-term or refinancing balance.",
+   "trap": "Use the N − k payments left, not the k already made."
+  },
+  {
+   "id": "f06-amort-row",
+   "name": "Amortization table row",
+   "formula": "Interest_t = R × Balance_{t−1};  Amortization_t = PMT − Interest_t;  Balance_t = Balance_{t−1} − Amortization_t",
+   "given": false,
+   "concepts": [
+    "c06-amortization-table"
+   ],
+   "when": "Interest or principal in a particular payment.",
+   "trap": "The second payment's interest is on the reduced balance, not the original principal."
+  },
+  {
+   "id": "f06-nper",
+   "name": "Number of payments to clear a balance",
+   "formula": "N = ln[1/(1 − PV × R/PMT)]/ln(1 + R)",
+   "given": false,
+   "concepts": [
+    "c06-loan-payment",
+    "c06-refinancing"
+   ],
+   "when": "How long a balance takes to pay off at a given payment (calculator: CPT N).",
+   "trap": "If PMT ≤ PV × R the payment never covers the interest and the loan is never repaid."
+  },
+  {
+   "id": "f06-apr-to-r",
+   "name": "Rate per compounding period",
+   "formula": "R = APR/M",
+   "given": true,
+   "concepts": [
+    "c06-apr-ear",
+    "c06-periodic-rate"
+   ],
+   "when": "The compounding period equals the payment period.",
+   "trap": "Never divide an EAR by M."
+  },
+  {
+   "id": "f06-ear",
+   "name": "EAR from APR",
+   "formula": "EAR = (1 + APR/M)^M − 1",
+   "given": true,
+   "concepts": [
+    "c06-apr-ear"
+   ],
+   "when": "Compare rates with different compounding frequencies.",
+   "trap": "The highest APR is not necessarily the highest EAR."
+  },
+  {
+   "id": "f06-apr",
+   "name": "APR from EAR",
+   "formula": "APR = M[(1 + EAR)^(1/M) − 1]",
+   "given": true,
+   "concepts": [
+    "c06-apr-ear"
+   ],
+   "when": "The rate a lender must quote to earn a target EAR with M compounding periods.",
+   "trap": "The answer is an APR; dividing it by M gives the periodic rate."
+  },
+  {
+   "id": "f06-epr",
+   "name": "Effective periodic rate from EAR",
+   "formula": "R = (1 + EAR)^(1/M) − 1 = (1 + APR/m)^(m/M) − 1",
+   "given": false,
+   "concepts": [
+    "c06-periodic-rate",
+    "c06-canadian-mortgage"
+   ],
+   "when": "Payment period differs from the compounding period.",
+   "trap": "EAR/12 overstates the monthly rate."
+  },
+  {
+   "id": "f06-cdn",
+   "name": "Canadian mortgage monthly rate",
+   "formula": "r = (1 + APR/2)^(1/6) − 1",
+   "given": false,
+   "concepts": [
+    "c06-canadian-mortgage",
+    "c06-refinancing"
+   ],
+   "when": "Any Canadian mortgage with monthly payments.",
+   "trap": "Not APR/12, not APR/6, not (1 + APR)^(1/12) − 1."
+  },
+  {
+   "id": "f06-continuous",
+   "name": "Continuous compounding",
+   "formula": "EAR = e^q − 1;  q = ln(1 + EAR)",
+   "given": false,
+   "concepts": [
+    "c06-apr-ear"
+   ],
+   "when": "A stated rate q compounded continuously (the limit of more and more frequent compounding).",
+   "trap": "e^q − 1 is the largest EAR any compounding frequency can give for the stated rate q."
+  },
+  {
+   "id": "f06-fisher",
+   "name": "Fisher relation",
+   "formula": "(1 + R_nominal) = (1 + R_inflation)(1 + R_real)",
+   "given": true,
+   "concepts": [
+    "c06-fisher-real-rate",
+    "c06-real-cash-flows"
+   ],
+   "when": "Convert between nominal and real rates.",
+   "trap": "R_nominal − R_inflation is only an approximation."
+  },
+  {
+   "id": "f06-real-cf",
+   "name": "Real cash flow",
+   "formula": "$CF_real,i = $CF_nominal,i/(1 + R_inflation)^i",
+   "given": true,
+   "concepts": [
+    "c06-real-cash-flows"
+   ],
+   "when": "Express a future amount in today's dollars.",
+   "trap": "Discount real cash flows at the real rate, not the nominal rate."
+  },
+  {
+   "id": "f06-spot-dcf",
+   "name": "Discounting with spot rates",
+   "formula": "PV = CF1/(1 + R1)^1 + CF2/(1 + R2)^2 + CF3/(1 + R3)^3 + …",
+   "given": true,
+   "concepts": [
+    "c06-yield-curve"
+   ],
+   "when": "Each maturity has its own zero (spot) rate from the yield curve.",
+   "trap": "One rate for every cash flow is the IRR shortcut, not spot discounting."
+  },
+  {
+   "id": "f06-forward",
+   "name": "Forward rate",
+   "formula": "(1 + R_B)^B = (1 + R_A)^A (1 + F_AB)^(B−A)",
+   "given": false,
+   "concepts": [
+    "c06-forward-rates"
+   ],
+   "when": "Rate implied today for the period from A to B (whole years, compounding).",
+   "trap": "Not R_B − R_A."
+  },
+  {
+   "id": "f06-forward-mm",
+   "name": "Forward rate, money market",
+   "formula": "(1 + R_B × d_B/365) = (1 + R_A × d_A/365)(1 + F × (d_B − d_A)/365)",
+   "given": false,
+   "concepts": [
+    "c06-forward-rates"
+   ],
+   "when": "Simple-interest APRs for periods under a year (GICs, T-bills).",
+   "trap": "The forward period is d_B − d_A days."
+  }
+ ]
+}

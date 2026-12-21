@@ -25,6 +25,7 @@ export function provinceState(app, ch) {
   const ORDER = app.pack.order;
   const idx = ORDER.indexOf(ch.chapter);
   if (idx <= 0) return 'open';
+  if (app.pack.fronts && app.pack.fronts.includes(ch.chapter)) return 'open';   // several fronts open from the start
   if (app.state.campaign.unlocked?.[ch.chapter]) return 'open';
   if (prog.cleared > 0) return 'open';
   const prev = app.index.chapter.get(ORDER[idx - 1]);
@@ -101,7 +102,7 @@ export function worldMap(app, opts = {}) {
       if (!compact) { const go = (e) => opts.onIsland ? opts.onIsland(ch, state, e) : app.navigate(`#/campaign/${num}`); g.addEventListener('click', e => { if (dragMoved) return; go(e); }); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e); } }); }
       else { const [lx, ly] = P(pv.label[0], pv.label[1]); g.appendChild(svg('text', { x: lx, y: ly, class: 'prov-name', 'text-anchor': 'middle' }, `Ch ${num}`)); }
       provs.appendChild(g);
-      items.push({ id: 'p' + num, name: `Chapter ${num}`, numeral: ch.short || ch.title, state, next: next === num, priority: next === num ? 3 : state === 'open' ? 2 : 1, pos: P(pv.label[0], pv.label[1]), status: state === 'conquered' ? 'Conquered' : state === 'locked' ? 'Locked' : `${prog.cleared} / ${prog.topics} standards`, ch });
+      items.push({ id: 'p' + num, dense: Object.keys(PROV).length > 12, name: `Chapter ${num}`, numeral: ch.short || ch.title, state, next: next === num, priority: next === num ? 3 : state === 'open' ? 2 : 1, pos: P(pv.label[0], pv.label[1]), status: state === 'conquered' ? 'Conquered' : state === 'locked' ? 'Locked' : `${prog.cleared} / ${prog.topics} standards`, ch });
     }
     // legion token on the next province
     if (next) { const pv = PROV[next]; const [tx, ty] = P(pv.cap[0] + 1.6, pv.cap[1] - 0.9); s.appendChild(svg('g', { class: 'legion-token', transform: `translate(${tx} ${ty})` }, svg('line', { x1: 4, y1: 0, x2: 4, y2: -22, class: 'std-pole' }), svg('path', { d: 'M 4 -22 l 10 3 l -10 3 z', class: 'std-cloth' }), svg('circle', { cx: 0, cy: -8, r: 3.2, class: 'tok-head' }), svg('rect', { x: -3, y: -5, width: 6, height: 8, rx: 1.5, class: 'tok-body' }))); }

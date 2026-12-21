@@ -1,0 +1,454 @@
+[
+ {
+  "id": "q16-2041",
+  "concept": "c16-tradeoff-optimal",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A firm considers borrowing another $40 million permanently. The tax rate is 35%. The present value of additional financial distress and agency costs from this extra debt is $17 million. What is the change in firm value from the extra borrowing? Answer in $ million (a negative number is a loss).",
+  "answer": -3.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "40*0.35-17",
+  "steps": [
+   {
+    "label": "Extra tax shield ΔD × T",
+    "value": 14.0,
+    "check": "40*0.35",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Net change",
+    "value": -3.0,
+    "check": "40*0.35-17",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "ΔITS = 40 × 35% = $14M",
+   "Extra costs = $17M",
+   "Net = 14 − 17 = −$3M, so this extra debt takes the firm beyond its optimal leverage"
+  ],
+  "keystrokes": [
+   "40 × 0.35 = 14",
+   "14 − 17 = −3"
+  ],
+  "errors": [
+   {
+    "id": "forgot-distress",
+    "label": "Ignored the extra costs",
+    "value": 14.0,
+    "check": "40*0.35",
+    "explain": "The costs of distress and agency are part of the trade-off."
+   },
+   {
+    "id": "its-one-minus-t",
+    "label": "Used (1 − T) on the debt",
+    "value": 9.0,
+    "check": "40*0.65-17",
+    "explain": "The shield on permanent debt is ΔD × T, not ΔD (1 − T)."
+   },
+   {
+    "id": "sign-error",
+    "label": "Added the costs",
+    "value": 31.0,
+    "check": "40*0.35+17",
+    "explain": "The costs reduce value, so they are subtracted."
+   }
+  ],
+  "explanation": "The marginal benefit of the extra debt ($14M) is less than its marginal cost ($17M), so firm value falls by $3M. The firm stops borrowing before this point.",
+  "source": "generated",
+  "ref": "L09 s49-53"
+ },
+ {
+  "id": "q16-2042",
+  "concept": "c16-tradeoff-optimal",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "An unlevered firm is worth $300M and the tax rate is 25%. It borrows $120M permanently. The present value of the distress and agency costs of this debt is $14M. What is the levered firm's value?",
+  "options": [
+   "$330M",
+   "$344M",
+   "$256M",
+   "$286M",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "V_L = V_U + D T_C − PV(costs) = 300 + 0.25 × 120 − 14 = $316M, which is not listed. Leaving out the costs gives $330M, adding them gives $344M, subtracting the shield gives $256M, and leaving the shield out gives $286M.",
+  "source": "generated",
+  "ref": "L09 s49-53; S9 case 3"
+ },
+ {
+  "id": "q16-2043",
+  "concept": "c16-tradeoff-optimal",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following would NOT point towards a higher debt ratio under the trade-off theory?",
+  "options": [
+   "Steady cash flows",
+   "Tangible assets that keep their value",
+   "Predictable, regulated demand",
+   "Low expected costs of distress",
+   "Large R&D spending"
+  ],
+  "answer": 4,
+  "explanation": "High R&D (like high warranty costs and risky cash flows) raises the expected cost of financial distress and favours less debt (lecture slide 53). Steady cash flows, tangible assets, predictable demand and low expected distress costs all make debt less costly, so they point towards more debt.",
+  "source": "generated",
+  "ref": "L09 s49-53"
+ },
+ {
+  "id": "q16-2044",
+  "concept": "c16-tradeoff-optimal",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How does the trade-off theory differ from MM with corporate taxes alone?",
+  "options": [
+   "It says firm value is unaffected by the amount of debt",
+   "It has an interior optimum: costs offset the shield",
+   "It says the optimum is to finance with 100% debt always",
+   "It sets no target debt ratio at all",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "MM with taxes alone gives V_L = V_U + D T_C, which rises with every dollar of debt. The trade-off theory subtracts the expected costs of distress and agency, creating a peak at the optimal leverage.",
+  "source": "generated",
+  "ref": "L09 s49-53"
+ },
+ {
+  "id": "q16-2045",
+  "concept": "c16-tradeoff-optimal",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A software developer with highly uncertain profits and large R&D spending compares itself to a regulated electricity distributor. Under the trade-off theory, which has the higher target D/E?",
+  "options": [
+   "The software developer",
+   "Both the same, since tax rates are equal",
+   "Neither has a target D/E",
+   "The distributor",
+   "The one with the larger market value"
+  ],
+  "answer": 3,
+  "explanation": "Stable cash flows and tangible assets keep expected distress costs low, so the distributor can use more debt before the costs outweigh the shield. The developer's risky cash flows and R&D point to a lower D/E.",
+  "source": "generated",
+  "ref": "L09 s49-53; TB 16 CTQ 4"
+ },
+ {
+  "id": "q16-2046",
+  "concept": "c16-tradeoff-optimal",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Which statement best describes the trade-off theory of capital structure?",
+  "options": [
+   "A firm uses retained earnings first, then debt, then new equity",
+   "A firm borrows as much as it can to capture the largest tax shield",
+   "A firm chooses its leverage by balancing the costs and benefits of debt",
+   "A firm's value does not depend on how it splits debt and equity",
+   "A firm keeps the average debt ratio of its industry at all times"
+  ],
+  "answer": 2,
+  "explanation": "The lecture's definition: a firm may choose its level of debt by balancing the costs (financial distress and agency costs) against the benefits (the interest tax shield), which gives an interior optimum where firm value is highest and the WACC lowest. Retained earnings, then debt, then equity is the pecking order; borrowing the maximum is MM with taxes alone; value independent of the split is MM without taxes.",
+  "source": "generated",
+  "ref": "L09 s52"
+ },
+ {
+  "id": "q16-2047",
+  "concept": "c16-tradeoff-optimal",
+  "also": [
+   "c16-wacc-leverage"
+  ],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "The graph of WACC against D/E has a minimum at 45% debt. What does the graph of firm value against D/E show at the same point?",
+  "options": [
+   "A minimum at the same level of debt",
+   "A maximum at a lower level of debt",
+   "A minimum at a higher level of debt",
+   "A maximum at the same level of debt",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "The same trade-off determines both: where the WACC is lowest, discounted cash flows are worth the most, so V_U + D T_C − costs peaks at that leverage. There are not two different optima.",
+  "source": "generated",
+  "ref": "L09 s49-53"
+ },
+ {
+  "id": "q16-2048",
+  "concept": "c16-pecking-order",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "According to the lecture, what motive lies behind the pecking order of financing choices?",
+  "options": [
+   "Balancing the tax shield against the costs of distress",
+   "Keeping the information advantage that managers hold",
+   "Keeping the firm's WACC as low as it can possibly go",
+   "Matching the average debt ratio of the firm's industry",
+   "Making sure that the bondholders are always repaid first"
+  ],
+  "answer": 1,
+  "explanation": "The lecture subtitles the pecking order \"maintaining information asymmetry\": managers know more than outside investors and prefer to limit what they disclose, and raising equity requires more disclosure than raising debt, so internal funds come first, then debt, then new equity. Balancing the tax shield against distress costs is the trade-off theory.",
+  "source": "generated",
+  "ref": "L09 s46-47"
+ },
+ {
+  "id": "q16-2049",
+  "concept": "c16-pecking-order",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How does the pecking order differ from the trade-off theory?",
+  "options": [
+   "It has a target D/E; the trade-off theory does not",
+   "It ignores information; the trade-off theory is about information",
+   "It says debt is always avoided; the trade-off theory says it is never used",
+   "The two give the same predictions for every firm",
+   "It has no target D/E; the trade-off theory does"
+  ],
+  "answer": 4,
+  "explanation": "The pecking order is an order of preference driven by information asymmetry, so the debt ratio is just the result of past needs. The trade-off theory has a target set by balancing shield against distress and agency costs.",
+  "source": "generated",
+  "ref": "L09 s47-53"
+ },
+ {
+  "id": "q16-2050",
+  "concept": "c16-pecking-order",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Highly profitable Canadian firms often have low D/E. Which theory explains this best?",
+  "options": [
+   "MM with no taxes, since D/E is irrelevant",
+   "The trade-off theory, since profits raise the optimal D/E",
+   "The pecking order, since internal funds replace borrowing",
+   "Agency theory, since profits require more debt",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Profitable firms can fund investment from retained earnings, which come first, so they borrow little. The trade-off theory would suggest they should borrow more to shield their taxable profits.",
+  "source": "generated",
+  "ref": "L09 s47-53"
+ },
+ {
+  "id": "q16-2051",
+  "concept": "c16-pecking-order",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A firm has excess cash and has the choice of repaying debt or buying back its shares. What does the pecking order imply?",
+  "options": [
+   "Repay debt first, then buy back shares",
+   "Buy back shares first, then repay debt",
+   "Hold the cash and do neither",
+   "Pay a special dividend to bondholders",
+   "Issue new bonds to keep the target D/E"
+  ],
+  "answer": 0,
+  "explanation": "With excess cash the pecking order reverses: debt is repaid first and equity second, the mirror image of the order of issue.",
+  "source": "generated",
+  "ref": "L09 s47"
+ },
+ {
+  "id": "q16-2052",
+  "concept": "c16-pecking-order",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Managers know more about the firm's prospects than outside investors, and they prefer not to reveal it. What is the name of this problem?",
+  "options": [
+   "The free rider problem",
+   "Bait and switch",
+   "Asymmetric information",
+   "Diversification",
+   "The homemade leverage problem"
+  ],
+  "answer": 2,
+  "explanation": "Asymmetric information is the starting point of the pecking order: raising equity requires more disclosure than raising debt, so managers use equity last.",
+  "source": "generated",
+  "ref": "L09 s46"
+ },
+ {
+  "id": "q16-2053",
+  "concept": "c16-pecking-order",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following is NOT a prediction of the pecking order theory?",
+  "options": [
+   "Every firm moves towards a target debt ratio",
+   "More profitable firms use less debt",
+   "Firms prefer to issue debt before equity",
+   "Firms keep cash reserves to avoid issuing equity",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "The pecking order has no optimal D/E. A firm's ratio simply reflects its history of profits and investment needs. The other three are consequences of the order of preference.",
+  "source": "generated",
+  "ref": "L09 s47"
+ },
+ {
+  "id": "q16-2054",
+  "concept": "c16-pecking-order",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does a seasoned equity issue tend to lower the share price?",
+  "options": [
+   "The new shares always cost more to underwrite",
+   "Investors read it as a sign of overvaluation",
+   "The tax shield on dividends is lost",
+   "Debt holders sell their bonds",
+   "The firm's business risk has risen"
+  ],
+  "answer": 1,
+  "explanation": "Managers who know the true value would not sell undervalued shares, so a new issue is read as bad news. This adverse selection is why equity comes last.",
+  "source": "generated",
+  "ref": "L09 s46-47"
+ },
+ {
+  "id": "q16-2055",
+  "concept": "c16-pecking-order",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "Why does the pecking order put debt ahead of equity, in terms of information?",
+  "options": [
+   "Debt costs less than retained earnings",
+   "Debt is never risky",
+   "Equity has no information content",
+   "Debt reveals less and carries less adverse selection",
+   "Bondholders always receive more information than shareholders"
+  ],
+  "answer": 3,
+  "explanation": "Debt is a fixed claim whose value depends little on managers' private information, so issuing it needs less disclosure and sends a weaker negative signal. Equity values depend on the whole future, which managers know best.",
+  "source": "generated",
+  "ref": "L09 s46-47"
+ },
+ {
+  "id": "q16-2056",
+  "concept": "c16-pecking-order",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A firm needs $90M for an expansion. It has $35M of retained earnings available and can borrow whatever it needs. Following the pecking order, how does it finance the project?",
+  "options": [
+   "$35M retained earnings, $55M debt, no new equity",
+   "$35M retained earnings, $45M debt, $10M new equity",
+   "$35M retained earnings, $55M equity, no debt",
+   "$90M debt, keeping the retained earnings",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Internal funds first ($35M), then debt for the rest ($55M); new equity is only used if debt is unavailable. Using debt for the whole $90M ignores the cheaper internal money.",
+  "source": "generated",
+  "ref": "L09 s47"
+ },
+ {
+  "id": "q16-2057",
+  "concept": "c16-pecking-order",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Why might a pecking-order firm hold large cash balances even when it has low debt?",
+  "options": [
+   "Cash raises its tax shield",
+   "Cash reduces the business risk of its assets",
+   "Bondholders require it",
+   "Financial slack avoids issuing equity",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Holding cash lets the firm fund future projects internally, the first rung of the order, so it does not have to give out information or sell shares at a bad price.",
+  "source": "generated",
+  "ref": "L09 s47"
+ },
+ {
+  "id": "q16-2058",
+  "concept": "c16-pecking-order",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "Two firms have the same business risk and tax rate; one has D/E 0.2 and the other 0.9. Under the pecking order, what can we conclude?",
+  "options": [
+   "The firm with D/E 0.2 is mispriced",
+   "No target is implied; histories may differ",
+   "The firm with D/E 0.9 is at its optimum",
+   "The firm with D/E 0.2 has lower business risk",
+   "Both must move to D/E 0.55"
+  ],
+  "answer": 1,
+  "explanation": "The theory has no target, so differing ratios are consistent with differing histories of internal funds and investment needs. The trade-off theory would see them as having different distances from the optimum.",
+  "source": "generated",
+  "ref": "L09 s47-53"
+ },
+ {
+  "id": "q16-2059",
+  "concept": "c16-pecking-order",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Which source of funds sits at the lowest rung of the pecking order, the one used last?",
+  "options": [
+   "Retained earnings",
+   "Bank debt",
+   "Excess cash",
+   "Bonds",
+   "New equity"
+  ],
+  "answer": 4,
+  "explanation": "New equity is the last resort because it reveals the most and signals overvaluation. Retained earnings come first and debt comes second.",
+  "source": "generated",
+  "ref": "L09 s47"
+ },
+ {
+  "id": "q16-2060",
+  "concept": "c16-mm2-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Orchard Lane Foods has D/E = 0.8, a pre-tax cost of debt of 5%, a cost of equity of 12% and a tax rate of 20%. What is its unlevered cost of capital?",
+  "options": [
+   "9.27%",
+   "8.89%",
+   "8.44%",
+   "6.67%",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "With x = (D/E)(1 − T) = 0.64, k_U = (12 + 5 × 0.64)/1.64 = 9.27%. Dropping (1 − T) gives 8.89%, reporting the WACC gives 8.44%, and treating 0.8 as the debt weight (so D/E = 4) gives 6.67%.",
+  "source": "generated",
+  "ref": "L09 s28; TB 16 Q&P 12"
+ }
+]

@@ -1,0 +1,2654 @@
+[
+ {
+  "id": "q06-001",
+  "concept": "c06-amortization-table",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "We have taken out a car loan of $17,000 at 1.78% per month with payments of $372.25 at the end of each month. How much of the second monthly payment is amortization? Answer in $.",
+  "answer": 70.89,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "372.25-0.0178*(17000-(372.25-0.0178*17000))",
+  "steps": [
+   {
+    "label": "Interest in payment 1 = 1.78% × 17,000",
+    "value": 302.6,
+    "check": "0.0178*17000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Amortization in payment 1 = 372.25 − interest",
+    "value": 69.65,
+    "check": "372.25-0.0178*17000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Balance after payment 1",
+    "value": 16930.35,
+    "check": "(17000-(372.25-0.0178*17000))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Interest in payment 2 = 1.78% × balance",
+    "value": 301.36,
+    "check": "0.0178*(17000-(372.25-0.0178*17000))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Amortization in payment 2",
+    "value": 70.89,
+    "check": "372.25-0.0178*(17000-(372.25-0.0178*17000))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "1.78% is already an effective monthly rate, so R = 0.0178 per month.",
+   "Payment 1: interest = 0.0178 × 17,000 = $302.60; amortization = 372.25 − 302.60 = $69.65; balance = 17,000 − 69.65 = $16,930.35",
+   "Payment 2: interest = 0.0178 × 16,930.35 = $301.36; amortization = 372.25 − 301.36 = $70.89"
+  ],
+  "keystrokes": [
+   "17000 × 0.0178 = 302.60",
+   "372.25 − 302.60 = 69.65;  17000 − 69.65 = 16930.35",
+   "16930.35 × 0.0178 = 301.36;  372.25 − 301.36 = 70.89"
+  ],
+  "errors": [
+   {
+    "id": "interest-as-amortization",
+    "label": "Gave the interest part of payment 2",
+    "value": 301.36,
+    "check": "0.0178*(17000-(372.25-0.0178*17000))",
+    "explain": "The question asks for the amortization (principal repaid), which is the payment minus the interest."
+   },
+   {
+    "id": "first-payment-only",
+    "label": "Stopped at the first payment",
+    "value": 69.65,
+    "check": "372.25-0.0178*17000",
+    "explain": "That is the first payment's amortization; the second payment's interest is on the reduced balance."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Treated 1.78% as an annual rate",
+    "value": 347.55,
+    "check": "372.25-0.0178/12*(17000-(372.25-0.0178/12*17000))",
+    "explain": "1.78% per month is already the monthly rate; dividing it by 12 treats it as an APR."
+   }
+  ],
+  "explanation": "Each month's interest is R × the opening balance and the rest of the payment is amortization. After the first payment the balance is $16,930.35, so the second payment carries $301.36 of interest and $70.89 of amortization, slightly more than the first payment's $69.65. The interest figure itself is the tempting wrong box.",
+  "source": "official",
+  "ref": "PRAC1 q12"
+ },
+ {
+  "id": "q06-002",
+  "concept": "c06-real-cash-flows",
+  "also": [
+   "c06-fisher-real-rate"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A year ago we had enough money to buy 457.3216 units of cryptocurrency, but instead we put our money into a bank account deposit that paid 7.05% per annum. During the year, the crypto price increased at the inflation rate of 3.46% per annum. How many units of cryptocurrency can we buy now? Answer in units of crypto to 4 decimals.",
+  "answer": 473.1904,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "457.3216*1.0705/1.0346",
+  "steps": [
+   {
+    "label": "Real rate R_REAL = 1.0705/1.0346 − 1 (%)",
+    "value": 3.4699,
+    "check": "(1.0705/1.0346-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Units now = 457.3216 × (1 + R_REAL)",
+    "value": 473.1904,
+    "check": "457.3216*1.0705/1.0346",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "The deposit grows in dollars at R_NOM = 7.05%; the crypto price grows at R_INF = 3.46%, so the number of units we can buy grows at the real rate.",
+   "R_REAL = (1 + R_NOM)/(1 + R_INF) − 1 = 1.0705/1.0346 − 1 = 3.46994% p.a.",
+   "FV = PV(1 + R_REAL) = 457.3216 × 1.0346994 = 473.1904 units of crypto"
+  ],
+  "keystrokes": [
+   "1.0705 ÷ 1.0346 = 1.0346994",
+   "× 457.3216 = 473.1904"
+  ],
+  "errors": [
+   {
+    "id": "simple-fisher",
+    "label": "Subtracted inflation from the deposit rate",
+    "value": 473.7394,
+    "check": "457.3216*(1+0.0705-0.0346)",
+    "explain": "7.05% − 3.46% = 3.59% is only an approximation; the professor's answer uses the exact ratio 1.0705/1.0346."
+   },
+   {
+    "id": "nominal-real-mix",
+    "label": "Grew the units at the nominal rate",
+    "value": 489.5628,
+    "check": "457.3216*1.0705",
+    "explain": "The extra dollars do not buy 7.05% more crypto, because the crypto price also rose 3.46%."
+   },
+   {
+    "id": "fisher-inverted",
+    "label": "Divided the wrong way",
+    "value": 441.985,
+    "check": "457.3216*1.0346/1.0705",
+    "explain": "Purchasing power grows by (1 + R_NOM)/(1 + R_INF), not the inverse."
+   }
+  ],
+  "explanation": "Units of a good you can buy grow at the real rate: 1.0705/1.0346 − 1 = 3.46994%, so 457.3216 units become 473.1904 units. Subtracting the rates gives 473.7394 units, which fails the fourth-decimal boxes, and using the deposit rate alone ignores the higher price.",
+  "source": "official",
+  "ref": "PRAC1 q10"
+ },
+ {
+  "id": "q06-003",
+  "concept": "c06-loan-payment",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Suppose we buy a car for $20,000 and take out a loan for the full amount over 5 years at 4% per annum with monthly payments and compounding. How much is the monthly payment? Answer in $.",
+  "answer": 368.33,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "20000*(0.04/12)/(1-(1+0.04/12)**-60)",
+  "steps": [
+   {
+    "label": "Monthly rate R = 4%/12 (%)",
+    "value": 0.333333,
+    "check": "0.04/12*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "Number of payments N = 5 × 12",
+    "value": 60.0,
+    "check": "5*12",
+    "unit": "",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Monthly payment PMT",
+    "value": 368.33,
+    "check": "20000*(0.04/12)/(1-(1+0.04/12)**-60)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Given PV = 20,000, R = 4%/12 = 0.333333% per month, N = 5 × 12 = 60 months, FV = 0 (loan paid off).",
+   "PV = PMT/R × [1 − 1/(1 + R)^N], so PMT = PV × R/[1 − 1/(1 + R)^N]",
+   "PMT = 20,000 × 0.00333333/(1 − 1/1.00333333^60) = $368.33 per month"
+  ],
+  "keystrokes": [
+   "N = 60, I/Y = 4 ÷ 12 = 0.333333, PV = 20000, FV = 0, CPT PMT → −368.33"
+  ],
+  "errors": [
+   {
+    "id": "annual-periodic",
+    "label": "Used 4% as the monthly rate",
+    "value": 884.04,
+    "check": "20000*0.04/(1-1.04**-60)",
+    "explain": "4% is per annum; the monthly rate is 4%/12."
+   },
+   {
+    "id": "ignored-interest",
+    "label": "Divided the price by 60",
+    "value": 333.33,
+    "check": "20000/60",
+    "explain": "That repays the principal with no interest at all."
+   },
+   {
+    "id": "annual-pmt-over-12",
+    "label": "Annual payment divided by 12",
+    "value": 374.38,
+    "check": "20000*0.04/(1-1.04**-5)/12",
+    "explain": "Monthly payments reduce the balance sooner; use the monthly rate with N = 60."
+   }
+  ],
+  "explanation": "A loan with fixed payments is an ordinary annuity with FV = 0. With monthly payments and compounding, R = 4%/12 per month and N = 60, giving $368.33. Using 4% per month or dividing an annual payment by 12 are the two classic slips.",
+  "source": "official",
+  "ref": "HW 0908 p1; L02B s7"
+ },
+ {
+  "id": "q06-004",
+  "concept": "c06-loan-payment",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Car loan of $30,000 at an interest rate of 6% per annum with annual compounding (that is, an EAR), repaid with equal annual payments over N = 5 years. What is the annual payment PMT? Answer in $.",
+  "answer": 7121.89,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(30000*0.06/(1-1.06**-5))",
+  "steps": [
+   {
+    "label": "Annual payment PMT = PV × R/[1 − 1/(1 + R)^N]",
+    "value": 7121.89,
+    "check": "(30000*0.06/(1-1.06**-5))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Given PV = 30,000, FV = 0, R = 6% per year, N = 5 years.",
+   "PMT = PV × R/[1 − 1/(1 + R)^N] = 30,000 × 0.06/(1 − 1/1.06^5)",
+   "= 1,800/0.252742 = $7,121.89 per year"
+  ],
+  "keystrokes": [
+   "N = 5, I/Y = 6, PV = 30000, FV = 0, CPT PMT → −7121.89"
+  ],
+  "errors": [
+   {
+    "id": "ignored-interest",
+    "label": "Divided the loan by 5",
+    "value": 6000.0,
+    "check": "30000/5",
+    "explain": "Equal principal of $6,000 a year leaves out the interest."
+   },
+   {
+    "id": "add-on-interest",
+    "label": "Simple interest added on, then divided by 5",
+    "value": 7800.0,
+    "check": "30000*(1+0.06*5)/5",
+    "explain": "Interest is charged on the falling balance, not on the full $30,000 for five years."
+   },
+   {
+    "id": "wrong-n-annuity",
+    "label": "Used N = 4",
+    "value": 8657.74,
+    "check": "30000*0.06/(1-1.06**-4)",
+    "explain": "There are five annual payments, so N = 5."
+   }
+  ],
+  "explanation": "The loan is a five-payment ordinary annuity at 6% per year: PMT = 30,000 × 0.06/(1 − 1.06^−5) = $7,121.89. Adding five years of simple interest to the principal overstates the payment because the balance falls every year.",
+  "source": "official",
+  "ref": "HW 0908 p3"
+ },
+ {
+  "id": "q06-005",
+  "concept": "c06-amortization-table",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "The professor's annual car loan: $30,000 at 6% per annum, repaid with five equal annual payments of $7,121.89. In the amortization table, how much of the third annual payment is interest? Answer in $.",
+  "answer": 1142.21,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "0.06*(30000*1.06**2-7121.89*2.06)",
+  "steps": [
+   {
+    "label": "Closing balance after year 1",
+    "value": 24678.11,
+    "check": "30000*1.06-7121.89",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Closing balance after year 2",
+    "value": 19036.91,
+    "check": "30000*1.06**2-7121.89*2.06",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Interest in year 3 = 6% × opening balance",
+    "value": 1142.21,
+    "check": "0.06*(30000*1.06**2-7121.89*2.06)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Year 1: interest = 0.06 × 30,000 = 1,800.00; amortization = 7,121.89 − 1,800.00 = 5,321.89; closing = 24,678.11",
+   "Year 2: interest = 0.06 × 24,678.11 = 1,480.69; amortization = 5,641.20; closing = 19,036.91",
+   "Year 3: interest = 0.06 × 19,036.91 = $1,142.21 (amortization 5,979.68, closing 13,057.23)"
+  ],
+  "keystrokes": [
+   "30000 × 1.06 − 7121.89 = 24678.11",
+   "× 1.06 − 7121.89 = 19036.91",
+   "× 0.06 = 1142.21"
+  ],
+  "errors": [
+   {
+    "id": "original-balance",
+    "label": "Charged 6% on the original $30,000",
+    "value": 1800.0,
+    "check": "0.06*30000",
+    "explain": "Interest is on the opening balance of year 3, which has been paid down to $19,036.91."
+   },
+   {
+    "id": "amortization-as-interest",
+    "label": "Gave the amortization in year 3",
+    "value": 5979.68,
+    "check": "7121.89-0.06*(30000*1.06**2-7121.89*2.06)",
+    "explain": "That is the principal part of the third payment, not the interest."
+   },
+   {
+    "id": "wrong-payment-number",
+    "label": "Gave year 2's interest",
+    "value": 1480.69,
+    "check": "0.06*(30000*1.06-7121.89)",
+    "explain": "Year 2's interest uses the opening balance $24,678.11; the third payment uses $19,036.91."
+   }
+  ],
+  "explanation": "Each row's interest is 6% of the opening balance, and the opening balance is the previous row's closing balance. Two payments bring the balance to $19,036.91, so the third payment holds $1,142.21 of interest and $5,979.68 of amortization.",
+  "source": "official",
+  "ref": "HW 0908 p4"
+ },
+ {
+  "id": "q06-006",
+  "concept": "c06-balance-outstanding",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "With the professor's annual car loan ($30,000 at 6% per annum, five annual payments of $7,121.89), calculate the amount remaining after three years (a) by looking at the first three years and (b) by looking at the last two years. Answer in $.",
+  "answer": 13057.22,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "(30000*0.06/(1-1.06**-5))/0.06*(1-1.06**-2)",
+  "steps": [
+   {
+    "label": "(a) Amount borrowed grown 3 years: 30,000 × 1.06^3",
+    "value": 35730.48,
+    "check": "30000*1.06**3",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "(a) Three payments grown to year 3",
+    "value": 22673.26,
+    "check": "(30000*0.06/(1-1.06**-5))*(1.06**3-1)/0.06",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "(a) Balance = difference",
+    "value": 13057.22,
+    "check": "30000*1.06**3-(30000*0.06/(1-1.06**-5))*(1.06**3-1)/0.06",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.02
+    }
+   },
+   {
+    "label": "(b) PV of the last two payments",
+    "value": 13057.22,
+    "check": "(30000*0.06/(1-1.06**-5))/0.06*(1-1.06**-2)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.02
+    }
+   }
+  ],
+  "solution": [
+   "(a) Look at the first 3 years: PV = 30,000, PMT = −7,121.89, R = 6%, N = 3, compute FV → −13,057.22 (you need to pay $13,057.22 to clear the loan).",
+   "   By formula: 30,000 × 1.06^3 − 7,121.89 × (1.06^3 − 1)/0.06 = 35,730.48 − 22,673.26 = 13,057.22",
+   "(b) Look at the final 2 years: PMT = −7,121.89, R = 6%, FV = 0, N = 2, compute PV → 13,057.22",
+   "Both ways give $13,057.22, matching the amortization table (13,057.23 there because each row was rounded)."
+  ],
+  "keystrokes": [
+   "(a) N = 3, I/Y = 6, PV = 30000, PMT = −7121.89, CPT FV → −13057.22",
+   "(b) N = 2, I/Y = 6, PMT = −7121.89, FV = 0, CPT PV → 13057.22"
+  ],
+  "errors": [
+   {
+    "id": "paid-count-for-remaining",
+    "label": "PV of three payments instead of two",
+    "value": 19036.9,
+    "check": "(30000*0.06/(1-1.06**-5))/0.06*(1-1.06**-3)",
+    "explain": "After 3 of 5 payments, 2 payments are left; discount those."
+   },
+   {
+    "id": "ignored-interest",
+    "label": "Subtracted three payments from $30,000",
+    "value": 8634.32,
+    "check": "30000-3*(30000*0.06/(1-1.06**-5))",
+    "explain": "Part of each payment is interest, so the principal falls by less than the payments."
+   },
+   {
+    "id": "forgot-payments",
+    "label": "Grew the loan but left out the payments",
+    "value": 35730.48,
+    "check": "30000*1.06**3",
+    "explain": "The payments made must be grown to year 3 and subtracted."
+   }
+  ],
+  "explanation": "The balance is the PV of what is still to be paid: two payments of $7,121.89 at 6%, or $13,057.22. Looking forward (PV of the last two) and looking back (FV of the loan minus FV of the payments made) agree, which is the professor's short-cut for early termination.",
+  "source": "official",
+  "ref": "HW 0910 p1; L02B s26"
+ },
+ {
+  "id": "q06-007",
+  "concept": "c06-real-cash-flows",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Suppose you are going to receive $1M today and then every year from now on for ever, growing at the inflation rate of 2% p.a. What is this worth today if your discount rate is 10% per annum, calculated using nominal figures? Answer in $ million.",
+  "answer": 13.75,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.005
+  },
+  "check": "1*1.02/(0.10-0.02)+1",
+  "steps": [
+   {
+    "label": "CF1 = CF0 × (1 + g) ($ million)",
+    "value": 1.02,
+    "check": "1*1.02",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "PV of the growing stream from year 1 = CF1/(R − g)",
+    "value": 12.75,
+    "check": "1.02/(0.10-0.02)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Add the $1M received today",
+    "value": 13.75,
+    "check": "1.02/(0.10-0.02)+1",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "CF0 = $1M today; later cash flows grow at g = 2% p.a.: CF1 = 1 × 1.02 = $1.02M",
+   "Growing perpetuity due: PV = CF1/(R − g) + CF0 = 1.02/(0.10 − 0.02) + 1",
+   "= 12.75 + 1 = $13.75 million (nominal discounting)"
+  ],
+  "keystrokes": [
+   "1.02 ÷ (0.10 − 0.02) = 12.75",
+   "+ 1 = 13.75"
+  ],
+  "errors": [
+   {
+    "id": "omitted-cf0",
+    "label": "Left out the $1M received today",
+    "value": 12.75,
+    "check": "1.02/(0.10-0.02)",
+    "explain": "The stream starts today, so CF0 = $1M is added on top of the growing perpetuity."
+   },
+   {
+    "id": "d0-for-d1",
+    "label": "Used CF0 instead of CF1 in the formula",
+    "value": 13.5,
+    "check": "1/(0.10-0.02)+1",
+    "explain": "The growing perpetuity formula needs the first future cash flow, CF1 = 1.02."
+   },
+   {
+    "id": "ignored-growth",
+    "label": "Divided by R instead of R − g",
+    "value": 11.2,
+    "check": "1.02/0.10+1",
+    "explain": "The cash flows grow at 2%, so the denominator is R − g."
+   }
+  ],
+  "explanation": "Nominal discounting: nominal cash flows (growing at the 2% inflation rate) at the 10% nominal rate. The stream is a growing perpetuity due: 1.02/(0.10 − 0.02) + 1 = $13.75 million, the professor's answer.",
+  "source": "official",
+  "ref": "HW 0910 p2; L02C s11"
+ },
+ {
+  "id": "q06-008",
+  "concept": "c06-fisher-real-rate",
+  "also": [
+   "c06-real-cash-flows"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You will receive $1M today and every year for ever, growing at the 2% p.a. inflation rate, so in real terms every payment is worth $1M of today's money. The nominal discount rate is 10% per annum. What real discount rate must you use for real discounting? Answer in % per annum to 4 decimals.",
+  "answer": 7.8431,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "(1.10/1.02-1)*100",
+  "steps": [
+   {
+    "label": "Real rate R_REAL = (1 + R_NOM)/(1 + R_INF) − 1",
+    "value": 7.8431,
+    "check": "(1.10/1.02-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Check: real PV of the perpetuity due = 1/R_REAL + 1 ($ million)",
+    "value": 13.75,
+    "check": "1/(1.10/1.02-1)+1",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "(1 + R_NOM) = (1 + R_INF)(1 + R_REAL), so R_REAL = (1 + R_NOM)/(1 + R_INF) − 1",
+   "R_REAL = 1.10/1.02 − 1 = 7.84314% p.a. real",
+   "Check: real cash flows are a level perpetuity due, PV = PMT/R + PMT = 1/0.0784314 + 1 = $13.75M, the same as nominal discounting."
+  ],
+  "keystrokes": [
+   "1.10 ÷ 1.02 = 1.0784314",
+   "− 1 = 0.0784314 → 7.8431%"
+  ],
+  "errors": [
+   {
+    "id": "simple-fisher",
+    "label": "Subtracted inflation from the nominal rate",
+    "value": 8.0,
+    "check": "10-2",
+    "explain": "10% − 2% = 8% ignores the cross term; the professor says do not use simple interest for inflation."
+   },
+   {
+    "id": "fisher-inverted",
+    "label": "Divided the wrong way",
+    "value": -7.2727,
+    "check": "(1.02/1.10-1)*100",
+    "explain": "The real growth factor is (1 + R_NOM)/(1 + R_INF)."
+   },
+   {
+    "id": "multiplied-fisher",
+    "label": "Multiplied the growth factors",
+    "value": 12.2,
+    "check": "(1.10*1.02-1)*100",
+    "explain": "Multiplying adds inflation on top of the nominal rate; remove it by dividing."
+   }
+  ],
+  "explanation": "The real rate comes from the Fisher relation by division: 1.10/1.02 − 1 = 7.8431%. With it the level real perpetuity due is worth 1/0.0784314 + 1 = $13.75M, exactly the nominal answer, which is the point of the example. 8% (simple subtraction) gives $13.50M instead.",
+  "source": "official",
+  "ref": "HW 0910 p3; L02C s11"
+ },
+ {
+  "id": "q06-009",
+  "concept": "c06-forward-rates",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "With 60 days at 2.5% APR and 180 days at 3.25% APR (GIC rates, simple interest for periods under a year, actual/365), what would the 120-day rate need to be in 60 days' time for you to be indifferent between these options? Answer in % per annum (APR) to 4 decimals.",
+  "answer": 3.6102,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "365/120*((1+0.0325*180/365)/(1+0.025*60/365)-1)*100",
+  "steps": [
+   {
+    "label": "Growth over 180 days: 1 + 3.25% × 180/365",
+    "value": 1.016027,
+    "check": "1+0.0325*180/365",
+    "unit": "",
+    "tolerance": {
+     "abs": 1e-06
+    }
+   },
+   {
+    "label": "Growth over the first 60 days: 1 + 2.5% × 60/365",
+    "value": 1.00411,
+    "check": "1+0.025*60/365",
+    "unit": "",
+    "tolerance": {
+     "abs": 1e-06
+    }
+   },
+   {
+    "label": "Growth needed over the next 120 days",
+    "value": 1.011869,
+    "check": "(1+0.0325*180/365)/(1+0.025*60/365)",
+    "unit": "",
+    "tolerance": {
+     "abs": 1e-06
+    }
+   },
+   {
+    "label": "Forward rate F (APR)",
+    "value": 3.6102,
+    "check": "365/120*((1+0.0325*180/365)/(1+0.025*60/365)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "Indifference: (1 + 3.25% × 180/365) = (1 + 2.5% × 60/365)(1 + F × 120/365)",
+   "F = 365/120 × [(1 + 3.25% × 180/365)/(1 + 2.5% × 60/365) − 1]",
+   "= 3.041667 × (1.0160274/1.0041096 − 1) = 3.041667 × 0.0118691 = 3.6102% p.a. APR for 120 days"
+  ],
+  "keystrokes": [
+   "0.0325 × 180 ÷ 365 + 1 = 1.0160274",
+   "0.025 × 60 ÷ 365 + 1 = 1.0041096",
+   "1.0160274 ÷ 1.0041096 − 1 = 0.0118691;  × 365 ÷ 120 = 0.036102"
+  ],
+  "errors": [
+   {
+    "id": "rate-difference",
+    "label": "Took the difference of the two rates",
+    "value": 0.75,
+    "check": "3.25-2.5",
+    "explain": "A forward rate is solved from the indifference equation, not by subtracting spot rates."
+   },
+   {
+    "id": "ignored-interest-on-interest",
+    "label": "Day-weighted the rates without the ratio",
+    "value": 3.625,
+    "check": "(3.25*180-2.5*60)/120",
+    "explain": "This ignores that the first 60 days' interest also earns interest over the next 120 days."
+   },
+   {
+    "id": "compounded-mm-rate",
+    "label": "Compounded the APRs as if they were effective",
+    "value": 3.6271,
+    "check": "(((1.0325**(180/365))/(1.025**(60/365)))**(365/120)-1)*100",
+    "explain": "GIC rates for under a year are simple APRs; the professor scales by days/365 rather than compounding."
+   }
+  ],
+  "explanation": "Investing for 180 days must equal investing for 60 days and rolling over for 120 days. With simple-interest money-market rates: F = 365/120 × (1.0160274/1.0041096 − 1) = 3.6102% APR. The forward rate is above both spot rates because the curve slopes up.",
+  "source": "official",
+  "ref": "HW 0910 p4; L02C s16"
+ },
+ {
+  "id": "q06-010",
+  "concept": "c06-loan-payment",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A dealer offers you a $70,000 car loan with repayments of $1,500 per month for 48 months (4 years) and a final payment of $10,000 due at the end. Is this a good deal? Find the monthly rate implied by the plan, confirm it, then give the EAR. Answer the EAR in % per annum to 4 decimals.",
+  "answer": 7.3732,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "((1.00594597)**12-1)*100",
+  "steps": [
+   {
+    "label": "Monthly rate R (CPT I/Y with PV = +70000, PMT = −1500, N = 48, FV = −10000), % per month",
+    "value": 0.594597,
+    "check": "0.594597",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Check: PV of the plan at R ($)",
+    "value": 70000.0,
+    "check": "1500/0.00594597*(1-1.00594597**-48)+10000/1.00594597**48",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1.0
+    }
+   },
+   {
+    "label": "EAR = (1 + R)^12 − 1",
+    "value": 7.3732,
+    "check": "((1.00594597)**12-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "Compute R from PV = PMT/R × [1 − 1/(1 + R)^N] + FV/(1 + R)^N with PV = +70,000, PMT = −1,500, N = 48, FV = −10,000 (trial and error, or CPT I/Y).",
+   "R = 0.594597% per month (check: 1,500/0.00594597 × (1 − 1.00594597^−48) + 10,000/1.00594597^48 = 70,000)",
+   "EAR = (1 + 0.00594597)^12 − 1 = 7.3732% p.a. Not a bad deal for a car loan."
+  ],
+  "keystrokes": [
+   "N = 48, PV = 70000, PMT = −1500, FV = −10000, CPT I/Y → 0.594597",
+   "1.00594597 y^x 12 = 1.073732;  − 1 → 7.3732%"
+  ],
+  "errors": [
+   {
+    "id": "apr-for-ear",
+    "label": "Gave 12 × the monthly rate",
+    "value": 7.1352,
+    "check": "12*0.594597",
+    "explain": "12 × 0.594597% = 7.1352% is the APR being offered, not the effective annual rate."
+   },
+   {
+    "id": "forgot-balloon",
+    "label": "Left out the $10,000 final payment",
+    "value": 1.3957,
+    "check": "((1.0011557244)**12-1)*100",
+    "explain": "Without the balloon the plan looks almost interest-free; enter the final payment as FV."
+   },
+   {
+    "id": "periodic-not-annual",
+    "label": "Gave the monthly rate",
+    "value": 0.5946,
+    "check": "0.594597",
+    "explain": "0.5946% is per month; the question asks for the EAR."
+   }
+  ],
+  "explanation": "The rate on an annuity plus a final payment has no closed form, so it is found by trial and error (the calculator does the same). R = 0.594597% per month, so the plan's APR is 7.1352% and its EAR is 1.00594597^12 − 1 = 7.3732% per annum, which the professor calls not a bad deal for a car loan.",
+  "source": "official",
+  "ref": "HW 0910 p5; L02C s24"
+ },
+ {
+  "id": "q06-011",
+  "concept": "c06-fisher-real-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Suppose you invest $1,000 for a year at 10%. During the year inflation was 3%, so goods that previously cost $1,000 now cost $1,030. What is your real growth rate?",
+  "options": [
+   "7.00% per annum",
+   "6.70% per annum",
+   "13.30% per annum",
+   "10.00% per annum",
+   "6.80% per annum"
+  ],
+  "answer": 4,
+  "explanation": "You end with $1,100, which buys 1,100/1,030 = 1.067961 times what you could buy before: a real rate of 6.7961% p.a. 10% − 3% = 7% is close but not the same (the professor's point); 1.10 × 0.97 − 1 = 6.70% shrinks the money instead of dividing by the price rise; 13.30% adds inflation instead of removing it; 10.00% ignores inflation altogether.",
+  "source": "official",
+  "ref": "L02C s8"
+ },
+ {
+  "id": "q06-012",
+  "concept": "c06-canadian-mortgage",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Canadian mortgages: if we are told the rate is 13% p.a., what is the effective monthly rate? Find the EAR first (method 1), then the effective monthly rate. Answer in % per month to 4 decimals.",
+  "answer": 1.0551,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "((1+0.13/2)**(1/6)-1)*100",
+  "steps": [
+   {
+    "label": "EAR = (1 + 13%/2)^2 − 1",
+    "value": 13.4225,
+    "check": "((1+0.13/2)**2-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Effective monthly rate = (1 + EAR)^(1/12) − 1",
+    "value": 1.0551,
+    "check": "((1+0.13/2)**(1/6)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "A Canadian mortgage rate is an APR with semi-annual compounding (by law): 13%/2 = 6.5% is the effective six-monthly rate.",
+   "Method 1: EAR = (1 + 0.13/2)^2 − 1 = 13.4225% p.a.; EMR = (1.134225)^(1/12) − 1 = 1.0551% per month",
+   "Method 2: one month is 1/6 of six months: EMR = (1.065)^(1/6) − 1 = 1.0551% per month (same)"
+  ],
+  "keystrokes": [
+   "1.065 x² = 1.134225 (EAR 13.4225%)",
+   "1.134225 y^x (1 ÷ 12) = 1.010551 → 1.0551%"
+  ],
+  "errors": [
+   {
+    "id": "cdn-divided-by-12",
+    "label": "Divided 13% by 12",
+    "value": 1.0833,
+    "check": "13/12",
+    "explain": "13%/12 assumes monthly compounding; Canadian mortgages compound semi-annually."
+   },
+   {
+    "id": "ear-divided-by-12",
+    "label": "Divided the EAR by 12",
+    "value": 1.1185,
+    "check": "13.4225/12",
+    "explain": "An effective annual rate is never divided by 12; take the twelfth root of 1 + EAR."
+   },
+   {
+    "id": "sixth-root-of-apr",
+    "label": "Took the sixth root of 1.13",
+    "value": 2.0578,
+    "check": "((1.13)**(1/6)-1)*100",
+    "explain": "The six-month growth factor is 1 + APR/2 = 1.065, not 1.13."
+   }
+  ],
+  "explanation": "Halve the Canadian APR to get the effective six-month rate (6.5%), then convert: EAR = 1.065^2 − 1 = 13.4225% and the monthly rate is 1.134225^(1/12) − 1 = 1.065^(1/6) − 1 = 1.0551% per month. Dividing 13% by 12 (1.0833%) overstates it.",
+  "source": "official",
+  "ref": "HW EH 0917 p1"
+ },
+ {
+  "id": "q06-013",
+  "concept": "c06-loan-payment",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "If you borrow $20,000 to buy a car and agree to pay it off over 5 years with monthly payments at an interest rate of 7% per annum with monthly compounding, what will be your monthly payment? Answer in $.",
+  "answer": 396.02,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(20000*(0.07/12)/(1-(1+0.07/12)**-60))",
+  "steps": [
+   {
+    "label": "Monthly rate R = 7%/12 (%)",
+    "value": 0.583333,
+    "check": "0.07/12*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "Monthly payment PMT",
+    "value": 396.02,
+    "check": "(20000*(0.07/12)/(1-(1+0.07/12)**-60))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "PV = 20,000, FV = 0, R = 7/12 % per month = 0.583333%, N = 60 months",
+   "PMT = PV × R/[1 − 1/(1 + R)^N] = 20,000 × 0.00583333/(1 − 1.00583333^−60)",
+   "= $396.02 per month"
+  ],
+  "keystrokes": [
+   "N = 60, I/Y = 7 ÷ 12, PV = 20000, FV = 0, CPT PMT → −396.02"
+  ],
+  "errors": [
+   {
+    "id": "annual-periodic",
+    "label": "Used 7% as the monthly rate",
+    "value": 1424.58,
+    "check": "20000*0.07/(1-1.07**-60)",
+    "explain": "7% is per annum; the monthly rate is 7%/12."
+   },
+   {
+    "id": "apr-as-ear",
+    "label": "Treated 7% as an EAR",
+    "value": 394.0,
+    "check": "20000*(1.07**(1/12)-1)/(1-1.07**-5)",
+    "explain": "The rate is 7% with monthly compounding, so the monthly rate is simply 7%/12."
+   },
+   {
+    "id": "ignored-interest",
+    "label": "Divided the loan by 60",
+    "value": 333.33,
+    "check": "20000/60",
+    "explain": "That leaves out the interest."
+   }
+  ],
+  "explanation": "Monthly payments with monthly compounding: R = 7%/12 and N = 60, so PMT = $396.02. Treating 7% as an EAR (monthly rate 1.07^(1/12) − 1) would be right only if the quote were an effective annual rate.",
+  "source": "official",
+  "ref": "REV1 s3; HW EH 0924 p3"
+ },
+ {
+  "id": "q06-014",
+  "concept": "c06-amortization-table",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "For a $20,000 car loan at 7% per annum with monthly compounding over 5 years (monthly payment $396.02), how much of your second payment will be interest and how much will be amortization? Answer the amortization in $.",
+  "answer": 280.98,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "396.02-0.07/12*(20000-(396.02-0.07/12*20000))",
+  "steps": [
+   {
+    "label": "Interest in payment 1 = (7/12)% × 20,000",
+    "value": 116.67,
+    "check": "0.07/12*20000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Amortization in payment 1",
+    "value": 279.35,
+    "check": "396.02-0.07/12*20000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Closing balance after payment 1",
+    "value": 19720.65,
+    "check": "20000-(396.02-0.07/12*20000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Interest in payment 2",
+    "value": 115.04,
+    "check": "0.07/12*(20000-(396.02-0.07/12*20000))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Amortization in payment 2",
+    "value": 280.98,
+    "check": "396.02-0.07/12*(20000-(396.02-0.07/12*20000))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.02
+    }
+   }
+  ],
+  "solution": [
+   "First payment: opening balance 20,000; interest = (7/12)% × 20,000 = $116.67; amortization = 396.02 − 116.67 = $279.35; closing balance = $19,720.65",
+   "Second payment: interest = (7/12)% × 19,720.65 = $115.04; amortization = 396.02 − 115.04 = $280.98 (answer); closing balance = $19,439.67"
+  ],
+  "keystrokes": [
+   "20000 × 0.07 ÷ 12 = 116.67;  396.02 − 116.67 = 279.35",
+   "20000 − 279.35 = 19720.65;  × 0.07 ÷ 12 = 115.04",
+   "396.02 − 115.04 = 280.98"
+  ],
+  "errors": [
+   {
+    "id": "interest-as-amortization",
+    "label": "Gave the interest part",
+    "value": 115.04,
+    "check": "0.07/12*(20000-(396.02-0.07/12*20000))",
+    "explain": "$115.04 is the interest; amortization is the rest of the payment."
+   },
+   {
+    "id": "first-payment-only",
+    "label": "Gave payment 1's amortization",
+    "value": 279.35,
+    "check": "396.02-0.07/12*20000",
+    "explain": "The second payment's interest is on $19,720.65, so its amortization is a little larger."
+   },
+   {
+    "id": "apr-as-ear",
+    "label": "Used 1.07^(1/12) − 1 as the monthly rate",
+    "value": 284.54,
+    "check": "396.02-(1.07**(1/12)-1)*(20000-(396.02-(1.07**(1/12)-1)*20000))",
+    "explain": "The loan is 7% with monthly compounding, so the monthly rate is exactly 7%/12; the root applies only to an EAR."
+   }
+  ],
+  "explanation": "Interest is (7/12)% of the opening balance each month. The first payment cuts the balance to $19,720.65, so the second payment holds $115.04 of interest and $280.98 of amortization (the professor's answer, using the contract payment of $396.02).",
+  "source": "official",
+  "ref": "REV1 s3; HW EH 0924 p4"
+ },
+ {
+  "id": "q06-015",
+  "concept": "c06-balance-outstanding",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "For a $20,000 car loan at 7% per annum with monthly compounding, repaid with 60 monthly payments, what will be the outstanding balance of your loan after one year (after your 12th payment)? Answer in $.",
+  "answer": 16538.04,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.2
+  },
+  "check": "(20000*(0.07/12)/(1-(1+0.07/12)**-60))/(0.07/12)*(1-(1+0.07/12)**-48)",
+  "steps": [
+   {
+    "label": "Monthly payment PMT",
+    "value": 396.02,
+    "check": "(20000*(0.07/12)/(1-(1+0.07/12)**-60))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Balance = PV of the 48 payments left",
+    "value": 16538.04,
+    "check": "(20000*(0.07/12)/(1-(1+0.07/12)**-60))/(0.07/12)*(1-(1+0.07/12)**-48)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.2
+    }
+   }
+  ],
+  "solution": [
+   "PMT = 20,000 × (0.07/12)/(1 − (1 + 0.07/12)^−60) = $396.02 (keep it unrounded)",
+   "After 12 payments, 48 are left: Balance = PMT/R × [1 − 1/(1 + R)^48] with R = 0.07/12",
+   "= 396.02397/0.00583333 × (1 − 1.00583333^−48) = $16,538.04",
+   "Check: FV of 20,000 for 12 months minus FV of 12 payments gives the same.",
+   "With the payment rounded to $396.02 the PV way gives $16,537.87 and the FV way $16,538.09; answers within $0.20 are accepted."
+  ],
+  "keystrokes": [
+   "N = 60, I/Y = 7 ÷ 12, PV = 20000, FV = 0, CPT PMT → −396.02",
+   "N = 48, FV = 0, CPT PV → 16538.04  (or N = 12, PV = 20000, CPT FV → −16538.04)"
+  ],
+  "errors": [
+   {
+    "id": "paid-count-for-remaining",
+    "label": "Discounted the 12 payments already made",
+    "value": 4576.9,
+    "check": "(20000*(0.07/12)/(1-(1+0.07/12)**-60))/(0.07/12)*(1-(1+0.07/12)**-12)",
+    "explain": "The balance is the PV of the 48 payments still to come."
+   },
+   {
+    "id": "ignored-interest",
+    "label": "Subtracted 12 payments from $20,000",
+    "value": 15247.71,
+    "check": "20000-12*(20000*(0.07/12)/(1-(1+0.07/12)**-60))",
+    "explain": "Each payment includes interest, so the balance falls by less than 12 × $396.02."
+   },
+   {
+    "id": "forgot-payments",
+    "label": "Grew the loan without the payments",
+    "value": 21445.8,
+    "check": "20000*(1+0.07/12)**12",
+    "explain": "The 12 payments made (grown to month 12) must be subtracted."
+   }
+  ],
+  "explanation": "What you still owe is the PV of what you still have to pay: 48 payments of $396.02 at (7/12)% per month, $16,538.04. Subtracting 12 payments from $20,000 ignores the interest in each payment and understates the balance.",
+  "source": "official",
+  "ref": "REV1 s3; HW EH 0924 p3"
+ },
+ {
+  "id": "q06-016",
+  "concept": "c06-apr-ear",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "If the interest rate is 5% per annum with daily compounding, what is the effective annual rate? Use 365 days. Answer in % per annum to 4 decimals.",
+  "answer": 5.1267,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "((1+0.05/365)**365-1)*100",
+  "steps": [
+   {
+    "label": "Daily rate R = 5%/365 (%)",
+    "value": 0.013699,
+    "check": "0.05/365*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 1e-05
+    }
+   },
+   {
+    "label": "EAR = (1 + R)^365 − 1",
+    "value": 5.1267,
+    "check": "((1+0.05/365)**365-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "APR = 5% with M = 365 compounding periods: R = 0.05/365 = 0.0136986% per day",
+   "EAR = (1 + APR/M)^M − 1 = (1 + 0.05/365)^365 − 1 = 5.1267% p.a."
+  ],
+  "keystrokes": [
+   "0.05 ÷ 365 + 1 = 1.000136986",
+   "y^x 365 = 1.0512675;  − 1 → 5.1267%"
+  ],
+  "errors": [
+   {
+    "id": "apr-as-ear",
+    "label": "Reported the APR",
+    "value": 5.0,
+    "check": "5",
+    "explain": "5% with daily compounding is a nominal rate; compounding makes the effective rate higher."
+   },
+   {
+    "id": "wrong-m",
+    "label": "Compounded monthly",
+    "value": 5.1162,
+    "check": "((1+0.05/12)**12-1)*100",
+    "explain": "Daily compounding means M = 365, not 12."
+   },
+   {
+    "id": "periodic-not-annual",
+    "label": "Gave the daily rate",
+    "value": 0.0137,
+    "check": "5/365",
+    "explain": "0.0137% is per day; the EAR is per annum."
+   }
+  ],
+  "explanation": "EAR = (1 + APR/M)^M − 1 with M = 365: (1 + 0.05/365)^365 − 1 = 5.1267%. Daily compounding adds about 0.13 points to the quoted 5%.",
+  "source": "official",
+  "ref": "REV1 s3"
+ },
+ {
+  "id": "q06-017",
+  "concept": "c06-refinancing",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A Canadian mortgage of $399,000 at 2.36%, amortized over 25 years with payments of $1,759.69 per month, is refinanced after 5 years at 0.71% for the remaining 20 years. Find the old monthly rate, the balance owed today, the new monthly rate and the new monthly payment. Answer the new payment in $.",
+  "answer": 1505.36,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "(1759.69/(1.0118**(1/6)-1)*(1-1.0118**(-40)))*(1.00355**(1/6)-1)/(1-1.00355**(-40))",
+  "steps": [
+   {
+    "label": "Old monthly rate r_old = (1 + 2.36%/2)^(1/6) − 1 (%)",
+    "value": 0.195707,
+    "check": "(1.0118**(1/6)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "Balance today = PV of the 240 payments left",
+    "value": 336749.02,
+    "check": "(1759.69/(1.0118**(1/6)-1)*(1-1.0118**(-40)))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1.0
+    }
+   },
+   {
+    "label": "New monthly rate r_new = (1 + 0.71%/2)^(1/6) − 1 (%)",
+    "value": 0.059079,
+    "check": "(1.00355**(1/6)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "New monthly payment",
+    "value": 1505.36,
+    "check": "(1759.69/(1.0118**(1/6)-1)*(1-1.0118**(-40)))*(1.00355**(1/6)-1)/(1-1.00355**(-40))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.02
+    }
+   }
+  ],
+  "solution": [
+   "Step 1: 2.36%/2 = 1.18% per six months; r_old = 1.0118^(1/6) − 1 = 0.0019571 per month",
+   "Step 2: payments made 5 × 12 = 60, left 300 − 60 = 240; Balance = 1,759.69 × [1 − 1/1.0019571^240]/0.0019571 = 1,759.69 × 191.3684 = $336,749.02",
+   "Step 3: 0.71%/2 = 0.355% per six months; r_new = 1.00355^(1/6) − 1 = 0.00059079 per month",
+   "Step 4: PMT_new = 336,749.02 × 0.00059079/[1 − 1/1.00059079^240] = 336,749.02/223.7001 = $1,505.36 per month"
+  ],
+  "keystrokes": [
+   "1.0118 y^x (1 ÷ 6) − 1 = 0.0019571 (store)",
+   "N = 240, I/Y = 0.19571, PMT = −1759.69, FV = 0, CPT PV → 336749.02",
+   "1.00355 y^x (1 ÷ 6) − 1 = 0.00059079;  N = 240, I/Y = 0.059079, PV = 336749.02, CPT PMT → −1505.36"
+  ],
+  "errors": [
+   {
+    "id": "cdn-divided-by-12",
+    "label": "New rate as 0.71%/12",
+    "value": 1505.51,
+    "check": "336749.02*(0.0071/12)/(1-(1+0.0071/12)**-240)",
+    "explain": "Canadian mortgage rates compound semi-annually: take the sixth root of 1 + APR/2, do not divide by 12."
+   },
+   {
+    "id": "original-balance",
+    "label": "Re-spread the original $399,000",
+    "value": 1783.64,
+    "check": "399000*(1.00355**(1/6)-1)/(1-1.00355**(-40))",
+    "explain": "Refinancing applies to the balance still owed after 5 years, not the original principal."
+   },
+   {
+    "id": "wrong-n-annuity",
+    "label": "Used 300 months for the new loan",
+    "value": 1225.24,
+    "check": "336749.02*(1.00355**(1/6)-1)/(1-1.00355**(-50))",
+    "explain": "Only 20 years (240 months) remain on the amortization."
+   }
+  ],
+  "explanation": "Value the balance with the old rate and old payment (PV of 240 payments at 0.19571% = $336,749.02), then spread it over the same 240 months at the new monthly rate 0.059079%: $1,505.36. The handout's tip applies: keep every number unrounded or the answer moves by cents.",
+  "source": "official",
+  "ref": "S-HO refi 0925"
+ },
+ {
+  "id": "q06-018",
+  "concept": "c06-canadian-mortgage",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "The interest rate on a $100,000 Canadian mortgage is 8.5% APR compounded semi-annually. Monthly payments are calculated using a 30-year amortization period. Find the EAR, the effective monthly rate and the monthly payment. Answer the payment in $.",
+  "answer": 758.54,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(100000*(1.0425**(1/6)-1)/(1-1.0425**(-60)))",
+  "steps": [
+   {
+    "label": "EAR = (1 + 8.5%/2)^2 − 1",
+    "value": 8.6806,
+    "check": "((1+0.085/2)**2-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Effective monthly rate = (1 + 8.5%/2)^(1/6) − 1",
+    "value": 0.696106,
+    "check": "(1.0425**(1/6)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "Monthly payment with N = 360",
+    "value": 758.54,
+    "check": "(100000*(1.0425**(1/6)-1)/(1-1.0425**(-60)))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Method 1: EAR = (1 + 0.085/2)^2 − 1 = 8.6806%; monthly rate = 1.086806^(1/12) − 1 = 0.696106%",
+   "Method 2: one month is 1/6 of six months: (1.0425)^(1/6) − 1 = 0.696106% per month",
+   "PMT = 100,000 × 0.00696106/[1 − 1/1.00696106^360] = $758.54 per month"
+  ],
+  "keystrokes": [
+   "1.0425 y^x (1 ÷ 6) − 1 = 0.00696106",
+   "N = 360, I/Y = 0.696106, PV = 100000, FV = 0, CPT PMT → −758.54"
+  ],
+  "errors": [
+   {
+    "id": "cdn-divided-by-12",
+    "label": "Used 8.5%/12 per month",
+    "value": 768.91,
+    "check": "100000*(0.085/12)/(1-(1+0.085/12)**-360)",
+    "explain": "8.5%/12 is the US-style monthly-compounded rate; a Canadian mortgage compounds semi-annually."
+   },
+   {
+    "id": "ear-divided-by-12",
+    "label": "Divided the EAR by 12",
+    "value": 781.75,
+    "check": "100000*(0.08680625/12)/(1-(1+0.08680625/12)**-360)",
+    "explain": "The monthly rate is the twelfth root of 1 + EAR, not EAR/12."
+   },
+   {
+    "id": "wrong-n-annuity",
+    "label": "Used N = 30",
+    "value": 3705.04,
+    "check": "100000*(1.0425**(1/6)-1)/(1-(1+(1.0425**(1/6)-1))**-30)",
+    "explain": "Monthly payments over 30 years means N = 360 months."
+   }
+  ],
+  "explanation": "Halve the APR (4.25% per six months) and take the sixth root: 0.696106% per month. With N = 360 the payment is $758.54. Dividing 8.5% by 12 gives $768.91, the payment a monthly-compounded quote would need.",
+  "source": "official",
+  "ref": "S-REV wk4 s10-13"
+ },
+ {
+  "id": "q06-019",
+  "concept": "c06-periodic-rate",
+  "also": [
+   "c06-canadian-mortgage"
+  ],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "A mortgage rate of 8.5% APR is quoted somewhere other than Canada, with monthly compounding. What is the effective monthly rate, and how does it compare with the same 8.5% quoted as a Canadian mortgage?",
+  "options": [
+   "0.6961% per month, the same as the Canadian rate",
+   "0.6822% per month, lower than the Canadian rate of 0.6961%",
+   "0.7083% per month, higher than the Canadian 0.6961%",
+   "0.7083% per month, the same as the Canadian rate"
+  ],
+  "answer": 2,
+  "explanation": "With monthly compounding the monthly rate is simply 8.5%/12 = 0.7083%. The Canadian mortgage compounds semi-annually: (1 + 0.085/2)^(1/6) − 1 = 0.6961% per month, so the same quoted 8.5% costs less in Canada. 0.6822% would be the monthly rate if 8.5% were an EAR.",
+  "source": "official",
+  "ref": "S-REV wk4 s14"
+ },
+ {
+  "id": "q06-020",
+  "concept": "c06-canadian-mortgage",
+  "also": [
+   "c06-balance-outstanding"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A $100,000 Canadian mortgage at 8.5% APR compounded semi-annually has a 30-year amortization and monthly payments of $758.54. What will the outstanding principal balance be at the end of the 3-year mortgage term? Answer in $.",
+  "answer": 97455.72,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.15
+  },
+  "check": "(100000*(1.0425**(1/6)-1)/(1-1.0425**(-60)))/(1.0425**(1/6)-1)*(1-1.0425**(-54))",
+  "steps": [
+   {
+    "label": "Effective monthly rate (%)",
+    "value": 0.696106,
+    "check": "(1.0425**(1/6)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "Payments left = 360 − 36",
+    "value": 324.0,
+    "check": "360-36",
+    "unit": "",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Balance = PV of the 324 payments left",
+    "value": 97455.72,
+    "check": "(100000*(1.0425**(1/6)-1)/(1-1.0425**(-60)))/(1.0425**(1/6)-1)*(1-1.0425**(-54))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.15
+    }
+   }
+  ],
+  "solution": [
+   "Monthly rate r = 1.0425^(1/6) − 1 = 0.696106%; PMT = $758.54",
+   "Payments remaining = 360 − 36 = 324",
+   "OPB = PV of remaining payments = 758.54/0.00696106 × (1 − 1/1.00696106^324) = $97,455.72",
+   "Using the rounded $758.54 gives $97,455.82 (PV way) or $97,455.68 (FV way); answers within $0.15 are accepted."
+  ],
+  "keystrokes": [
+   "N = 324, I/Y = 0.696106, PMT = −758.54 (unrounded), FV = 0, CPT PV → 97455.72"
+  ],
+  "errors": [
+   {
+    "id": "paid-count-for-remaining",
+    "label": "PV of the 36 payments made",
+    "value": 24080.92,
+    "check": "(100000*(1.0425**(1/6)-1)/(1-1.0425**(-60)))/(1.0425**(1/6)-1)*(1-1.0425**(-6))",
+    "explain": "Discount the 324 payments still to come, not the 36 already made."
+   },
+   {
+    "id": "ignored-interest",
+    "label": "Subtracted 36 payments from $100,000",
+    "value": 72692.59,
+    "check": "100000-36*(100000*(1.0425**(1/6)-1)/(1-1.0425**(-60)))",
+    "explain": "Most of each early payment is interest, so the principal falls far less than 36 × $758.54."
+   },
+   {
+    "id": "cdn-divided-by-12",
+    "label": "Used 8.5%/12 throughout",
+    "value": 97525.75,
+    "check": "(100000*(0.085/12)/(1-(1+0.085/12)**-360))/(0.085/12)*(1-(1+0.085/12)**-324)",
+    "explain": "A Canadian mortgage's monthly rate comes from semi-annual compounding."
+   }
+  ],
+  "explanation": "At the end of the term the balance is the PV of the 324 payments left at 0.696106% per month: $97,455.72. After three years only about $2,544 of principal has been repaid, because early payments are mostly interest.",
+  "source": "official",
+  "ref": "S-REV wk4 s15-16"
+ },
+ {
+  "id": "q06-021",
+  "concept": "c06-apr-ear",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Suppose you want to earn an effective annual rate (EAR) of 12% and you are looking at an account that compounds on a monthly basis. What APR must they pay? Answer in % per annum to 4 decimals.",
+  "answer": 11.3866,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "12*(1.12**(1/12)-1)*100",
+  "steps": [
+   {
+    "label": "Monthly effective rate = 1.12^(1/12) − 1 (%)",
+    "value": 0.948879,
+    "check": "(1.12**(1/12)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "APR = 12 × monthly rate",
+    "value": 11.3866,
+    "check": "12*(1.12**(1/12)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "APR = M[(1 + EAR)^(1/M) − 1] with M = 12",
+   "= 12 × (1.12^(1/12) − 1) = 12 × 0.00948879 = 11.3866% p.a. compounded monthly"
+  ],
+  "keystrokes": [
+   "1.12 y^x (1 ÷ 12) = 1.00948879",
+   "− 1 = 0.00948879;  × 12 = 0.113866"
+  ],
+  "errors": [
+   {
+    "id": "apr-as-ear",
+    "label": "Quoted the EAR as the APR",
+    "value": 12.0,
+    "check": "12",
+    "explain": "With monthly compounding a 12% APR gives an EAR of 12.68%, more than wanted."
+   },
+   {
+    "id": "converted-wrong-way",
+    "label": "Converted APR to EAR instead",
+    "value": 12.6825,
+    "check": "((1+0.12/12)**12-1)*100",
+    "explain": "That turns a 12% APR into an EAR; the question goes from EAR to APR."
+   },
+   {
+    "id": "periodic-not-annual",
+    "label": "Gave a monthly rate",
+    "value": 1.0,
+    "check": "12/12",
+    "explain": "The APR is the monthly rate times 12, and the monthly rate is not 12%/12."
+   }
+  ],
+  "explanation": "Going from EAR to APR: APR = 12 × (1.12^(1/12) − 1) = 11.3866% compounded monthly. Monthly compounding lifts 11.3866% back up to exactly 12% effective.",
+  "source": "official",
+  "ref": "S-REV wk4 s35"
+ },
+ {
+  "id": "q06-022",
+  "concept": "c06-apr-ear",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 1,
+  "stem": "Account A pays 1% per month and account B pays 3% per quarter. Both can be described as paying 12% APR. Which statement is correct for a saver?",
+  "options": [
+   "A is better: its EAR is 12.68% against B's 12.55%",
+   "They are equal: both have an APR of 12%",
+   "B is better: its EAR is 12.55% against A's 12.36%",
+   "B is better: quarterly compounding adds more interest"
+  ],
+  "answer": 0,
+  "explanation": "Compare effective rates. A: EAR = 1.01^12 − 1 = 12.68%. B: EAR = 1.03^4 − 1 = 12.55%. Same APR, but A compounds more often, so a saver prefers A. Equal APRs do not mean equal deals, and less frequent compounding gives less interest, not more.",
+  "source": "official",
+  "ref": "S-REV wk4 s33"
+ },
+ {
+  "id": "q06-023",
+  "concept": "c06-canadian-mortgage",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Canadian law requires mortgage rates to be quoted with semi-annual compounding regardless of the payment frequency. For a 3% per annum Canadian mortgage, what is the EAR and the monthly rate? Answer the monthly rate in % per month to 4 decimals.",
+  "answer": 0.2485,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.0001
+  },
+  "check": "((1+0.03/2)**(1/6)-1)*100",
+  "steps": [
+   {
+    "label": "EAR = (1 + 3%/2)^2 − 1",
+    "value": 3.0225,
+    "check": "((1+0.03/2)**2-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Monthly rate = (1 + EAR)^(1/12) − 1",
+    "value": 0.248452,
+    "check": "((1+0.03/2)**(1/6)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   }
+  ],
+  "solution": [
+   "EAR = (1 + 3%/2)^2 − 1 = 3.0225% p.a.",
+   "Monthly rate = (1 + 3.0225%)^(1/12) − 1 = 0.248452% per month",
+   "or directly (1 + 3%/2)^(1/6) − 1 = 0.248452% per month"
+  ],
+  "keystrokes": [
+   "1.015 x² = 1.030225",
+   "1.015 y^x (1 ÷ 6) − 1 = 0.00248452"
+  ],
+  "errors": [
+   {
+    "id": "cdn-divided-by-12",
+    "label": "Divided 3% by 12",
+    "value": 0.25,
+    "check": "3/12",
+    "explain": "Only a monthly-compounded APR is divided by 12; Canadian mortgages compound semi-annually."
+   },
+   {
+    "id": "ear-divided-by-12",
+    "label": "Divided the EAR by 12",
+    "value": 0.2519,
+    "check": "3.0225/12",
+    "explain": "Never divide an effective rate by the number of periods; take the root."
+   }
+  ],
+  "explanation": "A 3% Canadian mortgage means 1.5% per six months: EAR = 1.015^2 − 1 = 3.0225% and the monthly rate is 1.015^(1/6) − 1 = 0.248452%. The tempting 3%/12 = 0.25% is slightly too high.",
+  "source": "official",
+  "ref": "L02A s34"
+ },
+ {
+  "id": "q06-024",
+  "concept": "c06-periodic-rate",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A retirement plan uses an APR of 8% with quarterly compounding, but its cash flows are monthly. What is the effective monthly rate (EMR)? Answer in % per month to 4 decimals.",
+  "answer": 0.6623,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.0001
+  },
+  "check": "((1+0.08/4)**(1/3)-1)*100",
+  "steps": [
+   {
+    "label": "EAR = (1 + 8%/4)^4 − 1",
+    "value": 8.2432,
+    "check": "((1+0.08/4)**4-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "EMR = (1 + 8%/4)^(1/3) − 1",
+    "value": 0.662271,
+    "check": "((1+0.08/4)**(1/3)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   }
+  ],
+  "solution": [
+   "Method 1: EAR = (1 + 0.08/4)^4 − 1 = 8.2432%; EMR = 1.082432^(1/12) − 1 = 0.6623% per month",
+   "Method 2: 3 months per quarter, so one month is 1/3 of a quarter: EMR = 1.02^(1/3) − 1 = 0.6623% per month"
+  ],
+  "keystrokes": [
+   "1.02 y^x (1 ÷ 3) = 1.0066227",
+   "− 1 → 0.6623%"
+  ],
+  "errors": [
+   {
+    "id": "apr-over-payments",
+    "label": "Divided 8% by 12",
+    "value": 0.6667,
+    "check": "8/12",
+    "explain": "8%/12 assumes monthly compounding; this APR compounds quarterly."
+   },
+   {
+    "id": "ear-divided-by-12",
+    "label": "Divided the EAR by 12",
+    "value": 0.6869,
+    "check": "8.243216/12",
+    "explain": "Divide-by-12 never turns an EAR into a monthly effective rate."
+   },
+   {
+    "id": "periodic-mismatch",
+    "label": "Used the quarterly rate",
+    "value": 2.0,
+    "check": "8/4",
+    "explain": "2% is per quarter; monthly cash flows need a monthly rate."
+   }
+  ],
+  "explanation": "Quarterly compounding with monthly cash flows: take the cube root of the quarterly growth factor, 1.02^(1/3) − 1 = 0.6623% per month (or go through the EAR of 8.2432%). 8%/12 = 0.6667% is the classic slip.",
+  "source": "official",
+  "ref": "S-REV wk4 s36"
+ },
+ {
+  "id": "q06-025",
+  "concept": "c06-apr-ear",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Lakehead Savings wants its term deposits to earn an effective annual rate of 9.4%. If interest is compounded semi-annually, what APR (stated rate) must it quote? Answer in % per annum to 4 decimals.",
+  "answer": 9.1889,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "2*(1.094**0.5-1)*100",
+  "steps": [
+   {
+    "label": "Effective six-month rate = 1.094^(1/2) − 1 (%)",
+    "value": 4.5945,
+    "check": "(1.094**0.5-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "APR = 2 × six-month rate",
+    "value": 9.1889,
+    "check": "2*(1.094**0.5-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "APR = M[(1 + EAR)^(1/M) − 1] with M = 2",
+   "= 2 × (1.094^0.5 − 1) = 2 × 0.0459445 = 9.1889% compounded semi-annually"
+  ],
+  "keystrokes": [
+   "1.094 √x = 1.0459445",
+   "− 1 = 0.0459445;  × 2 = 0.091889"
+  ],
+  "errors": [
+   {
+    "id": "apr-as-ear",
+    "label": "Quoted the EAR itself",
+    "value": 9.4,
+    "check": "9.4",
+    "explain": "Compounded semi-annually, a 9.4% APR would give an EAR above 9.4%."
+   },
+   {
+    "id": "converted-wrong-way",
+    "label": "Turned 9.4% into an EAR",
+    "value": 9.6209,
+    "check": "((1+0.094/2)**2-1)*100",
+    "explain": "That treats 9.4% as an APR and finds its EAR; the question goes the other way."
+   }
+  ],
+  "explanation": "To quote an APR for a target EAR: APR = 2 × (1.094^(1/2) − 1) = 9.1889%. The quoted rate is below the EAR because semi-annual compounding adds interest on interest.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 13"
+ },
+ {
+  "id": "q06-026",
+  "concept": "c06-apr-ear",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Aurora Trust advertises an effective annual rate of 12.6% on an account that compounds continuously. What stated (nominal) annual rate does that correspond to? Answer in % per annum to 4 decimals.",
+  "answer": 11.8672,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "ln(1.126)*100",
+  "steps": [
+   {
+    "label": "Stated rate q = ln(1 + EAR)",
+    "value": 11.8672,
+    "check": "ln(1.126)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "Continuous compounding: EAR = e^q − 1, so q = ln(1 + EAR)",
+   "q = ln(1.126) = 0.118672 = 11.8672% per annum, compounded continuously"
+  ],
+  "keystrokes": [
+   "1.126 LN = 0.118672"
+  ],
+  "errors": [
+   {
+    "id": "apr-as-ear",
+    "label": "Quoted the EAR",
+    "value": 12.6,
+    "check": "12.6",
+    "explain": "Continuous compounding makes the effective rate higher than the stated rate."
+   },
+   {
+    "id": "converted-wrong-way",
+    "label": "Computed e^0.126 − 1",
+    "value": 13.4282,
+    "check": "(exp(0.126)-1)*100",
+    "explain": "That finds the EAR of a 12.6% stated rate; here 12.6% is already the EAR."
+   }
+  ],
+  "explanation": "Continuous compounding is the limit of ever more frequent compounding: EAR = e^q − 1. Reversing it, q = ln(1.126) = 11.8672%. (The lectures convert with APR and M; continuous compounding is the textbook's extension and is not on the formula sheet.)",
+  "source": "generated",
+  "ref": "TB 6 Q&P 13"
+ },
+ {
+  "id": "q06-027",
+  "concept": "c06-apr-ear",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Fireweed Finance targets an EAR of 15.3% on its consumer loans and compounds interest weekly (52 weeks). Which APR should it quote?",
+  "options": [
+   "15.3000%",
+   "14.2562%",
+   "14.3215%",
+   "16.5063%",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "APR = 52 × (1.153^(1/52) − 1) = 14.2562%. Quoting 15.3% treats the target EAR as the APR; 14.3215% uses monthly instead of weekly compounding (M = 12); 16.5063% converts 15.3% from an APR into an EAR, the wrong direction.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 13"
+ },
+ {
+  "id": "q06-028",
+  "concept": "c06-apr-ear",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Westshore Credit prices its consumer loans to yield 16.4% per annum effective, with interest compounded daily (365 days). What APR must appear in its loan disclosures? Answer in % per annum to 4 decimals.",
+  "answer": 15.1894,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "365*(1.164**(1/365)-1)*100",
+  "steps": [
+   {
+    "label": "Daily rate = 1.164^(1/365) − 1 (%)",
+    "value": 0.041615,
+    "check": "(1.164**(1/365)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 1e-05
+    }
+   },
+   {
+    "label": "APR = 365 × daily rate",
+    "value": 15.1894,
+    "check": "365*(1.164**(1/365)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "APR = M[(1 + EAR)^(1/M) − 1] with M = 365",
+   "= 365 × (1.164^(1/365) − 1) = 365 × 0.000416148 = 15.1894%"
+  ],
+  "keystrokes": [
+   "1.164 y^x (1 ÷ 365) − 1 = 0.000416148",
+   "× 365 = 0.151894"
+  ],
+  "errors": [
+   {
+    "id": "apr-as-ear",
+    "label": "Reported the EAR",
+    "value": 16.4,
+    "check": "16.4",
+    "explain": "The law requires the APR, the per-period rate times the number of periods, which is below the EAR."
+   },
+   {
+    "id": "wrong-m",
+    "label": "Used monthly compounding",
+    "value": 15.2827,
+    "check": "12*(1.164**(1/12)-1)*100",
+    "explain": "Interest is compounded daily, so M = 365."
+   },
+   {
+    "id": "converted-wrong-way",
+    "label": "Converted 16.4% from APR to EAR",
+    "value": 17.8171,
+    "check": "((1+0.164/365)**365-1)*100",
+    "explain": "16.4% is the EAR the firm wants; find the APR from it."
+   }
+  ],
+  "explanation": "With daily compounding the APR that delivers a 16.4% EAR is 365 × (1.164^(1/365) − 1) = 15.1894%. The reported number is about 1.2 points below what borrowers really pay.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 15"
+ },
+ {
+  "id": "q06-029",
+  "concept": "c06-apr-ear",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Westshore Credit's consumer loans cost borrowers 16.4% per annum effective with daily compounding, yet the APR in its loan disclosures is lower. Why is the reported APR misleading to an uninformed borrower?",
+  "options": [
+   "It includes all fees, so it overstates the true annual cost",
+   "It is an effective rate measured over a month, not a year",
+   "It is the true cost; the 16.4% figure double counts interest",
+   "It is the daily rate × 365 and ignores interest on interest"
+  ],
+  "answer": 3,
+  "explanation": "By law the APR is the periodic rate times the number of periods per year, a simple multiplication that leaves out compounding. With daily compounding the borrower actually pays the EAR of 16.4%, so the APR understates the cost. It is not an effective rate, and it understates rather than overstates.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 15"
+ },
+ {
+  "id": "q06-030",
+  "concept": "c06-apr-ear",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "What is the effective annual rate of 8.6% per annum compounded quarterly? Answer in % per annum to 4 decimals.",
+  "answer": 8.8813,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "((1+0.086/4)**4-1)*100",
+  "steps": [
+   {
+    "label": "Quarterly rate = 8.6%/4 (%)",
+    "value": 2.15,
+    "check": "8.6/4",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "EAR = (1 + 0.086/4)^4 − 1",
+    "value": 8.8813,
+    "check": "((1+0.086/4)**4-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "R = APR/M = 8.6%/4 = 2.15% per quarter",
+   "EAR = (1.0215)^4 − 1 = 8.8813% p.a."
+  ],
+  "keystrokes": [
+   "1.0215 y^x 4 = 1.0888135",
+   "− 1 → 8.8813%"
+  ],
+  "errors": [
+   {
+    "id": "apr-as-ear",
+    "label": "Reported the APR",
+    "value": 8.6,
+    "check": "8.6",
+    "explain": "Quarterly compounding makes the effective rate higher than 8.6%."
+   },
+   {
+    "id": "periodic-not-annual",
+    "label": "Gave the quarterly rate",
+    "value": 2.15,
+    "check": "8.6/4",
+    "explain": "2.15% is per quarter; compound it four times for the EAR."
+   },
+   {
+    "id": "apr-not-divided",
+    "label": "Compounded 8.6% four times",
+    "value": 39.0975,
+    "check": "((1+0.086)**4-1)*100",
+    "explain": "Divide the APR by M before compounding."
+   }
+  ],
+  "explanation": "Divide the APR by the number of compounding periods, then compound: (1 + 0.086/4)^4 − 1 = 8.8813%.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 12"
+ },
+ {
+  "id": "q06-031",
+  "concept": "c06-apr-ear",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Two lenders quote business loans: Boreal Bank at 12.9% compounded monthly and Chinook Bank at 13.2% compounded semi-annually. Which lender is cheaper for a borrower, and why?",
+  "options": [
+   "Boreal: its quoted rate is lower, 12.9% against 13.2%",
+   "Boreal: its EAR is 13.6356% against Chinook's 13.6907%",
+   "Chinook: its EAR is 13.6356% against Boreal's 13.6907%",
+   "Either: the two EARs are equal to two decimal places",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Compare EARs. Boreal: (1 + 0.129/12)^12 − 1 = 13.6907%. Chinook: (1 + 0.132/2)^2 − 1 = 13.6356%. A borrower wants the lower EAR, so Chinook, even though its quoted rate is higher. Comparing APRs with different compounding is the trap.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 14"
+ },
+ {
+  "id": "q06-032",
+  "concept": "c06-apr-ear",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A pawnshop, Northside Pawn, charges 24% interest per month. What APR does its disclosure show, and what does the debt really cost per year? Answer the EAR in % per annum to 2 decimals.",
+  "answer": 1221.48,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(1.24**12-1)*100",
+  "steps": [
+   {
+    "label": "APR = 24% × 12",
+    "value": 288.0,
+    "check": "24*12",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "EAR = 1.24^12 − 1",
+    "value": 1221.48,
+    "check": "(1.24**12-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "APR = periodic rate × periods per year = 24% × 12 = 288%",
+   "EAR = (1 + 0.24)^12 − 1 = 12.2148 = 1,221.48% p.a."
+  ],
+  "keystrokes": [
+   "1.24 y^x 12 = 13.214789",
+   "− 1 = 12.214789 → 1221.48%"
+  ],
+  "errors": [
+   {
+    "id": "apr-as-ear",
+    "label": "Reported the APR as the EAR",
+    "value": 288.0,
+    "check": "24*12",
+    "explain": "288% is the legally reported APR; compounding monthly makes the effective rate far higher."
+   },
+   {
+    "id": "periodic-as-apr",
+    "label": "Treated 24% as the annual APR",
+    "value": 26.82,
+    "check": "((1+0.24/12)**12-1)*100",
+    "explain": "24% is charged every month, not per year."
+   }
+  ],
+  "explanation": "The APR is just 24% × 12 = 288%, but interest compounds monthly, so the EAR is 1.24^12 − 1 = 1,221.48%. The gap shows how badly an APR can understate the cost of short-term credit.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 19"
+ },
+ {
+  "id": "q06-033",
+  "concept": "c06-loan-payment",
+  "also": [
+   "c06-apr-ear"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A $46,800 pickup truck is financed over 72 months at 6.1% APR with monthly compounding. Find the monthly payment and the loan's effective annual rate. Enter both; answer the EAR in % per annum to 4 decimals.",
+  "answer": 6.2735,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "((1+0.061/12)**12-1)*100",
+  "steps": [
+   {
+    "label": "Monthly rate R = 6.1%/12 (%)",
+    "value": 0.508333,
+    "check": "6.1/12",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0001
+    }
+   },
+   {
+    "label": "Monthly payment",
+    "value": 777.82,
+    "check": "46800*(0.061/12)/(1-(1+0.061/12)**-72)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "EAR = (1 + 0.061/12)^12 − 1",
+    "value": 6.2735,
+    "check": "((1+0.061/12)**12-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "R = 6.1%/12 = 0.508333% per month, N = 72",
+   "PMT = 46,800 × 0.00508333/(1 − 1.00508333^−72) = $777.82 per month",
+   "EAR = 1.00508333^12 − 1 = 6.2735% p.a."
+  ],
+  "keystrokes": [
+   "N = 72, I/Y = 6.1 ÷ 12, PV = 46800, FV = 0, CPT PMT → −777.82",
+   "1.00508333 y^x 12 − 1 → 6.2735%"
+  ],
+  "errors": [
+   {
+    "id": "apr-as-ear",
+    "label": "Reported the APR",
+    "value": 6.1,
+    "check": "6.1",
+    "explain": "6.1% is the quoted APR; with monthly compounding the EAR is higher."
+   },
+   {
+    "id": "periodic-not-annual",
+    "label": "Reported the monthly rate",
+    "value": 0.5083,
+    "check": "6.1/12",
+    "explain": "0.5083% is per month; compound it 12 times."
+   }
+  ],
+  "explanation": "The payment uses the monthly rate 6.1%/12 and N = 72: $777.82. The true annual cost is the EAR, 1.00508333^12 − 1 = 6.2735%.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 20"
+ },
+ {
+  "id": "q06-034",
+  "concept": "c06-loan-payment",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A customer of Kestrel Supply owes $14,500 on an overdue account. You agree on payments of $380 at the end of each month and charge 1.1% per month on the outstanding balance. How many monthly payments will it take to pay off the account? Answer in months to 2 decimals.",
+  "answer": 49.75,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "ln(1/(1-14500*0.011/380))/ln(1.011)",
+  "steps": [
+   {
+    "label": "PV × R/PMT = 14,500 × 0.011/380",
+    "value": 0.419737,
+    "check": "14500*0.011/380",
+    "unit": "",
+    "tolerance": {
+     "abs": 1e-06
+    }
+   },
+   {
+    "label": "N = ln[1/(1 − PV × R/PMT)]/ln(1 + R)",
+    "value": 49.75,
+    "check": "ln(1/(1-14500*0.011/380))/ln(1.011)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "14,500 = 380/0.011 × [1 − 1/1.011^N]  →  1/1.011^N = 1 − 14,500 × 0.011/380 = 0.580263",
+   "N = ln(1/0.580263)/ln(1.011) = 0.544274/0.010940 = 49.75 months"
+  ],
+  "keystrokes": [
+   "I/Y = 1.1, PV = 14500, PMT = −380, FV = 0, CPT N → 49.75"
+  ],
+  "errors": [
+   {
+    "id": "ignored-interest",
+    "label": "Divided the balance by the payment",
+    "value": 38.16,
+    "check": "14500/380",
+    "explain": "Interest of 1.1% a month on the balance makes the payoff take longer."
+   },
+   {
+    "id": "annual-periodic",
+    "label": "Treated 1.1% as an annual rate",
+    "value": 38.86,
+    "check": "ln(1/(1-14500*0.011/12/380))/ln(1+0.011/12)",
+    "explain": "1.1% is charged per month."
+   }
+  ],
+  "explanation": "Solving the annuity equation for N: N = ln[1/(1 − 14,500 × 0.011/380)]/ln(1.011) = 49.75 months, so 50 payments (the last one smaller). Ignoring interest gives only 38.16 months.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 21"
+ },
+ {
+  "id": "q06-035",
+  "concept": "c06-apr-ear",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Quickcash Corner lends you $400 today if you repay $440 when your paycheque arrives in one week. What effective annual rate is it earning? Use 52 weeks per year. Answer in % per annum to 2 decimals.",
+  "answer": 14104.29,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(1.1**52-1)*100",
+  "steps": [
+   {
+    "label": "Weekly rate = 440/400 − 1",
+    "value": 10.0,
+    "check": "(440/400-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "APR = 52 × weekly rate",
+    "value": 520.0,
+    "check": "52*(440/400-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "EAR = 1.10^52 − 1",
+    "value": 14104.29,
+    "check": "(1.1**52-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Weekly rate R = 440/400 − 1 = 10% per week",
+   "APR it would quote = 10% × 52 = 520%",
+   "EAR = (1.10)^52 − 1 = 141.0429 = 14,104.29% p.a."
+  ],
+  "keystrokes": [
+   "440 ÷ 400 = 1.10",
+   "1.10 y^x 52 − 1 = 141.0429 → 14104.29%"
+  ],
+  "errors": [
+   {
+    "id": "apr-as-ear",
+    "label": "Reported the APR",
+    "value": 520.0,
+    "check": "52*10",
+    "explain": "520% is the APR; weekly compounding makes the effective rate enormous."
+   },
+   {
+    "id": "periodic-not-annual",
+    "label": "Reported the weekly rate",
+    "value": 10.0,
+    "check": "10",
+    "explain": "10% is for one week; the EAR compounds it 52 times."
+   }
+  ],
+  "explanation": "The weekly rate is 10%; the APR would be 520%, but the effective annual rate is 1.10^52 − 1 = 14,104.29%. Short-term lenders' APRs hide most of the true cost.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 22"
+ },
+ {
+  "id": "q06-036",
+  "concept": "c06-periodic-rate",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "An investment has an effective annual rate of 10.8%. What are its effective semi-annual, quarterly and monthly returns? Enter each; answer the monthly return in % to 4 decimals.",
+  "answer": 0.8583,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "(1.108**(1/12)-1)*100",
+  "steps": [
+   {
+    "label": "Effective semi-annual return = 1.108^(1/2) − 1",
+    "value": 5.2616,
+    "check": "(1.108**0.5-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Effective quarterly return = 1.108^(1/4) − 1",
+    "value": 2.5971,
+    "check": "(1.108**0.25-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Effective monthly return = 1.108^(1/12) − 1",
+    "value": 0.8583,
+    "check": "(1.108**(1/12)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "Semi-annual: 1.108^(1/2) − 1 = 5.2616%",
+   "Quarterly: 1.108^(1/4) − 1 = 2.5971%",
+   "Monthly: 1.108^(1/12) − 1 = 0.8583%"
+  ],
+  "keystrokes": [
+   "1.108 y^x 0.5 − 1 = 0.052616",
+   "1.108 y^x 0.25 − 1 = 0.025971",
+   "1.108 y^x (1 ÷ 12) − 1 = 0.008583"
+  ],
+  "errors": [
+   {
+    "id": "ear-divided-by-m",
+    "label": "Divided the EAR by 12",
+    "value": 0.9,
+    "check": "10.8/12",
+    "explain": "Never divide an effective rate by the number of periods; take the root."
+   },
+   {
+    "id": "apr-not-periodic",
+    "label": "Gave the monthly APR",
+    "value": 10.2996,
+    "check": "12*(1.108**(1/12)-1)*100",
+    "explain": "12 × the monthly rate is an APR; the question asks for the monthly rate itself."
+   }
+  ],
+  "explanation": "An effective periodic rate compounds back to the EAR, so it is a root of 1.108: 5.2616% per half-year, 2.5971% per quarter, 0.8583% per month. 10.8%/12 = 0.9% overstates the monthly return.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 30"
+ },
+ {
+  "id": "q06-037",
+  "concept": "c06-periodic-rate",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A $6,500 balance moved to a Tamarack Card is charged 1.5% APR (monthly compounding) for six months, then 19.9% APR (monthly compounding). With no payments made, how much interest has built up after twelve months? Answer in $.",
+  "answer": 728.14,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "6500*(1+0.015/12)**6*(1+0.199/12)**6-6500",
+  "steps": [
+   {
+    "label": "Balance after 6 months at 1.5%/12 per month",
+    "value": 6548.9,
+    "check": "6500*(1+0.015/12)**6",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Balance after 12 months (next 6 at 19.9%/12)",
+    "value": 7228.14,
+    "check": "6500*(1+0.015/12)**6*(1+0.199/12)**6",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Interest owed = balance − 6,500",
+    "value": 728.14,
+    "check": "6500*(1+0.015/12)**6*(1+0.199/12)**6-6500",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Months 1–6: 6,500 × (1 + 0.015/12)^6 = $6,548.90",
+   "Months 7–12: 6,548.90 × (1 + 0.199/12)^6 = $7,228.14",
+   "Interest = 7,228.14 − 6,500 = $728.14"
+  ],
+  "keystrokes": [
+   "0.015 ÷ 12 + 1 = 1.00125;  y^x 6 × 6500 = 6548.90",
+   "0.199 ÷ 12 + 1 = 1.0165833;  y^x 6 × 6548.90 = 7228.14",
+   "− 6500 = 728.14"
+  ],
+  "errors": [
+   {
+    "id": "ignored-intro-rate",
+    "label": "Used 19.9% for the whole year",
+    "value": 1418.25,
+    "check": "6500*(1+0.199/12)**12-6500",
+    "explain": "The first six months are at the 1.5% introductory rate."
+   },
+   {
+    "id": "simple-interest",
+    "label": "Used simple interest for each half",
+    "value": 695.5,
+    "check": "6500*(0.015/2+0.199/2)",
+    "explain": "Interest compounds monthly, and the second half's interest is on the grown balance."
+   }
+  ],
+  "explanation": "Each rate applies for its own six months at its own monthly rate: 6,500 × 1.00125^6 × 1.0165833^6 = $7,228.14, so $728.14 of interest.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 31"
+ },
+ {
+  "id": "q06-038",
+  "concept": "c06-loan-payment",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Northshore Credit Union will lend you $96,000 for a boat over 60 months with monthly compounding, but your budget caps the payment at $1,900 a month. What is the highest APR you can accept? Answer in % per annum to 4 decimals.",
+  "answer": 6.9798,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "12*0.58164949",
+  "steps": [
+   {
+    "label": "Monthly rate R (CPT I/Y with PV = 96000, PMT = −1900, N = 60), % per month",
+    "value": 0.581649,
+    "check": "0.58164949",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Check: PV of 60 payments of $1,900 at R ($)",
+    "value": 96000.0,
+    "check": "1900/0.0058164949*(1-1.0058164949**-60)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1.0
+    }
+   },
+   {
+    "label": "APR = 12 × R",
+    "value": 6.9798,
+    "check": "12*0.58164949",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "Solve 96,000 = 1,900/R × [1 − 1/(1 + R)^60] for R by trial and error (or CPT I/Y): R = 0.581649% per month",
+   "Check: 1,900/0.00581649 × (1 − 1.00581649^−60) = 96,000",
+   "APR = 12 × 0.581649% = 6.9798% compounded monthly"
+  ],
+  "keystrokes": [
+   "N = 60, PV = 96000, PMT = −1900, FV = 0, CPT I/Y → 0.581649",
+   "× 12 = 6.9798"
+  ],
+  "errors": [
+   {
+    "id": "periodic-not-annual",
+    "label": "Gave the monthly rate",
+    "value": 0.5816,
+    "check": "0.58164949",
+    "explain": "0.5816% is per month; the APR is 12 times it."
+   },
+   {
+    "id": "ear-for-apr",
+    "label": "Gave the EAR",
+    "value": 7.2075,
+    "check": "((1.0058164949)**12-1)*100",
+    "explain": "The question asks for the APR; 7.2075% is the effective annual rate."
+   },
+   {
+    "id": "simple-average-rate",
+    "label": "Spread total interest evenly over 5 years",
+    "value": 3.75,
+    "check": "(1900*60/96000-1)/5*100",
+    "explain": "Interest is charged on the falling balance, so this ignores time value."
+   }
+  ],
+  "explanation": "The rate on a loan has no closed form: the calculator finds R = 0.581649% per month, so the highest APR is 6.9798%. Any higher rate would push the payment above $1,900.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 41"
+ },
+ {
+  "id": "q06-039",
+  "concept": "c06-balance-outstanding",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "You buy a cottage lot for $310,000 with a 30-year fixed-rate land loan (not a mortgage) at 5.6% APR with monthly compounding, 360 payments. Your budget allows only $1,450 a month, so the lender agrees that whatever is still owed after the 360th payment will be settled in one balloon payment. What will that balloon be? Answer in $.",
+  "answer": 306896.69,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(310000-1450/(0.056/12)*(1-(1+(0.056/12))**-360))*(1+(0.056/12))**360",
+  "steps": [
+   {
+    "label": "PV of the 360 payments of $1,450",
+    "value": 252578.49,
+    "check": "1450/(0.056/12)*(1-(1+(0.056/12))**-360)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Shortfall today = 310,000 − PV of payments",
+    "value": 57421.51,
+    "check": "310000-1450/(0.056/12)*(1-(1+(0.056/12))**-360)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Balloon = shortfall grown 360 months",
+    "value": 306896.69,
+    "check": "(310000-1450/(0.056/12)*(1-(1+(0.056/12))**-360))*(1+(0.056/12))**360",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "R = 5.6%/12 = 0.466667% per month (a loan, not a mortgage, so monthly compounding applies)",
+   "PV of payments = 1,450/0.00466667 × (1 − 1.00466667^−360) = $252,578.49; shortfall = 310,000 − 252,578.49 = $57,421.51",
+   "Balloon at month 360 = 57,421.51 × 1.00466667^360 = $306,896.69"
+  ],
+  "keystrokes": [
+   "N = 360, I/Y = 5.6 ÷ 12, PV = 310000, PMT = −1450, CPT FV → −306896.69"
+  ],
+  "errors": [
+   {
+    "id": "balloon-not-compounded",
+    "label": "Reported the shortfall in today's dollars",
+    "value": 57421.51,
+    "check": "310000-1450/(0.056/12)*(1-(1+(0.056/12))**-360)",
+    "explain": "The balloon is paid in 30 years, so the shortfall grows with interest until then."
+   },
+   {
+    "id": "ignored-interest",
+    "label": "Multiplied the payment shortfall by 360",
+    "value": 118672.14,
+    "check": "(310000*(0.056/12)/(1-(1+(0.056/12))**-360)-1450)*360",
+    "explain": "Each month's shortfall also accrues interest until the end."
+   }
+  ],
+  "explanation": "The balloon is the FV of what the payments fail to cover: PV = +310,000, PMT = −1,450, R = 0.4667%, N = 360 gives FV = −$306,896.69. Because only mortgages must compound semi-annually in Canada, the land loan's 5.6%/12 per month is correct.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 42"
+ },
+ {
+  "id": "q06-040",
+  "concept": "c06-loan-payment",
+  "also": [
+   "c06-apr-ear"
+  ],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "To buy a $2,800,000 warehouse, Rimrock Logistics borrows 75% of the price on a 25-year commercial loan (monthly compounding) with payments of $12,400 a month. Find the loan's APR and EAR. Enter the steps; answer the EAR in % per annum to 4 decimals.",
+  "answer": 5.2217,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.001
+  },
+  "check": "((1.004250642)**12-1)*100",
+  "steps": [
+   {
+    "label": "Amount borrowed = 75% × 2,800,000",
+    "value": 2100000.0,
+    "check": "0.75*2800000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Monthly rate R (CPT I/Y with N = 300), % per month",
+    "value": 0.425064,
+    "check": "0.4250642",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.0005
+    }
+   },
+   {
+    "label": "Check: PV of 300 payments at R ($)",
+    "value": 2100000.02,
+    "check": "12400/0.004250642*(1-1.004250642**-300)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 2.0
+    }
+   },
+   {
+    "label": "APR = 12 × R",
+    "value": 5.1008,
+    "check": "12*0.4250642",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "EAR = (1 + R)^12 − 1",
+    "value": 5.2217,
+    "check": "((1.004250642)**12-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.001
+    }
+   }
+  ],
+  "solution": [
+   "Loan = 0.75 × 2,800,000 = $2,100,000; N = 25 × 12 = 300",
+   "Solve 2,100,000 = 12,400/R × [1 − 1/(1 + R)^300]: R = 0.425064% per month",
+   "APR = 12 × 0.425064% = 5.1008%; EAR = 1.00425064^12 − 1 = 5.2217%"
+  ],
+  "keystrokes": [
+   "N = 300, PV = 2100000, PMT = −12400, FV = 0, CPT I/Y → 0.425064",
+   "× 12 = 5.1008 (APR);  1.00425064 y^x 12 − 1 → 5.2217%"
+  ],
+  "errors": [
+   {
+    "id": "apr-for-ear",
+    "label": "Gave the APR",
+    "value": 5.1008,
+    "check": "12*0.4250642",
+    "explain": "5.1008% is the APR; the EAR compounds the monthly rate."
+   },
+   {
+    "id": "full-price-as-loan",
+    "label": "Used the full $2.8M as the loan",
+    "value": 2.4114,
+    "check": "((1.0019876656)**12-1)*100",
+    "explain": "Only 75% of the price is borrowed, so PV = $2,100,000."
+   }
+  ],
+  "explanation": "First the loan amount ($2,100,000), then the monthly rate by trial and error (0.425064%), then APR = 5.1008% and EAR = 5.2217%. Using the full purchase price as the PV makes the rate look far too low.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 45"
+ }
+]

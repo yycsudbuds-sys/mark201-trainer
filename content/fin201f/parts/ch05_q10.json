@@ -1,0 +1,785 @@
+[
+ {
+  "id": "q05-1001",
+  "concept": "c05-solve-periods",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A $8,000 deposit earns 7% per annum compounded annually and nothing else is added. How many years until it reaches $20,000?",
+  "options": [
+   "21.43 years",
+   "13.54 years",
+   "5.99 years",
+   "13.09 years",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "N = ln(FV/PV)/ln(1 + R) = ln(2.5)/ln(1.07) = 13.5428 years. Using simple interest, (FV/PV − 1)/R, gives 21.43; dividing the log by R rather than ln(1 + R) gives 13.09; using the $12,000 gain in place of FV gives 5.99.",
+  "source": "generated",
+  "ref": "L02A s21"
+ },
+ {
+  "id": "q05-1002",
+  "concept": "c05-solve-periods",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about solving FV = PV(1 + R)^N for the number of periods N is NOT correct?",
+  "options": [
+   "The same log base must be used in numerator and denominator",
+   "R and N must be measured in the same period",
+   "Dividing the total growth, FV/PV − 1, by R gives N exactly",
+   "Taking logs of both sides turns the exponent into a multiplier"
+  ],
+  "answer": 2,
+  "explanation": "N is an exponent, so it is found with logs: N = log(FV/PV)/log(1 + R). The shortcut (FV/PV − 1)/R is the simple-interest answer and overstates the time at a positive rate, because compounding earns interest on interest; the other statements are all true.",
+  "source": "generated",
+  "ref": "L02A s21"
+ },
+ {
+  "id": "q05-1003",
+  "concept": "c05-solve-periods",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why is the unknown number of periods found with logarithms, while the unknown rate is found with a root?",
+  "options": [
+   "Logs apply to dollar amounts and roots apply to percentages",
+   "N is always a whole number, while R is a fraction",
+   "N sits in the exponent of (1 + R)^N, but R is the base",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "In FV = PV(1 + R)^N the unknown N is the power, which a logarithm undoes; the unknown R is the base, which an Nth root undoes. The other reasons confuse the type of number with where the unknown sits in the equation.",
+  "source": "generated",
+  "ref": "L02A s20-21"
+ },
+ {
+  "id": "q05-1004",
+  "concept": "c05-solve-periods",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "A client's money doubles in about 17.7 years at 4% per annum. If the rate were 8% per annum instead, what is the best statement about the doubling time?",
+  "options": [
+   "A little over half as long: about 9.0 years",
+   "A little under half as long: about 7.8 years",
+   "Exactly half as long: about 8.8 years",
+   "Four times as long: about 70.7 years"
+  ],
+  "answer": 0,
+  "explanation": "Doubling time is ln 2/ln(1 + R): 17.673 years at 4% and 9.006 years at 8%. Because ln(1.08) is slightly less than twice ln(1.04), doubling the rate shortens the time to a bit more than half, not exactly half (that would be the case only if time were ln 2/R).",
+  "source": "generated",
+  "ref": "L02A s21"
+ },
+ {
+  "id": "q05-1005",
+  "concept": "c05-dcf-streams",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A project pays $500 today, $700 in one year, $900 in two years and $1,100 in three years. At 6% per annum, what is its present value?",
+  "options": [
+   "$2,686.78",
+   "$2,384.96",
+   "$2,721.66",
+   "$2,884.96",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "The $500 is already at time 0, so it is not discounted: PV = 500 + 700/1.06 + 900/1.06^2 + 1,100/1.06^3 = $2,884.96. Treating the $500 as a year-1 cash flow, which pushes every amount one year too far, gives $2,721.66; leaving it out gives $2,384.96; discounting the total of $3,200 by three years gives $2,686.78.",
+  "source": "generated",
+  "ref": "L02A s43"
+ },
+ {
+  "id": "q05-1006",
+  "concept": "c05-dcf-streams",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A stream pays $400 at the end of year 1, $600 at the end of year 2 and $800 at the end of year 4. At 8% per annum, what is the value of the stream at the end of year 2?",
+  "options": [
+   "$1,472.80",
+   "$1,965.12",
+   "$1,656.24",
+   "$1,717.87"
+  ],
+  "answer": 3,
+  "explanation": "Value at date 2 means compounding earlier flows forward and discounting later ones back: 400(1.08) + 600 + 800/1.08^2 = $1,717.87. The present value answers a different question; discounting the year-1 flow instead of compounding it, or compounding the year-4 flow instead of discounting it, moves a flow the wrong way.",
+  "source": "generated",
+  "ref": "L02A s43-44"
+ },
+ {
+  "id": "q05-1007",
+  "concept": "c05-perpetuity",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A trust pays $1,250 at the end of every quarter forever, and the appropriate rate is 1.6% per quarter. What is the payment stream worth today?",
+  "options": [
+   "$78,125.00",
+   "$79,375.00",
+   "$312,500.00",
+   "$19,531.25",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Payment and rate are both quarterly, so PV = PMT/R = 1,250/0.016 = $78,125.00. Dividing by the annualised rate of 6.4% mixes periods ($19,531.25); multiplying the payment by four but keeping the quarterly rate overstates it ($312,500.00); the factor (1 + R) would apply only if the first payment were today ($79,375.00).",
+  "source": "generated",
+  "ref": "L02A s48"
+ },
+ {
+  "id": "q05-1008",
+  "concept": "c05-perpetuity",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about a level perpetuity with PV = PMT/R is NOT correct?",
+  "options": [
+   "Payments far in the future add very little to the present value",
+   "Its present value falls when the discount rate rises",
+   "Its value is measured one period before the first payment",
+   "With the first payment one period away, it is worth (1 + R) × PMT/R"
+  ],
+  "answer": 3,
+  "explanation": "With the first payment one period away, the value is PMT/R; the factor (1 + R) belongs to a perpetuity due, whose first payment is today. The other statements are standard properties of the formula: distant payments add little, the value falls when R rises, and PMT/R is a value one period before the first payment.",
+  "source": "generated",
+  "ref": "L02A s48-49"
+ },
+ {
+  "id": "q05-1009",
+  "concept": "c05-perpetuity",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A utility's preferred shares promise a fixed dividend of $1.75 per share every year with no maturity date. Which valuation tool fits the dividend stream?",
+  "options": [
+   "Ordinary annuity with a finite N",
+   "Level perpetuity, PV = PMT/R",
+   "Growing perpetuity, PV = CF1/(R − g)",
+   "Deferred annuity discounted K periods",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "A fixed payment with no end date is a level perpetuity, so the price is the dividend divided by the required return. A growing perpetuity needs a growth rate, and an annuity needs a final payment date.",
+  "source": "generated",
+  "ref": "L02A s48; REV-S4 s5-7"
+ },
+ {
+  "id": "q05-1010",
+  "concept": "c05-perpetuity",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does a stream of payments that never ends still have a finite present value?",
+  "options": [
+   "The payments are assumed to stop once the total reaches the price",
+   "Interest is paid only on the original principal",
+   "Each payment is smaller than the one before it",
+   "Payments far in the future are discounted toward zero"
+  ],
+  "answer": 3,
+  "explanation": "The present values form a series that converges to PMT/R, because each extra year is divided by one more factor of (1 + R). The payments themselves are equal, not shrinking, and interest compounds rather than being simple.",
+  "source": "generated",
+  "ref": "L02A s48-49"
+ },
+ {
+  "id": "q05-1011",
+  "concept": "c05-perpetuity",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "A perpetual $2 annual payment has a market price of $50, and later its price rises to $62.50 with the payment unchanged. What does this tell you about the market rate of return?",
+  "options": [
+   "It fell from 4.0% to 3.2% per annum",
+   "It stayed at 4.0% because the payment is unchanged",
+   "It rose from 4.0% to 5.0% per annum",
+   "It rose from 3.2% to 4.0% per annum",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "The rate implied by a perpetuity is R = PMT/PV: 2/50 = 4.0% and 2/62.50 = 3.2%. Price and rate move in opposite directions for the same payment, so a higher price means a lower required rate.",
+  "source": "generated",
+  "ref": "L02A s49"
+ },
+ {
+  "id": "q05-1012",
+  "concept": "c05-annuity-pv",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Which situation is valued directly with the ordinary annuity present-value formula, with no further adjustment?",
+  "options": [
+   "Eight equal year-end payments, the first a year away",
+   "Eight equal payments, the first one made in four years",
+   "Equal payments every year forever",
+   "Eight equal payments, the first one made today"
+  ],
+  "answer": 0,
+  "explanation": "An ordinary annuity has a fixed number of equal payments with the first one period away. A first payment today makes it an annuity due, a first payment later makes it deferred, and no end date makes it a perpetuity.",
+  "source": "generated",
+  "ref": "L02A s52"
+ },
+ {
+  "id": "q05-1013",
+  "concept": "c05-annuity-pv",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about the present value of an ordinary annuity is NOT correct?",
+  "options": [
+   "For very large N, the value rises without limit",
+   "It values the payments one period before the first one",
+   "It is always less than PMT/R at a positive rate",
+   "A higher rate gives a lower present value"
+  ],
+  "answer": 0,
+  "explanation": "The annuity value (PMT/R)[1 − 1/(1 + R)^N] approaches the perpetuity value PMT/R as N grows; it never exceeds it. The other statements are true.",
+  "source": "generated",
+  "ref": "L02A s52-54"
+ },
+ {
+  "id": "q05-1014",
+  "concept": "c05-annuity-pv",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why can the present value of an N-payment ordinary annuity be written as a perpetuity minus a later perpetuity?",
+  "options": [
+   "The first N payments are worth less than later ones",
+   "A perpetuity is the same as an annuity with N = 1",
+   "A perpetuity starting after payment N cancels all later payments",
+   "Subtracting a perpetuity removes the interest included in each payment",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Start with a perpetuity beginning at time 1 and subtract a second perpetuity whose first payment is at N + 1, discounted back N periods. What remains is exactly the N payments, which gives (PMT/R)[1 − 1/(1 + R)^N].",
+  "source": "generated",
+  "ref": "L02A s52-54"
+ },
+ {
+  "id": "q05-1015",
+  "concept": "c05-annuity-pv",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A franchise pays $8,400 at the end of each year for 10 years. At 5.5% per annum, what is the stream worth today?",
+  "options": [
+   "$108,152.97",
+   "$66,798.44",
+   "$63,316.06",
+   "$58,398.44",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "PV = (8,400/0.055)[1 − 1/1.055^10] = $63,316.06. Multiplying by (1 + R) treats it as an annuity due ($66,798.44); using nine payments miscounts N ($58,398.44); the future-value factor gives a future amount ($108,152.97), not today's value.",
+  "source": "generated",
+  "ref": "L02A s52-54"
+ },
+ {
+  "id": "q05-1016",
+  "concept": "c05-annuity-fv",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "You will put $1,500 into a TFSA at the end of each year for 30 years and want the balance right after the last deposit. Which quantity do you need?",
+  "options": [
+   "The future value of a single sum",
+   "The present value of an ordinary annuity",
+   "The future value of an ordinary annuity",
+   "The present value of a growing annuity"
+  ],
+  "answer": 2,
+  "explanation": "Equal end-of-year deposits form an ordinary annuity, and a balance at the date of the last deposit is its future value, (PMT/R)[(1 + R)^N − 1]. A present value would give today's equivalent of the deposits instead.",
+  "source": "generated",
+  "ref": "L02B summary; REV-S4 s36"
+ },
+ {
+  "id": "q05-1017",
+  "concept": "c05-annuity-fv",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about the future value of an ordinary annuity is NOT correct?",
+  "options": [
+   "It is measured on the date of the last deposit",
+   "The last deposit earns no interest",
+   "It cannot exceed PMT/R, however many deposits",
+   "A higher rate gives a larger future value",
+   "It equals the present value compounded N periods"
+  ],
+  "answer": 2,
+  "explanation": "The cap of PMT/R belongs to the present value of an annuity. The future value keeps growing with N, because each new deposit adds principal and interest on all earlier deposits. The other statements are true.",
+  "source": "generated",
+  "ref": "L02B summary"
+ },
+ {
+  "id": "q05-1018",
+  "concept": "c05-annuity-fv",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "In the future value of an ordinary annuity, why does the last deposit contribute exactly PMT while the first contributes PMT(1 + R)^(N − 1)?",
+  "options": [
+   "The first deposit earns N periods of interest and the last earns one",
+   "Interest is paid only on deposits made before the last year",
+   "The last deposit is smaller because deposits shrink over time as the account grows",
+   "The last deposit has no time to earn interest; the first has N − 1 periods",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Valuing at the date of the last deposit, each deposit is compounded for the number of periods remaining after it: zero for the last and N − 1 for the first. Adding these terms gives the annuity future-value formula.",
+  "source": "generated",
+  "ref": "L02B summary"
+ },
+ {
+  "id": "q05-1019",
+  "concept": "c05-annuity-fv",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You save $450 at the end of each month for 8 years in an account that pays 0.4% per month. What is the balance right after the last deposit?",
+  "options": [
+   "$35,814.00",
+   "$52,750.06",
+   "$52,539.90",
+   "$43,200.00",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "N = 96 months and R = 0.4% per month: FV = 450(1.004^96 − 1)/0.004 = $52,539.90. Multiplying by (1 + R) treats the deposits as made at the start ($52,750.06); the present-value factor gives $35,814.00; and adding up the deposits with no interest gives $43,200.00.",
+  "source": "generated",
+  "ref": "L02B summary; L12 s30"
+ },
+ {
+  "id": "q05-1020",
+  "concept": "c05-annuity-due",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Compare an annuity due with an otherwise identical ordinary annuity at a positive rate. Which statement is NOT correct?",
+  "options": [
+   "Its first payment is made today, at time 0",
+   "Its future value is higher than the ordinary annuity's",
+   "Its present value is higher than the ordinary annuity's",
+   "Its present value is the ordinary one over (1 + R)"
+  ],
+  "answer": 3,
+  "explanation": "Each due payment arrives one period earlier, so every value is multiplied, not divided, by (1 + R). Dividing by (1 + R) is the adjustment for moving a value back one period, which is the wrong direction here.",
+  "source": "generated",
+  "ref": "L02B summary"
+ },
+ {
+  "id": "q05-1021",
+  "concept": "c05-annuity-due",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "An insurance premium of $3,200 is paid at the start of each year for 15 years. At 6% per annum, what is the stream worth at the end of year 15?",
+  "options": [
+   "$70,267.08",
+   "$74,483.10",
+   "$32,943.95",
+   "$78,952.09"
+  ],
+  "answer": 3,
+  "explanation": "The ordinary future value is 3,200(1.06^15 − 1)/0.06 = $74,483.10; payments at the start of each period earn one more period of interest, so multiply by 1.06 to get $78,952.09. Leaving the ordinary figure unadjusted is the usual mistake, dividing by 1.06 goes the wrong way, and the present-value version answers a different question.",
+  "source": "generated",
+  "ref": "L02B summary"
+ },
+ {
+  "id": "q05-1022",
+  "concept": "c05-annuity-due",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly contrasts an annuity due with a deferred annuity?",
+  "options": [
+   "Both are ordinary annuities at a different discount rate",
+   "Due: ordinary × (1 + R); deferred: ordinary ÷ (1 + R)^K",
+   "A due annuity starts after time 1, while a deferred annuity starts at time 0",
+   "Both multiply the ordinary value by (1 + R)^K",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "A due annuity starts at time 0, one period earlier than an ordinary one, which raises its value by (1 + R). A deferred annuity starts after time 1 and is worth less, so the ordinary value is divided by (1 + R)^K. They move the value in opposite directions.",
+  "source": "generated",
+  "ref": "L02B s9-11"
+ },
+ {
+  "id": "q05-1023",
+  "concept": "c05-annuity-due",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Equipment worth $30,000 is leased with 36 equal monthly payments, the first due today, at 1% per month. What is the monthly payment?",
+  "options": [
+   "$986.56",
+   "$996.43",
+   "$1,006.39",
+   "$833.33",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "For an annuity due, PV = (1 + R) × (PMT/R)[1 − 1/(1 + R)^N], so PMT = ordinary payment/(1 + R) = $996.43/1.01 = $986.56. The ordinary payment ignores that the first payment is today; multiplying by (1 + R) adjusts the wrong way; and $30,000/36 ignores interest.",
+  "source": "generated",
+  "ref": "L02B summary"
+ },
+ {
+  "id": "q05-1024",
+  "concept": "c05-annuity-due",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "Why is the present value of a perpetuity due equal to PMT + PMT/R?",
+  "options": [
+   "Today's payment plus an ordinary perpetuity of the rest",
+   "The perpetuity due is discounted one period less than the first payment",
+   "One extra payment is added at the far end of the stream",
+   "The payments are twice as large in the first year"
+  ],
+  "answer": 0,
+  "explanation": "A payment today needs no discounting, and every later payment is an ordinary perpetuity one period away. This equals (1 + R)PMT/R, since (1 + R)PMT/R = PMT/R + PMT.",
+  "source": "generated",
+  "ref": "L02A s48; MT1 REV §3"
+ },
+ {
+  "id": "q05-1025",
+  "concept": "c05-deferred",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A scholarship fund will pay $9,000 at the end of each year for 10 years, with the first payment at the end of year 6. How is this stream described?",
+  "options": [
+   "An ordinary annuity, with N = 6",
+   "A deferred annuity, with K = 6",
+   "An annuity due, with N = 10",
+   "A deferred annuity, with K = 5",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "The first payment is at time 6 = K + 1, so K = 5 under the formula-sheet convention, and N = 10 payments follow. K = 6 would put the first payment at year 7; an annuity due starts at time 0; an ordinary annuity starts at time 1.",
+  "source": "generated",
+  "ref": "L02B s9-11"
+ },
+ {
+  "id": "q05-1026",
+  "concept": "c05-deferred",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why is the ordinary-annuity value divided by (1 + R)^K, and not by (1 + R)^(K + 1), for a stream whose first payment is at time K + 1?",
+  "options": [
+   "The first payment is not discounted at all because it is the largest",
+   "It values the stream one period before the first payment",
+   "The formula values the stream at time 0, so no more discounting is needed",
+   "There are K + 1 payments in the stream",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "A stream formula always returns a value one period before the first cash flow. With the first payment at K + 1 that date is K, so only K more periods of discounting remain to reach today; K + 1 periods would discount one period too many.",
+  "source": "generated",
+  "ref": "L02B s9-11"
+ },
+ {
+  "id": "q05-1027",
+  "concept": "c05-deferred",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A 10-payment annuity of $7,000 a year is worth $51,520.61 if its first payment is one year away, and $40,809.15 if its first payment is five years away, at 6% per annum. What does the difference mean?",
+  "options": [
+   "It is the cost of waiting four more years for the same payments",
+   "It is the amount the rate has to fall to close the gap",
+   "It is the value of the extra payments contained in the deferred stream",
+   "It is the interest earned inside the annuity"
+  ],
+  "answer": 0,
+  "explanation": "The deferred stream is the same ten payments, four years later, so its value is the ordinary value divided by 1.06^4, about 79.2% of it. The gap of $10,711.46 is the time value of waiting; it is not extra payments or interest inside the stream.",
+  "source": "generated",
+  "ref": "L02B s9-11"
+ },
+ {
+  "id": "q05-1028",
+  "concept": "c05-deferred",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A perpetuity pays $3,000 per year with the first payment at the end of year 9. At 5% per annum, what is it worth today?",
+  "options": [
+   "$60,000.00",
+   "$40,610.36",
+   "$42,640.88",
+   "$38,676.53",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "The perpetuity formula gives a value one period before the first payment, at t = 8: 3,000/0.05 = $60,000. Discount that 8 years: 60,000/1.05^8 = $40,610.36. Nine years discounts one period too many ($38,676.53), seven discounts one too few ($42,640.88), and no discounting returns the value at t = 8.",
+  "source": "generated",
+  "ref": "L02B s9-11"
+ },
+ {
+  "id": "q05-1029",
+  "concept": "c05-deferred",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "An annuity pays $1,800 a year for 6 years, with the first payment at the end of year 3. At 7% per annum, what is it worth today?",
+  "options": [
+   "$7,003.65",
+   "$8,579.77",
+   "$8,018.48",
+   "$6,446.29",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "First payment at year 3 = K + 1, so K = 2: PV = (1,800/0.07)[1 − 1/1.07^6]/1.07^2 = $7,493.90, which is not listed. Discounting three years, none, or one year, or using five payments, each gives one of the listed wrong figures.",
+  "source": "generated",
+  "ref": "L02B s9-11"
+ },
+ {
+  "id": "q05-1030",
+  "concept": "c05-growing-perpetuity",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Which stream is a growing perpetuity that can be valued with CF1/(R − g)?",
+  "options": [
+   "A royalty of $30,000 next year that rises 2% a year forever",
+   "A royalty of $30,000 a year that stops after 20 years",
+   "A royalty of $30,000 next year, then $30,000 every year forever",
+   "A payment of $30,000 that rises by $2,000 every year forever"
+  ],
+  "answer": 0,
+  "explanation": "CF1/(R − g) needs payments that grow by a constant percentage forever. A fixed dollar increase is not constant-percentage growth, a 20-year stream is an annuity, and a flat payment is a level perpetuity.",
+  "source": "generated",
+  "ref": "L02B s13-16"
+ },
+ {
+  "id": "q05-1031",
+  "concept": "c05-growing-perpetuity",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A share has just paid a dividend of $1.50. Dividends are expected to grow 3% a year forever and the required return is 9.5% per annum. What is the price today?",
+  "options": [
+   "$23.08",
+   "$23.77",
+   "$16.26",
+   "$12.36",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Just paid means D0, so CF1 = D1 = 1.50 × 1.03 = $1.545 and P0 = 1.545/(0.095 − 0.03) = $23.77. Using D0 as CF1 gives $23.08; adding g to R gives $12.36; ignoring growth in the denominator gives $16.26.",
+  "source": "generated",
+  "ref": "REV-S4 s9-11"
+ },
+ {
+  "id": "q05-1032",
+  "concept": "c05-growing-perpetuity",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "An analyst applies CF1/(R − g) with R = 5% and g = 6% and gets a negative value. What is the correct interpretation?",
+  "options": [
+   "The answer is correct and shows the stream is a liability",
+   "The stream is worth a negative amount to the buyer",
+   "The formula does not apply when g is not below R",
+   "The discount rate should be raised to match the growth rate"
+  ],
+  "answer": 2,
+  "explanation": "The formula comes from a convergent sum that needs (1 + g)/(1 + R) < 1, i.e. R > g. When growth meets or beats the discount rate the sum does not converge, so the negative number has no meaning and the model is misapplied.",
+  "source": "generated",
+  "ref": "L02B s13-16"
+ },
+ {
+  "id": "q05-1033",
+  "concept": "c05-growing-perpetuity",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A payment of $900 is expected at the end of year 4, then payments growing 3% a year forever. At 8% per annum, what is the stream worth today?",
+  "options": [
+   "$14,288.98",
+   "$13,230.54",
+   "$18,000.00",
+   "$15,432.10",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "CF1 for the formula is the first payment, $900, and the formula values the stream one period before it, at t = 3: 900/0.05 = $18,000. Then discount 3 years: 18,000/1.08^3 = $14,288.98. Discounting four years is one too many, none leaves the value at t = 3, and two is one too few.",
+  "source": "generated",
+  "ref": "L02B s13-16; HW 0917 p2"
+ },
+ {
+  "id": "q05-1034",
+  "concept": "c05-growing-annuity",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about the growing-annuity formula [CF1/(R − g)][1 − ((1 + g)/(1 + R))^N] is NOT correct?",
+  "options": [
+   "The ratio in the bracket is raised to the power N − 1",
+   "It values the payments one period before the first",
+   "With g = 0 it becomes the ordinary annuity formula",
+   "CF1 is next period's payment, not the one just received"
+  ],
+  "answer": 0,
+  "explanation": "The exponent is N, because N payments are being valued. The formula is the growing perpetuity minus a growing perpetuity that starts after the Nth payment. The other statements are correct.",
+  "source": "generated",
+  "ref": "L02B s13-16"
+ },
+ {
+  "id": "q05-1035",
+  "concept": "c05-growing-annuity",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does the growing-annuity bracket subtract ((1 + g)/(1 + R))^N from 1?",
+  "options": [
+   "It cancels the effect of growth in the first payment of the stream",
+   "It removes the growing perpetuity that starts after payment N",
+   "It scales the payment up for N years of annual raises",
+   "It converts the nominal rate to a real rate",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "A growing annuity is a growing perpetuity from payment 1 minus a growing perpetuity starting after payment N. After discounting, that second piece is the fraction ((1 + g)/(1 + R))^N of the first. It is not a real-rate conversion.",
+  "source": "generated",
+  "ref": "L02B s13-16"
+ },
+ {
+  "id": "q05-1036",
+  "concept": "c05-growing-annuity",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which situation can be valued with the growing-annuity formula?",
+  "options": [
+   "Ten payments, the first $5,000, each $200 larger than the last",
+   "Ten payments of $5,000 each",
+   "Payments of $5,000 growing 4% forever",
+   "Ten payments, the first $5,000, each 4% larger than the last",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "The formula needs a constant percentage growth rate and a finite number of payments. A fixed dollar increase breaks the constant-rate pattern and needs general DCF; level payments are an ordinary annuity; unending growth is a growing perpetuity.",
+  "source": "generated",
+  "ref": "L02B s13-16; TB 6 Q&P 44"
+ },
+ {
+  "id": "q05-1037",
+  "concept": "c05-growing-annuity",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A pension pays $30,000 one year from now, rising 2.5% a year, for 20 payments in all. At 6% per annum, what is it worth today?",
+  "options": [
+   "$404,250.27",
+   "$419,204.27",
+   "$344,097.64",
+   "$172,613.52"
+  ],
+  "answer": 1,
+  "explanation": "PV = [30,000/(0.06 − 0.025)][1 − (1.025/1.06)^20] = $419,204.27. Adding g to R gives $172,613.52; ignoring growth with the ordinary annuity formula gives $344,097.64; using N − 1 in the exponent gives $404,250.27.",
+  "source": "generated",
+  "ref": "L02B s13-16; REV-S4 s13"
+ },
+ {
+  "id": "q05-1038",
+  "concept": "c05-growing-annuity",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Your salary, just paid today, is $48,000 and it will rise 3% a year. Starting one year from now you will invest 10% of each year's salary. What is CF1 in the growing-annuity formula?",
+  "options": [
+   "$5,092.32",
+   "$4,660.19",
+   "$4,800.00",
+   "$4,944.00",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "CF1 is the first deposit, one year away, taken from next year's salary: 0.10 × 48,000 × 1.03 = $4,944.00. Using today's salary gives $4,800.00, one period of growth too few; growing twice gives $5,092.32.",
+  "source": "generated",
+  "ref": "TB 6 Q&P 38; L02B s13-16"
+ },
+ {
+  "id": "q05-1039",
+  "concept": "c05-solve-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A question asks: 'At what annual rate must $5,000 grow to reach $9,000 in 8 years?' Which unknown is being solved for, and how?",
+  "options": [
+   "The number of periods N, found with logarithms",
+   "The future value FV, found with (1 + R)^N",
+   "The rate R, found from the gain divided by PV × N",
+   "The rate R, from an Nth root of FV/PV, minus 1",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "The rate is the unknown: R = (FV/PV)^(1/N) − 1 = 1.8^(1/8) − 1 = 7.62%. Dividing the gain by PV × N is the simple-interest shortcut, which gives 10.00% and ignores compounding.",
+  "source": "generated",
+  "ref": "L02A s20"
+ },
+ {
+  "id": "q05-1040",
+  "concept": "c05-solve-rate",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Fund A turned $1,000 into $1,600 in 6 years. Fund B turned $1,000 into $2,100 in 12 years. Which statement about their annual compound returns is correct?",
+  "options": [
+   "Fund A did better, at 8.15% per annum against 6.38%",
+   "The funds did equally well, since each more than gained 60%",
+   "Fund B did better, because it had the larger total gain",
+   "Fund B did better, since 110% over 12 years beats 60% over 6",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Compare annual compound rates: A = 1.6^(1/6) − 1 = 8.15% and B = 2.1^(1/12) − 1 = 6.38%. Fund B's larger total gain came from twice as many years, and total gain divided by N (10.00% against 9.17%) is not a compound rate.",
+  "source": "generated",
+  "ref": "L02A s20"
+ }
+]

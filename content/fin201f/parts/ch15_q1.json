@@ -1,0 +1,1684 @@
+[
+ {
+  "id": "q15-001",
+  "concept": "c15-pre-post-money",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A firm is offering a private placement of $1M in shares for a 25% holding. The pre-money valuation is:",
+  "options": [
+   "$1M",
+   "$1.25M",
+   "$2M",
+   "$3M",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Post-money = investment ÷ stake = $1M ÷ 0.25 = $4M. Pre-money = post-money − new cash = $4M − $1M = $3M. Stopping at the $4M post-money value (not listed) tempts students towards 'None of the above'; $1.25M comes from dividing $1M by 0.8 instead of by the 25% stake.",
+  "source": "official",
+  "ref": "PRAC q6"
+ },
+ {
+  "id": "q15-002",
+  "concept": "c15-indenture-covenants",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "An example of a positive covenant in a debt issue could be:",
+  "options": [
+   "Ensuring debt levels remain below a certain leverage ratio",
+   "Keeping ownership of a particular asset",
+   "Defining the priority of claims",
+   "Maintaining a certain level of working capital",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "A positive covenant is something the firm must do; the lecture's own example is maintaining a level of working capital. A leverage cap and a promise not to dispose of an asset are limits on what the firm may do (negative-type covenants), and the priority of claims is the seniority term of the indenture, not a covenant.",
+  "source": "official",
+  "ref": "PRAC q7"
+ },
+ {
+  "id": "q15-003",
+  "concept": "c15-seo-reaction",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Which of these theories best explains why stock prices typically fall when a firm announces a seasoned equity offering (SEO)?",
+  "options": [
+   "Adverse selection and information asymmetry",
+   "Arbitrage pricing theory",
+   "Efficient markets hypothesis",
+   "Modigliani-Miller capital structure irrelevance",
+   "Capital asset pricing model"
+  ],
+  "answer": 0,
+  "explanation": "Managers know more than outside investors (information asymmetry) and prefer to sell shares when the market overvalues them, so an SEO signals overvaluation and the price is marked down: the lemons problem of adverse selection. The efficient markets hypothesis explains how fast prices react, not why the SEO news is bad; MM, APT and the CAPM say nothing about the announcement.",
+  "source": "official",
+  "ref": "PRAC q8"
+ },
+ {
+  "id": "q15-004",
+  "concept": "c15-dutch-auction",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "How much do the successful bidders pay per share in a Dutch auction IPO?",
+  "options": [
+   "Winners pay the lowest of any bid per share that anybody submitted",
+   "Winners pay the top of the original price range per share",
+   "Every winning bidder pays the same price per share",
+   "Each winner pays exactly what they bid per share",
+   "Winners pay the average price of all bids per share"
+  ],
+  "answer": 2,
+  "explanation": "A Dutch (uniform price) auction finds one clearing price, the highest price at which the whole offering can be sold, and every winning bidder pays it, even those who bid more. Paying your own bid describes a discriminatory auction, and the lowest bid submitted is usually below the clearing price, so that bidder gets nothing.",
+  "source": "official",
+  "ref": "PRAC q9"
+ },
+ {
+  "id": "q15-005",
+  "concept": "c15-pre-post-money",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "On 21 May 2010 Toyota agreed to invest $50 million in Tesla Motors for a 2.5% stake. What was Tesla's post-money valuation? Answer in $ million.",
+  "answer": 2000,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "50/0.025",
+  "steps": [
+   {
+    "label": "Post-money = investment ÷ fraction bought ($ million)",
+    "value": 2000.0,
+    "check": "50/0.025",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Post-money valuation = new investment ÷ fraction acquired",
+   "= $50M ÷ 0.025 = $2,000M (about $2 billion)"
+  ],
+  "keystrokes": [
+   "50 ÷ 0.025 = 2,000"
+  ],
+  "errors": [
+   {
+    "id": "gave-pre-money",
+    "label": "Gave the pre-money value",
+    "value": 1950.0,
+    "check": "50/0.025-50",
+    "explain": "Post-money includes Toyota's $50M; subtracting it gives the pre-money value instead."
+   },
+   {
+    "id": "times-stake",
+    "label": "Multiplied by the stake",
+    "value": 1.25,
+    "check": "50*0.025",
+    "explain": "The $50M buys 2.5% of the company, so the company is worth 50 ÷ 0.025, not 50 × 0.025."
+   },
+   {
+    "id": "pct-decimal-mix",
+    "label": "Divided by 2.5 instead of 0.025",
+    "value": 20.0,
+    "check": "50/2.5",
+    "explain": "2.5% is 0.025 as a decimal."
+   }
+  ],
+  "explanation": "Toyota's $50M buys 2.5% of the company after the money arrives, so the whole post-money company is worth 50 ÷ 0.025 = $2,000M.",
+  "source": "official",
+  "ref": "L10 s10"
+ },
+ {
+  "id": "q15-006",
+  "concept": "c15-pre-post-money",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "In 2010 Toyota bought a 2.5% stake in Tesla Motors for $50 million. What was Tesla's pre-money valuation? Answer in $ million.",
+  "answer": 1950,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "50/0.025-50",
+  "steps": [
+   {
+    "label": "Post-money = 50 ÷ 0.025 ($ million)",
+    "value": 2000.0,
+    "check": "50/0.025",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Pre-money = post-money − 50 ($ million)",
+    "value": 1950.0,
+    "check": "50/0.025-50",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Post-money = $50M ÷ 0.025 = $2,000M",
+   "Pre-money = post-money − new investment = $2,000M − $50M = $1,950M"
+  ],
+  "keystrokes": [
+   "50 ÷ 0.025 = 2,000",
+   "− 50 = 1,950"
+  ],
+  "errors": [
+   {
+    "id": "gave-post-money",
+    "label": "Gave the post-money value",
+    "value": 2000.0,
+    "check": "50/0.025",
+    "explain": "Post-money includes the new $50M; the pre-money value is before the cash arrives."
+   },
+   {
+    "id": "one-minus-stake",
+    "label": "Divided by 0.975",
+    "value": 51.28,
+    "check": "50/0.975",
+    "explain": "Dividing the investment by the 97.5% not bought has no meaning; value the whole firm from the stake bought."
+   },
+   {
+    "id": "times-remaining",
+    "label": "Multiplied the cash by 97.5%",
+    "value": 48.75,
+    "check": "50*0.975",
+    "explain": "This mixes up the investment with the firm's value; first find post-money = 50 ÷ 0.025."
+   }
+  ],
+  "explanation": "Value the company from the price Toyota paid: post-money = 50 ÷ 0.025 = $2,000M, and pre-money excludes the new cash: $1,950M.",
+  "source": "official",
+  "ref": "L10 s10"
+ },
+ {
+  "id": "q15-007",
+  "concept": "c15-dutch-auction",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "XYZ Co is floating 1M shares (45% of the company) by Dutch auction. Bids: Alf 500,000 at $50, Betty 300,000 at $55, Cam 200,000 at $58, Daisy 300,000 at $52, Ed 200,000 at $65, Fiona 200,000 at $52. What is the final price per share?",
+  "answer": 52,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.005
+  },
+  "check": "52",
+  "steps": [
+   {
+    "label": "Cumulative shares bid at $55 or more",
+    "value": 700000,
+    "check": "200000+200000+300000",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Cumulative shares bid at $52 or more",
+    "value": 1200000,
+    "check": "200000+200000+300000+300000+200000",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Clearing price (first price where cumulative bids ≥ 1,000,000)",
+    "value": 52.0,
+    "check": "52",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Rank the bids by price: Ed $65 (200,000), Cam $58 (200,000), Betty $55 (300,000), Daisy and Fiona $52 (500,000), Alf $50 (500,000)",
+   "Cumulative demand: 200,000 at $65; 400,000 at $58; 700,000 at $55 (not enough); 1,200,000 at $52 (enough)",
+   "The highest price at which all 1M shares can be sold is $52, and every winner pays $52"
+  ],
+  "keystrokes": [
+   "200,000 + 200,000 + 300,000 = 700,000 < 1,000,000",
+   "+ 300,000 + 200,000 = 1,200,000 ≥ 1,000,000 → $52"
+  ],
+  "errors": [
+   {
+    "id": "lowest-bid",
+    "label": "Took the lowest bid submitted",
+    "value": 50.0,
+    "check": "50",
+    "explain": "Alf's $50 bid is below the clearing price; at $52 the offering is already covered."
+   },
+   {
+    "id": "stopped-short",
+    "label": "Stopped before the offering was covered",
+    "value": 55.0,
+    "check": "55",
+    "explain": "At $55 only 700,000 shares are bid, fewer than the 1M on offer."
+   },
+   {
+    "id": "average-bid",
+    "label": "Averaged the bid prices",
+    "value": 55.33,
+    "check": "(50+55+58+52+65+52)/6",
+    "explain": "A Dutch auction uses the clearing price, not an average of the bids."
+   }
+  ],
+  "explanation": "Add bids from the highest price down until the 1M shares are covered: that first happens at $52, which becomes the single price every winner pays.",
+  "source": "official",
+  "ref": "L10 s18"
+ },
+ {
+  "id": "q15-008",
+  "concept": "c15-dutch-auction",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "XYZ Co floats 1M shares by Dutch auction. Bids: Alf 500,000 at $50, Betty 300,000 at $55, Cam 200,000 at $58, Daisy 300,000 at $52, Ed 200,000 at $65, Fiona 200,000 at $52. Bids above the clearing price are filled in full, and the shares left over are shared pro rata among the bids at the clearing price. How many shares does Daisy receive?",
+  "answer": 180000,
+  "unit": "shares",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "(1000000-700000)*300000/500000",
+  "steps": [
+   {
+    "label": "Shares filled above the clearing price (Ed, Cam, Betty)",
+    "value": 700000,
+    "check": "200000+200000+300000",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Shares left for bids at $52",
+    "value": 300000,
+    "check": "1000000-700000",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Daisy's share of the $52 bids",
+    "value": 0.6,
+    "check": "300000/500000",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Daisy's allocation",
+    "value": 180000,
+    "check": "(1000000-700000)*300000/500000",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "Clearing price $52; Ed, Cam and Betty bid more and get their 700,000 shares in full",
+   "1,000,000 − 700,000 = 300,000 shares remain for the 500,000 shares bid at $52 (Daisy 300,000, Fiona 200,000)",
+   "Daisy gets 300,000/500,000 = 60% of 300,000 = 180,000 shares (Fiona 120,000; Alf none)"
+  ],
+  "keystrokes": [
+   "1,000,000 − 700,000 = 300,000",
+   "300,000 × 300,000 ÷ 500,000 = 180,000"
+  ],
+  "errors": [
+   {
+    "id": "full-bid",
+    "label": "Gave Daisy her full bid",
+    "value": 300000,
+    "check": "300000",
+    "explain": "Only 300,000 shares remain at $52 for 500,000 shares bid, so the $52 bids are rationed."
+   },
+   {
+    "id": "all-winners-scaled",
+    "label": "Scaled every winning bid by 1M/1.2M",
+    "value": 250000,
+    "check": "300000*1000000/1200000",
+    "explain": "That is the textbook's alternative rule; the stem fills higher bids first and prorates only the $52 bids."
+   },
+   {
+    "id": "equal-split",
+    "label": "Split the leftover shares equally",
+    "value": 150000,
+    "check": "300000/2",
+    "explain": "Pro rata means in proportion to the shares bid, not half each."
+   }
+  ],
+  "explanation": "Under the stated rule, higher bids are filled first; the 300,000 shares left are shared 3:2 between Daisy and Fiona, so Daisy gets 180,000.",
+  "source": "official",
+  "ref": "L10 s18"
+ },
+ {
+  "id": "q15-009",
+  "concept": "c15-dutch-auction",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "XYZ Co floats 1M shares, 45% of the company, by Dutch auction. Bids: Alf 500,000 at $50, Betty 300,000 at $55, Cam 200,000 at $58, Daisy 300,000 at $52, Ed 200,000 at $65, Fiona 200,000 at $52. What is the post-auction valuation of XYZ Co? Answer in $ million.",
+  "answer": 115.56,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "52*1/0.45",
+  "steps": [
+   {
+    "label": "Clearing price",
+    "value": 52.0,
+    "check": "52",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Total shares after the float (million)",
+    "value": 2.2222,
+    "check": "1/0.45",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Valuation ($ million)",
+    "value": 115.56,
+    "check": "52*1/0.45",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Clearing price = $52 (cumulative bids first reach 1M at $52)",
+   "Total shares = 1M ÷ 0.45 = 2.2222M",
+   "Valuation = $52 × 2.2222M = $115.56M"
+  ],
+  "keystrokes": [
+   "1 ÷ 0.45 = 2.2222",
+   "× 52 = 115.56"
+  ],
+  "errors": [
+   {
+    "id": "floated-only",
+    "label": "Valued only the shares sold",
+    "value": 52.0,
+    "check": "52*1",
+    "explain": "The 1M shares are only 45% of the company; value all 2.2222M shares."
+   },
+   {
+    "id": "times-fraction",
+    "label": "Multiplied by 45%",
+    "value": 23.4,
+    "check": "52*0.45",
+    "explain": "The 1M shares are 45% of the total, so divide by 0.45."
+   },
+   {
+    "id": "retained-fraction",
+    "label": "Divided by 55%",
+    "value": 94.55,
+    "check": "52/0.55",
+    "explain": "45% is floated; 55% is kept by the owners, so the total is 1M ÷ 0.45."
+   }
+  ],
+  "explanation": "Every share is worth the clearing price: $52 × (1M ÷ 0.45) = $115.56M.",
+  "source": "official",
+  "ref": "L10 s18"
+ },
+ {
+  "id": "q15-010",
+  "concept": "c15-rights-terms",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Firm ABC needs a further $4M. It has 2M shares outstanding trading at $10 and issues one right per existing share. If the subscription price is $10, how many new shares must it issue and how many rights are needed to buy one new share? Give the number of rights.",
+  "answer": 5,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "2000000/(4000000/10)",
+  "steps": [
+   {
+    "label": "New shares = $4M ÷ $10",
+    "value": 400000,
+    "check": "4000000/10",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Rights per new share N = 2M ÷ new shares",
+    "value": 5.0,
+    "check": "2000000/(4000000/10)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "New shares = funds ÷ subscription price = $4M ÷ $10 = 400,000",
+   "Subscription ratio N = 2M ÷ 400,000 = 5: five rights buy one new share"
+  ],
+  "keystrokes": [
+   "4,000,000 ÷ 10 = 400,000",
+   "2,000,000 ÷ 400,000 = 5"
+  ],
+  "errors": [
+   {
+    "id": "inverted",
+    "label": "Divided new shares by old shares",
+    "value": 0.2,
+    "check": "400000/2000000",
+    "explain": "N is existing shares ÷ new shares."
+   },
+   {
+    "id": "funds-per-share",
+    "label": "Divided the funds by the existing shares",
+    "value": 2.0,
+    "check": "4000000/2000000",
+    "explain": "That is $2 of new money per share, not the number of rights per new share."
+   },
+   {
+    "id": "n-plus-one",
+    "label": "Added one",
+    "value": 6.0,
+    "check": "2000000/400000+1",
+    "explain": "N + 1 appears only in the textbook's value-of-a-right formula."
+   }
+  ],
+  "explanation": "HW 1126: new shares = funds ÷ subscription price, then N = existing ÷ new = 2M ÷ 400,000 = 5.",
+  "source": "official",
+  "ref": "HW 1126"
+ },
+ {
+  "id": "q15-011",
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Firm ABC needs a further $4M. It has 2M shares outstanding trading at $10 and issues one right per existing share. With a subscription price of $10 it issues 400,000 new shares. What is the value of each right?",
+  "options": [
+   "$0.40",
+   "$2.00",
+   "$0",
+   "$0.33",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The firm is worth $20M + $4M = $24M on 2.4M shares, so the share stays at $10. A right lets you pay $10 for something worth $10, so five rights are worth $0 and each right is worth $0 ÷ 5 = $0. $0.40 belongs to the $8 subscription price, and $2.00 compares $10 with that $8.",
+  "source": "official",
+  "ref": "HW 1126"
+ },
+ {
+  "id": "q15-012",
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Firm ABC needs a further $4M. It has 2M shares outstanding trading at $10 and issues one right per existing share. The subscription price is $8. Find the number of new shares, the rights needed per new share, the ex-rights share price and the value of each right ($).",
+  "answer": 0.4,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.005
+  },
+  "check": "((20000000+4000000)/(2000000+4000000/8)-8)/(2000000/(4000000/8))",
+  "steps": [
+   {
+    "label": "New shares = $4M ÷ $8",
+    "value": 500000,
+    "check": "4000000/8",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "N = 2M ÷ 500,000",
+    "value": 4.0,
+    "check": "2000000/(4000000/8)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Ex-rights price = $24M ÷ 2.5M",
+    "value": 9.6,
+    "check": "(20000000+4000000)/(2000000+4000000/8)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Value per right = (9.60 − 8) ÷ 4",
+    "value": 0.4,
+    "check": "((20000000+4000000)/(2000000+4000000/8)-8)/(2000000/(4000000/8))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "New shares = $4M ÷ $8 = 500,000; N = 2M ÷ 500,000 = 4",
+   "Value per share afterwards = ($20M + $4M) ÷ 2.5M = $9.60",
+   "Value per right = ($9.60 − $8) ÷ 4 = $0.40; cross-check $10 − $9.60 = $0.40"
+  ],
+  "keystrokes": [
+   "4,000,000 ÷ 8 = 500,000; 2,000,000 ÷ 500,000 = 4",
+   "24,000,000 ÷ 2,500,000 = 9.60",
+   "(9.60 − 8) ÷ 4 = 0.40"
+  ],
+  "errors": [
+   {
+    "id": "cum-over-n",
+    "label": "Used the cum-rights price over N",
+    "value": 0.5,
+    "check": "(10-8)/4",
+    "explain": "Divide (ex-rights price − S) by N, or (cum price − S) by N + 1; (10 − 8)/4 overstates the right."
+   },
+   {
+    "id": "not-divided",
+    "label": "Did not divide by N",
+    "value": 1.6,
+    "check": "9.60-8",
+    "explain": "$1.60 is what four rights together are worth."
+   },
+   {
+    "id": "ex-over-n-plus-1",
+    "label": "Divided (P_ex − S) by N + 1",
+    "value": 0.32,
+    "check": "(9.60-8)/5",
+    "explain": "N + 1 goes with the cum-rights price, not the ex-rights price."
+   }
+  ],
+  "explanation": "Professor's four steps: 500,000 new shares, N = 4, ex-rights price $9.60, right = (9.60 − 8)/4 = $0.40, the same as the $0.40 price drop.",
+  "source": "official",
+  "ref": "HW 1126"
+ },
+ {
+  "id": "q15-013",
+  "concept": "c15-rights-wealth",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Firm ABC needs a further $4M. It has 2M shares outstanding trading at $10 and issues one right per existing share. The subscription price is $8, four rights buy one new share and the ex-rights price is $9.60. A shareholder with 100 shares exercises all her rights. What is her holding worth afterwards ($)?",
+  "answer": 1200,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(100+100/4)*9.60",
+  "steps": [
+   {
+    "label": "Cash paid = 100/4 × $8",
+    "value": 200.0,
+    "check": "100/4*8",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Shares held afterwards",
+    "value": 125,
+    "check": "100+100/4",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Value = 125 × $9.60",
+    "value": 1200.0,
+    "check": "(100+100/4)*9.60",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Before: 100 × $10 = $1,000",
+   "Exercise 100 rights: pay 100/4 × $8 = $200 for 25 new shares",
+   "After: 125 × $9.60 = $1,200 = $1,000 + $200 spent: wealth maintained"
+  ],
+  "keystrokes": [
+   "100 ÷ 4 = 25; 25 × 8 = 200",
+   "125 × 9.60 = 1,200"
+  ],
+  "errors": [
+   {
+    "id": "forgot-new-shares",
+    "label": "Valued only the original 100 shares",
+    "value": 960.0,
+    "check": "100*9.60",
+    "explain": "She now holds 125 shares."
+   },
+   {
+    "id": "old-price",
+    "label": "Used the cum-rights price",
+    "value": 1250.0,
+    "check": "125*10",
+    "explain": "After the issue every share is worth the ex-rights $9.60."
+   },
+   {
+    "id": "net-of-cash",
+    "label": "Subtracted the cash paid",
+    "value": 1000.0,
+    "check": "125*9.60-200",
+    "explain": "The question asks what the holding is worth; the $200 is what she paid to get it."
+   }
+  ],
+  "explanation": "Exercising costs $200 and raises the holding from $1,000 to $1,200: she keeps her wealth and her proportion of the firm.",
+  "source": "official",
+  "ref": "HW 1126"
+ },
+ {
+  "id": "q15-014",
+  "concept": "c15-rights-wealth",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Firm ABC needs a further $4M. It has 2M shares outstanding trading at $10 and issues one right per existing share. The subscription price is $8 and the ex-rights price is $9.60. A shareholder with 100 shares neither exercises nor sells her rights. By how much does the value of her holding fall ($)?",
+  "answer": 40,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "100*10-100*9.60",
+  "steps": [
+   {
+    "label": "Before: 100 × $10",
+    "value": 1000.0,
+    "check": "100*10",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "After: 100 × $9.60",
+    "value": 960.0,
+    "check": "100*9.60",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Loss",
+    "value": 40.0,
+    "check": "100*10-100*9.60",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Before: 100 × $10 = $1,000",
+   "After: 100 × $9.60 = $960 and the rights expire worthless",
+   "Loss = $40 (100 rights × $0.40), and she is diluted"
+  ],
+  "keystrokes": [
+   "100 × 10 = 1,000",
+   "100 × 9.60 = 960",
+   "1,000 − 960 = 40"
+  ],
+  "errors": [
+   {
+    "id": "no-loss",
+    "label": "Said she loses nothing",
+    "value": 0.0,
+    "check": "0",
+    "explain": "Her shares fall to $9.60 and the unused rights are worth nothing."
+   },
+   {
+    "id": "subscription-gap",
+    "label": "Used the $2 discount per share",
+    "value": 200.0,
+    "check": "100*(10-8)",
+    "explain": "The price falls by the value of a right ($0.40), not by the $2 discount."
+   },
+   {
+    "id": "per-new-share",
+    "label": "Counted only the new shares she could have bought",
+    "value": 10.0,
+    "check": "25*0.40",
+    "explain": "Each of her 100 shares carried a right worth $0.40."
+   }
+  ],
+  "explanation": "Doing nothing loses 100 × ($10 − $9.60) = $40 and leaves her owning a smaller share of the firm.",
+  "source": "official",
+  "ref": "HW 1126"
+ },
+ {
+  "id": "q15-015",
+  "concept": "c15-rights-terms",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Firm ABC needs a further $4M. It has 2M shares outstanding trading at $10 and issues one right per existing share. With a subscription price of $8, the share price drops from $10 to $9.60 on the ex-rights date. Why?",
+  "options": [
+   "Shares bought before that date carry a right worth $0.40",
+   "The firm pays out $0.40 per share in cash to fund the rights",
+   "Investors expect the new $4M to earn less than its cost of capital",
+   "The underwriter's spread is deducted from the share price that day"
+  ],
+  "answer": 0,
+  "explanation": "HW 1126: buying cum-rights (before the ex-rights date) gets you a share that will be worth $9.60 plus a right worth $0.40; after that date the right no longer comes with the share, so the price falls by exactly the right's value. No cash is paid out and no negative NPV is implied; the drop is the right being separated from the share.",
+  "source": "official",
+  "ref": "HW 1126"
+ },
+ {
+  "id": "q15-016",
+  "concept": "c15-pre-post-money",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "You founded your firm with $200,000 for 2 million shares. Angel investors then bought 1 million new shares for $500,000. Immediately after the angel investment, what was the firm's post-money valuation ($)?",
+  "answer": 1500000,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "500000/1000000*3000000",
+  "steps": [
+   {
+    "label": "Price per share paid by the angel",
+    "value": 0.5,
+    "check": "500000/1000000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Post-money = $0.50 × 3M shares",
+    "value": 1500000,
+    "check": "500000/1000000*3000000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "Angel price = $500,000 ÷ 1M shares = $0.50 per share",
+   "Post-money = $0.50 × (2M + 1M) shares = $1,500,000 (your stake is worth $1,000,000)"
+  ],
+  "keystrokes": [
+   "500,000 ÷ 1,000,000 = 0.50",
+   "0.50 × 3,000,000 = 1,500,000"
+  ],
+  "errors": [
+   {
+    "id": "pre-money",
+    "label": "Valued only the founder's shares",
+    "value": 1000000,
+    "check": "0.5*2000000",
+    "explain": "$1.0M is the pre-money value (the 2M shares before the round)."
+   },
+   {
+    "id": "book-cost",
+    "label": "Added up the cash invested",
+    "value": 700000,
+    "check": "200000+500000",
+    "explain": "Valuation uses the latest price per share, not the cash put in over time."
+   },
+   {
+    "id": "angel-only",
+    "label": "Valued only the angel's shares",
+    "value": 500000,
+    "check": "0.5*1000000",
+    "explain": "Post-money values all 3M shares."
+   }
+  ],
+  "explanation": "The latest price per share ($0.50) values every share: post-money = $0.50 × 3M = $1.5M.",
+  "source": "official",
+  "ref": "S10 Ex1a"
+ },
+ {
+  "id": "q15-017",
+  "concept": "c15-pre-post-money",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "You founded your firm with 2 million shares; angels later bought 1 million shares for $500,000. A venture capital firm now invests $5 million for 2 million newly issued shares. What percentage of the firm will the VC own (%)?",
+  "answer": 40,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "2000000/5000000*100",
+  "steps": [
+   {
+    "label": "Total shares after the round",
+    "value": 5000000,
+    "check": "2000000+1000000+2000000",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "VC ownership",
+    "value": 40.0,
+    "check": "2000000/5000000*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.02
+    }
+   }
+  ],
+  "solution": [
+   "Shares after: 2M (you) + 1M (angel) + 2M (VC) = 5M",
+   "VC = 2M ÷ 5M = 40%; you 40%; angel 20%"
+  ],
+  "keystrokes": [
+   "2 ÷ 5 = 0.40 → 40%"
+  ],
+  "errors": [
+   {
+    "id": "shares-before",
+    "label": "Divided by the shares before the round",
+    "value": 66.67,
+    "check": "2000000/3000000*100",
+    "explain": "Ownership uses the 5M shares outstanding after the new issue."
+   },
+   {
+    "id": "cash-weighted",
+    "label": "Weighted by cash invested",
+    "value": 87.72,
+    "check": "5000000/(5000000+500000+200000)*100",
+    "explain": "Ownership follows shares, not the money each investor paid."
+   },
+   {
+    "id": "angel-stake",
+    "label": "Gave the angel's stake",
+    "value": 20.0,
+    "check": "1000000/5000000*100",
+    "explain": "The VC holds 2M of the 5M shares."
+   }
+  ],
+  "explanation": "Ownership = shares held ÷ shares after the round = 2M ÷ 5M = 40%.",
+  "source": "official",
+  "ref": "S10 Ex1b"
+ },
+ {
+  "id": "q15-018",
+  "concept": "c15-pre-post-money",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You founded your firm with 2 million shares; angels later bought 1 million shares for $500,000. A venture capital firm now invests $5 million for 2 million newly issued shares. What is the post-money valuation of the firm? Answer in $ million.",
+  "answer": 12.5,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "5/2*5",
+  "steps": [
+   {
+    "label": "VC price per share",
+    "value": 2.5,
+    "check": "5/2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Total shares after (million)",
+    "value": 5.0,
+    "check": "2+1+2",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Post-money ($ million)",
+    "value": 12.5,
+    "check": "5/2*5",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "VC price = $5M ÷ 2M shares = $2.50",
+   "Post-money = $2.50 × 5M shares = $12.5M"
+  ],
+  "keystrokes": [
+   "5 ÷ 2 = 2.50",
+   "× 5 = 12.5"
+  ],
+  "errors": [
+   {
+    "id": "pre-money",
+    "label": "Valued only the shares before the round",
+    "value": 7.5,
+    "check": "2.5*3",
+    "explain": "$7.5M is the pre-money value."
+   },
+   {
+    "id": "cash-sum",
+    "label": "Added up all the cash invested",
+    "value": 5.7,
+    "check": "5+0.5+0.2",
+    "explain": "Value every share at the VC's $2.50."
+   },
+   {
+    "id": "angel-price",
+    "label": "Used the angel's $0.50 price",
+    "value": 2.5,
+    "check": "0.5*5",
+    "explain": "The latest round sets the price: $2.50."
+   }
+  ],
+  "explanation": "The VC's $2.50 per share values all 5M shares at $12.5M.",
+  "source": "official",
+  "ref": "S10 Ex1b"
+ },
+ {
+  "id": "q15-019",
+  "concept": "c15-pre-post-money",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "You founded your firm with 2 million shares; angels later bought 1 million shares for $500,000. A venture capital firm now invests $5 million for 2 million newly issued shares. What is your own 2 million-share holding worth after the VC round? Answer in $ million.",
+  "answer": 5,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "5/2*2",
+  "steps": [
+   {
+    "label": "VC price per share",
+    "value": 2.5,
+    "check": "5/2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Your holding = 2M × $2.50 ($ million)",
+    "value": 5.0,
+    "check": "5/2*2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Price per share = $5M ÷ 2M = $2.50",
+   "Your holding = 2M × $2.50 = $5M (40% of the $12.5M post-money value)"
+  ],
+  "keystrokes": [
+   "5 ÷ 2 × 2 = 5"
+  ],
+  "errors": [
+   {
+    "id": "angel-price",
+    "label": "Used the angel's $0.50 price",
+    "value": 1.0,
+    "check": "0.5*2",
+    "explain": "The VC round reprices every share at $2.50."
+   },
+   {
+    "id": "pct-of-cash",
+    "label": "Took 40% of the VC's cash",
+    "value": 2.0,
+    "check": "0.4*5",
+    "explain": "Your 40% is of the whole firm ($12.5M), not of the $5M invested."
+   },
+   {
+    "id": "book-cost",
+    "label": "Used your original $200,000",
+    "value": 0.2,
+    "check": "0.2",
+    "explain": "What you paid is not what your shares are worth now."
+   }
+  ],
+  "explanation": "Your shares are worth the new price: 2M × $2.50 = $5M, up from $1M after the angel round, even though your percentage fell from 66.7% to 40%.",
+  "source": "official",
+  "ref": "S10 Ex1b"
+ },
+ {
+  "id": "q15-020",
+  "concept": "c15-pre-post-money",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A firm has 3 million shares (2 million held by its founder and 1 million by angels). A venture capital firm invests $5 million for 2 million new shares. What is the pre-money valuation of this VC round? Answer in $ million.",
+  "answer": 7.5,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "5/2*3",
+  "steps": [
+   {
+    "label": "VC price per share",
+    "value": 2.5,
+    "check": "5/2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Pre-money = $2.50 × 3M ($ million)",
+    "value": 7.5,
+    "check": "5/2*3",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Price = $5M ÷ 2M = $2.50",
+   "Pre-money = $2.50 × 3M shares before the round = $7.5M (post-money $12.5M − $5M)"
+  ],
+  "keystrokes": [
+   "5 ÷ 2 = 2.50",
+   "× 3 = 7.5"
+  ],
+  "errors": [
+   {
+    "id": "post-money",
+    "label": "Gave the post-money value",
+    "value": 12.5,
+    "check": "2.5*5",
+    "explain": "Post-money includes the VC's new shares and cash."
+   },
+   {
+    "id": "old-price",
+    "label": "Used the angels' earlier $0.50 price",
+    "value": 1.5,
+    "check": "0.5*3",
+    "explain": "The VC round sets the new price of $2.50."
+   },
+   {
+    "id": "founder-only",
+    "label": "Valued only the founder's shares",
+    "value": 5.0,
+    "check": "2.5*2",
+    "explain": "Pre-money values all 3M shares outstanding before the round."
+   }
+  ],
+  "explanation": "Pre-money = price × shares before = $2.50 × 3M = $7.5M, which is also $12.5M − $5M.",
+  "source": "generated",
+  "ref": "S10 Ex1"
+ },
+ {
+  "id": "q15-021",
+  "concept": "c15-ipo-process",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Wagner, a consumer products firm, plans an IPO. Last year it earned $15 million on revenue of $325 million, and it will have 20 million shares outstanding after the IPO. Recent IPOs in its industry were priced at an average P/E of 21.2 and an average price/revenue ratio of 0.9. Estimate Wagner's IPO price per share using the P/E ratio ($).",
+  "answer": 15.9,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "21.2*15/20",
+  "steps": [
+   {
+    "label": "Market value = 21.2 × $15M ($ million)",
+    "value": 318.0,
+    "check": "21.2*15",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Price = $318M ÷ 20M shares",
+    "value": 15.9,
+    "check": "21.2*15/20",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Equity value = P/E × earnings = 21.2 × $15M = $318M",
+   "Price = $318M ÷ 20M shares = $15.90"
+  ],
+  "keystrokes": [
+   "21.2 × 15 = 318",
+   "÷ 20 = 15.90"
+  ],
+  "errors": [
+   {
+    "id": "pe-on-revenue",
+    "label": "Applied the P/E to revenue",
+    "value": 344.5,
+    "check": "21.2*325/20",
+    "explain": "A P/E multiplies earnings, not revenue."
+   },
+   {
+    "id": "no-shares",
+    "label": "Stopped at total value",
+    "value": 318.0,
+    "check": "21.2*15",
+    "explain": "$318M is the whole company; divide by 20M shares."
+   }
+  ],
+  "explanation": "Comparables: 21.2 × $15M = $318M for 20M shares, $15.90 per share.",
+  "source": "official",
+  "ref": "S10 Ex 14.2"
+ },
+ {
+  "id": "q15-022",
+  "concept": "c15-ipo-process",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Wagner, a consumer products firm, plans an IPO. Last year it earned $15 million on revenue of $325 million, and it will have 20 million shares outstanding after the IPO. Recent IPOs in its industry were priced at an average P/E of 21.2 and an average price/revenue ratio of 0.9. Estimate Wagner's IPO price per share using the price/revenue ratio ($).",
+  "answer": 14.63,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "0.9*325/20",
+  "steps": [
+   {
+    "label": "Market value = 0.9 × $325M ($ million)",
+    "value": 292.5,
+    "check": "0.9*325",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Price = $292.5M ÷ 20M shares",
+    "value": 14.62,
+    "check": "0.9*325/20",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Equity value = 0.9 × $325M = $292.5M",
+   "Price = $292.5M ÷ 20M = $14.63 (so a road-show range of about $13 to $17)"
+  ],
+  "keystrokes": [
+   "0.9 × 325 = 292.5",
+   "÷ 20 = 14.625"
+  ],
+  "errors": [
+   {
+    "id": "ratio-on-earnings",
+    "label": "Applied the revenue multiple to earnings",
+    "value": 0.68,
+    "check": "0.9*15/20",
+    "explain": "Price/revenue multiplies revenue."
+   },
+   {
+    "id": "no-shares",
+    "label": "Stopped at total value",
+    "value": 292.5,
+    "check": "0.9*325",
+    "explain": "$292.5M is the whole company; divide by 20M shares."
+   }
+  ],
+  "explanation": "0.9 × $325M = $292.5M, ÷ 20M shares = $14.63; with the P/E estimate of $15.90 the underwriters would take a range of about $13 to $17.",
+  "source": "official",
+  "ref": "S10 Ex 14.2"
+ },
+ {
+  "id": "q15-023",
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Your company has a market capitalization of $1 billion: 100 million shares at $10. You will raise $200 million with a rights issue, sending one right per share. Four rights will buy one new share at $8. Find the number of new shares, the post-issue share price and the value of one right ($).",
+  "answer": 0.4,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.005
+  },
+  "check": "(1200/125-8)/4",
+  "steps": [
+   {
+    "label": "New shares = 100M ÷ 4 (million)",
+    "value": 25.0,
+    "check": "100/4",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Shares after (million)",
+    "value": 125.0,
+    "check": "100+100/4",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Post-issue price = $1,200M ÷ 125M",
+    "value": 9.6,
+    "check": "1200/125",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Value of one right = (9.60 − 8) ÷ 4",
+    "value": 0.4,
+    "check": "(1200/125-8)/4",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "New shares = 100M ÷ 4 = 25M; raises 25M × $8 = $200M",
+   "Post-issue price = ($1,000M + $200M) ÷ 125M = $9.60",
+   "Value of a right = ($9.60 − $8) ÷ 4 = $0.40; a holder ends with $9.60 + $0.40 = $10.00 per original share"
+  ],
+  "keystrokes": [
+   "100 ÷ 4 = 25; 1,200 ÷ 125 = 9.60",
+   "(9.60 − 8) ÷ 4 = 0.40"
+  ],
+  "errors": [
+   {
+    "id": "cum-over-n",
+    "label": "Used (10 − 8) ÷ 4",
+    "value": 0.5,
+    "check": "(10-8)/4",
+    "explain": "Use the post-issue price with N, or the cum price with N + 1."
+   },
+   {
+    "id": "no-new-cash",
+    "label": "Left the $200M out of the post-issue value",
+    "value": 0.0,
+    "check": "(1000/125-8)/4",
+    "explain": "The firm is worth $1.2B after it receives the cash."
+   },
+   {
+    "id": "not-divided",
+    "label": "Did not divide by four rights",
+    "value": 1.6,
+    "check": "1200/125-8",
+    "explain": "$1.60 is the value of the four rights needed for one share."
+   }
+  ],
+  "explanation": "25M new shares take the price to $1.2B ÷ 125M = $9.60, and each right is worth (9.60 − 8)/4 = $0.40.",
+  "source": "official",
+  "ref": "S10 Ex 14.4"
+ },
+ {
+  "id": "q15-024",
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Your company has a market capitalization of $1 billion: 100 million shares at $10. You will raise $200 million with a rights issue, sending one right per share. Five rights will buy two new shares at $5 each. What will the post-issue share price be ($)?",
+  "answer": 8.57,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "1200/140",
+  "steps": [
+   {
+    "label": "New shares = 100M ÷ 5 × 2 (million)",
+    "value": 40.0,
+    "check": "100/5*2",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Cash raised ($ million)",
+    "value": 200.0,
+    "check": "100/5*2*5",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Post-issue price",
+    "value": 8.57,
+    "check": "1200/140",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "New shares = 100M × 2/5 = 40M; raises 40M × $5 = $200M",
+   "Post-issue price = $1,200M ÷ 140M = $8.57"
+  ],
+  "keystrokes": [
+   "100 ÷ 5 × 2 = 40",
+   "1,200 ÷ 140 = 8.5714"
+  ],
+  "errors": [
+   {
+    "id": "one-share-per-five",
+    "label": "Treated it as five rights for one share",
+    "value": 9.17,
+    "check": "(1000+100)/120",
+    "explain": "Five rights buy two shares, so 40M new shares raise the full $200M."
+   },
+   {
+    "id": "no-new-cash",
+    "label": "Left the new cash out",
+    "value": 7.14,
+    "check": "1000/140",
+    "explain": "Add the $200M to the $1B before dividing."
+   },
+   {
+    "id": "no-new-shares",
+    "label": "Left the new shares out",
+    "value": 12.0,
+    "check": "1200/100",
+    "explain": "Divide by all 140M shares after the issue."
+   }
+  ],
+  "explanation": "40M new shares at $5 raise $200M; the price becomes $1.2B ÷ 140M = $8.57.",
+  "source": "official",
+  "ref": "S10 Ex 14.4"
+ },
+ {
+  "id": "q15-025",
+  "concept": "c15-rights-wealth",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Your company has a market capitalization of $1 billion: 100 million shares at $10. You will raise $200 million with a rights issue, sending one right per share. You can require four rights to buy one new share at $8, or five rights to buy two new shares at $5. Which approach raises more money, and which leaves shareholders better off?",
+  "options": [
+   "The $8 offer raises more, as each new share brings in more cash",
+   "The $5 offer raises more, as more new shares are sold",
+   "Both raise $200M, but the $5 offer hurts holders through a bigger price drop",
+   "Both raise $200M, but the $8 offer hurts holders by selling fewer shares",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "Neither offer raises more and neither hurts holders, so no listed statement is right. Case 1: 25M × $8 = $200M; case 2: 40M × $5 = $200M. Holders who exercise end with $10 of value per original share either way: $9.60 + (9.60 − 8)/4 = $10.00, or $8.57 + 2 × (8.57 − 5)/5 = $10.00. The bigger price drop at $5 is exactly offset by more valuable rights.",
+  "source": "official",
+  "ref": "S10 Ex 14.4"
+ },
+ {
+  "id": "q15-026",
+  "concept": "c15-issue-costs",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A company raises $200 million with a seasoned equity offering. Underwriting fees amount to 5% of the proceeds. What is the direct cost of the fees? Answer in $ million.",
+  "answer": 10,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "0.05*200",
+  "steps": [
+   {
+    "label": "Fees = 5% × $200M ($ million)",
+    "value": 10.0,
+    "check": "0.05*200",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Underwriting fees = 0.05 × $200M = $10M (the seminar slide prints '$1 million', a slip)",
+   "Add the announcement price drop for the total cost of the SEO"
+  ],
+  "keystrokes": [
+   "0.05 × 200 = 10"
+  ],
+  "errors": [
+   {
+    "id": "decimal-slip",
+    "label": "Slipped a decimal place",
+    "value": 1.0,
+    "check": "0.05*200/10",
+    "explain": "5% of $200M is $10M; the seminar slide's '$1 million' is an arithmetic slip."
+   },
+   {
+    "id": "grossed-up",
+    "label": "Grossed the issue up",
+    "value": 10.53,
+    "check": "200/0.95-200",
+    "explain": "That answers a different question: the extra needed to net $200M after fees."
+   }
+  ],
+  "explanation": "Direct cost = 5% × $200M = $10M.",
+  "source": "official",
+  "ref": "S10 s18"
+ },
+ {
+  "id": "q15-027",
+  "concept": "c15-issue-costs",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "ABC Brewery issues $30 million (face value) of straight bonds with a 6% coupon at an original issue discount of 2%. It also pays underwriting fees of 2.5% of the face value. What are the net proceeds? Answer in $ million.",
+  "answer": 28.65,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.005
+  },
+  "check": "30*(1-0.02)-30*0.025",
+  "steps": [
+   {
+    "label": "Received after the discount ($ million)",
+    "value": 29.4,
+    "check": "30*(1-0.02)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Fees = 2.5% of face ($ million)",
+    "value": 0.75,
+    "check": "30*0.025",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Net proceeds ($ million)",
+    "value": 28.65,
+    "check": "30*(1-0.02)-30*0.025",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Amount received after the discount = $30M × 0.98 = $29.4M",
+   "Fees = $30M × 0.025 = $0.75M",
+   "Net proceeds = $29.4M − $0.75M = $28.65M"
+  ],
+  "keystrokes": [
+   "30 × 0.98 = 29.4",
+   "30 × 0.025 = 0.75",
+   "29.4 − 0.75 = 28.65"
+  ],
+  "errors": [
+   {
+    "id": "ignored-discount",
+    "label": "Ignored the issue discount",
+    "value": 29.25,
+    "check": "30-30*0.025",
+    "explain": "The bonds sell 2% below face."
+   },
+   {
+    "id": "ignored-fees",
+    "label": "Ignored the fees",
+    "value": 29.4,
+    "check": "30*0.98",
+    "explain": "The 2.5% fee comes out of the proceeds."
+   },
+   {
+    "id": "fee-on-price",
+    "label": "Charged the fee on the discounted price",
+    "value": 28.665,
+    "check": "30*0.98*0.975",
+    "explain": "The fee is 2.5% of the face value."
+   }
+  ],
+  "explanation": "Net proceeds = face × (1 − discount) − fee × face = 29.4 − 0.75 = $28.65M; the 6% coupon does not affect the proceeds.",
+  "source": "official",
+  "ref": "S10 Ex2"
+ },
+ {
+  "id": "q15-028",
+  "concept": "c15-embedded-options",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Hertz's 2005 junk bonds were callable. Why would a firm such as Hertz issue bonds with a call feature?",
+  "options": [
+   "So it can sell the bonds for more than identical non-callable bonds",
+   "So it can pay a lower coupon than on identical non-callable bonds",
+   "So bondholders can sell the bonds back if Hertz's rating drops",
+   "So the bonds qualify for an investment-grade credit rating",
+   "So it can refinance cheaply if rates fall or its credit improves"
+  ],
+  "answer": 4,
+  "explanation": "The call option belongs to the issuer: if rates fall or Hertz's credit improves after the buyout, it can redeem the expensive junk bonds and refinance, or escape restrictive covenants. Because investors give up value, a callable bond sells for less (or needs a higher coupon) than a non-callable one, and letting holders sell back would be a put, not a call.",
+  "source": "official",
+  "ref": "S10 Ex4"
+ },
+ {
+  "id": "q15-029",
+  "concept": "c15-embedded-options",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Investors know Hertz can call its bonds whenever that suits Hertz. Why would anyone buy callable bonds?",
+  "options": [
+   "The call price is above face value, so callable bonds are worth more",
+   "They are paid for the call with a higher coupon or a lower price",
+   "Callable bonds carry less interest rate risk, so they need no compensation",
+   "The call feature protects them against a cut in Hertz's credit rating"
+  ],
+  "answer": 1,
+  "explanation": "Seminar: investors pay less for a callable bond than for an otherwise identical non-callable bond, so the issuer must pay a higher coupon or accept lower proceeds. That compensation is what makes the bonds attractive. The call premium above face does not make up for losing the bond exactly when it is most valuable to the holder.",
+  "source": "official",
+  "ref": "S10 Ex4"
+ },
+ {
+  "id": "q15-030",
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "When Twitter went public, its stock closed more than 72% above the offer price on the first day of trading. Who wins and who loses because of IPO underpricing?",
+  "options": [
+   "The firm wins, since its shares are now worth more; the underwriter loses",
+   "First-day buyers in the market win; investors allotted at the offer lose",
+   "Allotted investors win; the firm's pre-IPO owners lose",
+   "Nobody loses: it is a transfer from the underwriter to investors",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Investors who got shares at the offer price capture the first-day jump. The issuing firm sold its shares too cheaply, so its pre-IPO owners bear the money left on the table, an indirect cost of going public. The underwriter loses nothing; it bought the shares at a discount to the offer price.",
+  "source": "official",
+  "ref": "S10 s13"
+ },
+ {
+  "id": "q15-031",
+  "concept": "c15-credit-quality",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "In December 2005 Hertz sold three junk tranches at par: a senior dollar note (8.875%), a senior euro note (7.875%) and a senior subordinated dollar note (10.5%). Which tranche had the lowest seniority, and why does it also have the highest yield?",
+  "options": [
+   "Senior subordinated note: paid after the senior notes in default",
+   "Senior dollar note: as the largest tranche it must pay the most",
+   "Senior euro note: currency risk makes it the most junior claim",
+   "None differ: all three have the same S&P rating of B, so equal rank"
+  ],
+  "answer": 0,
+  "explanation": "Subordinated debt is paid only after the senior claims, so it carries more default risk and needs a higher yield (10.5% here, and Moody's rated it lower, B3 against B1). Size and currency do not set seniority, and having the same S&P letter grade does not make the claims equal in priority.",
+  "source": "official",
+  "ref": "S10 Ex3"
+ }
+]

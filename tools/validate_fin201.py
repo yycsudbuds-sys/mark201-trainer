@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Validate and merge FIN 201 chapter content parts (kb/FIN201_CONTENT_SPEC.md).
 
-Usage: python tools/validate_fin201.py NN   (NN = 08..13)
+Usage: python tools/validate_fin201.py NN [course]   (NN = 08..13 for fin201; course fin201f takes its own chapters:
+       01 05 06 07 14 15 16 24 25 26, with the meta as the inventory)
 Merges content/fin201/parts/chNN_meta.json + chNN_q*.json into content/fin201/chNN.json, checks schema,
 coverage, and recomputes every numeric `check` expression. Exit code 1 on errors.
 """
@@ -60,17 +61,22 @@ def within(value, target, tol):
     return ok
 
 
+COURSE = "fin201"
+# FIN 201 Final (fin201f): new chapters only. Chapters 8-13 come from content/fin201 at build time.
+F_MIN_PER_CONCEPT = {"01": 10, "05": 10, "06": 10, "07": 10, "26": 10}   # earlier-part chapters: 20% of the paper between them
+
+
 def main(nn, partial=False):
     """partial=True: schema and arithmetic checks only (no volume/coverage minimums); a missing meta is
     replaced by the fixed inventory so question writers can validate before the meta exists."""
     errors, warnings = [], []
-    parts = os.path.join(ROOT, "content", "fin201", "parts")
+    parts = os.path.join(ROOT, "content", COURSE, "parts")
     meta_path = os.path.join(parts, f"ch{nn}_meta.json")
     if not os.path.exists(meta_path):
         if not partial:
             print(f"ERROR: missing {meta_path}")
             return 1
-        inv0 = INVENTORY.get(nn, {})
+        inv0 = INVENTORY.get(nn, {}) if COURSE == "fin201" else {}
         meta = {"chapter": int(nn), "title": f"Chapter {int(nn)}", "topics": [{"id": t, "order": i + 1, "title": t, "summary": "pending", "concepts": c} for i, (t, c) in enumerate(inv0.items())],
                 "concepts": [{"id": c, "topic": t, "term": c, "definition": "pending", "explain": "pending", "example": "pending", "contrast": "pending", "trap": "pending", "mnemonic": "", "formula": "", "given": False, "archetypes": [], "weight": 2, "figure": None} for t, cs in inv0.items() for c in cs],
                 "activities": [], "formulas": [{"id": "pending", "name": "pending", "formula": "", "given": True, "concepts": [], "when": "", "trap": ""}]}
@@ -104,7 +110,7 @@ def main(nn, partial=False):
         return 1
 
     chap = meta["chapter"]
-    inv = INVENTORY.get(nn, {})
+    inv = INVENTORY.get(nn, {}) if COURSE == "fin201" else {}
     cids = {}
     for c in meta["concepts"]:
         cid = c.get("id", "?")
@@ -343,8 +349,9 @@ def main(nn, partial=False):
             if qs:
                 print(f"  {cid}: {len(qs)} questions, angles {sorted(angles)}, numeric {len(numeric)}, mc-calc {len(mc_calc)}")
             continue
-        if len(qs) < 12:
-            errors.append(f"concept {cid}: only {len(qs)} questions (need >=12)")
+        need_c = 12 if COURSE == "fin201" else F_MIN_PER_CONCEPT.get(nn, 12)
+        if len(qs) < need_c:
+            errors.append(f"concept {cid}: only {len(qs)} questions (need >={need_c})")
         if len(angles) < 5:
             errors.append(f"concept {cid}: only {len(angles)} angles {sorted(angles)} (need >=5)")
         if "identify" not in angles:
@@ -358,7 +365,7 @@ def main(nn, partial=False):
                 errors.append(f"concept {cid}: has archetypes {c['archetypes']} but only {len(numeric)} numeric/multistep questions (need >=3)")
             if len(mc_calc) < 2:
                 errors.append(f"concept {cid}: needs >=2 MC calc questions with error-library distractors (has {len(mc_calc)})")
-    need = MIN_PER_CHAPTER.get(nn, 150)
+    need = MIN_PER_CHAPTER.get(nn, 150) if COURSE == "fin201" else 0
     if len(questions) < need and not partial:
         errors.append(f"only {len(questions)} questions (need >={need})")
     if aota > 4:
@@ -373,11 +380,11 @@ def main(nn, partial=False):
     if errors:
         print(f"FAILED with {len(errors)} errors")
         return 1
-    if partial:
+    if partial and "--preview" not in sys.argv:
         print("OK (partial: schema and arithmetic only)")
         return 0
     merged = {"chapter": chap, "title": meta["title"], "topics": sorted(meta["topics"], key=lambda t: t["order"]), "concepts": meta["concepts"], "activities": meta["activities"], "formulas": meta["formulas"], "questions": questions}
-    out = os.path.join(ROOT, "content", "fin201", f"ch{nn}.json")
+    out = os.path.join(ROOT, "content", COURSE, f"ch{nn}.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(merged, fh, ensure_ascii=False, indent=1)
@@ -387,6 +394,8 @@ def main(nn, partial=False):
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if len(args) == 2 and args[1] in ("fin201", "fin201f"):
+        COURSE = args.pop()
     if len(args) != 1 or not re.fullmatch(r"\d{2}", args[0]):
         print(__doc__)
         sys.exit(2)

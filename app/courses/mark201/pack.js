@@ -31,7 +31,7 @@ const PLAN = [
 export const PACK = {
   id: 'mark201',
   math: false,             // prose only: "24/7", "B2B" and "WHERE" must never be typeset as maths
-  title: 'MARK 201',
+  title: 'MARK 201 Midterm',
   name: 'Imperium',
   sub: 'Midterm · Chapters 1, 6–12',
   content: CONTENT,

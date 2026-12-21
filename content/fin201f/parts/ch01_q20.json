@@ -1,0 +1,1113 @@
+[
+ {
+  "id": "q01-2001",
+  "concept": "c01-markets-trading",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "The order book for Glenmore Brewing Ltd. shows asks of $18.40 for 300 shares, $18.45 for 500 shares and $18.55 for 900 shares. You place a market order to buy 1,000 shares. What is the total cost of the purchase? Answer in $.",
+  "answer": 18455.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "300*18.40+500*18.45+200*18.55",
+  "steps": [
+   {
+    "label": "Fill at $18.40 (300 shares)",
+    "value": 5520.0,
+    "check": "300*18.40",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Fill at $18.45 (500 shares)",
+    "value": 9225.0,
+    "check": "500*18.45",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Fill at $18.55 (remaining 200 shares)",
+    "value": 3710.0,
+    "check": "200*18.55",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Total cost",
+    "value": 18455.0,
+    "check": "300*18.40+500*18.45+200*18.55",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "A market buy walks up the asks from the lowest",
+   "300 × 18.40 = 5,520.00",
+   "500 × 18.45 = 9,225.00",
+   "Remaining 1,000 − 800 = 200 shares × 18.55 = 3,710.00",
+   "Total = 5,520 + 9,225 + 3,710 = $18,455.00"
+  ],
+  "keystrokes": [
+   "300 × 18.40 = 5520",
+   "500 × 18.45 = 9225 (+ gives 14745)",
+   "200 × 18.55 = 3710 (+ gives 18455)"
+  ],
+  "errors": [
+   {
+    "id": "all-at-best-ask",
+    "label": "Filled all 1,000 shares at the best ask",
+    "value": 18400.0,
+    "check": "1000*18.40",
+    "explain": "The best ask has only 300 shares; the rest of the order must be filled at the higher asks."
+   },
+   {
+    "id": "all-at-worst-ask",
+    "label": "Filled all 1,000 shares at the highest ask",
+    "value": 18550.0,
+    "check": "1000*18.55",
+    "explain": "Only the last 200 shares reach the $18.55 ask."
+   },
+   {
+    "id": "simple-average-price",
+    "label": "Averaged the three asks without weighting by shares",
+    "value": 18466.67,
+    "check": "1000*(18.40+18.45+18.55)/3",
+    "explain": "Each ask must be weighted by the number of shares filled at it."
+   }
+  ],
+  "explanation": "A market buy order takes the lowest ask first and then moves up the book as each level is exhausted: 300 at $18.40, 500 at $18.45 and the last 200 at $18.55 cost $18,455.00. Using only the best ask ignores the price impact of a large order.",
+  "source": "generated",
+  "ref": "L01 s42 (ORDERBOOK)"
+ },
+ {
+  "id": "q01-2002",
+  "concept": "c01-markets-trading",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "The order book for Kestrel Rail Ltd. shows a best ask of $52.30 and bids of $52.10 for 400 shares, $52.00 for 500 shares and $51.80 for 800 shares. You place a market order to sell 1,200 shares. What average price per share do you receive? Answer in $ per share.",
+  "answer": 51.98,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(400*52.10+500*52.00+300*51.80)/1200",
+  "steps": [
+   {
+    "label": "Proceeds at the three bids",
+    "value": 62380.0,
+    "check": "400*52.10+500*52.00+300*51.80",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Average price per share",
+    "value": 51.98,
+    "check": "(400*52.10+500*52.00+300*51.80)/1200",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "A market sell hits the highest bid first and moves down the bids",
+   "400 × 52.10 = 20,840; 500 × 52.00 = 26,000; remaining 300 × 51.80 = 15,540",
+   "Proceeds = 62,380",
+   "Average = 62,380 / 1,200 = $51.98 per share"
+  ],
+  "keystrokes": [
+   "400 × 52.10 + 500 × 52.00 + 300 × 51.80 = 62380",
+   "÷ 1200 = 51.9833"
+  ],
+  "errors": [
+   {
+    "id": "best-bid-for-all",
+    "label": "Used the best bid for every share",
+    "value": 52.1,
+    "check": "52.10",
+    "explain": "Only 400 shares can be sold at $52.10; the rest go to lower bids."
+   },
+   {
+    "id": "midpoint-price",
+    "label": "Used the midpoint of the best bid and best ask",
+    "value": 52.2,
+    "check": "(52.10+52.30)/2",
+    "explain": "The midpoint is not a price at which anyone trades; a market sell executes at bids."
+   },
+   {
+    "id": "lowest-bid-for-all",
+    "label": "Used the lowest bid reached for every share",
+    "value": 51.8,
+    "check": "51.80",
+    "explain": "Only 300 shares are filled at $51.80."
+   }
+  ],
+  "explanation": "A market sell order executes against the highest bids in turn: 400 at $52.10, 500 at $52.00 and 300 at $51.80 give $62,380, or $51.98 per share on average. The ask side of the book plays no part in a sale.",
+  "source": "generated",
+  "ref": "L01 s42 (ORDERBOOK)"
+ },
+ {
+  "id": "q01-2003",
+  "concept": "c01-markets-trading",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "The order book for Birchwood Foods Ltd. shows asks of $33.10 for 200 shares and $33.20 for 700 shares, and bids of $32.90 for 300 shares and $32.75 for 600 shares. A trader buys 600 shares with a market order and, immediately after, sells the same 600 shares with a market order. How much money does the round trip cost her? Answer in $.",
+  "answer": 205.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(200*33.10+400*33.20)-(300*32.90+300*32.75)",
+  "steps": [
+   {
+    "label": "Cost of the market buy of 600 shares",
+    "value": 19900.0,
+    "check": "200*33.10+400*33.20",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Proceeds of the market sell of 600 shares",
+    "value": 19695.0,
+    "check": "300*32.90+300*32.75",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Round-trip cost = buy cost − sale proceeds",
+    "value": 205.0,
+    "check": "(200*33.10+400*33.20)-(300*32.90+300*32.75)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Buy: 200 × 33.10 + 400 × 33.20 = 6,620 + 13,280 = 19,900",
+   "Sell: 300 × 32.90 + 300 × 32.75 = 9,870 + 9,825 = 19,695",
+   "Round-trip cost = 19,900 − 19,695 = $205"
+  ],
+  "keystrokes": [
+   "200 × 33.10 + 400 × 33.20 = 19900",
+   "300 × 32.90 + 300 × 32.75 = 19695",
+   "19900 − 19695 = 205"
+  ],
+  "errors": [
+   {
+    "id": "best-quotes-only",
+    "label": "Used only the best bid and best ask",
+    "value": 120.0,
+    "check": "600*(33.10-32.90)",
+    "explain": "The order is bigger than the best quotes, so it also trades at the next levels."
+   },
+   {
+    "id": "buy-cost-only",
+    "label": "Reported only the cost of the purchase",
+    "value": 19900.0,
+    "check": "200*33.10+400*33.20",
+    "explain": "The cost of the round trip is the purchase cost less what the sale brings back."
+   },
+   {
+    "id": "sale-proceeds-only",
+    "label": "Reported only the proceeds of the sale",
+    "value": 19695.0,
+    "check": "300*32.90+300*32.75",
+    "explain": "The round-trip cost is the difference between what she paid and what she received."
+   }
+  ],
+  "explanation": "She pays the asks to buy and receives the bids to sell, so the round trip costs the bid-ask spread plus the price impact of walking through the book: 19,900 − 19,695 = $205. Using only the best quotes understates it ($120).",
+  "source": "generated",
+  "ref": "L01 s42 (ORDERBOOK)"
+ },
+ {
+  "id": "q01-2004",
+  "concept": "c01-markets-trading",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "The order book for Ravenscroft Steel Ltd. shows asks of $12.30 for 250 shares, $12.40 for 300 shares and $12.60 for 600 shares. What does a market order to buy 700 shares cost in total?",
+  "options": [
+   "$8,610",
+   "$8,703",
+   "$8,685",
+   "$8,820",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "A market buy takes the lowest ask first: 250 × 12.30 = 3,075, then 300 × 12.40 = 3,720, then the last 150 × 12.60 = 1,890, for $8,685. Filling everything at the best ask ($8,610) ignores that only 250 shares are offered there; filling everything at the highest ask or at an unweighted average of the three asks are the other tempting shortcuts.",
+  "source": "generated",
+  "ref": "L01 s42 (ORDERBOOK)"
+ },
+ {
+  "id": "q01-2005",
+  "concept": "c01-markets-trading",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "The order book for Tamarind Pharma Ltd. shows a best ask of $76.35 and bids of $76.20 for 150 shares, $76.10 for 200 shares and $75.90 for 500 shares. How much does a market order to sell 400 shares bring in?",
+  "options": [
+   "$30,480",
+   "$30,445",
+   "$30,360",
+   "$30,540"
+  ],
+  "answer": 1,
+  "explanation": "A market sell hits the highest bids in turn: 150 × 76.20 = 11,430, 200 × 76.10 = 15,220 and 50 × 75.90 = 3,795, for $30,445. Pricing all 400 shares at the best bid overstates the proceeds, pricing them at the lowest bid reached understates them, and the ask is the price a market buy would pay, not a seller.",
+  "source": "generated",
+  "ref": "L01 s42 (ORDERBOOK)"
+ },
+ {
+  "id": "q01-2006",
+  "concept": "c01-markets-trading",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "After two more dealers began quoting Elkwater Pharma Ltd., the gap between its best bid and best ask narrowed from $0.12 to $0.02. What does this most directly suggest?",
+  "options": [
+   "Immediate trading costs less, so the market is more liquid",
+   "The share price is now certain to rise over the next year ahead",
+   "The company will receive more money from its original share issue",
+   "Limit orders are no longer needed to trade the shares",
+   "The company's earnings have improved compared with last quarter"
+  ],
+  "answer": 0,
+  "explanation": "The bid-ask spread is the cost of buying and selling immediately, so a narrower spread means a cheaper, more liquid market. It says nothing about the direction of the price or about earnings, and the issuer's proceeds were fixed in the primary market when the shares were first sold.",
+  "source": "generated",
+  "ref": "L01 s42"
+ },
+ {
+  "id": "q01-2007",
+  "concept": "c01-markets-trading",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following statements about orders in a stock exchange's order book is NOT correct?",
+  "options": [
+   "A limit order to sell at $30 will not fill unless a buyer pays $30 or more",
+   "A limit order can sit in the order book without ever being executed",
+   "Bids in the order book are limit orders to buy the stock at stated prices",
+   "A market sell order guarantees the price the seller receives",
+   "A market buy order is filled at the lowest ask and then at higher asks if needed"
+  ],
+  "answer": 3,
+  "explanation": "A market order guarantees immediate execution but not the price: a market sell is filled at the highest bid and then at lower bids as the book is used up. The other statements are right: limit orders set a price and may never fill, and bids are limit orders to buy.",
+  "source": "generated",
+  "ref": "L01 s42"
+ },
+ {
+  "id": "q01-2008",
+  "concept": "c01-markets-trading",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does a market maker quote an ask price above its bid price for the same stock?",
+  "options": [
+   "Exchange rules require every ask to exceed the bid by at least one per cent",
+   "It ensures that all limit orders in the book are executed at once",
+   "The gap pays it for supplying immediacy and carrying inventory risk",
+   "Buyers always value the share more highly than sellers do",
+   "The gap is paid to the company whose shares are being traded"
+  ],
+  "answer": 2,
+  "explanation": "A market maker buys at its bid and sells at its ask, standing ready to trade at any time and holding inventory whose price may move against it; the spread is its pay for that service. There is no fixed one-per-cent rule, the spread does not guarantee fills, and the issuing company receives nothing from secondary-market trades.",
+  "source": "generated",
+  "ref": "L01 s42-45"
+ },
+ {
+  "id": "q01-2011",
+  "concept": "c01-law-of-one-price",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Birchwood Energy shares trade at $27.80 on one exchange and at $27.95 on a second exchange at the same moment. Each trade costs $0.04 per share. What riskless profit can an arbitrageur make by buying and selling 5,000 shares? Answer in $.",
+  "answer": 350.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "5000*(27.95-27.80-2*0.04)",
+  "steps": [
+   {
+    "label": "Gross gap per share",
+    "value": 0.15,
+    "check": "27.95-27.80",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Costs per share (buy and sell)",
+    "value": 0.08,
+    "check": "2*0.04",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Net profit on 5,000 shares",
+    "value": 350.0,
+    "check": "5000*(27.95-27.80-2*0.04)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Buy 5,000 at $27.80 and sell 5,000 at $27.95 at the same time",
+   "Gross gap = 27.95 − 27.80 = $0.15 per share",
+   "Costs = 0.04 on the purchase + 0.04 on the sale = $0.08 per share",
+   "Profit = 5,000 × (0.15 − 0.08) = 5,000 × 0.07 = $350"
+  ],
+  "keystrokes": [
+   "27.95 − 27.80 − 0.08 = 0.07",
+   "× 5000 = 350"
+  ],
+  "errors": [
+   {
+    "id": "no-costs",
+    "label": "Ignored the trading costs",
+    "value": 750.0,
+    "check": "5000*(27.95-27.80)",
+    "explain": "Costs are paid on both legs and come off the profit."
+   },
+   {
+    "id": "one-leg-cost",
+    "label": "Deducted the cost on only one leg",
+    "value": 550.0,
+    "check": "5000*(27.95-27.80-0.04)",
+    "explain": "There are two trades, so the cost is incurred twice."
+   },
+   {
+    "id": "per-unit-only",
+    "label": "Reported the profit per share only",
+    "value": 0.07,
+    "check": "27.95-27.80-2*0.04",
+    "explain": "Multiply the net gap per share by the 5,000 shares traded."
+   }
+  ],
+  "explanation": "Arbitrage buys at the low price and sells at the high price simultaneously. Net of $0.08 of costs per share the gap is $0.07, so 5,000 shares earn $350 with no risk. The gap also shows that the law of one price is failing between the two markets.",
+  "source": "generated",
+  "ref": "L02A s6"
+ },
+ {
+  "id": "q01-2012",
+  "concept": "c01-law-of-one-price",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Risk-free security Y pays $2,000 in one year and trades at $1,880. Risk-free security X pays $500 in one year, with the same timing, and trades at $455. An arbitrageur sells 1 unit of Y and buys 4 units of X. What riskless profit does she make today? Answer in $.",
+  "answer": 60,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "1880-4*455",
+  "steps": [
+   {
+    "label": "Price of Y per $500 of payoff (fair price of X)",
+    "value": 470.0,
+    "check": "1880/4",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Price of 4 units of X",
+    "value": 1820,
+    "check": "4*455",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Profit today = sale of Y − cost of 4 X",
+    "value": 60,
+    "check": "1880-4*455",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "4 units of X pay 4 × 500 = $2,000 in one year, exactly the payoff of 1 unit of Y",
+   "By the law of one price, X should cost 1,880/4 = $470",
+   "Sell Y for $1,880; buy 4 X for 4 × 455 = $1,820",
+   "Profit today = 1,880 − 1,820 = $60; the payoffs cancel in one year"
+  ],
+  "keystrokes": [
+   "4 × 455 = 1820",
+   "1880 − 1820 = 60"
+  ],
+  "errors": [
+   {
+    "id": "per-unit-only",
+    "label": "Gave the gap per unit of X only",
+    "value": 15,
+    "check": "470-455",
+    "explain": "The package is 4 units of X against 1 unit of Y, so multiply the gap by 4."
+   },
+   {
+    "id": "wrong-direction",
+    "label": "Bought Y and sold X",
+    "value": -60,
+    "check": "4*455-1880",
+    "explain": "X is the cheap leg and Y the dear leg: buy X, sell Y."
+   },
+   {
+    "id": "payoff-not-price",
+    "label": "Compared the payoffs instead of the prices",
+    "value": 120,
+    "check": "2000-1880",
+    "explain": "The payoffs are equal by construction; the profit is the price difference today."
+   }
+  ],
+  "explanation": "Four units of X replicate Y's payoff exactly, so they should cost the same today. They cost $1,820 against $1,880, so selling Y and buying X locks in $60 now and nothing is owed later, because the one-year payoffs cancel. That is arbitrage, not a forecast.",
+  "source": "generated",
+  "ref": "L02A s6"
+ },
+ {
+  "id": "q01-2013",
+  "concept": "c01-law-of-one-price",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A share is quoted at $48.20 on one exchange and $48.55 on another at the same moment. A flat commission of $40 is charged on each trade. What riskless profit does buying 800 shares at the low price and selling 800 at the high price produce?",
+  "options": [
+   "$280",
+   "$240",
+   "$360",
+   "$160",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "Gross gain = 800 × 0.35 = $280; two commissions of $40 cost $80, leaving $200. Since $200 is not among the choices the answer is none of the above. $280 ignores costs, $240 deducts only one commission, and $360 adds the costs instead of subtracting them.",
+  "source": "generated",
+  "ref": "L02A s6"
+ },
+ {
+  "id": "q01-2014",
+  "concept": "c01-law-of-one-price",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "A trader sees a risk-free one-year note paying $1,000 quoted at $952 in Calgary and $948 in Montreal. She buys in Montreal and simultaneously sells in Calgary, without any view on where prices will move. What is this strategy?",
+  "options": [
+   "Speculation on rising prices",
+   "Arbitrage",
+   "Hedging an existing exposure",
+   "A limit order strategy",
+   "Market making in the note"
+  ],
+  "answer": 1,
+  "explanation": "Buying where an identical payoff is cheap and selling where it is dear at the same time locks in a riskless $4 per note, which is arbitrage. Speculation needs a view on future prices and bears risk, hedging reduces an exposure the trader already holds, and market makers earn the spread by standing ready to trade, not from a price gap between markets.",
+  "source": "generated",
+  "ref": "L02A s5"
+ },
+ {
+  "id": "q01-2015",
+  "concept": "c01-law-of-one-price",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which of the following is arbitrage rather than speculation?",
+  "options": [
+   "Buying gold at $3,098 in one market and selling at $3,105 in another",
+   "Buying a stock because next quarter's earnings should beat the forecasts",
+   "Selling short an index because the economy seems likely to slow down",
+   "Buying the cheaper of two similar stocks hoping that it catches up later",
+   "Holding a bond because interest rates may fall over the next year"
+  ],
+  "answer": 0,
+  "explanation": "Arbitrage locks in a profit with no risk and no forecast by trading the same thing at two prices at the same moment. The other strategies depend on a view about the future (earnings, the economy, convergence, interest rates) and can lose money, so they are speculation even when the idea seems sound.",
+  "source": "generated",
+  "ref": "L02A s5-6"
+ },
+ {
+  "id": "q01-2016",
+  "concept": "c01-law-of-one-price",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Two bonds promise the same payments, but one issuer is more likely to default and its bond trades at a lower price. Why is this not a violation of the law of one price?",
+  "options": [
+   "Similar payoffs and similar risks are needed, and the risks differ",
+   "The law of one price applies only to shares, never to bonds",
+   "Arbitrageurs cannot buy bonds; they can only sell them short",
+   "The two bonds mature on different days, so their prices must be equal",
+   "Prices are only compared after the markets have become efficient"
+  ],
+  "answer": 0,
+  "explanation": "The law of one price says instruments with similar payoffs and risks should have the same price. Equal promised payments are not equal risk: the default risk justifies a lower price for the riskier bond, and no arbitrage exists because the two are not the same investment.",
+  "source": "generated",
+  "ref": "L02A s6"
+ },
+ {
+  "id": "q01-2017",
+  "concept": "c01-law-of-one-price",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "For several minutes a share is quoted at $20.00 on one exchange and $20.12 on another, and nobody exploits the gap. Short selling is not allowed on the dearer exchange and each trade costs $0.10. What does this tell us?",
+  "options": [
+   "The law of one price has now been proven false for all shares here",
+   "Arbitrage is not possible, so the law of one price need not hold",
+   "The market is efficient, because the two prices differ only slightly",
+   "Arbitrage would still earn a riskless $0.12 per share",
+   "The two shares must carry different risks despite the same company"
+  ],
+  "answer": 1,
+  "explanation": "The law of one price holds only in markets where arbitrage is possible. Selling where the price is $20.12 would need a short sale, which is banned there, and in any case the two trades cost $0.20 against a $0.12 gap, so no riskless profit exists and nothing forces the prices together. Efficiency is about how fast mispricing disappears, not about the size of a gap.",
+  "source": "generated",
+  "ref": "L02A s6 (official q6 logic)"
+ },
+ {
+  "id": "q01-2018",
+  "concept": "c01-law-of-one-price",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "All of the following are features of an arbitrage EXCEPT:",
+  "options": [
+   "It exploits a mispricing between similar assets",
+   "The profit is riskless once both trades are made",
+   "It needs no net investment of the arbitrageur's own money",
+   "It requires a forecast of how prices will change",
+   "Its buying and selling pushes the prices back together"
+  ],
+  "answer": 3,
+  "explanation": "A true arbitrage needs no view on the future: the profit is locked in by trading cheap and dear versions of the same payoff together. A strategy that depends on a forecast is speculation. Arbitrage trading also creates the price pressure that restores the law of one price.",
+  "source": "generated",
+  "ref": "L02A s5-6"
+ },
+ {
+  "id": "q01-2021",
+  "concept": "c01-rate-vocabulary",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "In the lecture's vocabulary, the discount rate is the rate used to:",
+  "options": [
+   "Grow a present sum forward to a larger future amount and date",
+   "Value future cash flows today by going backward in time",
+   "Set the fixed cash payment that a bond promises each period",
+   "Measure the profit an investor has earned on past investments"
+  ],
+  "answer": 1,
+  "explanation": "The discount rate is the interest rate applied backward in time: PV = FV/(1 + R)^N. The same number applied forward is the interest rate; the fixed payment printed on a bond is set by the coupon rate, which is a different thing.",
+  "source": "generated",
+  "ref": "L02A s16"
+ },
+ {
+  "id": "q01-2022",
+  "concept": "c01-rate-vocabulary",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A pension fund says it needs at least 9% per annum from corporate bonds before it will hold them. From the fund's own viewpoint this 9% is best called the:",
+  "options": [
+   "Cost of capital to the issuer",
+   "Coupon rate printed on the bond",
+   "Required rate of return",
+   "Dividend payout ratio of the firm",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The investor's viewpoint calls the rate the required rate of return. The same 9% is the cost of capital from the borrower's viewpoint, and neither is the coupon rate, which is a contract term that fixes the cash payments.",
+  "source": "generated",
+  "ref": "L02A s16"
+ },
+ {
+  "id": "q01-2023",
+  "concept": "c01-rate-vocabulary",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why is the return investors require on a firm's bonds the same number as the firm's before-tax cost of that debt capital?",
+  "options": [
+   "What investors must earn is what the firm must pay to borrow",
+   "The coupon rate is set equal to both by the bond contract itself",
+   "Regulators fix the two rates to be equal by law for every issue",
+   "The firm's cost is lower because investors pay the corporate tax",
+   "The two numbers are only equal when a bond sells at its face value"
+  ],
+  "answer": 0,
+  "explanation": "One party's return is the other party's cost: the money the investor must earn is the money the firm must pay out, so the two are the same rate seen from opposite viewpoints. No law or contract term forces them to match, and the equality does not depend on the price of the bond relative to face value. (Later, in the cost of capital chapter, the firm's cost of debt is reduced for the interest tax deduction: after-tax cost = R_D × (1 − T); that is why this stem says before tax.)",
+  "source": "generated",
+  "ref": "L02A s16"
+ },
+ {
+  "id": "q01-2024",
+  "concept": "c01-rate-vocabulary",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A firm will receive $5,300 in one year. Using a discount rate of 6% per annum, what is the present value of that amount?",
+  "options": [
+   "$4,982.00",
+   "$5,618.00",
+   "$5,300.00",
+   "$5,247.52",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "PV = 5,300/1.06 = $5,000.00, which is not listed. $4,982.00 comes from a store-style subtractive discount (5,300 × 0.94), $5,618.00 compounds forward as if 6% were an interest rate applied to the future sum, and $5,300.00 ignores discounting altogether.",
+  "source": "generated",
+  "ref": "L02A s16"
+ },
+ {
+  "id": "q01-2025",
+  "concept": "c01-rate-vocabulary",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "All of the following are names the lecture gives to one underlying rate, seen from different viewpoints, EXCEPT:",
+  "options": [
+   "Interest rate",
+   "Discount rate",
+   "Required rate of return",
+   "Cost of capital",
+   "Coupon rate"
+  ],
+  "answer": 4,
+  "explanation": "The interest rate (forward), discount rate (backward), required rate of return (investor) and cost of capital (borrower) describe one rate. The coupon rate is a different thing: a fixed term of the bond contract that sets the cash coupons, which need not equal the market rate.",
+  "source": "generated",
+  "ref": "L02A s16"
+ },
+ {
+  "id": "q01-2026",
+  "concept": "c01-rate-vocabulary",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Dunmore Freight Ltd.'s debt carries a cost of capital of 5.2% per annum, while Ironwood Marine Ltd.'s debt carries 8.9% per annum. What is the most reasonable reading?",
+  "options": [
+   "Ironwood's lenders receive a lower coupon than Dunmore's lenders",
+   "Investors see Ironwood's debt as riskier and demand more return",
+   "Dunmore's debt must be larger in dollars than Ironwood's debt",
+   "Ironwood has the larger cost of capital because it issued earlier",
+   "Ironwood's bonds are cheaper to the firm in dollar interest terms"
+  ],
+  "answer": 1,
+  "explanation": "Cost of capital is a percentage, and a riskier issue has a higher one because investors require more return for bearing more risk. It does not tell us the dollar size of the debt, the order of issue or the dollar interest, which also depends on the amount borrowed.",
+  "source": "generated",
+  "ref": "L02A s16"
+ },
+ {
+  "id": "q01-2027",
+  "concept": "c01-rate-vocabulary",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How does discounting in time value of money differ from a store discount of, say, 20%?",
+  "options": [
+   "TVM multiplies by (1 − R); a store discount divides by (1 + d)",
+   "They are the same calculation with different names",
+   "TVM adds the rate to the amount, a store discount subtracts it from the rate",
+   "TVM divides by (1 + R); a store discount multiplies by (1 − d)",
+   "TVM applies only to loans, a store discount only to goods"
+  ],
+  "answer": 3,
+  "explanation": "Discounting in time value of money is additive interest: PV = FV/(1 + R), so $120 due in a year at 20% is worth 120/1.20 = $100 today. A store discount is subtractive: 20% off $120 gives 120 × 0.80 = $96. The two give different answers for the same percentage.",
+  "source": "generated",
+  "ref": "L02A s16"
+ },
+ {
+  "id": "q01-2028",
+  "concept": "c01-rate-vocabulary",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "You deposit $2,000 today and want to know what it will be worth in three years. Of the lecture's four names for one rate, which one goes with moving a sum forward in time like this?",
+  "options": [
+   "Interest rate",
+   "Discount rate",
+   "Required rate of return",
+   "Cost of capital",
+   "Coupon rate on a bond"
+  ],
+  "answer": 0,
+  "explanation": "Going forward in time the rate is called the interest rate: FV = PV(1 + R)^N. The same rate going backward in time is the discount rate; required rate of return and cost of capital are the names for the investor's and the borrower's viewpoints, and the coupon rate is not one of the four names at all.",
+  "source": "generated",
+  "ref": "L02A s16"
+ },
+ {
+  "id": "q01-2029",
+  "concept": "c01-rate-vocabulary",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "A one-year bond has a face value of $1,000 and a 4% annual coupon rate. Investors currently require 6% per annum. Which value is the price of the bond today?",
+  "options": [
+   "$1,000.00",
+   "$943.40",
+   "$981.13",
+   "$1,102.40",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "The cash flows are the coupon (0.04 × 1,000 = $40) plus the face value, $1,040 in one year, discounted at the market rate of 6%, the discount rate: 1,040/1.06 = $981.13. Discounting at the 4% coupon rate gives $1,000.00; leaving out the coupon gives $943.40; and compounding forward instead of discounting gives $1,102.40.",
+  "source": "generated",
+  "ref": "L02A s16; L03 coupon vs discount rate"
+ },
+ {
+  "id": "q01-2031",
+  "concept": "c01-ratios-profit-leverage",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Sable Ridge Ltd. has EBIT of $1,200,000 and interest expense of $480,000. Its EBIT is expected to rise by 6%. By what percentage should its earnings before tax rise? Answer in %.",
+  "answer": 10.0,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "6*1200000/(1200000-480000)",
+  "steps": [
+   {
+    "label": "Degree of financial leverage = EBIT/(EBIT − interest)",
+    "value": 1.67,
+    "check": "1200000/(1200000-480000)",
+    "unit": "x",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Percentage rise in earnings before tax = DFL × 6%",
+    "value": 10.0,
+    "check": "6*1200000/(1200000-480000)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "DFL = EBIT/(EBIT − interest) = 1,200,000/(1,200,000 − 480,000) = 1,200,000/720,000 = 1.6667",
+   "Rise in pre-tax earnings = DFL × rise in EBIT = 1.6667 × 6% = 10.0%",
+   "Check: EBIT rises to 1,272,000, so EBT rises from 720,000 to 792,000, which is +10.0%"
+  ],
+  "keystrokes": [
+   "1200000 ÷ (1200000 − 480000) = 1.6667",
+   "× 6 = 10.00"
+  ],
+  "errors": [
+   {
+    "id": "ignored-leverage",
+    "label": "Gave the same 6% as EBIT",
+    "value": 6,
+    "check": "6",
+    "explain": "Fixed interest magnifies the change in earnings after interest."
+   },
+   {
+    "id": "ebit-over-interest",
+    "label": "Used EBIT/interest (2.5) as the multiplier",
+    "value": 15.0,
+    "check": "6*1200000/480000",
+    "explain": "DFL divides EBIT by EBIT minus interest, not by interest alone."
+   },
+   {
+    "id": "inverted-ratio",
+    "label": "Inverted the ratio",
+    "value": 3.6,
+    "check": "6*(1200000-480000)/1200000",
+    "explain": "The multiplier is above 1: earnings after interest move by more than EBIT."
+   }
+  ],
+  "explanation": "Fixed interest makes earnings after interest move by more than EBIT. DFL = 1,200,000/720,000 = 1.6667, so a 6% rise in EBIT raises earnings before tax by about 10.0%. Dividing by interest alone overstates the effect.",
+  "source": "generated",
+  "ref": "L01 s54 DFL"
+ },
+ {
+  "id": "q01-2032",
+  "concept": "c01-ratios-profit-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Aspen Ltd. has a degree of financial leverage of 1.2 and Birch Ltd. has 2.4. The two firms have identical EBIT, and EBIT falls by 10% at both. What happens to their earnings before tax?",
+  "options": [
+   "Both fall by 10%, because EBIT fell by 10% for both firms",
+   "Aspen's fall by about 24% and Birch's by about 12%",
+   "Aspen's fall by about 12% and Birch's by about 24%",
+   "Aspen's fall by about 8.3% and Birch's by about 4.2%",
+   "Aspen's fall by about 10% and Birch's by about 20%"
+  ],
+  "answer": 2,
+  "explanation": "The percentage change in earnings before tax is DFL times the percentage change in EBIT: 1.2 × 10% = 12% and 2.4 × 10% = 24%. Higher leverage magnifies a fall as well as a rise. Dividing by DFL (8.3% and 4.2%) or swapping the two firms reverses the logic.",
+  "source": "generated",
+  "ref": "L01 s54 DFL"
+ },
+ {
+  "id": "q01-2033",
+  "concept": "c01-ratios-profit-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why is a firm's interest cover on an EBITDA basis never smaller than its cover on an EBIT basis?",
+  "options": [
+   "It adds back depreciation and amortization, never negative",
+   "It subtracts the tax paid from earnings before dividing by interest",
+   "It uses net income instead of EBIT as the top of the ratio",
+   "It divides by after-tax interest rather than by interest",
+   "It counts only the interest that was actually paid out in cash"
+  ],
+  "answer": 0,
+  "explanation": "EBITDA is EBIT plus depreciation and amortization, non-cash charges that are never negative, so EBITDA is at least EBIT and the EBITDA cover is at least as large. That is why the professor asks you to say which earnings figure is used. Neither version uses net income or after-tax interest.",
+  "source": "generated",
+  "ref": "L01 s53 TIE"
+ },
+ {
+  "id": "q01-2034",
+  "concept": "c01-ratios-profit-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "Over two years Cobalt Ridge Ltd.'s gross margin fell from 38% to 33%, while its operating margin stayed at 20%. What must have happened?",
+  "options": [
+   "Cost of goods sold fell as a share of sales over the two years",
+   "Interest expense fell as a share of the firm's sales over time",
+   "Sales fell by about five per cent over the whole two years",
+   "Operating expenses fell by about five points of sales",
+   "Net income grew faster than the firm's sales over these years"
+  ],
+  "answer": 3,
+  "explanation": "Gross profit less operating expenses equals operating income. If gross margin dropped five points but operating margin did not move, operating expenses (everything between gross profit and EBIT) must have shrunk by about five points of sales. Falling cost of goods sold would raise gross margin, and interest sits below operating income so it cannot explain the gap.",
+  "source": "generated",
+  "ref": "L01 s49-54"
+ },
+ {
+  "id": "q01-2041",
+  "concept": "c01-statements-cash-flow",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Which financial statement reports a firm's assets, liabilities and owners' equity at one point in time?",
+  "options": [
+   "The income statement over the year",
+   "The statement of cash flows over the year",
+   "The balance sheet",
+   "The schedule of dividends paid out"
+  ],
+  "answer": 2,
+  "explanation": "The balance sheet (statement of financial position) is a snapshot of what the firm owns, what it owes and the owners' residual claim on a date. The income statement and the cash flow statement cover a period of time.",
+  "source": "generated",
+  "ref": "L01 s46-48"
+ },
+ {
+  "id": "q01-2042",
+  "concept": "c01-statements-cash-flow",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "An accountant lists a firm's sales, cost of goods sold, depreciation, interest and taxes for the year and ends with net income. Which statement is she preparing?",
+  "options": [
+   "The income statement",
+   "The balance sheet at year end",
+   "The statement of cash flows",
+   "The statement of retained dividends and shares outstanding"
+  ],
+  "answer": 0,
+  "explanation": "Revenues less costs over a period, ending in net income, make up the income statement (statement of comprehensive income). A balance sheet lists assets and claims on one date, and a cash flow statement tracks cash receipts and payments, so depreciation as a deduction would not appear there as a cash item.",
+  "source": "generated",
+  "ref": "L01 s46-48"
+ },
+ {
+  "id": "q01-2051",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Cirrus Hardware Ltd. has sales of $8,400,000, cost of goods sold of $5,600,000, average inventory of $700,000, year-end receivables of $920,000 and year-end payables of $560,000. Using 365 days, what is its cash conversion cycle? Answer in days.",
+  "answer": 49.1,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "(365*700000/5600000)+(920000/(8400000/365))-(560000/(5600000/365))",
+  "steps": [
+   {
+    "label": "Inventory period = 365 × average inventory / COGS",
+    "value": 45.63,
+    "check": "365*700000/5600000",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Receivables period = AR/(sales/365)",
+    "value": 39.98,
+    "check": "920000/(8400000/365)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Payables period = AP/(COGS/365)",
+    "value": 36.5,
+    "check": "560000/(5600000/365)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Cash conversion cycle",
+    "value": 49.1,
+    "check": "(365*700000/5600000)+(920000/(8400000/365))-(560000/(5600000/365))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Inventory period = 700,000/(5,600,000/365) = 45.63 days",
+   "Receivables period = 920,000/(8,400,000/365) = 39.98 days",
+   "Payables period = 560,000/(5,600,000/365) = 36.50 days",
+   "CCC = 45.63 + 39.98 − 36.50 = 49.10 days"
+  ],
+  "keystrokes": [
+   "700000 ÷ 5600000 × 365 = 45.625",
+   "920000 ÷ 8400000 × 365 = 39.976",
+   "560000 ÷ 5600000 × 365 = 36.5",
+   "45.625 + 39.976 − 36.5 = 49.10"
+  ],
+  "errors": [
+   {
+    "id": "forgot-payables",
+    "label": "Left out the payables period",
+    "value": 85.6,
+    "check": "(365*700000/5600000)+(920000/(8400000/365))",
+    "explain": "Suppliers' credit shortens the cycle: subtract the payables period."
+   },
+   {
+    "id": "added-payables",
+    "label": "Added the payables period",
+    "value": 122.1,
+    "check": "(365*700000/5600000)+(920000/(8400000/365))+(560000/(5600000/365))",
+    "explain": "The payables period is subtracted, not added."
+   },
+   {
+    "id": "sales-for-cogs",
+    "label": "Used sales instead of COGS for the inventory period",
+    "value": 33.89,
+    "check": "365*700000/8400000+(920000/(8400000/365))-(560000/(5600000/365))",
+    "explain": "Inventory and payables relate to cost of goods sold, not to sales."
+   }
+  ],
+  "explanation": "The cash conversion cycle is the inventory period plus the receivables period minus the payables period: 45.63 + 39.98 − 36.50 = 49.10 days. It measures how long cash is tied up between paying suppliers and collecting from customers.",
+  "source": "generated",
+  "ref": "L01 s52 CCC"
+ },
+ {
+  "id": "q01-2052",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Alder Bay Ltd. has sales of $14,600,000, net fixed assets of $9,200,000 and total assets of $17,500,000. What is its fixed asset turnover? Answer in times per year, to two decimals.",
+  "answer": 1.59,
+  "unit": "x",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "14600000/9200000",
+  "steps": [
+   {
+    "label": "Fixed asset turnover = sales / fixed assets",
+    "value": 1.59,
+    "check": "14600000/9200000",
+    "unit": "x",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Fixed asset turnover = sales / net fixed assets",
+   "= 14,600,000 / 9,200,000 = 1.59 times per year"
+  ],
+  "keystrokes": [
+   "14600000 ÷ 9200000 = 1.5870"
+  ],
+  "errors": [
+   {
+    "id": "total-for-fixed",
+    "label": "Divided by total assets (total asset turnover)",
+    "value": 0.83,
+    "check": "14600000/17500000",
+    "explain": "The fixed asset version uses fixed assets only in the denominator."
+   },
+   {
+    "id": "inverted-ratio",
+    "label": "Inverted the ratio",
+    "value": 0.63,
+    "check": "9200000/14600000",
+    "explain": "Turnover is sales per dollar of assets, not assets per dollar of sales."
+   }
+  ],
+  "explanation": "Fixed asset turnover is sales divided by fixed assets: 14.6/9.2 = 1.59 times per year, meaning each dollar of fixed assets supports $1.59 of sales. Dividing by total assets gives total asset turnover (0.83), a different ratio.",
+  "source": "generated",
+  "ref": "L01 s51"
+ }
+]

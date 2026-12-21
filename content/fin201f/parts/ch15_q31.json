@@ -1,0 +1,672 @@
+[
+ {
+  "concept": "c15-embedded-options",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A callable bond sells for $95.50 while an otherwise identical non-callable bond sells for $100. The $4.50 gap is best interpreted as:",
+  "options": [
+   "a discount for the bond's conversion feature",
+   "the cost of the issuer's call option",
+   "a premium for the holder's right to put the bond",
+   "the present value of the sinking fund",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Buyers pay less because the issuer can call away a bond they want to keep once rates fall. The gap prices the issuer's option, and the issuer pays for it with lower proceeds or a higher coupon.",
+  "source": "generated",
+  "ref": "L10 s47",
+  "id": "q15-3041"
+ },
+ {
+  "concept": "c15-embedded-options",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "When is an issuer most likely to exercise a call option on its bond?",
+  "options": [
+   "When market rates have risen sharply",
+   "When the firm's credit rating is falling",
+   "When the bond trades well below its call price",
+   "When rates fall or its credit improves"
+  ],
+  "answer": 3,
+  "explanation": "The issuer calls to refinance at lower cost or to escape restrictive covenants. If rates rise or credit worsens, the old bond is the cheaper debt, so the issuer leaves it outstanding.",
+  "source": "generated",
+  "ref": "S10 Ex4",
+  "id": "q15-3042"
+ },
+ {
+  "concept": "c15-embedded-options",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A premium bond has a yield to maturity of 4.9% and a yield to call of 4.1% (assuming a call at the earliest call date). What is its yield to worst?",
+  "options": [
+   "4.1%",
+   "4.9%",
+   "4.5%",
+   "0.8%",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Yield to worst is the lower of yield to call and yield to maturity, a conservative figure for a bond likely to be called. The average and the difference are not quoted yields.",
+  "source": "generated",
+  "ref": "S10 p28",
+  "id": "q15-3043"
+ },
+ {
+  "concept": "c15-embedded-options",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 3,
+  "stem": "Which statement about callable bonds is NOT true?",
+  "options": [
+   "The issuer must pay a higher coupon or accept lower proceeds than on a straight bond",
+   "The bond is worth less than an otherwise identical non-callable bond",
+   "The holder may force redemption at par on a date of its choosing",
+   "Yield to call assumes a call at the earliest call date",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Forcing redemption is a holder option (a put or retractable feature), not a call. The other statements describe the compensation, the value effect and the yield-to-call convention.",
+  "source": "generated",
+  "ref": "L10 s47",
+  "id": "q15-3044"
+ },
+ {
+  "concept": "c15-embedded-options",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "Market yields fall from 7% to 4%. A firm has 7% callable bonds outstanding with a call price just above face. What is the issuer most likely to do?",
+  "options": [
+   "Call the bonds and refinance at the lower rate",
+   "Leave the bonds, since a call is the holder's choice",
+   "Convert the bonds into ordinary shares",
+   "Put the bonds back to holders at par"
+  ],
+  "answer": 0,
+  "explanation": "With rates far below the coupon, calling at close to face and refinancing at 4% saves interest. The option belongs to the issuer; conversion and puts are holder options.",
+  "source": "generated",
+  "ref": "S10 Ex4",
+  "id": "q15-3045"
+ },
+ {
+  "concept": "c15-embedded-options",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "What is the main difference between a call provision and a sinking fund?",
+  "options": [
+   "A call lowers the bond's default risk; a sinking fund is the issuer's optional right",
+   "A call is optional for the issuer; a sinking fund is scheduled",
+   "A sinking fund lowers the bond's value; a call raises it",
+   "They are the same, since both let the issuer buy bonds back at will"
+  ],
+  "answer": 1,
+  "explanation": "A call is optional and lowers the bond's value (the issuer holds the option). A sinking fund is scheduled, supports the bond price and reduces default risk.",
+  "source": "generated",
+  "ref": "L10 s47,51",
+  "id": "q15-3046"
+ },
+ {
+  "concept": "c15-embedded-options",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "A Canada (make-whole) call is less costly to investors than a call at a fixed call price because:",
+  "options": [
+   "it pays holders roughly the bond's value",
+   "it lets the holder choose whether to be repaid",
+   "it pays holders the face value, whatever rates do",
+   "it can only be exercised after the bond matures",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "A make-whole call compensates holders with roughly the bond's value at current rates, so calling does not transfer wealth from them. A fixed-price call can pay less than the bond is worth.",
+  "source": "generated",
+  "ref": "S10 p28",
+  "id": "q15-3047"
+ },
+ {
+  "concept": "c15-embedded-options",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Which pair of bond features gives the HOLDER an option and so raises the bond's value?",
+  "options": [
+   "Callable and puttable",
+   "Callable and sinking fund",
+   "Callable and extendible",
+   "Puttable and retractable",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Put, extendible and retractable features are holder options worth more than a straight bond, while a call is the issuer's option and lowers value. A sinking fund is scheduled retirement, not a holder option.",
+  "source": "generated",
+  "ref": "L10 s47",
+  "id": "q15-3048"
+ },
+ {
+  "concept": "c15-embedded-options",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "Which of the following is an option held by the bondholder?",
+  "options": [
+   "A call at a fixed price",
+   "A Canada (make-whole) call",
+   "A sinking fund",
+   "A call after five years at a premium",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "Every item listed is either an issuer call or a scheduled retirement, so none is a holder option. Holder options are the put, extendible, retractable and conversion features.",
+  "source": "generated",
+  "ref": "L10 s47",
+  "id": "q15-3049"
+ },
+ {
+  "concept": "c15-embedded-options",
+  "also": [],
+  "type": "tf",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "Investors would pay the same price for a callable bond as for an otherwise identical non-callable bond.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "The issuer's call option is valuable to the issuer and costly to the holder, so the callable bond sells for less or pays a higher coupon.",
+  "source": "generated",
+  "ref": "L10 s47",
+  "id": "q15-3050"
+ },
+ {
+  "concept": "c15-hybrids",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Which security can be exchanged by its holder for a fixed number of ordinary shares?",
+  "options": [
+   "A debenture",
+   "A bankers' acceptance",
+   "A convertible bond",
+   "A sinking fund bond"
+  ],
+  "answer": 2,
+  "explanation": "A convertible lets the holder swap the bond for shares at the conversion ratio. Debentures, bankers' acceptances and sinking fund bonds have no such right.",
+  "source": "generated",
+  "ref": "L10 s19",
+  "id": "q15-3051"
+ },
+ {
+  "concept": "c15-hybrids",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "Preference shares are best described as:",
+  "options": [
+   "debt whose interest the firm can deduct from taxable income",
+   "bonds that convert into ordinary shares",
+   "equity with a fixed dividend ahead of ordinary dividends",
+   "shares with the same votes as ordinary shares"
+  ],
+  "answer": 2,
+  "explanation": "Preferred shares are legally equity but behave like debt: a fixed dividend with priority over ordinary dividends, usually no vote, and no tax deduction for the firm.",
+  "source": "generated",
+  "ref": "L10 s26",
+  "id": "q15-3052"
+ },
+ {
+  "concept": "c15-hybrids",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly contrasts a convertible bond with a preference share?",
+  "options": [
+   "Interest is deductible on the convertible, not on preferreds",
+   "Convertible interest is not deductible; preferred dividends are",
+   "Both give the holder a vote at ordinary shareholder meetings",
+   "Missing a preferred dividend is default, but missing coupons is not"
+  ],
+  "answer": 0,
+  "explanation": "A convertible is debt, so its interest is deductible, and a missed coupon is default. Preferred shares are equity: dividends are not deductible and a skipped dividend is not default.",
+  "source": "generated",
+  "ref": "L10 s26",
+  "id": "q15-3053"
+ },
+ {
+  "concept": "c15-hybrids",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why can a firm issue a convertible bond at a lower coupon than a straight bond of the same risk?",
+  "options": [
+   "Convertible holders are paid before senior creditors",
+   "The conversion feature makes the bond callable",
+   "Convertible interest is paid in shares, not cash",
+   "The holder also gets a share option"
+  ],
+  "answer": 3,
+  "explanation": "Investors accept a lower coupon in exchange for the chance to share in rising stock values. They are not given a higher rank, and a convertible is not paid in shares unless it is converted.",
+  "source": "generated",
+  "ref": "L10 s26",
+  "id": "q15-3054"
+ },
+ {
+  "concept": "c15-hybrids",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "The share price is far above the conversion price of a convertible bond. How will the bond most likely trade?",
+  "options": [
+   "Near its straight-bond value",
+   "Near its conversion value",
+   "Near its face value",
+   "At a discount to its straight-bond value"
+  ],
+  "answer": 1,
+  "explanation": "Conversion is then almost certain, so the bond is worth about the shares it can be exchanged for. When the share price is below the conversion price, the straight-bond value dominates.",
+  "source": "generated",
+  "ref": "L10 s26",
+  "id": "q15-3055"
+ },
+ {
+  "concept": "c15-hybrids",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following is NOT true of preference shares?",
+  "options": [
+   "They rank ahead of bonds in liquidation",
+   "Their dividend is usually fixed",
+   "They rank ahead of ordinary shares for dividends",
+   "Their dividends are not tax-deductible to the firm",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Preferred shares rank behind all debt in liquidation. They come before ordinary shares in dividends and liquidation, which is why they are hybrids.",
+  "source": "generated",
+  "ref": "L10 s26",
+  "id": "q15-3056"
+ },
+ {
+  "concept": "c15-hybrids",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A firm skips this year's dividend on its preference shares. Which statement is correct?",
+  "options": [
+   "It is a default that lets bondholders call the bonds",
+   "Not a default, but ordinary dividends must wait",
+   "It must still pay ordinary dividends, which rank first",
+   "Preferred holders may immediately take over the firm",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "Preferred dividends can be skipped without default because they are equity, but they must be paid before any ordinary dividend. Skipped coupons on bonds, in contrast, are a default.",
+  "source": "generated",
+  "ref": "L10 s26",
+  "id": "q15-3057"
+ },
+ {
+  "concept": "c15-hybrids",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "Existing ordinary shareholders often dislike convertible issues. The most direct reason is that conversion:",
+  "options": [
+   "raises the firm's interest payments permanently",
+   "gives bondholders seniority over secured creditors",
+   "lets the bond be called at the firm's choice",
+   "dilutes their ownership by creating new shares"
+  ],
+  "answer": 3,
+  "explanation": "When holders convert, new ordinary shares are issued, so each existing holder owns a smaller fraction. Conversion removes debt from the balance sheet rather than adding interest.",
+  "source": "generated",
+  "ref": "L10 s26",
+  "id": "q15-3058"
+ },
+ {
+  "concept": "c15-hybrids",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "A $1,000 convertible has a conversion price of $50 and its shares trade at $38. A comparable straight bond is worth $900. The convertible is most likely to trade at:",
+  "options": [
+   "about its straight-bond value",
+   "its conversion value of $760",
+   "its conversion value of $1,316",
+   "its face value, because it is a convertible",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "The conversion value is 20 × 38 = $760, below the $900 straight-bond value, so the straight-bond value sets the price while the option adds a little. $1,316 divides the face value by the share price and multiplies by the conversion price (1,000 ÷ 38 × 50). The trap is to price on conversion value regardless.",
+  "source": "generated",
+  "ref": "L10 s26",
+  "id": "q15-3059"
+ },
+ {
+  "concept": "c15-hybrids",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A $1,000 convertible has a conversion price of $40. The shares trade at $47. What is the conversion value of the bond?",
+  "options": [
+   "$1,000",
+   "$1,880",
+   "$1,175",
+   "$851.06",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Ratio = 1,000 / 40 = 25 shares, and conversion value = 25 x 47 = $1,175. Using the share price in the ratio gives $1,000; multiplying the two prices gives $1,880; inverting the price relation gives $851.06.",
+  "source": "generated",
+  "ref": "L10 s26 / bonds s10",
+  "id": "q15-3060"
+ },
+ {
+  "concept": "c15-hybrids",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A $1,000 convertible has a conversion price of $62.50. The shares trade at $70. How many shares does one bond convert into?",
+  "options": [
+   "16 shares",
+   "14.29 shares",
+   "1,120 shares",
+   "0.0625 shares",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "Ratio = face / conversion price = 1,000 / 62.5 = 16. Dividing by the current share price (14.29) is the classic slip, and 1,120 is the conversion value in dollars.",
+  "source": "generated",
+  "ref": "L10 s26 / bonds s10",
+  "id": "q15-3061"
+ },
+ {
+  "concept": "c15-hybrids",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "A $1,000 convertible bond has a conversion price of $32. The shares currently trade at $41. How many ordinary shares does one bond convert into? Answer to two decimals.",
+  "answer": 31.25,
+  "unit": "shares",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "1000/32",
+  "steps": [
+   {
+    "label": "Conversion ratio = face / conversion price",
+    "value": 31.25,
+    "check": "1000/32",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Conversion ratio = face value / conversion price = 1,000 / 32 = 31.25 shares"
+  ],
+  "keystrokes": [
+   "1,000 / 32 = 31.25"
+  ],
+  "errors": [
+   {
+    "id": "ratio-with-share-price",
+    "label": "Divided face by the current share price",
+    "value": 24.39,
+    "check": "1000/41",
+    "explain": "The ratio uses the conversion price fixed in the indenture, not the market price."
+   },
+   {
+    "id": "conversion-value-for-ratio",
+    "label": "Reported the conversion value",
+    "value": 1281.25,
+    "check": "1000/32*41",
+    "explain": "Value = ratio x share price; the question asked only for the ratio."
+   }
+  ],
+  "explanation": "The conversion ratio is face divided by the conversion price: 1,000 / 32 = 31.25 shares.",
+  "source": "generated",
+  "ref": "L10 s26",
+  "id": "q15-3062"
+ },
+ {
+  "concept": "c15-hybrids",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A $1,000 convertible bond has a conversion price of $25. The shares now trade at $31.50. What is the bond's conversion value? Answer in $.",
+  "answer": 1260,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "1000/25*31.5",
+  "steps": [
+   {
+    "label": "Conversion ratio (shares)",
+    "value": 40.0,
+    "check": "1000/25",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Conversion value ($)",
+    "value": 1260.0,
+    "check": "1000/25*31.5",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Conversion ratio = 1,000 / 25 = 40 shares",
+   "Conversion value = 40 x 31.50 = $1,260"
+  ],
+  "keystrokes": [
+   "1,000 / 25 = 40",
+   "x 31.50 = 1,260"
+  ],
+  "errors": [
+   {
+    "id": "ratio-with-share-price",
+    "label": "Used the share price to get the ratio",
+    "value": 1000.0,
+    "check": "1000/31.5*31.5",
+    "explain": "Dividing by the market price and multiplying by it again always returns face value."
+   },
+   {
+    "id": "price-times-price",
+    "label": "Multiplied the conversion price by the share price",
+    "value": 787.5,
+    "check": "25*31.5",
+    "explain": "The ratio is a number of shares: face divided by the conversion price."
+   },
+   {
+    "id": "ratio-as-value",
+    "label": "Gave the number of shares",
+    "value": 40.0,
+    "check": "1000/25",
+    "explain": "Conversion value is in dollars: shares times share price."
+   }
+  ],
+  "explanation": "Conversion value = conversion ratio x share price = 40 x 31.50 = $1,260. Because it is above face, conversion is attractive.",
+  "source": "generated",
+  "ref": "L10 s26",
+  "id": "q15-3063"
+ },
+ {
+  "concept": "c15-hybrids",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A $1,000 convertible has a conversion price of $50. Its shares trade at $57 and a comparable straight bond is worth $910. Find the conversion ratio, the conversion value, and how far the conversion value is above the straight-bond value. Answer the final gap in $.",
+  "answer": 230,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "1000/50*57-910",
+  "steps": [
+   {
+    "label": "Conversion ratio (shares)",
+    "value": 20.0,
+    "check": "1000/50",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Conversion value ($)",
+    "value": 1140.0,
+    "check": "1000/50*57",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Gap over straight-bond value ($)",
+    "value": 230.0,
+    "check": "1000/50*57-910",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Ratio = 1,000 / 50 = 20 shares",
+   "Conversion value = 20 x 57 = $1,140",
+   "Gap = 1,140 - 910 = $230, so the bond should trade near its conversion value"
+  ],
+  "keystrokes": [
+   "1,000 / 50 = 20",
+   "x 57 = 1,140",
+   "- 910 = 230"
+  ],
+  "errors": [
+   {
+    "id": "gap-vs-face",
+    "label": "Compared conversion value with face",
+    "value": 140.0,
+    "check": "1000/50*57-1000",
+    "explain": "The question asks for the gap over the straight-bond value of $910."
+   },
+   {
+    "id": "face-less-straight",
+    "label": "Compared face with straight-bond value",
+    "value": 90.0,
+    "check": "1000-910",
+    "explain": "That ignores the conversion value, which is based on the share price."
+   },
+   {
+    "id": "price-gap-only",
+    "label": "Used share price minus conversion price",
+    "value": 7.0,
+    "check": "57-50",
+    "explain": "That is the gain per share; multiply by 20 shares for the conversion gain over face."
+   }
+  ],
+  "explanation": "Conversion value is $1,140, above the straight-bond value of $910 by $230, so conversion value sets the price and the bond trades close to $1,140.",
+  "source": "generated",
+  "ref": "L10 s26",
+  "id": "q15-3064"
+ },
+ {
+  "concept": "c15-hybrids",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A convertible's conversion price is $45 and its shares trade at $36. By what per cent must the share price rise for the conversion value to equal the bond's face value? Answer in %.",
+  "answer": 25,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "(45/36-1)*100",
+  "steps": [
+   {
+    "label": "Required price relative to today",
+    "value": 1.25,
+    "check": "45/36",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Required rise (%)",
+    "value": 25.0,
+    "check": "(45/36-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "Conversion value equals face when the share price equals the conversion price: $45",
+   "Rise = 45/36 - 1 = 25%"
+  ],
+  "keystrokes": [
+   "45 / 36 = 1.25",
+   "- 1 = 0.25 -> 25%"
+  ],
+  "errors": [
+   {
+    "id": "wrong-base",
+    "label": "Used the conversion price as the base",
+    "value": 20.0,
+    "check": "(45-36)/45*100",
+    "explain": "The percentage rise is measured from the current share price."
+   },
+   {
+    "id": "ratio-not-rise",
+    "label": "Reported the ratio as a percentage",
+    "value": 125.0,
+    "check": "45/36*100",
+    "explain": "45/36 = 125% is the level, not the rise; subtract one."
+   }
+  ],
+  "explanation": "The share price must reach the conversion price, $45, a rise of 45/36 - 1 = 25%.",
+  "source": "generated",
+  "ref": "L10 s26",
+  "id": "q15-3065"
+ }
+]

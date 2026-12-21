@@ -1,0 +1,169 @@
+[
+ {
+  "id": "q15-081",
+  "concept": "c15-dutch-auction",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Tamarack Biotech sells 800,000 shares by uniform price auction. Bids: Aspen Fund 200,000 at $24; Birchwood Capital 100,000 at $22; Cypress Partners 300,000 at $20; Dogwood Trust 400,000 at $20; Elm Advisors 300,000 at $18. Every winning bid is scaled by the ratio of shares offered to shares bid at the offer price or better. How many shares does Birchwood receive?",
+  "answer": 80000,
+  "unit": "shares",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "100000*800000/(200000+100000+300000+400000)",
+  "steps": [
+   {
+    "label": "Offer price (first price where cumulative bids ≥ 800,000)",
+    "value": 20.0,
+    "check": "20",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Shares bid at $20 or better",
+    "value": 1000000,
+    "check": "200000+100000+300000+400000",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Allocation ratio = 800,000 ÷ 1,000,000",
+    "value": 0.8,
+    "check": "800000/(200000+100000+300000+400000)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Birchwood's shares",
+    "value": 80000,
+    "check": "100000*800000/(200000+100000+300000+400000)",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "Cumulative bids: 200,000 at $24; 300,000 at $22; 1,000,000 at $20, which covers 800,000, so the offer price is $20",
+   "Every winner (all bids at $20 or better) pays $20; Elm's $18 bid gets nothing",
+   "Ratio = 800,000 ÷ 1,000,000 = 0.8, so Birchwood gets 0.8 × 100,000 = 80,000 shares"
+  ],
+  "keystrokes": [
+   "200,000 + 100,000 + 300,000 + 400,000 = 1,000,000",
+   "800,000 ÷ 1,000,000 = 0.8; × 100,000 = 80,000"
+  ],
+  "errors": [
+   {
+    "id": "full-bid",
+    "label": "Gave Birchwood its full bid",
+    "value": 100000,
+    "check": "100000",
+    "explain": "Bids at the offer price or better total 1,000,000 for 800,000 shares, so every winning bid is scaled down."
+   },
+   {
+    "id": "counted-losers",
+    "label": "Included the losing $18 bid in the ratio",
+    "value": 61538,
+    "check": "100000*800000/1300000",
+    "explain": "Only bids at $20 or better share the offering."
+   },
+   {
+    "id": "equal-split",
+    "label": "Split the shares equally among the four winners",
+    "value": 200000,
+    "check": "800000/4",
+    "explain": "Allocation is in proportion to the shares bid."
+   }
+  ],
+  "explanation": "This is the textbook's allocation rule: shares offered ÷ shares bid at the offer price or better = 0.8, applied to every winning bid.",
+  "source": "generated",
+  "ref": "TB 15 Dutch auction example"
+ },
+ {
+  "id": "q15-082",
+  "concept": "c15-issue-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Wapiti Air needs $85 million now, but its underwriter suggests raising $95 million in the IPO because more cash will probably be needed soon. What is the strongest argument for the larger IPO?",
+  "options": [
+   "Underwriters charge a lower percentage spread on any IPO above $90 million",
+   "A second offering soon after would bring new costs and a price drop",
+   "A larger IPO is always under-priced less, so less money is left on the table",
+   "The extra $10 million can be paid out as a dividend to the founders",
+   "Raising more always lowers the percentage of the firm the founders sell"
+  ],
+  "answer": 1,
+  "explanation": "Issue costs have a large fixed part and an SEO soon after the IPO would cost another spread, more fees and a likely price drop on the announcement. The cost of raising more now is extra dilution (the founders sell a larger share of the firm) and cash sitting idle until it is needed. No rule ties the spread to a $90 million threshold.",
+  "source": "generated",
+  "ref": "TB 15 Minicase Q2"
+ },
+ {
+  "id": "q15-083",
+  "concept": "c15-ipo-underpricing",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Employees of Wapiti Air own shares through a share purchase plan. They can tender them in the IPO at the offer price, or keep them and sell on the market after listing. What would you advise, based on the evidence on IPOs?",
+  "options": [
+   "Tender them: the offer price is the highest price the shares will reach",
+   "Tender them: the underwriter guarantees the offer price for all shareholders",
+   "Keep and sell later: IPOs are under-priced on average",
+   "Keep them: a lock-up bars employees from tendering in an IPO"
+  ],
+  "answer": 2,
+  "explanation": "IPOs are under-priced on average, so shares sold at the offer price usually fetch less than they will in the market after listing. The catch is that insiders and employees are often subject to a lock-up (about 180 days) that delays selling after the IPO, and the price may fall over that time. The underwriter's firm commitment covers only the shares it buys.",
+  "source": "generated",
+  "ref": "TB 15 Minicase Q4"
+ },
+ {
+  "id": "q15-084",
+  "concept": "c15-seo-reaction",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "The textbook offers several reasons why a firm's share price falls when it announces a new equity issue. Which of these is NOT one of them?",
+  "options": [
+   "Managers may issue when they believe the shares are overvalued",
+   "Issuing shares may reveal the firm has too much debt or too little cash",
+   "Issue costs are substantial and reduce the value of the firm",
+   "A new issue mechanically raises the firm's beta",
+   "The issue may signal that managers expect weaker future results"
+  ],
+  "answer": 3,
+  "explanation": "The textbook's reasons are managerial information (managers sell when shares look overvalued or results look weaker), debt usage (an equity issue may signal too much debt or a cash shortage) and issue costs. An equity issue does not mechanically change beta, and the lecture's main explanation is the information one: adverse selection.",
+  "source": "generated",
+  "ref": "TB 15.6a"
+ },
+ {
+  "id": "q15-085",
+  "concept": "c15-rights-terms",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "A right lets its holder buy a new share from the issuing firm at a fixed subscription price before a set expiry date. Which security does a right most closely resemble?",
+  "options": [
+   "A put option written by the firm",
+   "A share warrant, a kind of call option",
+   "A preference share with a fixed dividend",
+   "A convertible bond",
+   "A bond with a sinking fund"
+  ],
+  "answer": 1,
+  "explanation": "A right is essentially a call option on the firm's shares: the right to buy at a fixed price. Because the firm itself issues it and sells new shares when it is exercised, it most resembles a warrant. A put would be a right to sell, and preference shares, convertibles and sinking-fund bonds are financing securities, not options to buy shares.",
+  "source": "generated",
+  "ref": "TB 15 value of a right"
+ }
+]

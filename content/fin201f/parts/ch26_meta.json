@@ -1,0 +1,959 @@
+{
+ "chapter": 26,
+ "title": "Personal finance and behavioural finance",
+ "topics": [
+  {
+   "id": "t26-1",
+   "order": 1,
+   "title": "Money, financial literacy and human capital",
+   "summary": "The lecture starts with how people think about money and how well they understand it: the four ways to obtain money, cultural attitudes, and the OECD's view of financial literacy. It then introduces your largest asset, human capital: the present value of your future after-tax earnings, valued as a growing annuity and placed on a holistic personal balance sheet.",
+   "concepts": [
+    "c26-money-literacy",
+    "c26-human-capital"
+   ]
+  },
+  {
+   "id": "t26-2",
+   "order": 2,
+   "title": "Planning, budgeting and investing",
+   "summary": "A financial plan looks at your whole situation (debts, income, savings, cash flows, insurance, retirement, estate and tax); a zero-based budget gives every dollar a purpose. Saving exists to spend later, retirement is the switch from human to financial capital, and the asset classes run from defensive cash and bonds to growth assets, ranked by risk in the Ontario Securities Commission handout.",
+   "concepts": [
+    "c26-planning-budgeting",
+    "c26-asset-classes-risk"
+   ]
+  },
+  {
+   "id": "t26-3",
+   "order": 3,
+   "title": "Debt and debt relief",
+   "summary": "Debt shifts consumption from the future to the present. The lecture separates secured from unsecured loans, lists the common fees, joint-liability roles and what a credit file holds, then shows how consolidating expensive unsecured debt cuts interest, and how Alberta's Orderly Payment of Debts program (run by Money Mentors at 5% APR) does this for people who cannot refinance.",
+   "concepts": [
+    "c26-borrowing-basics",
+    "c26-debt-consolidation",
+    "c26-opd"
+   ]
+  },
+  {
+   "id": "t26-4",
+   "order": 4,
+   "title": "Financial decisions: mortgages, the Smith Manoeuvre, insurance and pensions",
+   "summary": "Everyday financial decisions need the fine print read: compare mortgages on compounding, payment frequency, fixed or variable rate, amortization, fees, insurance and prepayment terms. Canadian home-mortgage interest is not tax-deductible, which the Smith Manoeuvre works around with a readvanceable mortgage and HELOC. Life insurance (term or whole), pensions (defined benefit or contribution) and scams complete the picture.",
+   "concepts": [
+    "c26-comparing-mortgages",
+    "c26-smith-manoeuvre",
+    "c26-financial-products"
+   ]
+  },
+  {
+   "id": "t26-5",
+   "order": 5,
+   "title": "Behavioural traits: the biases",
+   "summary": "Behavioural finance studies how reasoning errors affect financial decisions. The lecture sorts ten traits into biases, framing effects and heuristic effects. The five biases are overconfidence (the practice-final answer for over-trading), high self-rating, optimism bias, confirmation bias and herd mentality, each with a tell-tale example from the slides.",
+   "concepts": [
+    "c26-behavioural-finance",
+    "c26-overconfidence",
+    "c26-self-rating-optimism",
+    "c26-confirmation-bias",
+    "c26-herd-mentality"
+   ]
+  },
+  {
+   "id": "t26-6",
+   "order": 6,
+   "title": "Behavioural traits: framing effects and heuristics",
+   "summary": "Framing effects make the decision depend on how a problem is presented: anchoring on a reference price, mental accounting and house money, and prospect theory's loss aversion with its trading symptom, the disposition effect. Heuristic effects are mental shortcuts: gut instinct (the affect heuristic) and the gambler's fallacy.",
+   "concepts": [
+    "c26-anchoring",
+    "c26-mental-accounting",
+    "c26-loss-aversion-disposition",
+    "c26-gut-instinct-affect",
+    "c26-gamblers-fallacy"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "c26-money-literacy",
+   "topic": "t26-1",
+   "term": "Attitudes to money and financial literacy",
+   "definition": "Financial literacy is having the skills and knowledge to make informed and effective decisions about your financial resources; people with higher financial literacy make better financial decisions and manage money better. The lecture's four ways to obtain money are work (time for money), serve, steal and receive (inherit or win).",
+   "explain": "The OECD (Organization for Economic Cooperation and Development, 36 member countries on the slide) recommends that financial education start as early as possible in children's lives and be part of the formal school curriculum. Literacy means the knowledge and attitude to understand money-management basics, carefully compare choices, understand their impact, stay financially stable through life and form your own view on the economy and interest rates. The 2015 G20 OECD toolkit measured it by asking whether people were saving, could face a major expense, had goals, paid bills on time, had a retirement plan, knew product types, knew how long they could last without income, could calculate basic interest and understood that risk and return are linked; the 2023 survey did not include Canada. On attitudes: inheritances in advanced economies reached about 10% of GDP in 2025 (about double the previous century), the 1978 study found lottery winners enjoyed everyday pleasures less than accident victims, and cultures differ (tzedakah 10% to 20% of income, zakat 2.5%, artha = wealth gained honestly).",
+   "example": "Slide figures from the 2015 G20 survey: only 27% of adults (Canada 39%) could both calculate simple interest and recognise compounding over five years; 54% of men but only 43% of women reached the minimum knowledge score; just 15% used independent information or advice to choose a financial product; 22% had borrowed to make ends meet and 37% said their income did not always cover living costs.",
+   "contrast": "Financial literacy (knowledge and attitudes that lead to good decisions) vs financial education (the teaching, which the OECD wants early and in school) vs financial well-being (an outcome score in the 2023 survey, which excluded Canada). Receiving money (inheriting, winning) is a different route from working or serving.",
+   "trap": "Zakat is 2.5% of annual income; tzedakah is 10% to 20%. The 2015 G20 toolkit included Canada, the 2023 survey did not. Winning money did not make people happier in the 1978 study: lottery winners got less pleasure from everyday activities than accident victims. Canadians beat the G20 average on every knowledge item, but compounding was still answered correctly by only 56%.",
+   "mnemonic": "Work, serve, steal, receive: the four doors money comes through.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 1,
+   "figure": {
+    "type": "table",
+    "title": "2015 G20 OECD survey, % answering correctly (slide 15)",
+    "head": [
+     "Knowledge item",
+     "G20 average",
+     "Canada"
+    ],
+    "rows": [
+     [
+      "Time value of money",
+      "53",
+      "57"
+     ],
+     [
+      "Interest paid on a loan",
+      "80",
+      "93"
+     ],
+     [
+      "Interest plus principal",
+      "51",
+      "58"
+     ],
+     [
+      "Compounding over 5 years",
+      "42",
+      "56"
+     ],
+     [
+      "Both simple interest and compounding",
+      "27",
+      "39"
+     ],
+     [
+      "Risk and return",
+      "78",
+      "86"
+     ],
+     [
+      "Definition of inflation",
+      "77",
+      "92"
+     ],
+     [
+      "Diversification",
+      "59",
+      "68"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c26-human-capital",
+   "topic": "t26-1",
+   "term": "Human capital and the holistic personal balance sheet",
+   "definition": "Human capital is our ability to produce cash in the future: the present value of future after-tax earnings. The professor values it as a growing annuity, HC = S(1 − T)/(R − g) × [1 − ((1 + g)/(1 + R))^N], with S the first year's salary, T the tax rate, g salary growth, R the discount rate and N years of work.",
+   "explain": "Like an office block that produces rent, or a gold mine or oil well, human capital has a present value now even though its cash arrives over many years, and even in your 40s to 60s it is probably your most valuable asset. A plain net-worth balance sheet (bank accounts, traded stocks, savings bonds, pension accounts, car, business less credit cards, student loans, consumer loans, mortgages) can be negative for a student, yet a student is not bankrupt the way a firm with negative net assets is: the holistic personal balance sheet adds human capital and implicit financial capital (pension plans) to assets, and estimated hidden liabilities (future health expenses) to liabilities. Milevsky's view follows: while young and building human capital, spending more than you earn is rational; in peak-earning middle and later years, save at much higher rates.",
+   "example": "Lecture: 45 years of work, first salary $65,000, growth 3%, tax 30%, discount 5%. After-tax first cash flow = 65,000 × 0.70 = $45,500; 45,500/(0.05 − 0.03) = $2,275,000; (1.03/1.05)^45 = 0.420879; HC = 2,275,000 × (1 − 0.420879) = $1,317,502, about 20 times the starting salary.",
+   "contrast": "Human capital (PV of future earnings) vs explicit financial capital (bank accounts, shares) vs implicit financial capital (pension plans). Net worth counts only visible assets and debts; the holistic sheet adds human capital and hidden liabilities. A growing annuity (finite N) is not a growing perpetuity: dropping the bracket gives $2,275,000 instead of $1,317,502.",
+   "trap": "Use after-tax salary: forgetting (1 − T) inflates the value by 1/(1 − T). The first salary is CF1 (end of year 1): do not grow it once more. Keep (1 + g)/(1 + R) unrounded before raising it to N. Milevsky's estimates at age 25: physician $2.7M, lawyer $2.1M, civil engineer $1.4M, plumber $960,000, baker $520,000; even at 65 the remaining value can be $150,000 to $500,000.",
+   "mnemonic": "You are a gold mine: value the ore before you dig it.",
+   "formula": "HC = S(1 − T)/(R − g) × [1 − ((1 + g)/(1 + R))^N]",
+   "given": true,
+   "archetypes": [
+    "HUMANCAP"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Holistic personal balance sheet (slide 26)",
+    "head": [
+     "Assets",
+     "Liabilities"
+    ],
+    "rows": [
+     [
+      "Explicit financial capital (bank accounts, shares)",
+      "Visible debts and liabilities (car loan, student loan)"
+     ],
+     [
+      "Implicit financial capital (pension plans)",
+      "Estimated hidden liabilities (future health expenses)"
+     ],
+     [
+      "Human capital (PV of future earnings)",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c26-planning-budgeting",
+   "topic": "t26-2",
+   "term": "Financial planning, budgeting and saving for retirement",
+   "definition": "A financial plan looks at your overall financial situation (debts, income, savings and cash flows) and also considers insurance to protect assets, retirement and estate planning, and tax strategy. A budget estimates income and expenditure over time; a zero-based budget allocates whatever is left over (for example into a saving plan) so that the balance is zero.",
+   "explain": "The planning process has seven steps: establish your current situation; set goals for 5, 10 and more years; analyse assets, liabilities, cash flows, insurance, investments and tax strategies; identify choices and alternatives; evaluate the alternatives; develop an action plan; act on it, then re-evaluate and revise. An investment is an asset acquired to generate income and/or capital appreciation (retirement plans, mutual funds, properties, share portfolios), and the only purpose of investing is to be able to spend it later, so 'how much is enough' depends on how long you expect to live, how long you will be retired and how much you need each year. Retirement is the point when you start drawing on your financial capital instead of your human capital.",
+   "example": "Monthly take-home pay $3,800. Rent $1,350 + food $520 + transport $310 + phone and internet $140 + student-loan payment $260 + other $480 = $3,060, leaving $740. A zero-based budget assigns the $740 too, say $500 to a retirement saving plan and $240 to an emergency fund, so income minus all allocations is exactly $0.",
+   "contrast": "Financial plan (the whole situation, including insurance, retirement, estate and tax) vs budget (income and spending over time). A zero-based budget does not mean zero spending or zero saving: every dollar is given a purpose so nothing is left unallocated. Saving is a means, not the goal: you invest to spend later.",
+   "trap": "The process starts with your current situation, not with choosing investments, and it ends by re-evaluating and revising, not with the action. Retirement is defined by the switch from human capital to financial capital, not by a fixed age.",
+   "mnemonic": "Zero-based: every dollar gets a job.",
+   "formula": "Zero-based budget: income − expenses − allocations to saving = 0",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": {
+    "type": "list",
+    "title": "Financial planning process (slide 40)",
+    "items": [
+     "1. What is your current financial situation?",
+     "2. What are your goals in 5 years, 10 years, ...?",
+     "3. Analyse assets, liabilities, cash flows, insurance, investments, tax strategies",
+     "4. Identify choices and alternative courses of action",
+     "5. Evaluate the alternatives",
+     "6. Develop an action plan",
+     "7. Action it, then re-evaluate and revise"
+    ]
+   }
+  },
+  {
+   "id": "c26-asset-classes-risk",
+   "topic": "t26-2",
+   "term": "Asset classes and risk by asset class",
+   "definition": "An asset class is a group of investments with similar risk and return characteristics. The lecture splits them into defensive assets (cash such as bank deposits; fixed interest such as bonds and debentures) and growth assets (property, alternative investments such as infrastructure, private equity and hedge funds, and shares). The Ontario Securities Commission handout ranks five classes from highest to lowest risk and potential return: real estate, foreign stocks, Canadian stocks, bonds, cash.",
+   "explain": "Investing in different asset classes is one way to diversify; as portfolio risk rises, so does the potential return, together with a greater chance of losing money. Risk and return drivers: real estate (ownership, interest rates, rents, gain or loss on sale), foreign stocks (ownership, foreign profits, exchange rates, foreign investment risk), Canadian stocks (ownership, Canadian profits, favourable tax treatment of dividends), bonds (rights of a creditor, interest rates, issuer creditworthiness, duration, reinvestment risk, inflation), cash (rights of a creditor, interest rates, inflation). Every class diversifies; stocks and real estate generate return and protect against inflation; foreign stocks add currency exposure; bonds and cash give income and protect capital; cash is also a cushion for unexpected expenses and a reserve for unexpected opportunities.",
+   "example": "Cash includes bank deposits, GICs, treasury bills, commercial paper and bankers' acceptances. T-bills count as risk-free for practical purposes, and deposits and GICs are risk-free to the extent CDIC insures them; commercial paper still carries the issuer's credit risk. So a Government of Canada T-bill sits at the bottom of the ladder and a REIT at the top.",
+   "contrast": "Defensive assets (cash, fixed interest: income and capital protection) vs growth assets (property, alternatives, shares: return and inflation protection). Canadian vs foreign stocks: only foreign stocks bring exchange-rate risk and currency exposure; only Canadian stocks get the favourable dividend tax treatment. Rights of a creditor (bonds, cash) vs risks and rewards of ownership (stocks, real estate).",
+   "trap": "In the OSC handout real estate (for example REITs), not foreign stocks, is the highest-risk class. Protection against inflation is a role of growth assets, while inflation is a risk driver for bonds and cash. Robert G. Allen: few people became millionaires by investing in savings accounts.",
+   "mnemonic": "Down the ladder: Real estate, Foreign, Canadian, Bonds, Cash.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Risk by asset class (OSC handout, highest risk first)",
+    "head": [
+     "Asset class",
+     "Risk/return drivers",
+     "Role in portfolio"
+    ],
+    "rows": [
+     [
+      "Real estate (e.g. REITs)",
+      "Ownership; interest rates; rents; gain/loss on sale",
+      "Diversification; return; inflation protection"
+     ],
+     [
+      "Foreign stocks",
+      "Ownership; foreign profits; exchange rates; foreign investment risk",
+      "Diversification; return; inflation protection; currency exposure"
+     ],
+     [
+      "Canadian stocks",
+      "Ownership; Canadian profits; favourable dividend tax",
+      "Diversification; return; inflation protection"
+     ],
+     [
+      "Bonds",
+      "Creditor rights; interest rates; creditworthiness; duration; reinvestment risk; inflation",
+      "Diversification; income; capital protection"
+     ],
+     [
+      "Cash",
+      "Creditor rights; interest rates; inflation",
+      "Diversification; income; capital protection; cushion; reserve for opportunities"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c26-borrowing-basics",
+   "topic": "t26-3",
+   "term": "Borrowing: purpose, secured vs unsecured loans, fees, joint liability and credit files",
+   "definition": "The purpose of personal debt is consumption smoothing: shifting cash from the future to the present (borrow now, repay later), which is logical because most people expect to be better off in the future. A secured loan is backed by security the borrower offers and usually carries a lower rate (home mortgage, maybe a car loan); an unsecured loan is generally for a small amount at a higher rate (student loans, personal loans).",
+   "explain": "The lecture's loan types are payday loans, interest-free loans, credit cards, store cards, consumer leases, rent to buy, car loans, personal loans, home mortgage loans and consolidation loans. Common fees are monthly account fees, late payment fees, missed payment fees, over-credit-limit fees, establishment fees and refinancing fees. Joint liability: co-borrowers are jointly responsible, guarantors are responsible if you do not pay, and you are responsible for any additional cardholders. Credit files are kept by credit reporting agencies and are available to credit providers; they hold your personal details, when you applied for credit and the amounts, payment defaults and disappearances, generally cover 5 to 7 years, and you can get a copy if you ask.",
+   "example": "Maya guarantees her brother's $8,000 car loan. While he pays, she owes nothing; when he stops, the lender turns to her, because a guarantor is responsible if the borrower does not pay. Had she signed as a co-borrower she would have been jointly responsible from the start. Any late payments he makes appear on his credit file, which generally covers 5 to 7 years.",
+   "contrast": "Secured (security pledged, lower rate, e.g. a mortgage) vs unsecured (no security, higher rate, small amounts, e.g. student and personal loans, credit cards). Co-borrower (jointly responsible all along) vs guarantor (responsible only if the borrower fails to pay) vs additional cardholder (the main cardholder answers for their spending).",
+   "trap": "The slide lists student loans as unsecured and a car loan only as 'maybe' secured. A credit file generally covers 5 to 7 years, while a bankruptcy stays on a credit report for typically 6 to 14 years. Consumption smoothing moves money from the future to the present, not the other way. Polonius's 'neither a borrower nor a lender be': a loan to a friend often loses both the money and the friend.",
+   "mnemonic": "Security buys a lower rate.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c26-debt-consolidation",
+   "topic": "t26-3",
+   "term": "Debt consolidation and the overall interest rate",
+   "definition": "Debt consolidation replaces several debts with one loan at a lower rate. The overall rate you are paying is the balance-weighted average, total annual interest ÷ total balance = Σ(B_i × r_i)/ΣB_i, and the annual saving is the old total interest minus the total balance × the new effective annual rate.",
+   "explain": "In the lecture example a homeowner owes two credit cards, a car loan, a personal loan and a mortgage; the interest totals $11,248.50 a year, an overall 5.89%, more than double the mortgage interest. Refinancing everything on to the 3.4% mortgage would cost $6,494, saving $4,754.50, but it turns the unsecured credit-card and personal-loan debt into debt secured on the home. A renter has only the $41,000 of non-mortgage debt costing about 15% ($6,148.50 a year); consolidating it at 5% APR with monthly payments (5.116% EAR) cuts the interest to $2,097.64. The lecture treats the quoted rates as EARs for simplicity.",
+   "example": "Lecture renter: 15,000 × 19.99% + 6,000 × 21.50% + 12,000 × 8.3% + 8,000 × 10.8% = 2,998.50 + 1,290 + 996 + 864 = $6,148.50 on $41,000, so 14.996% ≈ 15.00%. New EAR = (1 + 0.05/12)^12 − 1 = 5.116190%; new interest = 41,000 × 0.0511619 = $2,097.64; saving = 6,148.50 − 2,097.64 = $4,050.86 a year.",
+   "contrast": "Balance-weighted average (correct) vs the simple average of the quoted rates (wrong whenever balances differ: 15.15% instead of 15.00% here). Consolidating on to a mortgage (secured refinancing, needs home equity) vs the OPD program (consolidation of unsecured debt at a guaranteed rate, with creditor protection).",
+   "trap": "Convert an APR to an EAR before multiplying by the balance: 5% APR with monthly compounding is 5.116% EAR, so the interest is $2,097.64, not $2,050. The saving is the old interest minus the new interest, not the new interest itself. The slide prints $6,148.00 and a saving of $4,320.36; the correct figures are $6,148.50 and $4,050.86.",
+   "mnemonic": "Weight each rate by its balance, then compare EARs.",
+   "formula": "Overall rate = Σ(B_i × r_i)/ΣB_i;  saving = Σ(B_i × r_i) − ΣB_i × EAR_new;  EAR = (1 + APR/M)^M − 1",
+   "given": false,
+   "archetypes": [
+    "CONSOL"
+   ],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Lecture example (rates treated as EARs)",
+    "head": [
+     "Balance",
+     "Source",
+     "Rate",
+     "Interest p.a."
+    ],
+    "rows": [
+     [
+      "$15,000",
+      "Credit card",
+      "19.99%",
+      "$2,998.50"
+     ],
+     [
+      "$6,000",
+      "Credit card",
+      "21.50%",
+      "$1,290.00"
+     ],
+     [
+      "$12,000",
+      "Car loan",
+      "8.3%",
+      "$996.00"
+     ],
+     [
+      "$8,000",
+      "Personal loan",
+      "10.8%",
+      "$864.00"
+     ],
+     [
+      "$150,000",
+      "Mortgage",
+      "3.4%",
+      "$5,100.00"
+     ],
+     [
+      "$191,000",
+      "Total",
+      "5.89%",
+      "$11,248.50"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c26-opd",
+   "topic": "t26-3",
+   "term": "Orderly Payment of Debts (OPD) program in Alberta",
+   "definition": "The Orderly Payment of Debts (OPD) program is a consolidation program for unsecured debt (such as credit cards and payday loans) established by the Government. In Alberta it is managed by Money Mentors, which provides debt counselling and guarantees an OPD rate of 5% APR (as at November 2026).",
+   "explain": "Instead of many payments at credit-card and payday-loan rates, the debtor makes consolidated payments at the OPD rate and repays the debts. The OPD protects against creditor action and stops collection calls. It may be a better alternative than declaring bankruptcy, which stays on your credit report for a long time (typically 6 to 14 years) and makes it harder to get credit later. Money Mentors' example on the slide: a single mother paid off over $70,000 of credit card debt, student loans and a line of credit in under five years.",
+   "example": "The lecture's renter owes $41,000 of non-mortgage debt costing $6,148.50 a year (about 15%). At the OPD rate of 5% APR with monthly payments, the EAR is (1 + 0.05/12)^12 − 1 = 5.116%, so the interest falls to 41,000 × 0.0511619 = $2,097.64 a year, a saving of about $4,050 a year.",
+   "contrast": "OPD (repays unsecured debts in full, consolidated at a low guaranteed rate, with protection from creditors) vs bankruptcy (stays on the credit report about 6 to 14 years) vs refinancing debts into a mortgage (makes them secured; needs home equity) vs creditors waiving debts (not what the OPD does). It is for personal unsecured debt, not business debt.",
+   "trap": "Practice-final answer: the purpose is consolidation of unsecured debts such as credit cards and payday loans. The distractors were refinancing personal debts into a secured mortgage, refinancing business debts and gaining creditors' agreement to waive debts. The 5% is an APR: with monthly payments the EAR is 5.116%. In Alberta the manager is Money Mentors, not a bank or CMHC.",
+   "mnemonic": "OPD: One consolidated Payment for unsecured Debts, run by Money Mentors at 5% APR.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c26-comparing-mortgages",
+   "topic": "t26-4",
+   "term": "Comparing mortgages (Canadian features)",
+   "definition": "When comparing mortgages, check the interest-rate quote and its compounding period, the payment frequency, fixed or variable rate, the amortization period, settlement fees, down payment and mortgage insurance, open or closed (whether extra payments are limited) and early repayment fees. Canadian mortgage rates are APRs with semi-annual compounding, so the monthly rate is r = (1 + APR/2)^(1/6) − 1.",
+   "explain": "Rates with different compounding periods can only be compared after converting them to the same basis, for example the EAR = (1 + APR/M)^M − 1. The payment is the annuity payment on the loan at the effective monthly rate over the amortization period in months. An open mortgage lets you repay extra whenever you like; a closed one limits prepayments and may charge early repayment fees. A small down payment normally means paying for mortgage insurance. Interest on a Canadian home mortgage is not tax-deductible.",
+   "example": "$420,000 at 4.80% compounded semi-annually, 25-year amortization, monthly payments: six-month rate 2.4%; r = 1.024^(1/6) − 1 = 0.396058% per month; PMT = 420,000 × r/(1 − (1 + r)^−300) = $2,395.14. The EAR is 1.024² − 1 = 4.8576%.",
+   "contrast": "Semi-annual compounding (Canadian quote: monthly rate by the sixth root) vs monthly compounding (APR/12). Open (unlimited prepayments) vs closed (limited prepayments, early repayment fees). Fixed vs variable rate. The quoted APR vs the EAR you actually pay.",
+   "trap": "Dividing 4.80% by 12 gives 0.4% a month and a payment of $2,406.59, which is wrong for a Canadian quote. A lower APR is not always cheaper: 4.78% compounded monthly has an EAR of 4.8861%, more than the 4.8576% EAR of 4.80% compounded semi-annually, so compare EARs.",
+   "mnemonic": "Canadian quote: halve it, sixth-root it, then pay monthly.",
+   "formula": "r_month = (1 + APR/2)^(1/6) − 1;  PMT = PV × r/(1 − (1 + r)^−N);  EAR = (1 + APR/M)^M − 1",
+   "given": true,
+   "archetypes": [
+    "MORTGAGE"
+   ],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c26-smith-manoeuvre",
+   "topic": "t26-4",
+   "term": "Mortgage interest deductibility and the Smith Manoeuvre",
+   "definition": "Interest is generally tax-deductible only when it relates to an income-producing asset: it is deductible on investment properties (and on a US home loan under certain conditions) but not on your home mortgage in Canada. The Smith Manoeuvre (Fraser Smith, 2002) aims to make your mortgage tax-deductible and needs a readvanceable mortgage with a home equity line of credit (HELOC).",
+   "explain": "You pay into the mortgage as much as you can and immediately borrow back as much of it as you can from the HELOC for the purpose of investing. The interest on the amount borrowed for investing can then be tax-deductible, so over time non-deductible home-mortgage debt is replaced by deductible investment debt. At the end you still have a debt, but you also have investments: you could sell stocks to pay off the debt or, if the dividends are greater, simply keep paying the interest.",
+   "example": "Each month Priya repays $1,000 of principal on her readvanceable mortgage; her HELOC room rises by $1,000 and she borrows it to buy dividend-paying shares. After a year the mortgage is $12,000 lower and the HELOC $12,000 higher: her total debt is unchanged, but $12,000 of it now finances income-producing investments, so its interest (about $720 a year at a 6% HELOC rate) can be deducted.",
+   "contrast": "Readvanceable mortgage with HELOC (principal you repay becomes credit you can re-borrow) vs reverse mortgage (draws down home equity, typically in retirement, with no pay-down-and-re-borrow cycle) vs closed fixed-rate mortgage (limits prepayments, no built-in line of credit) vs variable rate tied to CORRA (a rate type, not the structure) vs insured high-ratio mortgage (about a small down payment).",
+   "trap": "The deduction depends on what the borrowed money is used for (investing), not on the house: HELOC money spent on a car or a holiday is not deductible. The manoeuvre does not reduce total debt; it changes the debt's tax character and adds investment risk. Practice-final answer: a readvanceable mortgage with a HELOC.",
+   "mnemonic": "Pay down, borrow back, invest: Smith turns house debt into investment debt.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 3,
+   "figure": {
+    "type": "list",
+    "title": "The Smith Manoeuvre cycle",
+    "items": [
+     "Set up a readvanceable mortgage with a HELOC",
+     "Pay into the mortgage as much as you can",
+     "Immediately borrow back the freed-up room from the HELOC",
+     "Invest the borrowed money in income-producing assets",
+     "Deduct the interest on the investment borrowing",
+     "At the end: debt plus investments (sell to repay, or keep paying interest if dividends are larger)"
+    ]
+   }
+  },
+  {
+   "id": "c26-financial-products",
+   "topic": "t26-4",
+   "term": "Choosing financial products: life insurance, pensions, phone plans, scams and stock picking",
+   "definition": "Many decisions have financial impact: a credit card, mobile phone plan, car and car loan, house and mortgage, investment products, insurance products and a pension plan. Term life insurance is basic cover that pays if you die, provided you meet the policy's conditions; whole life typically costs about four times as much and adds a cash accumulation component. Pension plans are defined benefit, contribution or self-managed.",
+   "explain": "Term life: check pre-existing medical conditions and exclusions such as particular sports, because once you die it is too late to fix the policy. Whole life: you may be able to borrow against it with tax advantages; check the guaranteed minimum growth rate and the upper limit of fees, to avoid the doomsday scenario of fees eating all the growth, and whether you can move to another company without losing everything. Defined benefit: payout depends on the period of contribution and your income at retirement, usually passes to your partner if you die; risks are inflation, taxes and pension-law changes. Contribution plans: the contributor takes the investment risk and chooses the asset classes; payout depends on the portfolio's value at retirement; risks are portfolio returns, taxes and pension-law changes. For any product read the plan, contract, inclusions, exclusions, allowances, caps and the fine print. Scams: attempts to get personal information, buying and selling scams, fake charities, investments and jobs, unexpected winnings, threats and extortion, payments to correct-sounding companies, dating and romance scams. Stock picking asks whether you have the skills, whether you look at the whole universe of securities or only firms you know, and how you decide what to buy and when to enter and exit.",
+   "example": "An advert promises '$1 buys $100,000 of life insurance'. The fine print says the $1 pays only for the first month; after that the rate depends on your age. Similarly, if term cover costs $30 a month, whole life at about four times the price is $120 a month: the extra $90 buys the cash-accumulation part, worth it only if its guaranteed growth beats its fees.",
+   "contrast": "Defined benefit (payout set by years of contribution and income at retirement; the investment risk is not yours) vs contribution plan (you bear the investment risk; payout = portfolio value). Term life (pure cover, cheaper) vs whole life (cover plus cash value, about four times the cost, can borrow against it).",
+   "trap": "In a contribution plan the investment risk sits with the contributor; inflation is listed as a defined-benefit risk. Only whole life has a cash value. 'If it sounds too good to be true, then it probably is.' Phone plans: check roaming charges, caps and whether the handset is locked.",
+   "mnemonic": "Term is rent, whole life is rent plus a savings jar (at four times the price).",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Comparing pensions (slide 73)",
+    "head": [
+     "",
+     "Defined benefit",
+     "Contribution plan"
+    ],
+    "rows": [
+     [
+      "Payout depends on",
+      "Period of contribution and income at retirement",
+      "Value of the portfolio at retirement"
+     ],
+     [
+      "Investment risk borne by",
+      "Not the member (the plan)",
+      "The contributor"
+     ],
+     [
+      "Listed risks",
+      "Inflation, taxes, changes in pension law",
+      "Portfolio returns, taxes, changes in pension law"
+     ],
+     [
+      "On death",
+      "Pension usually transfers to your partner",
+      "Not covered on the slide"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c26-behavioural-finance",
+   "topic": "t26-5",
+   "term": "Behavioural finance: the three families of traits and market efficiency",
+   "definition": "Behavioural finance studies how reasoning errors (cognitive errors) affect financial decisions. The lecture groups its ten behavioural traits into biases (overconfidence, high self-rating, optimism bias, confirmation bias, herd mentality), framing effects (anchoring, mental accounting/house money, prospect theory/loss aversion) and heuristic effects (gut instinct/affection, gambler's fallacy).",
+   "explain": "The textbook uses the same three headings with partly different members: biases (overconfidence, overoptimism, confirmation bias), framing effects (frame dependence, loss aversion, house money, mental accounting, plus myopic loss aversion, regret aversion, endowment effect, money illusion) and heuristics (affect, representativeness, gambler's fallacy, plus law of small numbers, recency, anchoring and adjustment, aversion to ambiguity, false consensus, availability). For markets, efficiency needs only some rational, well-financed investors, but limits to arbitrage (firm-specific risk, noise trader or sentiment-based risk, implementation costs) can let mispricings such as 3Com/Palm or Royal Dutch/Shell persist, and bubbles and crashes happen. Yet most professional fund managers fail to beat a passive index fund, especially over long periods, which suggests markets are relatively efficient.",
+   "example": "Using the lecture's brackets: selling only once a stock is back to the $3.64 you paid (anchoring) is a framing effect; betting black after eight reds (gambler's fallacy) is a heuristic effect; buying a stock because your father did (herd mentality) is a bias.",
+   "contrast": "Bias (a systematic error in judgement) vs framing effect (the decision changes with how the problem is presented: gains vs losses, reference points, mental accounts) vs heuristic (a mental shortcut or rule of thumb). Lecture vs textbook: the lecture files anchoring under framing effects, the textbook under heuristics; follow the lecture.",
+   "trap": "The solutions manual's three arguments against efficiency: investors are not rational, their deviations from rationality are similar, and arbitrage is costly so it will not remove the mispricing. Of the limits to arbitrage, firm-specific risk is the least likely explanation of 3Com/Palm, because the two securities were perfect substitutes after the exchange ratio. A noise trader trades without information or meaningful analysis.",
+   "mnemonic": "Biases distort judgement, frames distort presentation, heuristics are shortcuts.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": {
+    "type": "table",
+    "title": "Lecture's behavioural traits (slide 76)",
+    "head": [
+     "Family",
+     "Traits"
+    ],
+    "rows": [
+     [
+      "Biases",
+      "Overconfidence; high self-rating; optimism bias; confirmation bias; herd mentality"
+     ],
+     [
+      "Framing effects",
+      "Anchoring; mental accounting / house money; prospect theory / loss aversion"
+     ],
+     [
+      "Heuristic effects",
+      "Gut instinct / affection; gambler's fallacy"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c26-overconfidence",
+   "topic": "t26-5",
+   "term": "Overconfidence bias",
+   "definition": "Overconfidence means you think your decisions are better than they truly are (the textbook: believing your abilities are better than they really are). It is a cognitive bias, and its classic financial symptom is excessive trading.",
+   "explain": "Overconfident investors buy and sell particular stocks believing they will go up or down when the movements are really more random, and they trade excessively. Barber and Odean (2001, 'Boys will be boys'): men trade 45% more frequently than women and lose a greater percentage as a result. The textbook adds that the accounts with the most trading significantly underperform those with the least, mainly because of trading costs, and that believing you can forecast the future precisely is a common form of overconfidence. A manager who backs a product despite contrary market research may over-invest and destroy value.",
+   "example": "Two investors pick stocks that earn the same 8% a year before costs. One trades constantly and loses 2.5% a year to commissions and spreads; the other trades rarely and pays 0.3%. Net returns are 5.5% and 7.7%: the frequent trader earns less, the pattern the practice final attributes to overconfidence.",
+   "contrast": "Overconfidence (overrating the quality of your own decisions, so you trade too much) vs optimism bias (overrating the chance of good outcomes; an overconfident person can confidently forecast a bad outcome) vs high self-rating (rating yourself above average, as with drivers) vs disposition effect (which positions you sell, not how often you trade).",
+   "trap": "Practice-final q12: investors who trade the most earn lower net returns because of overconfidence, not loss aversion, mental accounting, the gambler's fallacy or the disposition effect. The textbook illustrates overconfidence with the better-than-average driver, but the lecture files that example under high self-rating.",
+   "mnemonic": "Overconfident, over-trade, under-perform.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 3,
+   "figure": null
+  },
+  {
+   "id": "c26-self-rating-optimism",
+   "topic": "t26-5",
+   "term": "High self-rating and optimism bias",
+   "definition": "High self-rating bias (illusory superiority) is the tendency to think you are above average. Optimism bias is the tendency to overestimate the likelihood of a positive outcome and underestimate the negatives. The lecture calls both illusions, that is, cognitive biases.",
+   "explain": "High self-rating: 88% to 93% of drivers say they are in the top 50% (Svenson 1981; McCormick and colleagues 1986), and students compare themselves with the class average to decide whether to withdraw instead of turning their performance around. The slide's Dunning–Kruger curve shows confidence peaking at 'Mount Stupid' when competence is low, dropping into the 'Valley of Despair', then climbing the 'Slope of Enlightenment' to the 'Plateau of Sustainability'. Optimism bias: higher-risk stocks tend to become overpriced during periods of optimistic sentiment and underpriced when sentiment is pessimistic; in capital budgeting, optimistic analysts overestimate cash flows and underestimate the chance of failure, biasing NPVs upward.",
+   "example": "A launch team forecasts 50,000 units with a 10% chance of failure, while similar launches averaged 35,000 units with a 30% failure rate. Using the rosier forecast inflates the project's NPV: optimism bias.",
+   "contrast": "High self-rating (comparing yourself with others: 'I am above average') vs overconfidence (overrating how good your decisions and forecasts are) vs optimism bias (overrating the probability of good outcomes, whoever makes the decision).",
+   "trap": "If far more than half a group claims to be in the top half, that is high self-rating in the lecture (the textbook uses the same driver example for overconfidence). 'Higher-risk stocks overpriced when sentiment is optimistic' is the lecture's optimism example, not herd mentality.",
+   "mnemonic": "Self-rating: 'I'm better than you.' Optimism: 'It'll turn out fine.'",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c26-confirmation-bias",
+   "topic": "t26-5",
+   "term": "Confirmation bias (and self-attribution)",
+   "definition": "Confirmation bias is over-using information that confirms you are correct and under-using information that contradicts you (the textbook: searching for, and giving more weight to, information that confirms what you already believe).",
+   "explain": "The card test on the slides: the rule is 'if a card has a vowel on one side, it has an even number on the other'. Most people turn over the A and the 4, but the 4 can only confirm the rule. Merely confirming is not enough: the 7 must be turned over too, because a vowel behind it would prove the rule wrong. So the right pair is the A and the 7. The textbook links this to self-attribution bias: taking credit for good outcomes that happen for reasons beyond your control, while blaming bad outcomes on bad luck.",
+   "example": "Textbook version with cards a, b, 2 and 3: turn over a and 3. Choosing the 2 is the confirmation-bias move (it can only confirm), and b is irrelevant because the rule says nothing about consonants.",
+   "contrast": "Confirmation bias (how you treat evidence) vs overconfidence (how good you think your decisions are) vs self-attribution (credit for wins, bad luck for losses) vs herd mentality (copying what others do).",
+   "trap": "The lecture's correct cards are the A and the 7, not the A and the 4. A manager who constantly seeks affirmation that past decisions were right, and skips critical reports, shows confirmation bias.",
+   "mnemonic": "Hunt for the card that could prove you wrong.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c26-herd-mentality",
+   "topic": "t26-5",
+   "term": "Herd mentality bias",
+   "definition": "Herd mentality bias is making decisions influenced by the actions of acquaintances, neighbours and relatives rather than by your own analysis.",
+   "explain": "Lecture examples: buying XYZ stock because your father bought some and told you it was a great deal; hiring the builder a friend is using without looking around; selling today because market sentiment is down today. Imitation replaces analysis, and when many investors copy one another, prices can move away from fundamental values.",
+   "example": "Three co-workers say a cannabis stock 'doubled this month', and you buy $5,000 of it the next morning without reading its financial statements. What triggered the purchase was other people's actions, so it is herd mentality.",
+   "contrast": "Herd mentality (copying others' actions) vs confirmation bias (filtering evidence to fit your own view) vs gut instinct/affection (trusting a feeling or a friendship) vs optimism bias (overrating good outcomes).",
+   "trap": "'Market sentiment is down today, so you sell today too' is herd mentality in the lecture. Investing in a project because you are friends with the people running it is gut instinct/affection, not herd mentality.",
+   "mnemonic": "Herd: 'Everyone's doing it, so I will.'",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c26-anchoring",
+   "topic": "t26-6",
+   "term": "Anchoring",
+   "definition": "Anchoring is relying too heavily on an initial piece of information, or setting levels relative to a reference point. The lecture files it under framing effects.",
+   "explain": "Lecture examples: you bought a stock at $3.64, and your decision to sell is influenced by whether the current price is above or below that $3.64 reference; you want a $2,000 holiday, so you decide to sell only when your holding reaches the 'magic' $2,000. The textbook's anchoring and adjustment: anchored people fail to adjust properly to new information and tend to be overly conservative in the face of fresh news. The rational question is whether the stock is worth holding at today's price, whatever you paid.",
+   "example": "You paid $3.64; the stock now trades at $3.10, and after bad news an analyst's fair value is $2.60. Holding 'until it gets back to $3.64' anchors on the purchase price instead of judging the stock against its $2.60 value.",
+   "contrast": "Anchoring (a reference number drives the decision) vs mental accounting (money labelled by source or purpose) vs disposition effect (selling winners and holding losers in general) vs gambler's fallacy (expecting a reversal towards the average).",
+   "trap": "Lecture: anchoring is a framing effect; textbook: anchoring and adjustment is listed with the heuristics. Answer with the lecture's classification. A round target such as $2,000 can be an anchor just as a purchase price can.",
+   "mnemonic": "An anchor holds you to where you started.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c26-mental-accounting",
+   "topic": "t26-6",
+   "term": "Mental accounting and house money",
+   "definition": "Mental accounting is mentally separating money into categories based on the source of the funds or the intent of the account. House money is the special case of treating winnings as less precious than your own original capital.",
+   "explain": "Lecture examples: investing differently depending on whether money was a gift from your grandmother or a lottery win; casinos know you are more likely to gamble away your winnings than your initial capital; investing differently depending on whether the funds will buy a car or pay for education. The textbook calls this irrational, because a dollar buys the same goods however you got it. It also shows up as keeping a personal 'account' for each stock relative to its purchase price (Warren Buffett: the stock doesn't know you own it).",
+   "example": "Shares bought at $5 rise to $20 and then fall to $15. Shrugging off the $5 drop as 'giving back some profit' is playing with house money: you are $5 a share poorer, exactly as if the money had been your original stake.",
+   "contrast": "Mental accounting/house money (money labelled by source or purpose) vs loss aversion (losses felt more strongly than equal gains) vs anchoring (a reference price drives the decision).",
+   "trap": "Gambling casino winnings more freely than your own money is house money, which the lecture pairs with mental accounting under framing effects. Using different strategies for 'car money' and 'education money' is mental accounting even though both are your money.",
+   "mnemonic": "A dollar is a dollar, whatever jar it sits in.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c26-loss-aversion-disposition",
+   "topic": "t26-6",
+   "term": "Prospect theory, loss aversion and the disposition effect",
+   "definition": "Prospect theory and loss aversion: people make decisions based on their feelings towards gains and losses rather than on the prospect of the final outcome; we like winning and hate losing. The disposition effect is the tendency to hold on to losing stocks for too long and to sell winning stocks too soon.",
+   "explain": "If your stock is up 10% you are more likely to sell to lock in a win; if it is down 10% you hold on and hope it turns around. The professor notes that either way the more likely outcome is that the stock keeps moving in the same direction, so you would do better to let the winners run and cut your losses. The textbook calls focusing on gains and losses instead of total wealth narrow framing (frame dependence); loss aversion is also known as get-evenitus or the break-even effect (throwing good money after bad, as in Nick Leeson's collapse of Barings Bank). Related: myopic loss aversion (avoiding short-term losses at the expense of long-term gains), regret aversion, the endowment effect and money illusion.",
+   "example": "You have just lost $78. You can accept it or bet: 80% chance the loss grows to $100, 20% chance it falls to $0. Expected outcome of the bet = 0.8 × (−100) + 0.2 × 0 = −$80, worse than the sure −$78, yet most people bet. Treating the $78 as sunk, the bet is +$78 with 20% and −$22 with 80%: expected value = 15.60 − 17.60 = −$2.",
+   "contrast": "Loss aversion (losses hurt more than equal gains please) vs disposition effect (its trading symptom: selling winners early, holding losers) vs anchoring (the purchase price as a reference) vs overconfidence (trading too often).",
+   "trap": "The disposition effect is about which positions you sell, not how often you trade: frequent trading with lower net returns is overconfidence. The professor's advice is the opposite of the disposition effect: let winners run, cut losers. Identical outcomes framed as gains or as losses should get the same choice.",
+   "mnemonic": "Disposition: sell the flowers, water the weeds.",
+   "formula": "Expected value of a bet = Σ p_i × outcome_i",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c26-gut-instinct-affect",
+   "topic": "t26-6",
+   "term": "Gut instinct / affection (the affect heuristic)",
+   "definition": "Gut instinct/affection is making choices because you 'feel' something is right; the textbook calls the reliance on instinct instead of analysis the affect heuristic. The lecture files it under heuristic effects.",
+   "explain": "The feeling may rest on good experience and sound learning, but probably not. Lecture example: investing in a project because you are good friends with the people running it, rather than deciding by cool-headed DCF analysis. Textbook: intuition and experience should complement formal analysis, not replace it; a heuristic is a shortcut or rule of thumb (such as accepting any project with a payback under two years), which sooner or later accepts a negative-NPV project. Other textbook heuristics: representativeness (judging a whole class from a stereotype or small sample), availability bias (overweighting easy-to-get information), aversion to ambiguity (shying away from the unknown) and false consensus.",
+   "example": "A friend's café needs $40,000, and you invest after one dinner because 'it just feels right'. A DCF of the café's forecast cash flows at 12% gives an NPV of −$6,500. Following the feeling over the NPV is the affect heuristic.",
+   "contrast": "Gut instinct (a feeling replaces analysis) vs herd mentality (other people's actions replace analysis) vs overconfidence (overrating your analysis) vs representativeness (a stereotype or small sample stands in for the whole class).",
+   "trap": "Investing because you are friends with the founders is the lecture's gut-instinct/affection example. In the solutions manual, an employee loading up on her employer's shares on instinct is labelled overconfidence plus the affect heuristic.",
+   "mnemonic": "Affect = affection: the heart votes, the spreadsheet doesn't.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": null
+  },
+  {
+   "id": "c26-gamblers-fallacy",
+   "topic": "t26-6",
+   "term": "Gambler's fallacy",
+   "definition": "The gambler's fallacy is believing that a departure from a long-term average will be corrected in the short term, so an outcome that has not happened recently is 'due'.",
+   "explain": "Lecture: when a roulette wheel comes up red eight times in a row, gamblers are more likely to bet black, thinking it will bring the average back to 50/50. If the wheel is fair this makes no difference, and in fact we may be observing an unfair wheel that lands red more often than black. Textbook: some people hold both the hot-hand illusion (which predicts continuation) and the gambler's fallacy (which predicts reversal); related errors are the law of small numbers, recency bias and the clustering illusion. On an American wheel with 18 red, 18 black and 2 green numbers, the chance of black stays 18/38 on every spin.",
+   "example": "A fair coin has landed heads eight times in a row. The probability of a head on the ninth toss is 0.5, and after a ninth head the probability on the tenth is still 0.5: coins have no memory. Betting on tails because it is 'due' is the gambler's fallacy.",
+   "contrast": "Gambler's fallacy (expects a reversal) vs hot hand (expects continuation) vs anchoring (a reference value drives the decision) vs law of small numbers (treating a short run as typical of the long run).",
+   "trap": "The probability on the next independent trial does not change. The lecture adds that a long run of red may be evidence of an unfair wheel, which would argue for red, not black. On an American wheel P(black) = 18/38 = 47.37%, not 50%.",
+   "mnemonic": "The wheel has no memory, and it owes you nothing.",
+   "formula": "",
+   "given": false,
+   "archetypes": [],
+   "weight": 2,
+   "figure": null
+  }
+ ],
+ "activities": [
+  {
+   "id": "a26-01",
+   "type": "sort",
+   "concept": "c26-behavioural-finance",
+   "title": "The lecture's three families of traits",
+   "prompt": "Sort each behavioural trait into the family the lecture (slide 76) puts it in.",
+   "buckets": [
+    "Biases",
+    "Framing effects",
+    "Heuristic effects"
+   ],
+   "items": [
+    {
+     "text": "Overconfidence",
+     "bucket": 0
+    },
+    {
+     "text": "High self-rating",
+     "bucket": 0
+    },
+    {
+     "text": "Optimism bias",
+     "bucket": 0
+    },
+    {
+     "text": "Confirmation bias",
+     "bucket": 0
+    },
+    {
+     "text": "Herd mentality",
+     "bucket": 0
+    },
+    {
+     "text": "Anchoring",
+     "bucket": 1
+    },
+    {
+     "text": "Mental accounting / house money",
+     "bucket": 1
+    },
+    {
+     "text": "Prospect theory / loss aversion",
+     "bucket": 1
+    },
+    {
+     "text": "Gut instinct / affection",
+     "bucket": 2
+    },
+    {
+     "text": "Gambler's fallacy",
+     "bucket": 2
+    }
+   ],
+   "explanation": "The lecture brackets the first five traits as biases, the next three as framing effects and the last two as heuristic effects. Note that the textbook lists anchoring among the heuristics; on this exam follow the lecture."
+  },
+  {
+   "id": "a26-02",
+   "type": "match",
+   "concept": "c26-overconfidence",
+   "title": "Bias and its tell-tale example",
+   "prompt": "Match each behavioural trait with the lecture example that gives it away.",
+   "pairs": [
+    {
+     "left": "Overconfidence",
+     "right": "Men trade 45% more often than women and lose a greater percentage"
+    },
+    {
+     "left": "High self-rating",
+     "right": "88% to 93% of drivers say they are in the top 50%"
+    },
+    {
+     "left": "Optimism bias",
+     "right": "Higher-risk stocks become overpriced when sentiment is optimistic"
+    },
+    {
+     "left": "Confirmation bias",
+     "right": "Testing a rule by turning over only the A and the 4"
+    },
+    {
+     "left": "Herd mentality",
+     "right": "Buying XYZ because your father bought some"
+    },
+    {
+     "left": "Anchoring",
+     "right": "Deciding to sell by comparing the price with the $3.64 you paid"
+    },
+    {
+     "left": "Mental accounting / house money",
+     "right": "Gambling away casino winnings more readily than your own stake"
+    },
+    {
+     "left": "Disposition effect",
+     "right": "Selling a stock that is up 10% but holding one that is down 10%"
+    },
+    {
+     "left": "Gut instinct / affection",
+     "right": "Backing a project because you are friends with its founders"
+    },
+    {
+     "left": "Gambler's fallacy",
+     "right": "Betting black after red comes up eight times in a row"
+    }
+   ],
+   "explanation": "Each pair is the example the professor used on the slide for that trait (slides 77 to 88). Learning the example is the fastest way to recognise the trait in an exam stem."
+  },
+  {
+   "id": "a26-03",
+   "type": "order",
+   "concept": "c26-planning-budgeting",
+   "title": "The financial planning process",
+   "prompt": "Put the seven steps of the financial planning process in order.",
+   "items": [
+    "Establish your current financial situation",
+    "Set your goals for 5, 10 and more years",
+    "Analyse assets, liabilities, cash flows, insurance, investments and tax strategies",
+    "Identify choices and alternative courses of action",
+    "Evaluate the alternatives",
+    "Develop an action plan",
+    "Action it, then re-evaluate and revise"
+   ],
+   "explanation": "The plan starts from where you are now and where you want to be, analyses the full picture, generates and evaluates alternatives, and only then commits to an action plan, which is put into effect and revisited (slide 40)."
+  },
+  {
+   "id": "a26-04",
+   "type": "order",
+   "concept": "c26-asset-classes-risk",
+   "title": "Risk by asset class",
+   "prompt": "Order the five asset classes in the Ontario Securities Commission handout from highest to lowest risk and potential return.",
+   "items": [
+    "Real estate (e.g. REITs)",
+    "Foreign stocks",
+    "Canadian stocks",
+    "Bonds",
+    "Cash (deposits, GICs, T-bills)"
+   ],
+   "explanation": "Real estate has the highest risk and potential return in the handout, then foreign stocks (medium to high), Canadian stocks (medium), bonds (medium to low) and cash (lowest; T-bills are risk-free for practical purposes)."
+  },
+  {
+   "id": "a26-05",
+   "type": "sort",
+   "concept": "c26-human-capital",
+   "title": "The holistic personal balance sheet",
+   "prompt": "Sort each item into its place on the holistic personal balance sheet (slide 26).",
+   "buckets": [
+    "Asset: financial capital (explicit or implicit)",
+    "Asset: human capital",
+    "Liability: visible debt",
+    "Liability: estimated hidden liability"
+   ],
+   "items": [
+    {
+     "text": "Money in a bank account",
+     "bucket": 0
+    },
+    {
+     "text": "Traded shares",
+     "bucket": 0
+    },
+    {
+     "text": "An employer pension plan",
+     "bucket": 0
+    },
+    {
+     "text": "PV of the salary you will earn over your career",
+     "bucket": 1
+    },
+    {
+     "text": "The earning power a degree adds",
+     "bucket": 1
+    },
+    {
+     "text": "Student loan",
+     "bucket": 2
+    },
+    {
+     "text": "Car loan",
+     "bucket": 2
+    },
+    {
+     "text": "Credit card balance",
+     "bucket": 2
+    },
+    {
+     "text": "Future health expenses",
+     "bucket": 3
+    },
+    {
+     "text": "Expected long-term care costs in old age",
+     "bucket": 3
+    }
+   ],
+   "explanation": "Financial capital is explicit (bank accounts, shares) or implicit (pension plans). Human capital is the present value of future earnings, which education raises. Visible debts are loans you already owe; hidden liabilities are estimated future costs such as health expenses. Adding human capital is why a student with negative net worth is not 'bankrupt'."
+  },
+  {
+   "id": "a26-06",
+   "type": "sort",
+   "concept": "c26-smith-manoeuvre",
+   "title": "Is the interest deductible in Canada?",
+   "prompt": "Interest is generally tax-deductible only when the loan relates to an income-producing asset. Sort each loan.",
+   "buckets": [
+    "Interest generally deductible",
+    "Interest not deductible"
+   ],
+   "items": [
+    {
+     "text": "Mortgage on a rental property",
+     "bucket": 0
+    },
+    {
+     "text": "HELOC money used to buy dividend-paying shares",
+     "bucket": 0
+    },
+    {
+     "text": "Investment loan used to buy units of an equity fund",
+     "bucket": 0
+    },
+    {
+     "text": "Mortgage on the home you live in",
+     "bucket": 1
+    },
+    {
+     "text": "HELOC money used to buy a family car",
+     "bucket": 1
+    },
+    {
+     "text": "Credit card balance from a holiday",
+     "bucket": 1
+    },
+    {
+     "text": "Personal loan for a wedding",
+     "bucket": 1
+    }
+   ],
+   "explanation": "What matters is the use of the borrowed money. Loans for income-producing assets (rental property, shares, funds) can be deductible; a Canadian home mortgage and consumer borrowing are not. The Smith Manoeuvre exploits exactly this by re-borrowing home equity to invest."
+  }
+ ],
+ "formulas": [
+  {
+   "id": "f26-human-capital",
+   "name": "Human capital as an after-tax growing annuity",
+   "formula": "HC = S(1 − T)/(R − g) × [1 − ((1 + g)/(1 + R))^N]",
+   "given": true,
+   "concepts": [
+    "c26-human-capital"
+   ],
+   "when": "Value future earnings: first salary S, tax T, growth g, discount rate R, N years of work.",
+   "trap": "The sheet prints the growing annuity; you must apply (1 − T) yourself, and S is already CF1."
+  },
+  {
+   "id": "f26-net-worth",
+   "name": "Net worth (personal balance sheet)",
+   "formula": "Net worth = assets − liabilities",
+   "given": false,
+   "concepts": [
+    "c26-human-capital"
+   ],
+   "when": "Conventional personal balance sheet; the holistic version adds human capital and hidden liabilities.",
+   "trap": "A negative conventional net worth is normal for a student because human capital is left out."
+  },
+  {
+   "id": "f26-weighted-rate",
+   "name": "Overall (balance-weighted) interest rate",
+   "formula": "Overall rate = Σ(B_i × r_i)/ΣB_i",
+   "given": false,
+   "concepts": [
+    "c26-debt-consolidation"
+   ],
+   "when": "Find the rate you are paying across several debts.",
+   "trap": "Weight by balances; the simple average of the quoted rates is wrong when balances differ."
+  },
+  {
+   "id": "f26-consolidation-saving",
+   "name": "Annual saving from consolidating",
+   "formula": "Saving = Σ(B_i × r_i) − ΣB_i × EAR_new",
+   "given": false,
+   "concepts": [
+    "c26-debt-consolidation",
+    "c26-opd"
+   ],
+   "when": "Compare old total interest with interest on one consolidated loan.",
+   "trap": "Use the new loan's EAR, not its APR, and subtract: the new interest alone is not the saving."
+  },
+  {
+   "id": "f26-ear",
+   "name": "Effective annual rate from an APR",
+   "formula": "EAR = (1 + APR/M)^M − 1",
+   "given": true,
+   "concepts": [
+    "c26-debt-consolidation",
+    "c26-comparing-mortgages",
+    "c26-opd"
+   ],
+   "when": "Compare rates with different compounding, e.g. 5% APR monthly = 5.116% EAR.",
+   "trap": "M is the number of compounding periods per year (12 monthly, 2 semi-annual)."
+  },
+  {
+   "id": "f26-cdn-monthly-rate",
+   "name": "Monthly rate on a Canadian mortgage",
+   "formula": "r = (1 + APR/2)^(1/6) − 1",
+   "given": false,
+   "concepts": [
+    "c26-comparing-mortgages"
+   ],
+   "when": "Canadian mortgage APRs compound semi-annually; payments are monthly.",
+   "trap": "Do not divide the APR by 12: take the sixth root of one plus the six-month rate."
+  },
+  {
+   "id": "f26-mortgage-payment",
+   "name": "Mortgage (annuity) payment",
+   "formula": "PMT = PV × r/(1 − (1 + r)^−N)",
+   "given": true,
+   "concepts": [
+    "c26-comparing-mortgages"
+   ],
+   "when": "Monthly payment over the amortization period N (in months) at the effective monthly rate r.",
+   "trap": "N is the amortization in months (25 years = 300), and r must match the payment frequency."
+  },
+  {
+   "id": "f26-expected-value",
+   "name": "Expected value of a bet (get-evenitus check)",
+   "formula": "EV = Σ p_i × outcome_i",
+   "given": false,
+   "concepts": [
+    "c26-loss-aversion-disposition"
+   ],
+   "when": "Judge a bet offered after a loss; treat the earlier loss as sunk.",
+   "trap": "Compare the bet's expected outcome with the sure outcome; loss aversion makes people take negative-EV bets."
+  }
+ ]
+}

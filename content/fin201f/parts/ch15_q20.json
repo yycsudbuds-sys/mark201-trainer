@@ -1,0 +1,1511 @@
+[
+ {
+  "concept": "c15-rights-terms",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Tamarack Gear has 3.6 million shares outstanding at $30 each. It will raise $9 million with a rights offering, one right per existing share, at a subscription price of $15. How many rights are needed to buy one new share?",
+  "answer": 6.0,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "3600000/(9000000/15)",
+  "steps": [
+   {
+    "label": "New shares = $9,000,000 ÷ $15",
+    "value": 600000.0,
+    "check": "9000000/15",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "N = 3,600,000 ÷ new shares",
+    "value": 6.0,
+    "check": "3600000/(9000000/15)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "New shares = funds ÷ subscription price = 9,000,000 ÷ 15 = 600,000",
+   "N = existing shares ÷ new shares = 3,600,000 ÷ 600,000 = 6 rights per new share"
+  ],
+  "keystrokes": [
+   "9,000,000 ÷ 15 = 600,000",
+   "3,600,000 ÷ 600,000 = 6"
+  ],
+  "errors": [
+   {
+    "id": "n-inverted",
+    "label": "Divided new shares by existing shares",
+    "value": 0.1667,
+    "check": "600000/3600000",
+    "explain": "N is existing shares divided by new shares, so it is a number above 1 here."
+   },
+   {
+    "id": "market-price-for-s",
+    "label": "Used the $30 market price to count the new shares",
+    "value": 12.0,
+    "check": "3600000/(9000000/30)",
+    "explain": "New shares are found from the subscription price ($15), not the market price."
+   },
+   {
+    "id": "funds-not-shares",
+    "label": "Divided the funds by the existing shares",
+    "value": 2.5,
+    "check": "9000000/3600000",
+    "explain": "That is the cash raised per existing share, not the number of rights per new share."
+   }
+  ],
+  "explanation": "New shares = $9M ÷ $15 = 600,000, so N = 3.6M ÷ 600,000 = 6. Using the market price would wrongly give 300,000 new shares and N = 12.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 2",
+  "id": "q15-2001"
+ },
+ {
+  "concept": "c15-rights-terms",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Sandhill Dairy has 8 million shares outstanding at $22. It needs $26.4 million of new equity from a rights offering with a subscription price of $16.50, one right per existing share. How many new shares will it issue?",
+  "answer": 1600000,
+  "unit": "shares",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "26400000/16.5",
+  "steps": [
+   {
+    "label": "New shares = $26,400,000 ÷ $16.50",
+    "value": 1600000.0,
+    "check": "26400000/16.5",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "Number of new shares = funds needed ÷ subscription price",
+   "= 26,400,000 ÷ 16.50 = 1,600,000",
+   "(Check: N = 8,000,000 ÷ 1,600,000 = 5 rights per new share)"
+  ],
+  "keystrokes": [
+   "26,400,000 ÷ 16.5 = 1,600,000"
+  ],
+  "errors": [
+   {
+    "id": "market-price-for-s",
+    "label": "Divided the funds by the $22 market price",
+    "value": 1200000.0,
+    "check": "26400000/22",
+    "explain": "New shares are sold at the subscription price, so the funds are divided by $16.50."
+   },
+   {
+    "id": "per-share-confusion",
+    "label": "Reported the funds raised per existing share",
+    "value": 3.3,
+    "check": "26400000/8000000",
+    "explain": "$3.30 is the cash raised per existing share, not a count of new shares."
+   }
+  ],
+  "explanation": "The new shares are issued at the subscription price, so 26.4M ÷ 16.50 = 1.6M shares. The market price only matters for the ex-rights price afterwards.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 2",
+  "id": "q15-2002"
+ },
+ {
+  "concept": "c15-rights-terms",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Foothills Brewing has 5 million shares outstanding. Under its rights offer each share receives one right, and eight rights plus $12 buy one new share. How much money will the offer raise? Answer in $ million.",
+  "answer": 7.5,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "5/8*12",
+  "steps": [
+   {
+    "label": "New shares (millions) = 5 ÷ 8",
+    "value": 0.625,
+    "check": "5/8",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Funds ($ million) = new shares × $12",
+    "value": 7.5,
+    "check": "5/8*12",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Rights issued = 5 million; eight rights buy one share, so new shares = 5 ÷ 8 = 0.625 million",
+   "Funds raised = 0.625 million × $12 = $7.5 million"
+  ],
+  "keystrokes": [
+   "5 ÷ 8 = 0.625",
+   "× 12 = 7.5"
+  ],
+  "errors": [
+   {
+    "id": "n-inverted",
+    "label": "Multiplied the rights by eight instead of dividing",
+    "value": 480,
+    "check": "5*8*12",
+    "explain": "Eight rights are needed per new share, so the new shares are 5 ÷ 8, not 5 × 8."
+   },
+   {
+    "id": "one-right-one-share",
+    "label": "Treated every right as buying a new share",
+    "value": 60,
+    "check": "5*12",
+    "explain": "Only one new share is bought for every eight rights."
+   }
+  ],
+  "explanation": "Each new share needs eight rights, so 5M rights buy 0.625M shares; at $12 that raises $7.5M.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 2",
+  "id": "q15-2003"
+ },
+ {
+  "concept": "c15-rights-terms",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A shareholder in Lakeland Utilities owns 1,500 shares. The firm's rights offer needs six rights to buy one new share at a subscription price of $18. How much would it cost her to exercise every right she holds?",
+  "answer": 4500.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "1500/6*18",
+  "steps": [
+   {
+    "label": "New shares she can buy = 1,500 ÷ 6",
+    "value": 250.0,
+    "check": "1500/6",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Cost = 250 × $18",
+    "value": 4500.0,
+    "check": "1500/6*18",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "She holds 1,500 rights (one per share)",
+   "New shares = 1,500 ÷ 6 = 250",
+   "Cost = 250 × $18 = $4,500"
+  ],
+  "keystrokes": [
+   "1,500 ÷ 6 = 250",
+   "× 18 = 4,500"
+  ],
+  "errors": [
+   {
+    "id": "n-inverted",
+    "label": "Multiplied by six instead of dividing",
+    "value": 162000,
+    "check": "1500*6*18",
+    "explain": "She needs six rights per new share, so she can buy 1,500 ÷ 6 shares."
+   },
+   {
+    "id": "one-right-one-share",
+    "label": "Assumed each right buys one share",
+    "value": 27000,
+    "check": "1500*18",
+    "explain": "Each new share needs six rights, not one."
+   }
+  ],
+  "explanation": "1,500 rights ÷ 6 per new share = 250 new shares at $18 = $4,500.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 2",
+  "id": "q15-2004"
+ },
+ {
+  "concept": "c15-rights-terms",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "In a rights offering the holders may sell their rights to other investors on the market if they prefer not to use them. What are rights with this feature called?",
+  "options": [
+   "Non-renounceable rights",
+   "Standby underwriting",
+   "Rights-on shares",
+   "Renounceable rights",
+   "Green-shoe rights"
+  ],
+  "answer": 3,
+  "explanation": "Rights that can be transferred or sold are renounceable. Non-renounceable rights can only be exercised or allowed to lapse; standby underwriting is the arrangement under which an underwriter takes up unsold shares, and rights-on (cum-rights) describes shares that still carry the right.",
+  "source": "generated",
+  "ref": "L10 s31-33",
+  "id": "q15-2005"
+ },
+ {
+  "concept": "c15-rights-terms",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How do renounceable rights and non-renounceable rights differ?",
+  "options": [
+   "Renounceable rights go only to new investors, while the other kind is offered to existing holders",
+   "Renounceable rights can be sold or transferred; the other kind can only be exercised or lapse",
+   "Non-renounceable rights can be sold in the market, whereas renounceable rights must be exercised",
+   "Renounceable rights are priced at market, whereas the other kind has a discounted subscription price",
+   "Non-renounceable rights carry no subscription price, whereas renounceable rights always do"
+  ],
+  "answer": 1,
+  "explanation": "The difference is transferability: renounceable rights can be sold or transferred (perhaps listed), non-renounceable rights can only be exercised or allowed to lapse. Both kinds go to existing shareholders and both involve a subscription price, so the distractors confuse who receives the rights or how they are priced.",
+  "source": "generated",
+  "ref": "L10 s31-33",
+  "id": "q15-2006"
+ },
+ {
+  "concept": "c15-rights-terms",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of these is NOT a feature of a rights offering as taught in the lecture?",
+  "options": [
+   "Existing shareholders get the first chance to buy, in proportion to their holdings",
+   "The subscription price is set at or below the current market price",
+   "A holder who exercises all her rights keeps her proportionate ownership",
+   "An underwriter may take up shares that holders do not subscribe for",
+   "New shares may be bought only at the current market price"
+  ],
+  "answer": 4,
+  "explanation": "The subscription price is normally below the market price (and can never usefully be above it), so 'only at the market price' is false. The other statements are the pro rata offer to existing holders, the discounted price, the preserved ownership for those who exercise, and standby underwriting of any shortfall.",
+  "source": "generated",
+  "ref": "L10 s32-35",
+  "id": "q15-2007"
+ },
+ {
+  "concept": "c15-rights-terms",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Fairmont Cold Storage has 4.8 million shares outstanding at $20. It will raise $14.4 million through a rights offering with a subscription price of $12 and one right per existing share. How many rights are needed to buy one new share?",
+  "options": [
+   "0.25 rights",
+   "6.67 rights",
+   "4 rights",
+   "1.00 rights",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "New shares = 14.4M ÷ 12 = 1.2M, so N = 4.8M ÷ 1.2M = 4 rights. Inverting the ratio gives 0.25, and counting the new shares at the $20 market price (720,000) gives 6.67, but new shares are always counted at the subscription price.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 2",
+  "id": "q15-2008"
+ },
+ {
+  "concept": "c15-rights-terms",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Prairie Wind Utilities has 6 million shares outstanding. Its rights offer gives one right per share, and five rights plus $14 buy one new share. How much will the offer raise?",
+  "options": [
+   "$16.8 million",
+   "$84.0 million",
+   "$420.0 million",
+   "$1.2 million",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "New shares = 6M ÷ 5 = 1.2M, raised at $14 each = $16.8M. Treating each right as one share gives $84M, multiplying by five gives $420M, and $1.2M is only the number of new shares (in millions), not the cash.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 2",
+  "id": "q15-2009"
+ },
+ {
+  "concept": "c15-rights-terms",
+  "also": [
+   "c15-rights-value"
+  ],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "To raise the same $12 million, a firm cuts its subscription price from $20 to $10. What follows?",
+  "options": [
+   "It sells twice as many new shares, N halves and the ex-rights price is lower",
+   "It sells half as many new shares, so N doubles and the ex-rights price is higher",
+   "It sells the same number of new shares, so the ex-rights price is unchanged",
+   "It sells twice as many new shares, so N doubles and the ex-rights price is higher"
+  ],
+  "answer": 0,
+  "explanation": "New shares = funds ÷ S, so halving S doubles the new shares; N = old ÷ new therefore halves, and the extra shares dilute the value per share, so the ex-rights price falls. Shareholders who use their rights are no worse off, because the value of each right rises to compensate.",
+  "source": "generated",
+  "ref": "L10 s34",
+  "id": "q15-2010"
+ },
+ {
+  "concept": "c15-rights-terms",
+  "also": [],
+  "type": "tf",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "A non-renounceable right can be sold to another investor on the market.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "False. Non-renounceable rights can only be exercised or allowed to lapse (any shortfall may be sold to the public as a cash offer). Only renounceable rights can be transferred or sold.",
+  "source": "generated",
+  "ref": "L10 s31-33",
+  "id": "q15-2011"
+ },
+ {
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Cobalt Peak Foods has 6 million shares trading at $36. It will raise $27 million through a rights offering at a subscription price of $22.50, one right per existing share. What is the theoretical ex-rights share price?",
+  "options": [
+   "$36.00",
+   "$40.50",
+   "$33.75",
+   "$30.00",
+   "$29.25"
+  ],
+  "answer": 2,
+  "explanation": "New shares = 27M ÷ 22.50 = 1.2M. P_ex = (6M × 36 + 27M) ÷ (6M + 1.2M) = 243M ÷ 7.2M = $33.75. The $36 rights-on price is the price before the drop; $40.50 forgets the new shares in the denominator, $30.00 forgets the new cash, and the simple average of price and subscription price ignores how many shares each represents.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 1",
+  "id": "q15-2012"
+ },
+ {
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Four rights plus $40 buy one new share. The stock closes at $48 cum-rights. What is the theoretical value of one right?",
+  "options": [
+   "$2.00",
+   "$1.60",
+   "$1.28",
+   "$8.00",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "P_ex = (4 × 48 + 40) ÷ 5 = $46.40, so a right is worth (P_ex − S)/N = $1.60, which also equals 48 − 46.40. The $2.00 divides the cum-rights discount by N instead of N + 1, $1.28 divides the ex-rights discount by N + 1, and $8.00 is just the subscription discount, which is not the value of a right.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 14",
+  "id": "q15-2013"
+ },
+ {
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Dundurn Hardware has 2.4 million shares trading at $50. It raises $7.2 million with a rights offering at a subscription price of $30, one right per share. What is the ex-rights price?",
+  "options": [
+   "$50.00",
+   "$31.82",
+   "$53.00",
+   "$48.18",
+   "$40.00"
+  ],
+  "answer": 3,
+  "explanation": "New shares = 7.2M ÷ 30 = 240,000, so N = 10 and P_ex = (10 × 50 + 30) ÷ 11 = $48.18 (equivalently (120M + 7.2M) ÷ 2.64M). Using $50 is the rights-on price; $31.82 inverts N to 0.1; $53.00 leaves the new shares out of the denominator; $40.00 is the plain average of price and subscription price.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 8",
+  "id": "q15-2014"
+ },
+ {
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Chestermere Foods has 9 million shares trading at $42. It will raise $63 million through a rights offering at a subscription price of $35, one right per existing share. What is the value of one right ($)?",
+  "answer": 1.17,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((9000000*42+63000000)/(9000000+63000000/35)-35)/(9000000/(63000000/35))",
+  "steps": [
+   {
+    "label": "New shares = $63M ÷ $35",
+    "value": 1800000.0,
+    "check": "63000000/35",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "N = 9,000,000 ÷ new shares",
+    "value": 5.0,
+    "check": "9000000/(63000000/35)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Ex-rights price",
+    "value": 40.8333,
+    "check": "(9000000*42+63000000)/(9000000+63000000/35)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Right = (P_ex − S) ÷ N",
+    "value": 1.1667,
+    "check": "((9000000*42+63000000)/(9000000+63000000/35)-35)/(9000000/(63000000/35))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "New shares = 63,000,000 ÷ 35 = 1,800,000; N = 9,000,000 ÷ 1,800,000 = 5",
+   "P_ex = (9,000,000 × 42 + 63,000,000) ÷ (9,000,000 + 1,800,000) = 441,000,000 ÷ 10,800,000 = $40.8333",
+   "Right = (40.8333 − 35) ÷ 5 = $1.1667",
+   "Check: 42 − 40.8333 = $1.1667"
+  ],
+  "keystrokes": [
+   "63,000,000 ÷ 35 = 1,800,000; 9,000,000 ÷ 1,800,000 = 5",
+   "(378,000,000 + 63,000,000) ÷ 10,800,000 = 40.8333",
+   "(40.8333 − 35) ÷ 5 = 1.1667"
+  ],
+  "errors": [
+   {
+    "id": "cum-over-n",
+    "label": "Divided (P_cum − S) by N",
+    "value": 1.4,
+    "check": "(42-35)/5",
+    "explain": "With the cum-rights price the divisor is N + 1; with the ex-rights price it is N."
+   },
+   {
+    "id": "ex-over-n-plus-one",
+    "label": "Divided (P_ex − S) by N + 1",
+    "value": 0.9722,
+    "check": "((9000000*42+63000000)/(9000000+63000000/35)-35)/6",
+    "explain": "With the ex-rights price the divisor is N, not N + 1."
+   },
+   {
+    "id": "discount-as-value",
+    "label": "Used the subscription discount as the value of a right",
+    "value": 7,
+    "check": "42-35",
+    "explain": "The discount of $7 is paid for by five rights and a new share; it is not the value of one right."
+   }
+  ],
+  "explanation": "P_ex = $40.8333, so a right is (40.8333 − 35)/5 = $1.17, equal to the price drop 42 − 40.8333.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 1",
+  "id": "q15-2015"
+ },
+ {
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A rights offer requires four rights plus $27 to buy one new share. The stock closes at $33 cum-rights. What is the theoretical ex-rights price ($)?",
+  "answer": 31.8,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(4*33+27)/(4+1)",
+  "steps": [
+   {
+    "label": "Weighted value (N × P_cum + S)",
+    "value": 159,
+    "check": "4*33+27",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Divide by N + 1 = 5",
+    "value": 31.8,
+    "check": "(4*33+27)/5",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "P_ex = (N × P_cum + S) ÷ (N + 1)",
+   "= (4 × 33 + 27) ÷ 5 = 159 ÷ 5 = $31.80"
+  ],
+  "keystrokes": [
+   "4 × 33 + 27 = 159",
+   "÷ 5 = 31.80"
+  ],
+  "errors": [
+   {
+    "id": "forgot-new-share",
+    "label": "Divided by N instead of N + 1",
+    "value": 39.75,
+    "check": "(4*33+27)/4",
+    "explain": "Four old shares worth $33 plus one new share make five shares in all."
+   },
+   {
+    "id": "rights-on-price",
+    "label": "Used the cum-rights price",
+    "value": 33,
+    "check": "33",
+    "explain": "The price falls on the ex-rights date, because the new shares are sold at a discount."
+   },
+   {
+    "id": "simple-average",
+    "label": "Averaged price and subscription price",
+    "value": 30.0,
+    "check": "(33+27)/2",
+    "explain": "A simple average ignores that four old shares are mixed with one new share."
+   }
+  ],
+  "explanation": "Four shares at $33 plus one new share paid for with $27 give $159 spread over five shares: $31.80.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 8",
+  "id": "q15-2016"
+ },
+ {
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Stony Plain Manufacturing plans a rights offering to raise $15 million at a subscription price of $30. The shares trade at $50 cum-rights and the theoretical ex-rights price will be $47.50. How many shares does the firm have outstanding now?",
+  "answer": 3500000,
+  "unit": "shares",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "(47.5*(15000000/30)-15000000)/(50-47.5)",
+  "steps": [
+   {
+    "label": "New shares = $15M ÷ $30",
+    "value": 500000,
+    "check": "15000000/30",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Existing shares from P_ex = (x × 50 + 15M)/(x + new)",
+    "value": 3500000,
+    "check": "(47.5*(15000000/30)-15000000)/(50-47.5)",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "New shares = 15,000,000 ÷ 30 = 500,000",
+   "47.50 = (50x + 15,000,000) ÷ (x + 500,000), so 47.5x + 23,750,000 = 50x + 15,000,000",
+   "2.5x = 8,750,000, so x = 3,500,000 shares (N = 3,500,000 ÷ 500,000 = 7)",
+   "Check: (175,000,000 + 15,000,000) ÷ 4,000,000 = $47.50; right = (47.50 − 30) ÷ 7 = $2.50 = 50 − 47.50"
+  ],
+  "keystrokes": [
+   "15,000,000 ÷ 30 = 500,000",
+   "(47.5 × 500,000 − 15,000,000) ÷ 2.5 = 3,500,000"
+  ],
+  "errors": [
+   {
+    "id": "forgot-cash",
+    "label": "Left the new cash out of the ex-rights value",
+    "value": 9500000,
+    "check": "47.5*500000/(50-47.5)",
+    "explain": "The ex-rights value includes the $15M raised, which must be subtracted out."
+   },
+   {
+    "id": "divided-by-discount",
+    "label": "Divided by P_cum − S instead of the price drop",
+    "value": 437500,
+    "check": "(47.5*500000-15000000)/(50-30)",
+    "explain": "The denominator is the price drop P_cum − P_ex = $2.50, not the subscription discount."
+   }
+  ],
+  "explanation": "Set P_ex = (50x + 15M) ÷ (x + 500,000) = 47.50 and solve: x = 3,500,000 shares.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 3",
+  "id": "q15-2017"
+ },
+ {
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Medicine Hat Power has 5 million shares trading at $60. It wants to raise $50 million through a rights offering and wants the ex-rights price to be $56. What subscription price ($) must it set?",
+  "answer": 40.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "50000000/((5000000*60+50000000)/56-5000000)",
+  "steps": [
+   {
+    "label": "Total shares after = ($300M + $50M) ÷ $56",
+    "value": 6250000.0,
+    "check": "(5000000*60+50000000)/56",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "New shares = total − 5M",
+    "value": 1250000.0,
+    "check": "(5000000*60+50000000)/56-5000000",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "S = $50M ÷ new shares",
+    "value": 40.0,
+    "check": "50000000/((5000000*60+50000000)/56-5000000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Value after the offer = 5,000,000 × 60 + 50,000,000 = $350,000,000",
+   "Shares after = 350,000,000 ÷ 56 = 6,250,000, so new shares = 1,250,000",
+   "S = 50,000,000 ÷ 1,250,000 = $40"
+  ],
+  "keystrokes": [
+   "5,000,000 × 60 + 50,000,000 = 350,000,000",
+   "÷ 56 = 6,250,000; − 5,000,000 = 1,250,000",
+   "50,000,000 ÷ 1,250,000 = 40"
+  ],
+  "errors": [
+   {
+    "id": "forgot-cash",
+    "label": "Left the new cash out of the value after",
+    "value": 140.0,
+    "check": "50000000/(5000000*60/56-5000000)",
+    "explain": "The value after the offer includes the $50M raised."
+   },
+   {
+    "id": "ex-price-as-s",
+    "label": "Used the ex-rights price as the subscription price",
+    "value": 56,
+    "check": "56",
+    "explain": "The ex-rights price is the target; the subscription price is what must be solved for."
+   }
+  ],
+  "explanation": "Total value $350M ÷ $56 = 6.25M shares, so 1.25M are new, and $50M ÷ 1.25M = $40.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 12",
+  "id": "q15-2018"
+ },
+ {
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Shares of Birchwood Mills trade at $75 cum-rights. A rights offer needs three rights plus $60 to buy one new share. By how much, in dollars, should the share price fall on the ex-rights date?",
+  "answer": 3.75,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "75-(3*75+60)/4",
+  "steps": [
+   {
+    "label": "Ex-rights price (3 × 75 + 60) ÷ 4",
+    "value": 71.25,
+    "check": "(3*75+60)/4",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Fall = 75 − P_ex",
+    "value": 3.75,
+    "check": "75-(3*75+60)/4",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "P_ex = (3 × 75 + 60) ÷ 4 = 285 ÷ 4 = $71.25",
+   "Price drop = 75 − 71.25 = $3.75, which is the value of one right"
+  ],
+  "keystrokes": [
+   "(3 × 75 + 60) ÷ 4 = 71.25",
+   "75 − 71.25 = 3.75"
+  ],
+  "errors": [
+   {
+    "id": "discount-as-value",
+    "label": "Used the subscription discount",
+    "value": 15,
+    "check": "75-60",
+    "explain": "The $15 discount is shared by the three rights and the new share, so it is not the one-day fall."
+   },
+   {
+    "id": "cum-over-n",
+    "label": "Divided the discount by N",
+    "value": 5.0,
+    "check": "(75-60)/3",
+    "explain": "With the cum-rights price the divisor is N + 1 = 4."
+   }
+  ],
+  "explanation": "The drop equals the value of a right: (75 − 60) ÷ (3 + 1) = $3.75.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 8",
+  "id": "q15-2019"
+ },
+ {
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Two formulas give the value of a right. Which pairing of price and divisor is correct?",
+  "options": [
+   "(P_ex − S) ÷ N, or (P_cum − S) ÷ (N + 1)",
+   "(P_ex − S) ÷ (N + 1), or (P_cum − S) ÷ N",
+   "(P_cum − S) ÷ N, which equals (P_ex − S) ÷ N",
+   "(P_ex − S) ÷ N, which is always larger than P_cum − P_ex",
+   "(P_cum − S) ÷ (N + 1), always larger than (P_ex − S) ÷ N"
+  ],
+  "answer": 0,
+  "explanation": "N rights plus S buy a share worth P_ex, so N rights are worth P_ex − S and one right is (P_ex − S)/N. Working from the cum-rights price, the same discount is shared across N + 1 shares, giving (P_cum − S)/(N + 1). Both equal P_cum − P_ex; swapping the divisors overstates or understates the right.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 13",
+  "id": "q15-2020"
+ },
+ {
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about the ex-rights price is NOT correct?",
+  "options": [
+   "It is a weighted average of the old shares' value and the subscription price",
+   "It falls further below the cum-rights price when the subscription price is lower",
+   "The fall from the cum-rights price equals the value of one right",
+   "It equals the cum-rights price when new shares are sold at that price",
+   "It is above the cum-rights price because the offer brings in new cash"
+  ],
+  "answer": 4,
+  "explanation": "New cash arrives, but so do new shares sold below market value, so the ex-rights price is below the cum-rights price whenever S is below it. It is the average of N old shares at P_cum and one new share at S, a lower S means a bigger drop, the drop equals the value of a right, and S = P_cum leaves the price unchanged.",
+  "source": "generated",
+  "ref": "L10 s32-35",
+  "id": "q15-2021"
+ },
+ {
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A firm sets the subscription price of its rights offer exactly equal to the current market price. What follows?",
+  "options": [
+   "A right is worth $0 and the share price does not fall",
+   "A right is worth $0 but the share price still falls to the ex-rights price",
+   "A right is worth the subscription price and the share price rises",
+   "A right is worth half the old price and the share price halves",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "With S = P_cum the new shares are sold at fair value, so P_ex = (N × P + P) ÷ (N + 1) = P and the value of a right = (P_ex − S)/N = 0 (the ABC example at $10). Nothing is transferred, so the price does not fall, and nobody loses by paying a fair price.",
+  "source": "generated",
+  "ref": "HW 1126",
+  "id": "q15-2022"
+ },
+ {
+  "concept": "c15-rights-value",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A share falls by $0.40 on the day it starts trading ex-rights. Which quantity does that $0.40 fall measure?",
+  "options": [
+   "The subscription discount",
+   "The underwriter's spread",
+   "The dilution of ownership",
+   "The value of one right",
+   "The announcement drop"
+  ],
+  "answer": 3,
+  "explanation": "When the share trades without the right attached, its price falls by exactly what the right was worth: P_cum - P_ex = value of a right. The subscription discount (P_cum - S) is larger, the spread is a fee, dilution of ownership is a percentage, and the announcement drop is a separate reaction on the day the issue is announced.",
+  "source": "generated",
+  "ref": "L10 s35; HW 1126",
+  "id": "q15-2023"
+ },
+ {
+  "concept": "c15-rights-wealth",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A shareholder in a rights offering neither exercises nor sells her rights, and they expire. Which describes her position?",
+  "options": [
+   "She is unaffected, because the lower share price offsets the lower subscription price",
+   "She keeps the value of her rights, since they are credited to her account",
+   "She loses the value of her rights and owns a smaller fraction of the firm",
+   "She gains, because fewer holders share the new cash that was raised"
+  ],
+  "answer": 2,
+  "explanation": "Lapsed rights are worth nothing at expiry: she keeps shares at the lower ex-rights price, so she loses the value of her rights (shares × (P_cum − P_ex)) and her ownership percentage is diluted. Only holders who exercise or sell are unaffected.",
+  "source": "generated",
+  "ref": "L10 s35, HW 1126",
+  "id": "q15-2024"
+ },
+ {
+  "concept": "c15-rights-wealth",
+  "also": [
+   "c15-rights-value"
+  ],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "A shareholder can exercise all her rights, sell all her rights, or let them expire. How do the outcomes compare?",
+  "options": [
+   "Exercising or selling keeps her wealth intact; letting them expire does not",
+   "Selling keeps her wealth intact, but exercising makes her poorer by the cash paid in",
+   "Exercising keeps her wealth intact, but selling loses the value of the rights",
+   "All three leave her equally wealthy, since the lower price is offset by the lower subscription price"
+  ],
+  "answer": 0,
+  "explanation": "If she exercises, she pays cash and receives new shares worth what she paid; if she sells, the cash she receives equals the fall in her shares' value. Either way her wealth is unchanged. If the rights expire she keeps the lower ex-rights price with nothing to offset it.",
+  "source": "generated",
+  "ref": "HW 1126",
+  "id": "q15-2025"
+ },
+ {
+  "concept": "c15-rights-wealth",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does the level of the subscription price not change the wealth of a shareholder who uses her rights?",
+  "options": [
+   "A lower price means fewer new shares, so the firm raises less and the ex-rights price rises",
+   "The subscription price is set after the ex-rights price, so it has no effect on value",
+   "The firm sets the price so that shareholders always pay exactly the market price",
+   "A lower price is offset by a higher number of rights needed, leaving the share price alone",
+   "More new shares and a lower ex-rights price offset the lower price she pays"
+  ],
+  "answer": 4,
+  "explanation": "The firm must raise a fixed sum, so a lower S means more new shares, a smaller N and a lower ex-rights price. The right then gains the value the shares lose. A holder who exercises or sells is whole whatever S is, as long as S is not above the market price; the lecture's point is that a rights offer cannot be under-priced.",
+  "source": "generated",
+  "ref": "L10 s33; S10 Ex 14.4",
+  "id": "q15-2026"
+ },
+ {
+  "concept": "c15-rights-wealth",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of these is NOT a way for a shareholder to avoid being worse off in a rights offer?",
+  "options": [
+   "Exercising all of her rights and paying the subscription price for the new shares",
+   "Selling all of her rights at their market value on the exchange",
+   "Letting them expire, then buying shares later at the market price",
+   "Selling some of her rights and using the cash to exercise the rest",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Exercising, selling, or any mix of the two keeps her wealth intact, because the rights are worth exactly what the price drop takes away. If she lets them expire she forfeits the value of the rights, and buying later at the market price does not recover it.",
+  "source": "generated",
+  "ref": "L10 s35",
+  "id": "q15-2027"
+ },
+ {
+  "concept": "c15-rights-wealth",
+  "also": [],
+  "type": "tf",
+  "angle": "why",
+  "difficulty": 1,
+  "stem": "A shareholder who lets her rights lapse is not hurt, because the share price falls by the same amount for every shareholder.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "False. The price fall hurts only the holder who does nothing: those who exercise receive shares worth what they pay, and those who sell receive cash equal to the fall. A lapsed right is simply lost value, as well as dilution of her ownership.",
+  "source": "generated",
+  "ref": "HW 1126",
+  "id": "q15-2028"
+ },
+ {
+  "concept": "c15-rights-wealth",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Five rights plus $20 buy one new share, and the stock trades at $25 cum-rights. A holder of 800 shares lets all her rights expire. By how much does the value of her holding fall?",
+  "options": [
+   "$800.00",
+   "$666.67",
+   "$4,000.00",
+   "$555.56",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "P_ex = (5 × 25 + 20) ÷ 6 = $24.17, so a right is worth 0.8333 and 800 lapsed rights cost her $666.67 (which is also 800 × (25 − 24.1667)). $800 divides the cum-rights discount by N instead of N + 1, $4,000 is the whole subscription discount, and $555.56 divides the ex-rights discount by N + 1.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 13",
+  "id": "q15-2029"
+ },
+ {
+  "concept": "c15-rights-wealth",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Four rights plus $30 buy one new share and the stock trades at $45 cum-rights. A holder of 1,200 shares sells all of her rights at their theoretical value. How much cash does she receive?",
+  "options": [
+   "$900.00",
+   "$4,500.00",
+   "$18,000.00",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "P_ex = (4 × 45 + 30) ÷ 5 = $42, so a right is worth $3 and her 1,200 rights bring in $3,600, which matches her shares' fall from $45 to $42. $900 counts only the 300 new shares she could have bought, $4,500 divides the cum-rights discount by N instead of N + 1, and $18,000 is the full subscription discount.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 13",
+  "id": "q15-2030"
+ },
+ {
+  "concept": "c15-rights-wealth",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Firth Lake Mining has a rights offer in which three rights plus $21 buy one new share. The stock was $30 cum-rights. A shareholder with 600 shares exercises all her rights. What is her holding worth after the ex-rights date ($)?",
+  "answer": 22200.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(600+600/3)*((3*30+21)/4)",
+  "steps": [
+   {
+    "label": "New shares = 600 ÷ 3",
+    "value": 200.0,
+    "check": "600/3",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Cash paid = 200 × $21",
+    "value": 4200.0,
+    "check": "600/3*21",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Ex-rights price (3 × 30 + 21) ÷ 4",
+    "value": 27.75,
+    "check": "(3*30+21)/4",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Value = 800 × P_ex",
+    "value": 22200.0,
+    "check": "(600+600/3)*((3*30+21)/4)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "Before: 600 × $30 = $18,000",
+   "Exercise 600 rights: 600 ÷ 3 = 200 new shares for 200 × 21 = $4,200",
+   "P_ex = (3 × 30 + 21) ÷ 4 = $27.75",
+   "After: 800 × 27.75 = $22,200 = $18,000 + $4,200 paid in"
+  ],
+  "keystrokes": [
+   "600 ÷ 3 = 200; 600 + 200 = 800",
+   "(90 + 21) ÷ 4 = 27.75",
+   "800 × 27.75 = 22,200"
+  ],
+  "errors": [
+   {
+    "id": "forgot-new-shares",
+    "label": "Valued only the original 600 shares at P_ex",
+    "value": 16650.0,
+    "check": "600*(3*30+21)/4",
+    "explain": "She now owns 800 shares."
+   },
+   {
+    "id": "old-price",
+    "label": "Used the cum-rights price",
+    "value": 24000,
+    "check": "800*30",
+    "explain": "After the ex-rights date every share is worth P_ex."
+   },
+   {
+    "id": "net-of-cash",
+    "label": "Subtracted the cash paid",
+    "value": 18000.0,
+    "check": "800*(3*30+21)/4-4200",
+    "explain": "The question asks what the holding is worth; the $4,200 is what she paid to get it."
+   }
+  ],
+  "explanation": "Exercising costs $4,200 and lifts her holding from $18,000 to $22,200, so her wealth is preserved.",
+  "source": "generated",
+  "ref": "HW 1126",
+  "id": "q15-2031"
+ },
+ {
+  "concept": "c15-rights-wealth",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Gold Harbour Ltd. has a rights offer in which five rights plus $16 buy one new share. The shares trade at $20 cum-rights. A shareholder holding 1,250 shares sells all of her rights at their theoretical value. How much cash ($) does she receive?",
+  "answer": 833.33,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "1250*((5*20+16)/6-16)/5",
+  "steps": [
+   {
+    "label": "Ex-rights price (5 × 20 + 16) ÷ 6",
+    "value": 19.3333,
+    "check": "(5*20+16)/6",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Value of a right (P_ex − 16) ÷ 5",
+    "value": 0.6667,
+    "check": "((5*20+16)/6-16)/5",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Cash = 1,250 × right",
+    "value": 833.3333,
+    "check": "1250*((5*20+16)/6-16)/5",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "P_ex = (5 × 20 + 16) ÷ 6 = $19.3333",
+   "Right = (19.3333 − 16) ÷ 5 = $0.6667",
+   "Cash from 1,250 rights = $833.33 (her shares fall by 1,250 × 0.6667 too)"
+  ],
+  "keystrokes": [
+   "(100 + 16) ÷ 6 = 19.3333",
+   "(19.3333 − 16) ÷ 5 = 0.6667",
+   "× 1,250 = 833.33"
+  ],
+  "errors": [
+   {
+    "id": "cum-over-n",
+    "label": "Divided the cum-rights discount by N",
+    "value": 1000.0,
+    "check": "1250*(20-16)/5",
+    "explain": "With the cum-rights price the divisor is N + 1, which gives $0.6667 per right."
+   },
+   {
+    "id": "discount-as-value",
+    "label": "Used the subscription discount for each right",
+    "value": 5000,
+    "check": "1250*(20-16)",
+    "explain": "A $4 discount belongs to five rights plus a new share; one right is worth much less."
+   },
+   {
+    "id": "rights-as-new-shares",
+    "label": "Priced only the 250 new shares",
+    "value": 166.6667,
+    "check": "250*((5*20+16)/6-16)/5",
+    "explain": "She holds 1,250 rights, one per share; the 250 is the number of new shares she could buy."
+   }
+  ],
+  "explanation": "The right is worth $0.6667, and 1,250 rights bring in $833.33, exactly what her shares lose when the price falls to $19.33.",
+  "source": "generated",
+  "ref": "TB 15 Q&P 13",
+  "id": "q15-2032"
+ },
+ {
+  "concept": "c15-rights-wealth",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Northern Pass Rail has a rights offer in which four rights plus $12 buy one new share, with the stock at $18 cum-rights. A shareholder lets all her rights lapse. By what percentage of her original wealth does she lose?",
+  "answer": 6.67,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(18-(4*18+12)/5)/18*100",
+  "steps": [
+   {
+    "label": "Ex-rights price (4 × 18 + 12) ÷ 5",
+    "value": 16.8,
+    "check": "(4*18+12)/5",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Fall per share 18 − 16.80",
+    "value": 1.2,
+    "check": "18-(4*18+12)/5",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Loss % = fall ÷ 18",
+    "value": 6.6667,
+    "check": "(18-(4*18+12)/5)/18*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "P_ex = (4 × 18 + 12) ÷ 5 = $16.80",
+   "Fall = 18 − 16.80 = $1.20 per share (the value of a right)",
+   "Loss = 1.20 ÷ 18 = 6.67% of her wealth"
+  ],
+  "keystrokes": [
+   "(72 + 12) ÷ 5 = 16.80",
+   "18 − 16.80 = 1.20",
+   "1.20 ÷ 18 × 100 = 6.67"
+  ],
+  "errors": [
+   {
+    "id": "discount-as-value",
+    "label": "Used the whole subscription discount",
+    "value": 33.3333,
+    "check": "(18-12)/18*100",
+    "explain": "The $6 discount is not the loss; the loss is the $1.20 value of a right."
+   },
+   {
+    "id": "ex-price-base",
+    "label": "Divided by the ex-rights price",
+    "value": 7.1429,
+    "check": "1.2/16.8*100",
+    "explain": "Her loss is measured against her wealth before the offer ($18 a share)."
+   }
+  ],
+  "explanation": "She keeps shares worth $16.80 instead of $18, so she loses 1.20/18 = 6.67% of her wealth.",
+  "source": "generated",
+  "ref": "HW 1126",
+  "id": "q15-2033"
+ },
+ {
+  "concept": "c15-rights-wealth",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Aspen Court Ltd. has 4 million shares outstanding. A shareholder owns 200,000 of them. The firm sells 1 million new shares through a rights offer, and she lets all of her rights expire (all other holders exercise theirs). What percentage of the firm does she own afterwards?",
+  "answer": 4.0,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "200000/(4000000+1000000)*100",
+  "steps": [
+   {
+    "label": "Shares after = 4,000,000 + 1,000,000",
+    "value": 5000000,
+    "check": "4000000+1000000",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Ownership = 200,000 ÷ 5,000,000",
+    "value": 4.0,
+    "check": "200000/(4000000+1000000)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Before: 200,000 ÷ 4,000,000 = 5%",
+   "Shares after the offer = 5,000,000",
+   "After: 200,000 ÷ 5,000,000 = 4%"
+  ],
+  "keystrokes": [
+   "200,000 ÷ 5,000,000 = 0.04"
+  ],
+  "errors": [
+   {
+    "id": "no-dilution",
+    "label": "Kept the old percentage",
+    "value": 5.0,
+    "check": "200000/4000000*100",
+    "explain": "The share count rises by the new shares, so her percentage falls."
+   },
+   {
+    "id": "divided-by-new",
+    "label": "Divided by the new shares only",
+    "value": 20.0,
+    "check": "200000/1000000*100",
+    "explain": "Ownership uses all the shares outstanding after the offer."
+   }
+  ],
+  "explanation": "Her 200,000 shares are now spread over 5 million, so her stake falls from 5% to 4%: dilution of ownership.",
+  "source": "generated",
+  "ref": "L10 s35",
+  "id": "q15-2034"
+ },
+ {
+  "concept": "c15-rights-wealth",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Highland Cable has 20 million shares at $15 and will raise $60 million through a rights offer with a subscription price of $6, one right per share. A shareholder with 100 shares exercises all of her rights. What is her holding worth after the offer, net of the cash she pays in ($)?",
+  "answer": 1500.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "(100+100/(20000000/(60000000/6)))*((20000000*15+60000000)/(20000000+(60000000/6)))-100/(20000000/(60000000/6))*6",
+  "steps": [
+   {
+    "label": "New shares in the offer = $60M ÷ $6",
+    "value": 10000000.0,
+    "check": "60000000/6",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "N = 20M ÷ 10M",
+    "value": 2.0,
+    "check": "(20000000/(60000000/6))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Ex-rights price",
+    "value": 12.0,
+    "check": "((20000000*15+60000000)/(20000000+(60000000/6)))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Net value = 150 × P_ex − 50 × $6",
+    "value": 1500.0,
+    "check": "(100+100/(20000000/(60000000/6)))*((20000000*15+60000000)/(20000000+(60000000/6)))-100/(20000000/(60000000/6))*6",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "New shares = 60,000,000 ÷ 6 = 10,000,000, so N = 2",
+   "P_ex = (300,000,000 + 60,000,000) ÷ 30,000,000 = $12",
+   "She buys 100 ÷ 2 = 50 shares for $300 and holds 150 × 12 = $1,800",
+   "Net of the cash paid: 1,800 − 300 = $1,500, the same as her original 100 × 15"
+  ],
+  "keystrokes": [
+   "60,000,000 ÷ 6 = 10,000,000; N = 2",
+   "360,000,000 ÷ 30,000,000 = 12",
+   "150 × 12 − 50 × 6 = 1,500"
+  ],
+  "errors": [
+   {
+    "id": "ignored-cash",
+    "label": "Did not subtract the cash paid",
+    "value": 1800,
+    "check": "150*12",
+    "explain": "She paid $300 to get the extra 50 shares; net of that her wealth is unchanged."
+   },
+   {
+    "id": "forgot-new-shares",
+    "label": "Valued only the original 100 shares",
+    "value": 1200,
+    "check": "100*12",
+    "explain": "She also owns the 50 new shares."
+   }
+  ],
+  "explanation": "The low $6 subscription price cuts the ex-rights price to $12, but she gets 50 extra shares for $300: net wealth stays at $1,500.",
+  "source": "generated",
+  "ref": "S10 Ex 14.4",
+  "id": "q15-2035"
+ },
+ {
+  "concept": "c15-rights-wealth",
+  "also": [
+   "c15-rights-value"
+  ],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "On the ex-rights date a stock falls from $40.00 to $36.80, and the value of a right is $3.20. Roxanne says she has lost $3.20 on each share. Who is right?",
+  "options": [
+   "She has lost $3.20 a share whatever she does, because the market price fell",
+   "The fall equals her right's value, so exercising or selling loses nothing",
+   "She has lost $3.20 only if she exercises, because she must pay in cash",
+   "She has gained $3.20 a share, because the right is added to her holding"
+  ],
+  "answer": 1,
+  "explanation": "The fall in the stock is exactly the value of the right that used to be attached to it, so a holder who exercises or sells the right has lost nothing. Only a holder who lets it lapse loses the $3.20 a share; exercising costs cash but buys shares worth what she pays.",
+  "source": "generated",
+  "ref": "HW 1126; TB 15 Q&P 2",
+  "id": "q15-2036"
+ },
+ {
+  "concept": "c15-seo-reaction",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A listed firm announces it will sell new shares to the public, and its share price falls 2.5% that day. Which phenomenon is this?",
+  "options": [
+   "The positive first-day return of an initial public offering",
+   "The ex-rights price drop on a rights offer",
+   "The winner's curse in an IPO",
+   "The uniform-price clearing of a Dutch auction",
+   "The announcement reaction to an SEO"
+  ],
+  "answer": 4,
+  "explanation": "A listed firm selling more shares is making a seasoned equity offering (SEO), and the lecture's typical reaction is a decline of 1% to 4% on announcement. An IPO is a first sale (and jumps), the ex-rights drop happens on a later date, and the winner's curse and Dutch auction concern IPO buyers.",
+  "source": "generated",
+  "ref": "L10 s36",
+  "id": "q15-2037"
+ },
+ {
+  "concept": "c15-seo-reaction",
+  "also": [],
+  "type": "mc",
+  "angle": "define",
+  "difficulty": 1,
+  "stem": "According to the lecture, what is the typical share price decline when a seasoned equity offering is announced?",
+  "options": [
+   "About 1% to 4% on the day",
+   "About 10% to 14% on the day",
+   "About 3% to 7% on the day",
+   "About 20% to 30% on the day",
+   "None of the above"
+  ],
+  "answer": 0,
+  "explanation": "The lecture's range is a decline of 1% to 4% on the announcement day. The 10% to 14% figure is the total cost of an IPO, 3% to 7% is IPO underpricing, and a 20% to 30% fall is far outside the typical SEO reaction.",
+  "source": "generated",
+  "ref": "L10 s36",
+  "id": "q15-2038"
+ },
+ {
+  "concept": "c15-seo-reaction",
+  "also": [
+   "c15-ipo-underpricing"
+  ],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How does the market's typical reaction to an SEO announcement differ from its reaction to an IPO?",
+  "options": [
+   "Both typically fall, but the SEO by more because the issue is larger",
+   "A listed firm's price typically rises on announcement, whereas IPO shares typically fall on day one",
+   "Both typically jump, but the IPO by less because it has no price history",
+   "Neither moves, because the offer price already reflects all the information",
+   "A listed firm's price typically falls on announcement, whereas IPO shares typically jump on day one"
+  ],
+  "answer": 4,
+  "explanation": "An SEO announcement tells the market the managers want to sell, and the lecture reports declines of 1% to 4%. An IPO is under-priced, so the first-day close is usually well above the offer. The difference is the direction of the move, not the size of the issue.",
+  "source": "generated",
+  "ref": "L10 s19, s36",
+  "id": "q15-2039"
+ },
+ {
+  "concept": "c15-seo-reaction",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why can a reputable investment bank reduce the SEO announcement problem?",
+  "options": [
+   "Its fee is paid out of the proceeds, so the firm raises less and sends a weaker signal",
+   "Its experience and due diligence help outsiders judge the shares' value",
+   "It guarantees that the issue will sell, so the price cannot fall on the announcement",
+   "Its involvement means managers no longer know more than outside investors do"
+  ],
+  "answer": 1,
+  "explanation": "The problem is information asymmetry: managers know more than outsiders, so outsiders fear a lemon. A reputable bank's experience and due diligence partly certify the firm's value. It does not remove the managers' inside knowledge, and a firm commitment does not stop the price from falling.",
+  "source": "generated",
+  "ref": "L10 s38",
+  "id": "q15-2040"
+ }
+]

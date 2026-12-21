@@ -1,0 +1,1379 @@
+[
+ {
+  "id": "q01-041",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Mapleview Hardware Ltd. has positive net working capital. It uses $50,000 of cash to pay a supplier. What happens to its current ratio?",
+  "options": [
+   "It increases",
+   "It decreases",
+   "It does not change",
+   "It increases only if it was below 1"
+  ],
+  "answer": 0,
+  "explanation": "Paying a supplier lowers current assets (cash) and current liabilities (payables) by the same amount. With positive NWC the current ratio is above 1, and taking the same amount off the top and bottom pushes it further above 1: for example 4/2 = 2.0 becomes 3/1 = 3.0. (Had the ratio been below 1, it would have fallen.)",
+  "source": "generated",
+  "ref": "TB 3 CTQ 1"
+ },
+ {
+  "id": "q01-042",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "Oxbow Plastics Ltd., which has positive net working capital, pays off part of its long-term debt early using cash. What happens to its current ratio?",
+  "options": [
+   "It increases",
+   "It does not change",
+   "It moves toward 1 only if it was below 1",
+   "It decreases"
+  ],
+  "answer": 3,
+  "explanation": "Cash is a current asset, but long-term debt is not a current liability. Current assets fall while current liabilities stay the same, so the current ratio decreases. Compare repaying a short-term bank loan, which lowers both and raises a ratio that is above 1.",
+  "source": "generated",
+  "ref": "TB 3 CTQ 1"
+ },
+ {
+  "id": "q01-043",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 2,
+  "stem": "A firm has positive net working capital. Which of the following transactions leaves its current ratio unchanged?",
+  "options": [
+   "Inventory is sold for more than its cost",
+   "A customer pays off a credit account",
+   "A short-term bank loan is repaid in cash",
+   "Long-term debt is repaid early in cash",
+   "Inventory is bought on credit"
+  ],
+  "answer": 1,
+  "explanation": "When a customer pays, receivables fall and cash rises by the same amount, so total current assets and the current ratio are unchanged. Selling inventory above cost raises current assets by the markup (ratio up); repaying a short-term loan lowers both sides equally (a ratio above 1 rises); repaying long-term debt early lowers only current assets (ratio down); buying inventory on credit adds the same amount to both sides (a ratio above 1 falls).",
+  "source": "generated",
+  "ref": "TB 3 CTQ 1"
+ },
+ {
+  "id": "q01-044",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 3,
+  "stem": "Tillicum Traders Ltd. has a current ratio of 1.6. It buys $80,000 of inventory on credit from a supplier. What happens to its current ratio?",
+  "options": [
+   "It increases",
+   "It does not change",
+   "It decreases",
+   "It falls below 1"
+  ],
+  "answer": 2,
+  "explanation": "Inventory (a current asset) and accounts payable (a current liability) both rise by $80,000. Adding the same amount to the top and bottom of a ratio above 1 pulls it toward 1, so it decreases, although it stays above 1. Had the inventory been bought with cash, current assets would only have changed form and the ratio would not change.",
+  "source": "generated",
+  "ref": "TB 3 CTQ 1"
+ },
+ {
+  "id": "q01-045",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "tf",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "True or false: selling inventory for more than it cost raises a firm's current ratio.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 0,
+  "explanation": "Inventory is carried at cost. Selling it at a markup replaces it with cash or receivables worth more than the inventory, so current assets rise while current liabilities are unchanged: the current ratio goes up. Selling exactly at cost would leave it unchanged.",
+  "source": "generated",
+  "ref": "TB 3 CTQ 1"
+ },
+ {
+  "id": "q01-046",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "What does the quick ratio tell an analyst that the current ratio does not?",
+  "options": [
+   "Liquidity without relying on selling inventory",
+   "How many times operating earnings cover the interest bill",
+   "How much of the firm's assets are financed with debt",
+   "How quickly customers pay for their credit purchases",
+   "How much profit the firm earns per dollar of sales"
+  ],
+  "answer": 0,
+  "explanation": "Quick ratio = (current assets − inventory)/current liabilities. Inventory is usually the least liquid current asset and its book value the least reliable (it may be obsolete or damaged), so the quick ratio is a stricter liquidity test. Interest coverage, the debt ratio, receivable days and the net profit margin measure other things.",
+  "source": "generated",
+  "ref": "TB 3 CTQ 4"
+ },
+ {
+  "id": "q01-047",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "An analyst reports that Sundog Airlines has a total asset turnover of 0.85. What does this ratio measure?",
+  "options": [
+   "Profit earned per dollar of total assets",
+   "Sales per dollar of total assets",
+   "Debt per dollar of total assets",
+   "Times per year the inventory is replaced"
+  ],
+  "answer": 1,
+  "explanation": "Asset turnover = sales/total assets, an efficiency ratio in 'times per year': Sundog generates $0.85 of sales for every dollar of assets. Profit per dollar of assets is return on assets, debt per dollar of assets is the debt ratio, and replacing inventory is inventory turnover.",
+  "source": "generated",
+  "ref": "TB 3 CTQ 4"
+ },
+ {
+  "id": "q01-048",
+  "concept": "c01-ratios-profit-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Kestrel Mining Ltd. has a times interest earned (TIE) ratio of 6.2, based on EBIT. What does this tell a lender?",
+  "options": [
+   "Its total debt is 6.2 times as large as its equity",
+   "It pays an interest rate of 6.2% per annum on its debt",
+   "Its EBIT equals 6.2% of its sales for the year",
+   "EBIT covers the interest bill 6.2 times over",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "TIE (interest cover) = earnings/interest, here EBIT/interest = 6.2 times: operating earnings could pay the interest bill 6.2 times over, so a lender is well protected. Debt divided by equity is the debt-to-equity ratio, and EBIT/sales is the operating margin.",
+  "source": "generated",
+  "ref": "TB 3 CTQ 4"
+ },
+ {
+  "id": "q01-049",
+  "concept": "c01-ratios-profit-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "The equity multiplier (total assets/total equity) and the long-term debt ratio belong to which group of financial ratios?",
+  "options": [
+   "Liquidity ratios",
+   "Efficiency (turnover) ratios",
+   "Leverage ratios",
+   "Profitability ratios",
+   "Market value ratios"
+  ],
+  "answer": 2,
+  "explanation": "Both describe how much of the firm is financed with debt: the equity multiplier equals 1 + debt-to-equity, and the long-term debt ratio is long-term debt/(long-term debt + equity). They are leverage (the textbook's long-term solvency) ratios, like the lecture's debt-to-equity and debt ratios. Liquidity ratios use current items, turnover ratios use sales, profitability ratios use income.",
+  "source": "generated",
+  "ref": "TB 3 CTQ 4"
+ },
+ {
+  "id": "q01-050",
+  "concept": "c01-ratios-profit-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which ratio measures accounting profit per dollar of book equity, the textbook's 'bottom line' measure for shareholders?",
+  "options": [
+   "Return on equity",
+   "Return on assets",
+   "Net profit margin",
+   "Times interest earned",
+   "Equity multiplier"
+  ],
+  "answer": 0,
+  "explanation": "Return on equity = net income/total equity. Return on assets divides net income by total assets, and the net profit margin divides it by sales. ROE exceeds ROA when the firm uses debt, and the equity multiplier (assets/equity) is a leverage ratio, not a return. All three are accounting (book) returns, not market rates of return.",
+  "source": "generated",
+  "ref": "TB 3 CTQ 4"
+ },
+ {
+  "id": "q01-051",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "A supplier offering 10-day credit wants to know how much of Quarry Lane Ltd.'s current liabilities could be paid from cash on hand alone. Which ratio answers this?",
+  "options": [
+   "The current ratio",
+   "The quick ratio",
+   "The debt ratio",
+   "The cash ratio",
+   "Total asset turnover"
+  ],
+  "answer": 3,
+  "explanation": "The cash ratio = cash/current liabilities is the strictest liquidity ratio: it ignores receivables and inventory. The quick ratio still counts receivables, and the current ratio counts all current assets including inventory.",
+  "source": "generated",
+  "ref": "TB 3 CTQ 4"
+ },
+ {
+  "id": "q01-052",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "Over three years Dixon Supply Co.'s current ratio rose from 1.4 to 2.1, while its quick ratio fell from 0.9 to 0.6. What most likely happened?",
+  "options": [
+   "Cash grew sharply, so the firm is far more liquid",
+   "Inventory piled up; true liquidity did not improve",
+   "Current liabilities rose faster than current assets",
+   "Long-term debt was repaid early using cash",
+   "Receivables were collected faster than before"
+  ],
+  "answer": 1,
+  "explanation": "The current ratio counts inventory but the quick ratio does not. A rising current ratio with a falling quick ratio means current assets grew mostly through inventory, while the more liquid assets fell relative to current liabilities. Slow-moving inventory is a warning sign, so liquidity has not really improved. More cash, or faster collection turning receivables into cash, would not lower the quick ratio, and liabilities rising faster than current assets would lower the current ratio.",
+  "source": "generated",
+  "ref": "TB US 3 CTQ 2"
+ },
+ {
+  "id": "q01-053",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "What does a current ratio of 0.50 mean, and would a current ratio of 15.0 necessarily be better?",
+  "options": [
+   "Current assets are double current liabilities; 15.0 is always better",
+   "Half of total assets are current; 15.0 means the firm is highly leveraged",
+   "Current assets are half of current liabilities; 15.0 can mean idle assets",
+   "The firm earns 50 cents per dollar of sales; 15.0 means it earns $15"
+  ],
+  "answer": 2,
+  "explanation": "Current ratio = current assets/current liabilities, so 0.50 means only $0.50 of current assets per $1 of current liabilities (negative NWC, a liquidity concern for most firms). A ratio of 1.50 is more comfortable, but 15.0 suggests cash, receivables or inventory are piling up and earning little: an inefficient use of short-term assets.",
+  "source": "generated",
+  "ref": "TB US 3 CTQ 3"
+ },
+ {
+  "id": "q01-054",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Larch Ridge Ltd. has net working capital of $2,340, current liabilities of $4,810 and inventory of $3,950. What is its quick ratio? Answer in times, to 2 decimals.",
+  "answer": 0.67,
+  "unit": "x",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(2340+4810-3950)/4810",
+  "steps": [
+   {
+    "label": "Current assets = NWC + current liabilities",
+    "value": 7150.0,
+    "check": "2340+4810",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Quick assets = current assets − inventory",
+    "value": 3200.0,
+    "check": "2340+4810-3950",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Quick ratio = quick assets / current liabilities",
+    "value": 0.67,
+    "check": "(2340+4810-3950)/4810",
+    "unit": "x",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Current assets = NWC + current liabilities = 2,340 + 4,810 = $7,150",
+   "Quick assets = 7,150 − 3,950 = $3,200",
+   "Quick ratio = 3,200/4,810 = 0.67 times (the current ratio would be 7,150/4,810 = 1.49)"
+  ],
+  "keystrokes": [
+   "2340 + 4810 = 7150",
+   "− 3950 = 3200",
+   "÷ 4810 = 0.6653"
+  ],
+  "errors": [
+   {
+    "id": "current-for-quick",
+    "label": "Left inventory in (current ratio)",
+    "value": 1.49,
+    "check": "(2340+4810)/4810",
+    "explain": "The quick ratio removes inventory from current assets."
+   },
+   {
+    "id": "nwc-for-ca",
+    "label": "Used NWC as if it were current assets",
+    "value": -0.33,
+    "check": "(2340-3950)/4810",
+    "explain": "NWC is current assets minus current liabilities; add the liabilities back first."
+   },
+   {
+    "id": "inverted-ratio",
+    "label": "Divided liabilities by quick assets",
+    "value": 1.5,
+    "check": "4810/(2340+4810-3950)",
+    "explain": "Quick assets go on top, current liabilities underneath."
+   }
+  ],
+  "explanation": "Recover current assets from NWC (7,150), drop the inventory (3,200) and divide by current liabilities: 3,200/4,810 = 0.67 times.",
+  "source": "generated",
+  "ref": "TB US 3 Q&P 1"
+ },
+ {
+  "id": "q01-055",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Spruce Grove Supply Ltd. has net working capital of $1,860 and current liabilities of $3,720. What is its current ratio?",
+  "options": [
+   "0.50",
+   "2.00",
+   "0.67",
+   "3.00",
+   "1.50"
+  ],
+  "answer": 4,
+  "explanation": "Current assets = NWC + current liabilities = 1,860 + 3,720 = $5,580, so the current ratio = 5,580/3,720 = 1.50 times. 0.50 divides NWC (not current assets) by current liabilities, 2.00 divides current liabilities by NWC, 0.67 inverts the ratio, and 3.00 divides current assets by NWC.",
+  "source": "generated",
+  "ref": "TB US 3 Q&P 1"
+ },
+ {
+  "id": "q01-056",
+  "concept": "c01-ratios-profit-leverage",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Dunvegan Optics Ltd. has sales of $17.4 million, total assets of $13.2 million and total debt of $5.9 million. Its net profit margin is 6%. What is its return on equity (ROE)? Answer in %.",
+  "answer": 14.3,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "0.06*17.4/(13.2-5.9)*100",
+  "steps": [
+   {
+    "label": "Net income = margin × sales ($ million)",
+    "value": 1.044,
+    "check": "0.06*17.4",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.001
+    }
+   },
+   {
+    "label": "Return on assets = net income / total assets",
+    "value": 7.91,
+    "check": "0.06*17.4/13.2*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Total equity = assets − debt ($ million)",
+    "value": 7.3,
+    "check": "13.2-5.9",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "ROE = net income / total equity",
+    "value": 14.3,
+    "check": "0.06*17.4/(13.2-5.9)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Net income = 0.06 × 17.4 = $1.044 million",
+   "ROA = 1.044/13.2 = 7.91%",
+   "Total equity = 13.2 − 5.9 = $7.3 million",
+   "ROE = 1.044/7.3 = 14.30%"
+  ],
+  "keystrokes": [
+   "0.06 × 17.4 = 1.044",
+   "÷ (13.2 − 5.9) = 0.143014 → 14.30%"
+  ],
+  "errors": [
+   {
+    "id": "roa-for-roe",
+    "label": "Divided by total assets (ROA)",
+    "value": 7.91,
+    "check": "0.06*17.4/13.2*100",
+    "explain": "ROE divides by equity, which is assets minus debt."
+   },
+   {
+    "id": "debt-for-equity",
+    "label": "Divided by the debt",
+    "value": 17.69,
+    "check": "0.06*17.4/5.9*100",
+    "explain": "Equity is total assets minus total debt: 13.2 − 5.9 = 7.3."
+   },
+   {
+    "id": "margin-for-roe",
+    "label": "Reported the profit margin",
+    "value": 6.0,
+    "check": "0.06*100",
+    "explain": "The margin is profit per dollar of sales, not per dollar of equity."
+   }
+  ],
+  "explanation": "Net income = 6% × 17.4 = $1.044 million; equity = 13.2 − 5.9 = $7.3 million; ROE = 1.044/7.3 = 14.30%.",
+  "source": "generated",
+  "ref": "TB US 3 Q&P 2"
+ },
+ {
+  "id": "q01-057",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Wolverine Hardware Ltd. has accounts receivable of $548,230, and its credit sales for the year were $5,612,400. What are its accounts receivable days (average collection period)? Use a 365-day year. Answer in days.",
+  "answer": 35.65,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "548230/(5612400/365)",
+  "steps": [
+   {
+    "label": "Average daily sales = sales / 365",
+    "value": 15376.44,
+    "check": "5612400/365",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Receivables turnover = sales / receivables",
+    "value": 10.24,
+    "check": "5612400/548230",
+    "unit": "x",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "AR days = receivables / average daily sales",
+    "value": 35.65,
+    "check": "548230/(5612400/365)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "Average daily sales = 5,612,400/365 = $15,376.44",
+   "AR days = 548,230/15,376.44 = 35.65 days",
+   "(Equivalently, turnover = 5,612,400/548,230 = 10.24 times and 365/10.24 = 35.65 days)"
+  ],
+  "keystrokes": [
+   "5612400 ÷ 365 = 15376.44",
+   "548230 ÷ 15376.44 = 35.65"
+  ],
+  "errors": [
+   {
+    "id": "turnover-not-days",
+    "label": "Reported the receivables turnover",
+    "value": 10.24,
+    "check": "5612400/548230",
+    "explain": "Turnover is times per year; days = 365 ÷ turnover."
+   },
+   {
+    "id": "used-360",
+    "label": "Used a 360-day year",
+    "value": 35.17,
+    "check": "548230/(5612400/360)",
+    "explain": "The question (and the textbook) uses 365 days."
+   }
+  ],
+  "explanation": "AR days = receivables/(sales/365) = 548,230/15,376.44 = 35.65 days: on average customers take about 36 days to pay.",
+  "source": "generated",
+  "ref": "TB US 3 Q&P 3"
+ },
+ {
+  "id": "q01-058",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Kingsway Lumber Ltd.'s cost of goods sold for the year was $5,124,600. Its inventory was $372,900 at the start of the year and $401,300 at the end. Using average inventory, as in the lecture, how many days on average did inventory sit before being sold? Use 365 days. Answer in days.",
+  "answer": 27.57,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "365/(5124600/((372900+401300)/2))",
+  "steps": [
+   {
+    "label": "Average inventory",
+    "value": 387100.0,
+    "check": "(372900+401300)/2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Inventory turnover = COGS / average inventory",
+    "value": 13.24,
+    "check": "5124600/((372900+401300)/2)",
+    "unit": "x",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Inventory days = 365 / turnover",
+    "value": 27.57,
+    "check": "365/(5124600/((372900+401300)/2))",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "Average inventory = (372,900 + 401,300)/2 = $387,100",
+   "Inventory turnover = 5,124,600/387,100 = 13.24 times",
+   "Inventory days = 365/13.2385 = 27.57 days"
+  ],
+  "keystrokes": [
+   "372900 + 401300 = 774200 ÷ 2 = 387100",
+   "5124600 ÷ 387100 = 13.2385",
+   "365 ÷ 13.2385 = 27.57"
+  ],
+  "errors": [
+   {
+    "id": "ending-for-average",
+    "label": "Used ending inventory only",
+    "value": 28.58,
+    "check": "365/(5124600/401300)",
+    "explain": "The lecture's inventory turnover uses average inventory when both figures are given."
+   },
+   {
+    "id": "beginning-for-average",
+    "label": "Used beginning inventory only",
+    "value": 26.56,
+    "check": "365/(5124600/372900)",
+    "explain": "Average the beginning and ending inventory."
+   },
+   {
+    "id": "turnover-not-days",
+    "label": "Reported the turnover",
+    "value": 13.24,
+    "check": "5124600/((372900+401300)/2)",
+    "explain": "The question asks for days: 365 ÷ turnover."
+   }
+  ],
+  "explanation": "Turnover = COGS/average inventory = 13.24 times a year, so inventory sits 365/13.24 = 27.57 days on average.",
+  "source": "generated",
+  "ref": "TB US 3 Q&P 4"
+ },
+ {
+  "id": "q01-059",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Fescue Garden Centres Ltd. had cost of goods sold of $2,940,000 on sales of $4,410,000. Its average inventory was $420,000. What is its inventory turnover?",
+  "options": [
+   "7.00 times",
+   "10.50 times",
+   "0.14 times",
+   "52.14 times",
+   "0.10 times"
+  ],
+  "answer": 0,
+  "explanation": "Inventory turnover = cost of goods sold/average inventory = 2,940,000/420,000 = 7.00 times a year (inventory is carried at cost, so use COGS, not sales). Using sales gives 10.50; inverting gives 0.14 (and 0.10 divides inventory by sales); 52.14 is the number of days (365/7.00), not a turnover.",
+  "source": "generated",
+  "ref": "TB US 3 Q&P 4"
+ },
+ {
+  "id": "q01-060",
+  "concept": "c01-ratios-profit-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Queenston Ltd. has a debt ratio (total debt/total assets) of 0.44. What is its debt-to-equity ratio?",
+  "options": [
+   "0.44",
+   "1.79",
+   "1.27",
+   "0.56",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "Debt is 0.44 of assets, so equity is 1 − 0.44 = 0.56 of assets and D/E = 0.44/0.56 = 0.79, which is not listed. 0.44 confuses the debt ratio with D/E, 1.79 is the equity multiplier (1/0.56), 1.27 inverts the ratio (E/D), and 0.56 is the equity share of assets.",
+  "source": "generated",
+  "ref": "TB US 3 Q&P 5"
+ },
+ {
+  "id": "q01-061",
+  "concept": "c01-ratios-profit-leverage",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Larose Farms Ltd. has a debt-to-equity ratio of 0.65. What is its debt ratio (total debt/total assets)? Answer in %.",
+  "answer": 39.39,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "0.65/(1+0.65)*100",
+  "steps": [
+   {
+    "label": "Assets per $1 of equity = 1 + D/E",
+    "value": 1.65,
+    "check": "1+0.65",
+    "unit": "x",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Debt ratio = D/E ÷ (1 + D/E)",
+    "value": 39.39,
+    "check": "0.65/(1+0.65)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Per $1 of equity there is $0.65 of debt, so assets = 1 + 0.65 = $1.65",
+   "Debt ratio = 0.65/1.65 = 39.39%"
+  ],
+  "keystrokes": [
+   "0.65 ÷ 1.65 = 0.393939 → 39.39%"
+  ],
+  "errors": [
+   {
+    "id": "de-as-debt-ratio",
+    "label": "Reported D/E as the debt ratio",
+    "value": 65.0,
+    "check": "0.65*100",
+    "explain": "D/E divides by equity; the debt ratio divides by total assets (debt + equity)."
+   },
+   {
+    "id": "equity-share",
+    "label": "Reported equity's share of assets",
+    "value": 60.61,
+    "check": "1/(1+0.65)*100",
+    "explain": "That is equity/assets; the debt ratio is debt/assets."
+   }
+  ],
+  "explanation": "With D/E = 0.65, debt is $0.65 of every $1.65 of assets: debt ratio = 0.65/1.65 = 39.39%.",
+  "source": "generated",
+  "ref": "TB US 3 Q&P 5"
+ },
+ {
+  "id": "q01-062",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Pembina Fixtures Ltd. had cost of goods sold of $71,280 for the year, and its year-end accounts payable were $16,140. On average, how many days did it take to pay its suppliers? Use 365 days. Answer in days.",
+  "answer": 82.65,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "16140/(71280/365)",
+  "steps": [
+   {
+    "label": "Average daily cost of goods sold = COGS / 365",
+    "value": 195.29,
+    "check": "71280/365",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Payable days = payables / average daily COGS",
+    "value": 82.65,
+    "check": "16140/(71280/365)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "Average daily COGS = 71,280/365 = $195.29",
+   "Payable days = 16,140/195.29 = 82.65 days",
+   "(Payables turnover = 71,280/16,140 = 4.42 times; 365/4.42 = 82.65 days)"
+  ],
+  "keystrokes": [
+   "71280 ÷ 365 = 195.288",
+   "16140 ÷ 195.288 = 82.65"
+  ],
+  "errors": [
+   {
+    "id": "turnover-not-days",
+    "label": "Reported the payables turnover",
+    "value": 4.42,
+    "check": "71280/16140",
+    "explain": "Turnover is times per year; days = 365 ÷ turnover."
+   },
+   {
+    "id": "used-360",
+    "label": "Used a 360-day year",
+    "value": 81.52,
+    "check": "16140/(71280/360)",
+    "explain": "Use 365 days as the question says."
+   }
+  ],
+  "explanation": "Payable period = accounts payable/(COGS/365) = 82.65 days. A long payable period means the firm takes a long time to pay suppliers; in the cash conversion cycle it is subtracted.",
+  "source": "generated",
+  "ref": "TB US 3 Q&P 10"
+ },
+ {
+  "id": "q01-063",
+  "concept": "c01-ratios-profit-leverage",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Mistral Audio Ltd.'s net income for the year was $17,160 and its tax rate was 25%. It paid $3,820 in interest and deducted $4,560 of depreciation (it has no amortization). What is its interest cover using EBITDA? Answer in times, to 2 decimals.",
+  "answer": 8.18,
+  "unit": "x",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(17160/(1-0.25)+3820+4560)/3820",
+  "steps": [
+   {
+    "label": "Pre-tax income = net income / (1 − T)",
+    "value": 22880.0,
+    "check": "17160/(1-0.25)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "EBIT = pre-tax income + interest",
+    "value": 26700.0,
+    "check": "17160/(1-0.25)+3820",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "EBITDA = EBIT + depreciation",
+    "value": 31260.0,
+    "check": "17160/(1-0.25)+3820+4560",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Interest cover = EBITDA / interest",
+    "value": 8.18,
+    "check": "(17160/(1-0.25)+3820+4560)/3820",
+    "unit": "x",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Pre-tax income = 17,160/0.75 = $22,880",
+   "EBIT = 22,880 + 3,820 = $26,700",
+   "EBITDA = 26,700 + 4,560 = $31,260",
+   "Interest cover (EBITDA) = 31,260/3,820 = 8.18 times"
+  ],
+  "keystrokes": [
+   "17160 ÷ 0.75 = 22880",
+   "+ 3820 + 4560 = 31260",
+   "÷ 3820 = 8.18"
+  ],
+  "errors": [
+   {
+    "id": "ebit-version",
+    "label": "Used EBIT instead of EBITDA",
+    "value": 6.99,
+    "check": "(17160/(1-0.25)+3820)/3820",
+    "explain": "The question asks for the EBITDA version: add back depreciation."
+   },
+   {
+    "id": "ni-for-ebit",
+    "label": "Started from net income without grossing up",
+    "value": 5.69,
+    "check": "(17160+4560)/3820",
+    "explain": "Earnings before interest and tax: add back tax and interest first."
+   },
+   {
+    "id": "forgot-tax-grossup",
+    "label": "Added interest but not tax",
+    "value": 6.69,
+    "check": "(17160+3820+4560)/3820",
+    "explain": "Net income is after tax; divide by (1 − T) to get pre-tax income."
+   }
+  ],
+  "explanation": "Work up the income statement: pre-tax income 22,880, EBIT 26,700, EBITDA 31,260; cover = 31,260/3,820 = 8.18 times (the EBIT version would be 6.99).",
+  "source": "generated",
+  "ref": "TB US 3 Q&P 23"
+ },
+ {
+  "id": "q01-064",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Copperhead Tools Ltd. has net income of $204,600, a net profit margin of 7.2% and accounts receivable of $126,400. Credit sales are 60% of total sales. What are its accounts receivable days, measured against credit sales? Use 365 days. Answer in days.",
+  "answer": 27.06,
+  "unit": "",
+  "tolerance": {
+   "abs": 0.05
+  },
+  "check": "126400/(0.6*204600/0.072/365)",
+  "steps": [
+   {
+    "label": "Total sales = net income / margin",
+    "value": 2841666.67,
+    "check": "204600/0.072",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Credit sales = 60% of sales",
+    "value": 1705000.0,
+    "check": "0.6*204600/0.072",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "AR days = receivables / (credit sales / 365)",
+    "value": 27.06,
+    "check": "126400/(0.6*204600/0.072/365)",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.05
+    }
+   }
+  ],
+  "solution": [
+   "Sales = 204,600/0.072 = $2,841,666.67",
+   "Credit sales = 0.60 × 2,841,666.67 = $1,705,000",
+   "AR days = 126,400/(1,705,000/365) = 126,400/4,671.23 = 27.06 days"
+  ],
+  "keystrokes": [
+   "204600 ÷ 0.072 = 2841666.67",
+   "× 0.6 = 1705000 ÷ 365 = 4671.23",
+   "126400 ÷ 4671.23 = 27.06"
+  ],
+  "errors": [
+   {
+    "id": "total-sales",
+    "label": "Used total sales instead of credit sales",
+    "value": 16.24,
+    "check": "126400/(204600/0.072/365)",
+    "explain": "Only credit sales create receivables: use 60% of sales."
+   },
+   {
+    "id": "turnover-not-days",
+    "label": "Reported the receivables turnover",
+    "value": 13.49,
+    "check": "0.6*204600/0.072/126400",
+    "explain": "Turnover is times per year; days = 365 ÷ turnover."
+   }
+  ],
+  "explanation": "Back out sales from the margin (2,841,666.67), take the 60% on credit (1,705,000) and divide receivables by daily credit sales: 27.06 days.",
+  "source": "generated",
+  "ref": "TB US 3 Q&P 19"
+ },
+ {
+  "id": "q01-065",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Beacon Fasteners Ltd. has current liabilities of $428,000, a quick ratio of 0.82, a current ratio of 1.30 and an inventory turnover (cost of goods sold/inventory) of 9.2. What is its cost of goods sold? Answer in $.",
+  "answer": 1890048.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "(1.30-0.82)*428000*9.2",
+  "steps": [
+   {
+    "label": "Current assets = current ratio × current liabilities",
+    "value": 556400.0,
+    "check": "1.30*428000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Quick assets = quick ratio × current liabilities",
+    "value": 350960.0,
+    "check": "0.82*428000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Inventory = current assets − quick assets",
+    "value": 205440.0,
+    "check": "(1.30-0.82)*428000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "COGS = inventory turnover × inventory",
+    "value": 1890048.0,
+    "check": "(1.30-0.82)*428000*9.2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "Current assets = 1.30 × 428,000 = $556,400",
+   "Quick assets = 0.82 × 428,000 = $350,960",
+   "Inventory = 556,400 − 350,960 = $205,440",
+   "COGS = 9.2 × 205,440 = $1,890,048"
+  ],
+  "keystrokes": [
+   "1.30 − 0.82 = 0.48 × 428000 = 205440",
+   "× 9.2 = 1890048"
+  ],
+  "errors": [
+   {
+    "id": "quick-assets-as-inventory",
+    "label": "Used quick assets as inventory",
+    "value": 3228832.0,
+    "check": "0.82*428000*9.2",
+    "explain": "Quick assets EXCLUDE inventory; inventory is the gap between current and quick assets."
+   },
+   {
+    "id": "ca-as-inventory",
+    "label": "Used all current assets as inventory",
+    "value": 5118880.0,
+    "check": "1.30*428000*9.2",
+    "explain": "Only the part of current assets left out of the quick ratio is inventory."
+   },
+   {
+    "id": "cl-as-inventory",
+    "label": "Multiplied current liabilities by the turnover",
+    "value": 3937600.0,
+    "check": "428000*9.2",
+    "explain": "Find inventory first from the two liquidity ratios."
+   }
+  ],
+  "explanation": "The two liquidity ratios differ only by inventory: inventory = (1.30 − 0.82) × 428,000 = $205,440, so COGS = 9.2 × 205,440 = $1,890,048.",
+  "source": "generated",
+  "ref": "TB US 3 Q&P 24"
+ },
+ {
+  "id": "q01-066",
+  "concept": "c01-ratios-profit-leverage",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Chinook Canning PLC reported a net loss of £31,240 on sales of £328,900. What is its net profit margin?",
+  "options": [
+   "9.50%",
+   "−10.50%",
+   "−8.67%",
+   "−9.50%",
+   "None of the above"
+  ],
+  "answer": 3,
+  "explanation": "Net profit margin = net income/sales = −31,240/328,900 = −9.50%. A loss gives a negative margin, and the currency does not matter because a ratio has no units. −10.50% divides by sales minus the loss and −8.67% by sales plus the loss.",
+  "source": "generated",
+  "ref": "TB US 3 Q&P 25"
+ },
+ {
+  "id": "q01-067",
+  "concept": "c01-ratios-profit-leverage",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Northwind Golf Corp. had sales of $512,300, cost of goods sold of $362,800, depreciation of $45,100 and interest expense of $19,950. Its tax rate is 25%. What is its times interest earned ratio using EBIT? Answer in times, to 2 decimals.",
+  "answer": 5.23,
+  "unit": "x",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(512300-362800-45100)/19950",
+  "steps": [
+   {
+    "label": "EBIT = sales − COGS − depreciation",
+    "value": 104400.0,
+    "check": "512300-362800-45100",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "TIE = EBIT / interest",
+    "value": 5.23,
+    "check": "(512300-362800-45100)/19950",
+    "unit": "x",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "EBIT = 512,300 − 362,800 − 45,100 = $104,400",
+   "TIE = 104,400/19,950 = 5.23 times (the tax rate is not needed)"
+  ],
+  "keystrokes": [
+   "512300 − 362800 − 45100 = 104400",
+   "÷ 19950 = 5.23"
+  ],
+  "errors": [
+   {
+    "id": "ebitda-version",
+    "label": "Used EBITDA",
+    "value": 7.49,
+    "check": "(512300-362800)/19950",
+    "explain": "The question asks for the EBIT version; EBITDA adds back depreciation."
+   },
+   {
+    "id": "ni-for-ebit",
+    "label": "Used net income",
+    "value": 3.17,
+    "check": "(512300-362800-45100-19950)*0.75/19950",
+    "explain": "Coverage uses earnings before interest and tax."
+   },
+   {
+    "id": "pretax-for-ebit",
+    "label": "Used earnings after interest",
+    "value": 4.23,
+    "check": "(512300-362800-45100-19950)/19950",
+    "explain": "Interest has not been paid yet in the numerator: use EBIT."
+   }
+  ],
+  "explanation": "TIE = EBIT/interest = 104,400/19,950 = 5.23 times; tax is irrelevant because EBIT is before tax.",
+  "source": "generated",
+  "ref": "TB US 3 Q&P 26"
+ },
+ {
+  "id": "q01-068",
+  "concept": "c01-ratios-liquidity-efficiency",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Flicker Lighting Ltd. has cash of $14,620, accounts receivable of $33,480, inventory of $58,110, accounts payable of $50,240 and notes payable of $20,350. What is its quick ratio?",
+  "options": [
+   "1.50",
+   "0.68",
+   "0.21",
+   "1.47",
+   "0.96"
+  ],
+  "answer": 1,
+  "explanation": "Current assets = 14,620 + 33,480 + 58,110 = $106,210; current liabilities = 50,240 + 20,350 = $70,590. Quick ratio = (106,210 − 58,110)/70,590 = 48,100/70,590 = 0.68 times. 1.50 is the current ratio (inventory left in), 0.21 is the cash ratio, 1.47 inverts the quick ratio, and 0.96 leaves the notes payable out of current liabilities.",
+  "source": "generated",
+  "ref": "TB US 3 Q&P 17"
+ },
+ {
+  "id": "q01-069",
+  "concept": "c01-law-of-one-price",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "At the same moment, gold bullion is quoted at $3,105.40 per ounce on one exchange and $3,098.90 per ounce on another. Ignoring transaction costs, what riskless profit can an arbitrageur lock in by trading 400 ounces? Answer in $.",
+  "answer": 2600.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "400*(3105.40-3098.90)",
+  "steps": [
+   {
+    "label": "Price gap per ounce",
+    "value": 6.5,
+    "check": "3105.40-3098.90",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Riskless profit = gap × ounces",
+    "value": 2600.0,
+    "check": "400*(3105.40-3098.90)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Buy 400 oz at $3,098.90 and sell 400 oz at $3,105.40 at the same time",
+   "Profit = 400 × (3,105.40 − 3,098.90) = 400 × 6.50 = $2,600"
+  ],
+  "keystrokes": [
+   "3105.40 − 3098.90 = 6.50",
+   "× 400 = 2600"
+  ],
+  "errors": [
+   {
+    "id": "per-unit-only",
+    "label": "Gave the profit per ounce",
+    "value": 6.5,
+    "check": "3105.40-3098.90",
+    "explain": "Multiply the price gap by the 400 ounces traded."
+   },
+   {
+    "id": "wrong-direction",
+    "label": "Bought at the high price and sold at the low price",
+    "value": -2600.0,
+    "check": "400*(3098.90-3105.40)",
+    "explain": "Arbitrage buys where the asset is cheap and sells where it is dear."
+   }
+  ],
+  "explanation": "Buy where gold is cheap and sell where it is dear simultaneously: 400 × 6.50 = $2,600 with no risk and no net investment. The buying and selling pressure then closes the gap, which is how arbitrage enforces the law of one price.",
+  "source": "generated",
+  "ref": "L02A s6"
+ },
+ {
+  "id": "q01-070",
+  "concept": "c01-law-of-one-price",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A risk-free security that pays $1,050 in one year trades today at $1,000. Another risk-free security pays $3,675 in one year. By the law of one price, what should the second security sell for today? Answer in $.",
+  "answer": 3500.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "3675*1000/1050",
+  "steps": [
+   {
+    "label": "Implied one-year rate = 1,050/1,000 − 1",
+    "value": 5.0,
+    "check": "(1050/1000-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Price = 3,675 / 1.05",
+    "value": 3500.0,
+    "check": "3675*1000/1050",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Each $1 due in a year costs 1,000/1,050 = $0.952381 today (an implied rate of 5%)",
+   "Price = 3,675 × 1,000/1,050 = 3,675/1.05 = $3,500"
+  ],
+  "keystrokes": [
+   "1000 ÷ 1050 = 0.952381",
+   "× 3675 = 3500"
+  ],
+  "errors": [
+   {
+    "id": "no-discount",
+    "label": "Did not discount the payoff",
+    "value": 3675.0,
+    "check": "3675",
+    "explain": "A payoff in one year is worth less than its face amount today."
+   },
+   {
+    "id": "subtractive-discount",
+    "label": "Multiplied by (1 − 5%)",
+    "value": 3491.25,
+    "check": "3675*(1-0.05)",
+    "explain": "TVM discounting divides by (1 + R); it is not a store discount."
+   }
+  ],
+  "explanation": "Both are risk-free one-year payoffs, so a dollar due in a year must cost the same in each: 3,675 × 1,000/1,050 = $3,500. At any other price an arbitrageur could buy the cheap one and sell the dear one.",
+  "source": "generated",
+  "ref": "L02A s6"
+ },
+ {
+  "id": "q01-071",
+  "concept": "c01-law-of-one-price",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A government bond is quoted at $982 by one dealer and $987 by another at the same moment. Each trade costs $1 per bond. What riskless profit can an arbitrageur make on 2,000 bonds?",
+  "options": [
+   "$10,000",
+   "$8,000",
+   "$14,000",
+   "$3",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "Buy 2,000 at $982 and sell 2,000 at $987: the gap is $5 per bond, less $1 on the purchase and $1 on the sale, leaving $3 per bond, so 2,000 × 3 = $6,000, which is not listed. $10,000 ignores costs, $8,000 counts the cost of only one trade, $14,000 adds the costs, and $3 is the profit per bond.",
+  "source": "generated",
+  "ref": "L02A s6"
+ },
+ {
+  "id": "q01-072",
+  "concept": "c01-primary-secondary",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Tundra Telecom Inc. receives no money when its shares change hands on the TSX. Why does it still want an active secondary market for its shares?",
+  "options": [
+   "It earns a commission on every trade made on the exchange",
+   "Secondary trades are added to its share capital",
+   "Easy resale makes investors pay more for its new issues",
+   "Regulators bar new issues by thinly traded firms"
+  ],
+  "answer": 2,
+  "explanation": "Investors are far more willing to buy in a primary issue when they know they can sell later quickly and cheaply. That liquidity raises the price they will pay for new shares and bonds, which lowers the firm's cost of capital and makes future seasoned offerings easier; the market price also tells everyone what the firm is worth. The firm earns nothing from the trades themselves.",
+  "source": "generated",
+  "ref": "L01 s41"
+ },
+ {
+  "id": "q01-073",
+  "concept": "c01-agency",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 1,
+  "stem": "Which of the following is NOT one of the three ways the lecture gives for aligning managers' interests with shareholders'?",
+  "options": [
+   "Guaranteeing managers' jobs regardless of results",
+   "Monitoring with KPIs related to company value",
+   "Paying managers partly in shares and options",
+   "Giving larger divisions to the best-performing managers"
+  ],
+  "answer": 0,
+  "explanation": "The professor's three remedies are monitoring (KPIs linked to company value), compensation (shares and options so managers become owners) and competition (control of larger divisions or regions for the best performers). Guaranteed jobs remove the threat of replacement and reward no one for creating value, which widens the agency problem.",
+  "source": "generated",
+  "ref": "L01 s29"
+ },
+ {
+  "id": "q01-074",
+  "concept": "c01-rate-vocabulary",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 2,
+  "stem": "In the lecture's four names for one rate, which name does the 6.5% per annum that bond investors require take when it is seen from the viewpoint of the company that issues the bonds?",
+  "options": [
+   "coupon rate",
+   "cost of capital",
+   "required rate of return",
+   "discount rate"
+  ],
+  "answer": 1,
+  "explanation": "The lecture's four names for one rate: interest rate (going forward in time), discount rate (going backward in time), required rate of return (the investor's viewpoint) and cost of capital (the borrower's viewpoint). Seen from the issuing company, what investors require is what its capital costs. Discount rate is the name for the direction of the calculation, not for a viewpoint, and the coupon rate only sets the coupon dollars and need not equal the 6.5% investors require.",
+  "source": "generated",
+  "ref": "L02A s16"
+ },
+ {
+  "id": "q01-075",
+  "concept": "c01-rate-vocabulary",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "Which statement correctly contrasts the coupon rate of a bond with the discount rate used to value it?",
+  "options": [
+   "Coupon rate is the investor's required return; discount rate is the firm's cost",
+   "Both are fixed in the bond's contract when the bond is first issued",
+   "The discount rate is simply the coupon rate minus expected inflation",
+   "Coupon rate sets the coupon cash; discount rate values cash flows today"
+  ],
+  "answer": 3,
+  "explanation": "The coupon rate is a contract feature: coupon = coupon rate × face value, fixed at issue. The discount rate is the market's current rate for the bond's risk, used to compute PV = Σ CF/(1 + R)^t; it changes as markets move, which is why a bond trades above or below par. The required return and the cost of capital are other names for the discount rate, not for the coupon rate.",
+  "source": "generated",
+  "ref": "L02A s16"
+ },
+ {
+  "id": "q01-076",
+  "concept": "c01-markets-trading",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "The order book for Prairie Crest Ltd. shows a best bid of $41.20 and a best ask of $41.35. You place a market order to buy 300 shares, and more than 300 shares are offered at the best ask. At what price will your order execute?",
+  "options": [
+   "$41.20",
+   "$41.275",
+   "$41.35",
+   "At any limit price you choose",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Asks are limit orders to sell, and a market buy order executes immediately at the lowest ask: $41.35. The best bid ($41.20) is where a market sell order would execute. The midpoint is not a trade price, and a market order carries no limit price of its own.",
+  "source": "generated",
+  "ref": "L01 s42"
+ },
+ {
+  "id": "q01-077",
+  "concept": "c01-direct-indirect-finance",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 1,
+  "stem": "Which description fits a commercial bank such as BMO or TD, as opposed to an investment bank?",
+  "options": [
+   "It takes deposits, makes loans and keeps both on its own books",
+   "It structures a bond issue, places it with investors and steps away",
+   "It introduces companies to new investors for their IPOs",
+   "It earns fees on deals in which it keeps no securities afterward"
+  ],
+  "answer": 0,
+  "explanation": "A commercial bank deals with investors (depositors) and with borrowers and keeps the investments and loans on its books: indirect, intermediated finance. Structuring and placing issues, arranging IPOs and earning arrangement fees without keeping the securities are the investment bank's role in direct finance.",
+  "source": "generated",
+  "ref": "L01 s45"
+ }
+]

@@ -60,7 +60,8 @@ export function render(app) {
   };
   const draw = () => {
     clear(hall); clear(shelf);
-    const live = COURSES.filter(c => place_(c) !== 'archived'); const shelved = COURSES.filter(c => place_(c) === 'archived');
+    // campaigns still to be fought hang first, so the exam that is coming is the first banner on a phone
+    const live = COURSES.filter(c => place_(c) !== 'archived').sort((a, b) => (place_(a) === 'active' ? 0 : 1) - (place_(b) === 'active' ? 0 : 1)); const shelved = COURSES.filter(c => place_(c) === 'archived');
     live.forEach((c, i) => hall.appendChild(vexillum(app, c, i, draw)));
     if (shelved.length) { shelf.append(h('div', { class: 'v-eyebrow' }, 'Trophy shelf'), h('div', { class: 'a-shelf-row' }, shelved.map(c => plaque(app, c, draw)))); shelf.hidden = false; } else shelf.hidden = true;
     hall.dataset.count = String(live.length);

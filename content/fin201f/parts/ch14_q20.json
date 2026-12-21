@@ -1,0 +1,771 @@
+[
+ {
+  "id": "q14-2001",
+  "concept": "c14-flotation-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "contrast",
+  "difficulty": 2,
+  "stem": "How does the professor's handling of issue (flotation) costs differ from the textbook's?",
+  "options": [
+   "The lecture grosses up the project's outlay; the textbook raises the cost of the new shares by dividing by P0(1 − F)",
+   "The lecture shrinks the weight of new shares in the WACC; the textbook leaves the weights at full market value",
+   "The lecture raises the cost of the new shares; the textbook keeps the WACC and grosses up the outlay",
+   "The lecture adjusts the CAPM estimate for the fees; the textbook adjusts only the dividend growth estimate"
+  ],
+  "answer": 2,
+  "explanation": "In the lectures the net price P0(1 − F) goes into the cost formula (k_P = D/[P0(1 − F)], k_E = D1/[P0(1 − F)] + g) while the weights stay at the full market price. The textbook instead leaves the WACC alone and divides the amount needed by (1 − f_A) using target weights. The tempting swap reverses the two methods. On the professor's exam use the lecture method.",
+  "source": "generated",
+  "ref": "L08 s23-25; TB 14.7"
+ },
+ {
+  "id": "q14-2002",
+  "concept": "c14-flotation-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Dunmore Rail will sell new ordinary shares at $32.00. Its dividend of $1.40 has just been paid, dividends grow at 4% a year, and issue costs are 5% of the price. Using the lecture's method, what is the cost of the new shares?",
+  "options": [
+   "8.55%",
+   "8.61%",
+   "8.79%",
+   "8.12%",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "Net price = 32 × 0.95 = $30.40 and D1 = 1.40 × 1.04 = $1.456, so k_E = 1.456/30.40 + 0.04 = 8.79%. Ignoring the issue costs gives 8.55%, using D0 gives 8.61%, and multiplying the 8.55% by (1 − F) gives 8.12%: fees raise the cost, so you divide by the net price, never multiply.",
+  "source": "generated",
+  "ref": "L08 s25; TB 14 Q&P 21 variant"
+ },
+ {
+  "id": "q14-2003",
+  "concept": "c14-flotation-costs",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Foothills Gas has preferred shares with a $50 par value and a 6% dividend rate. They now trade at $44. The firm plans a new issue of the same preferred shares, and issue costs are 3% of the price. Using the lecture's method, what is the cost of the new preferred shares? Answer in % per annum to 2 decimals.",
+  "answer": 7.03,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "3/(44*0.97)*100",
+  "steps": [
+   {
+    "label": "Annual dividend D = 6% × $50",
+    "value": 3.0,
+    "check": "50*0.06",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Net proceeds per share P0(1 − F)",
+    "value": 42.68,
+    "check": "44*0.97",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "k_P = D/[P0(1 − F)]",
+    "value": 7.0291,
+    "check": "3/(44*0.97)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "D = 0.06 × 50 = $3.00 a year; today's price P0 = $44.",
+   "Net price = 44 × (1 − 0.03) = $42.68.",
+   "k_P = 3.00/42.68 = 7.03%. No (1 − T): preferred dividends are paid from after-tax profit."
+  ],
+  "keystrokes": [
+   "3 ÷ (44 × 0.97) = 0.07029 → 7.03%",
+   "Or 44 × 0.97 = 42.68, then 3 ÷ 42.68"
+  ],
+  "errors": [
+   {
+    "id": "ignored-flotation",
+    "label": "Ignored the issue costs",
+    "value": 6.8182,
+    "check": "3/44*100",
+    "explain": "Issue costs cut what the firm receives, so the cost is above D/P0 = 6.82%."
+   },
+   {
+    "id": "par-for-price",
+    "label": "Used par instead of today's price",
+    "value": 6.1856,
+    "check": "3/(50*0.97)*100",
+    "explain": "The cost uses today's market price, not par."
+   },
+   {
+    "id": "fee-multiplied",
+    "label": "Multiplied by (1 − F) instead of dividing",
+    "value": 6.6136,
+    "check": "3/44*0.97*100",
+    "explain": "Fees make the cost higher, not lower; divide the dividend by the net price."
+   }
+  ],
+  "explanation": "Net price 44 × 0.97 = $42.68; k_P = 3/42.68 = 7.03% per annum, above the 6.82% that investors earn.",
+  "source": "generated",
+  "ref": "L08 s23"
+ },
+ {
+  "id": "q14-2004",
+  "concept": "c14-flotation-costs",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Using the textbook's approach to flotation costs, Cypress Timber needs $12 million (net) for a mill upgrade. Its target capital structure is 55% ordinary shares, 10% preferred shares and 35% debt, with issue costs of 7%, 5% and 2% respectively. What must the firm actually raise? Answer in $ million to 3 decimals.",
+  "answer": 12.638,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.005
+  },
+  "check": "12/(1-(0.55*0.07+0.10*0.05+0.35*0.02))",
+  "steps": [
+   {
+    "label": "Weighted average flotation cost f_A",
+    "value": 5.05,
+    "check": "(0.55*0.07+0.10*0.05+0.35*0.02)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Amount to raise = 12/(1 − f_A)",
+    "value": 12.6382,
+    "check": "12/(1-(0.55*0.07+0.10*0.05+0.35*0.02))",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   }
+  ],
+  "solution": [
+   "f_A = 0.55 × 7% + 0.10 × 5% + 0.35 × 2% = 3.85% + 0.50% + 0.70% = 5.05%.",
+   "Amount raised = 12/(1 − 0.0505) = $12.638 million.",
+   "This is the textbook's method: the WACC is left alone and the project's outlay is grossed up using target weights."
+  ],
+  "keystrokes": [
+   "0.55 × 0.07 + 0.10 × 0.05 + 0.35 × 0.02 = 0.0505",
+   "12 ÷ (1 − 0.0505) = 12.638"
+  ],
+  "errors": [
+   {
+    "id": "fee-added",
+    "label": "Added f_A to the amount instead of dividing",
+    "value": 12.606,
+    "check": "12*(1+(0.55*0.07+0.10*0.05+0.35*0.02))",
+    "explain": "Dividing by (1 − f_A) allows for fees charged on the whole amount raised."
+   },
+   {
+    "id": "equity-only-fee",
+    "label": "Used the 7% equity cost only",
+    "value": 12.9032,
+    "check": "12/(1-0.07)",
+    "explain": "The textbook uses the weighted average of all sources at target weights."
+   },
+   {
+    "id": "simple-average-fee",
+    "label": "Used a simple average of the three costs",
+    "value": 12.5874,
+    "check": "12/(1-(0.07+0.05+0.02)/3)",
+    "explain": "Each fee must be weighted by its target proportion."
+   }
+  ],
+  "explanation": "f_A = 5.05%; the firm must raise 12/(1 − 0.0505) = $12.638 million so that $12 million is left after fees.",
+  "source": "generated",
+  "ref": "TB 14.7 (textbook approach)"
+ },
+ {
+  "id": "q14-2005",
+  "concept": "c14-flotation-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following is NOT part of the lecture's treatment of flotation costs?",
+  "options": [
+   "Dividing the preferred dividend by the net price P0(1 − F)",
+   "Keeping the market-value weight at the full price",
+   "Using D1/[P0(1 − F)] + g for new ordinary shares",
+   "Adjusting the CAPM estimate of k_E by dividing by (1 − F)"
+  ],
+  "answer": 3,
+  "explanation": "The lecture applies the issue cost only to the preferred and dividend-growth formulas; the CAPM figure is left as it is, and the weights keep using the full market price. The other three describe the lecture method correctly.",
+  "source": "generated",
+  "ref": "L08 s23-27"
+ },
+ {
+  "id": "q14-2006",
+  "concept": "c14-flotation-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "A firm's dividend yield D1/P0 is 5.0% and its growth rate is 4%, so the growth model gives 9.00% at today's price. After allowing for 5% issue costs, the cost of the new shares comes out at 9.26%. What does the 0.26-point gap tell us?",
+  "options": [
+   "The firm needs a higher return on the proceeds it keeps, because fees shrink them",
+   "Investors now require a higher return because the shares have become riskier",
+   "The market-value weight of the shares has fallen by the amount of the fees",
+   "The cost of equity includes a tax shield on the fees that reduces the firm's net cost",
+   "The firm earns an extra 0.26% on each share it sells to the public"
+  ],
+  "answer": 0,
+  "explanation": "Investors' required return has not changed; the fees reduce proceeds per share to P0(1 − F), so the firm must earn a higher rate on what it keeps (5.0/0.95 + 4 = 9.26%). The gap is a financing cost, not extra risk, and it does not change the weight or create a tax shield on dividends.",
+  "source": "generated",
+  "ref": "L08 s24-25"
+ },
+ {
+  "id": "q14-2007",
+  "concept": "c14-flotation-costs",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Marlow Utilities' preferred shares pay $2.50 a year and trade at $40.00. A new issue would cost 5% of the price. Using the lecture's method, what is the cost of the new preferred shares?",
+  "options": [
+   "6.25%",
+   "5.94%",
+   "7.14%",
+   "11.25%",
+   "None of the above"
+  ],
+  "answer": 4,
+  "explanation": "k_P = 2.50/(40 × 0.95) = 2.50/38.00 = 6.58%, which is not among the figures shown. 6.25% ignores the fees, 5.94% multiplies by (1 − F), 7.14% subtracts $5 instead of 5%, and 11.25% adds the fee rate to the yield.",
+  "source": "generated",
+  "ref": "L08 s23"
+ },
+ {
+  "id": "q14-2008",
+  "concept": "c14-market-value-weights",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Kelowna Freight's balance sheet shows ordinary shares at a book value of $60M. It has 4M shares outstanding trading at $31 each. Which number goes into the WACC weights as the value of its equity?",
+  "options": [
+   "$60M, the book value shown on the balance sheet",
+   "$31M, the price of a single ordinary share",
+   "$124M, the number of shares times today's price",
+   "$64M, the market value less the book value of equity"
+  ],
+  "answer": 2,
+  "explanation": "WACC weights use market values (present values today), so equity is shares outstanding × price = 4M × $31 = $124M. The $60M book value is accounting history and understates what the market values the shares at.",
+  "source": "generated",
+  "ref": "L08 s15; TB 14 Q&P 12"
+ },
+ {
+  "id": "q14-2009",
+  "concept": "c14-market-value-weights",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Yellowhead Steel has a target debt-equity ratio of 1.25. What debt weight does it use in its WACC?",
+  "options": [
+   "44.44%",
+   "80.00%",
+   "55.56%",
+   "125.00%",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "w_D = (D/E)/(1 + D/E) = 1.25/2.25 = 55.56%. The 44.44% is the equity weight, 80.00% is E/D, and 125.00% treats the debt-equity ratio as if it were the debt weight.",
+  "source": "generated",
+  "ref": "L08 s15; TB 14 Q&P 12"
+ },
+ {
+  "id": "q14-2010",
+  "concept": "c14-market-value-weights",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Baie Verte Brewing has a $12M bank loan (carried at its market value), 9,000 bonds with a $1,000 face value quoted at 97.5, 400,000 preferred shares trading at $22.50, and 5.0 million ordinary shares trading at $14.20. What is the market-value weight of the ordinary shares? Answer in % to 2 decimals.",
+  "answer": 70.45,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "71/(12+8.775+9+71)*100",
+  "steps": [
+   {
+    "label": "Bonds: 9,000 × $1,000 × 0.975 ($M)",
+    "value": 8.775,
+    "check": "9000*1000*0.975/1000000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Preferred: 400,000 × $22.50 ($M)",
+    "value": 9.0,
+    "check": "400000*22.5/1000000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "Ordinary: 5.0M × $14.20 ($M)",
+    "value": 71.0,
+    "check": "5*14.2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "w_E = 71/V",
+    "value": 70.454,
+    "check": "71/(12+8.775+9+71)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Bonds: 9,000 × 1,000 × 0.975 = $8.775M. Preferred: 400,000 × 22.50 = $9.0M. Ordinary: 5.0M × 14.20 = $71.0M. Loan $12M.",
+   "V = 12 + 8.775 + 9.0 + 71.0 = $100.775M.",
+   "w_E = 71.0/100.775 = 70.45%."
+  ],
+  "keystrokes": [
+   "9000 × 1000 × 0.975 = 8,775,000",
+   "71 ÷ 100.775 = 0.7045"
+  ],
+  "errors": [
+   {
+    "id": "face-for-market",
+    "label": "Used bonds at face value",
+    "value": 70.297,
+    "check": "71/(12+9+9+71)*100",
+    "explain": "The bonds are quoted at 97.5, so their market value is $8.775M, not $9M."
+   },
+   {
+    "id": "left-out-preferred",
+    "label": "Left the preferred shares out of V",
+    "value": 77.3631,
+    "check": "71/(12+8.775+71)*100",
+    "explain": "V is the sum of every source, preferred included, or the weights will not add to one."
+   },
+   {
+    "id": "count-weights",
+    "label": "Weighted by the number of securities",
+    "value": 92.4385,
+    "check": "5/(5+0.4+0.009)*100",
+    "explain": "Weights are dollar values, not counts of securities."
+   }
+  ],
+  "explanation": "Market values $12M, $8.775M, $9M and $71M give V = $100.775M and w_E = 70.45%.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 12 variant"
+ },
+ {
+  "id": "q14-2011",
+  "concept": "c14-market-value-weights",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Chinook Tools has book values of $80M for debt and $120M for equity. The market values are $82M for debt and $540M for equity. By how many percentage points does the book-value debt weight overstate the market-value debt weight? Answer in percentage points to 2 decimals.",
+  "answer": 26.82,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "(80/(80+120)-82/(82+540))*100",
+  "steps": [
+   {
+    "label": "Book w_D = 80/200",
+    "value": 40.0,
+    "check": "80/200*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Market w_D = 82/622",
+    "value": 13.1833,
+    "check": "82/622*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Difference",
+    "value": 26.8167,
+    "check": "(80/200-82/622)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Book weight of debt = 80/(80 + 120) = 40.00%.",
+   "Market weight of debt = 82/(82 + 540) = 13.18%.",
+   "Difference = 40.00 − 13.18 = 26.82 percentage points."
+  ],
+  "keystrokes": [
+   "80 ÷ 200 = 0.40",
+   "82 ÷ 622 = 0.1318",
+   "0.40 − 0.1318 = 0.2682"
+  ],
+  "errors": [
+   {
+    "id": "book-for-market",
+    "label": "Reported the book debt weight itself",
+    "value": 40.0,
+    "check": "80/200*100",
+    "explain": "The question asks for the gap between the two weights."
+   },
+   {
+    "id": "wrong-base",
+    "label": "Divided market debt by book equity",
+    "value": 68.3333,
+    "check": "82/120*100",
+    "explain": "Both numerators and denominators must be on the same market-value basis."
+   },
+   {
+    "id": "de-for-dv",
+    "label": "Used D/E at market instead of D/V",
+    "value": 15.1852,
+    "check": "82/540*100",
+    "explain": "D/E is not the weight; the denominator is D + E."
+   }
+  ],
+  "explanation": "Book weights say debt is 40% of the firm; market weights say 13.18%. The market-to-book ratio of equity is far above 1, so book weights overstate debt.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 12 variant"
+ },
+ {
+  "id": "q14-2012",
+  "concept": "c14-market-value-weights",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Ordinary share prices at Boreal Cement double over a year while its bond prices stay the same and no securities are issued. What happens to its WACC weights?",
+  "options": [
+   "Both weights stay the same because the number of securities is unchanged",
+   "The debt weight rises because debt is now safer relative to equity",
+   "The weights stay the same because they are set by the target capital structure",
+   "The debt weight falls and the equity weight rises"
+  ],
+  "answer": 3,
+  "explanation": "Market-value weights move with prices: equity's market value doubles while debt's does not, so w_E rises and w_D falls. Weights only stay fixed if you deliberately use a target structure, which the question does not say. The count of securities does not set the weights; dollar values do.",
+  "source": "generated",
+  "ref": "L08 s15"
+ },
+ {
+  "id": "q14-2013",
+  "concept": "c14-market-value-weights",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which of the following is NOT used when finding the market value of a firm's bond issue for the debt weight?",
+  "options": [
+   "The price quote as a percentage of face value",
+   "The face value of each bond",
+   "The number of bonds outstanding",
+   "The coupon rate multiplied by the number of bonds"
+  ],
+  "answer": 3,
+  "explanation": "Bond market value = price quote × face value × number of bonds (or the issue's face amount). The coupon rate is fixed history and does not give the value. Maturity matters for the yield, not for the dollar market value once the price is known.",
+  "source": "generated",
+  "ref": "L08 s16"
+ },
+ {
+  "id": "q14-2014",
+  "concept": "c14-market-value-weights",
+  "also": [],
+  "type": "tf",
+  "angle": "formula",
+  "difficulty": 2,
+  "stem": "A firm with a debt-equity ratio D/E of 0.5 has a debt weight w_D of 0.5 in the WACC.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "answer": 1,
+  "explanation": "w_D = D/V = (D/E)/(1 + D/E) = 0.5/1.5 = 33.33%. D/E compares debt with equity only; the weight compares debt with the total.",
+  "source": "generated",
+  "ref": "L08 s15"
+ },
+ {
+  "id": "q14-2015",
+  "concept": "c14-wacc-debt-equity",
+  "also": [],
+  "type": "mc",
+  "angle": "identify",
+  "difficulty": 1,
+  "stem": "Which expression is the WACC for a firm financed by debt and ordinary shares?",
+  "options": [
+   "w_D k_D + w_E k_E (1 − T)",
+   "(w_D k_D + w_E k_E)(1 − T)",
+   "w_D k_D (1 − T) + w_E k_E (1 − T)",
+   "w_D k_D (1 − T) + w_E k_E",
+   "w_D k_D (1 − T) × w_E k_E"
+  ],
+  "answer": 3,
+  "explanation": "Only interest is tax-deductible, so (1 − T) multiplies the debt term alone and the two weighted terms are added. Putting (1 − T) on equity or on the whole sum taxes dividends as if they were deductible.",
+  "source": "generated",
+  "ref": "L08 s13; formula sheet"
+ },
+ {
+  "id": "q14-2016",
+  "concept": "c14-wacc-debt-equity",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "Which statement about the WACC is NOT correct?",
+  "options": [
+   "It uses market-value weights that sum to 1",
+   "The debt term uses the after-tax cost of debt",
+   "Equity gets (1 − T) because dividends are paid after tax",
+   "It is the discount rate for projects with the same risk as the firm"
+  ],
+  "answer": 2,
+  "explanation": "Dividends are paid out of after-tax profit, which is why equity gets no (1 − T); applying one to equity is the error. The other three statements are correct.",
+  "source": "generated",
+  "ref": "L08 s13-14"
+ },
+ {
+  "id": "q14-2017",
+  "concept": "c14-wacc-debt-equity",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "Why does the tax rate appear only in the debt term of the WACC?",
+  "options": [
+   "Debt is riskier than equity, so lenders need a tax adjustment to be compensated",
+   "Lenders pay tax on the interest they receive, so the firm's cost of debt falls",
+   "Interest is deductible, but dividends come from profit already taxed",
+   "Equity is not a cost to the firm until the shares are actually sold"
+  ],
+  "answer": 2,
+  "explanation": "Each dollar of interest saves T dollars of tax, so the cost to the firm is k_D(1 − T). Dividends are paid from after-tax profit, so no tax is saved and k_E is used as it is. Lenders' taxes do not change what the firm pays.",
+  "source": "generated",
+  "ref": "L08 s13"
+ },
+ {
+  "id": "q14-2018",
+  "concept": "c14-wacc-debt-equity",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 3,
+  "stem": "An analyst computes a WACC of 12.4% for a firm whose cost of equity is 11.0% and whose after-tax cost of debt is 4.0%. What should she conclude?",
+  "options": [
+   "The firm has unusually risky projects, which push the WACC up above its component costs",
+   "A mistake was made, because the WACC must lie between 4.0% and 11.0%",
+   "The firm is carrying very high leverage, so the WACC rises above the cost of equity",
+   "The weights are correct and the interest tax shield has simply been added back in",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "A weighted average with weights summing to 1 must lie between the lowest and highest component costs, so 12.4% signals an error such as weights above 1, a missed (1 − T) or a double-counted term. Leverage cannot push it above the cost of equity here.",
+  "source": "generated",
+  "ref": "L08 s13"
+ },
+ {
+  "id": "q14-2019",
+  "concept": "c14-wacc-debt-equity",
+  "also": [
+   "c14-market-value-weights",
+   "c14-cost-of-equity-dgm"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Mackenzie Pipe has 3.2 million ordinary shares trading at $38. Its dividend of $1.60 has just been paid and grows at 3% a year. Its debt is $55M face value of bonds quoted at 102.5, yielding 5.8% EAR. The tax rate is 27%. What is its WACC? Answer in % per annum to 2 decimals.",
+  "answer": 6.35,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "(121.6/(121.6+56.375))*(1.60*1.03/38+0.03)*100+(56.375/(121.6+56.375))*5.8*0.73",
+  "steps": [
+   {
+    "label": "E = 3.2M × $38 ($M)",
+    "value": 121.6,
+    "check": "3.2*38",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "D = $55M × 1.025 ($M)",
+    "value": 56.375,
+    "check": "55*1.025",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "k_E = 1.60 × 1.03/38 + 3%",
+    "value": 7.3368,
+    "check": "(1.60*1.03/38+0.03)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "WACC",
+    "value": 6.354,
+    "check": "(121.6/(121.6+56.375))*(1.60*1.03/38+0.03)*100+(56.375/(121.6+56.375))*5.8*0.73",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "E = 3.2 × 38 = $121.6M; D = 55 × 1.025 = $56.375M; V = $177.975M; w_E = 68.32%, w_D = 31.68%.",
+   "k_E = 1.60 × 1.03/38 + 0.03 = 1.648/38 + 0.03 = 7.3368%.",
+   "WACC = 0.3168 × 5.8% × 0.73 + 0.6832 × 7.3368% = 1.341% + 5.013% = 6.35%."
+  ],
+  "keystrokes": [
+   "3.2 × 38 = 121.6; 55 × 1.025 = 56.375",
+   "1.60 × 1.03 ÷ 38 + 0.03 = 0.073368",
+   "0.3168 × 5.8 × 0.73 + 0.6832 × 7.3368"
+  ],
+  "errors": [
+   {
+    "id": "forgot-tax",
+    "label": "Left out (1 − T)",
+    "value": 6.85,
+    "check": "(121.6/(121.6+56.375))*(1.60*1.03/38+0.03)*100+(56.375/(121.6+56.375))*5.8",
+    "explain": "The debt term needs (1 − 0.27)."
+   },
+   {
+    "id": "d0-for-d1",
+    "label": "Used D0 in the growth model",
+    "value": 6.2677,
+    "check": "(121.6/(121.6+56.375))*(1.60/38+0.03)*100+(56.375/(121.6+56.375))*5.8*0.73",
+    "explain": "The dividend was just paid, so D1 = 1.60 × 1.03."
+   },
+   {
+    "id": "weights-swapped",
+    "label": "Swapped the weights",
+    "value": 5.2168,
+    "check": "(56.375/(121.6+56.375))*(1.60*1.03/38+0.03)*100+(121.6/(121.6+56.375))*5.8*0.73",
+    "explain": "w_E = 121.6/177.975 is the larger weight; bonds trade at 102.5, so D = $56.375M."
+   },
+   {
+    "id": "taxed-everything",
+    "label": "Applied (1 − T) to equity too",
+    "value": 5.0005,
+    "check": "((121.6/(121.6+56.375))*(1.60*1.03/38+0.03)*100+(56.375/(121.6+56.375))*5.8)*0.73",
+    "explain": "Dividends are already after tax."
+   }
+  ],
+  "explanation": "Weights 68.32% equity and 31.68% debt; k_E = 7.3368%, after-tax k_D = 4.234%; WACC = 6.35% per annum.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 13 variant"
+ },
+ {
+  "id": "q14-2020",
+  "concept": "c14-wacc-debt-equity",
+  "also": [
+   "c14-cost-of-equity-capm",
+   "c14-pretax-cost-of-debt"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Vermilion Brewing has a $20M loan at 6% p.a. compounded monthly and ordinary shares with a market value of $55M. Its beta is 1.3, T-bills yield 3% and the market is expected to return 9%. The tax rate is 24%. What is its WACC? Answer in % per annum to 2 decimals.",
+  "answer": 9.17,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.02
+  },
+  "check": "(20/75)*((1+0.06/12)**12-1)*100*0.76+(55/75)*(3+1.3*(9-3))",
+  "steps": [
+   {
+    "label": "k_D = (1 + 0.06/12)^12 − 1",
+    "value": 6.1678,
+    "check": "((1+0.06/12)**12-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "k_E = 3% + 1.3 × (9% − 3%)",
+    "value": 10.8,
+    "check": "(3+1.3*(9-3))",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.005
+    }
+   },
+   {
+    "label": "WACC",
+    "value": 9.17,
+    "check": "(20/75)*((1+0.06/12)**12-1)*100*0.76+(55/75)*(3+1.3*(9-3))",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "k_D = (1 + 0.06/12)^12 − 1 = 6.1678% EAR; after tax × 0.76 = 4.6875%.",
+   "k_E = 3% + 1.3 × (9% − 3%) = 10.8%.",
+   "w_D = 20/75 = 26.67%, w_E = 73.33%; WACC = 0.2667 × 4.6875% + 0.7333 × 10.8% = 9.17%."
+  ],
+  "keystrokes": [
+   "1 + 0.06 ÷ 12 = 1.005; y^x 12 = 1.061678",
+   "3 + 1.3 × 6 = 10.8",
+   "0.26667 × 6.1678 × 0.76 + 0.73333 × 10.8"
+  ],
+  "errors": [
+   {
+    "id": "apr-for-ear",
+    "label": "Used the 6% APR as k_D",
+    "value": 9.136,
+    "check": "(20/75)*6*0.76+(55/75)*(3+1.3*(9-3))",
+    "explain": "Costs of capital are EARs: (1 + 0.06/12)^12 − 1 = 6.1678%."
+   },
+   {
+    "id": "forgot-tax",
+    "label": "Left out (1 − T)",
+    "value": 9.5647,
+    "check": "(20/75)*((1+0.06/12)**12-1)*100+(55/75)*(3+1.3*(9-3))",
+    "explain": "Interest is deductible: multiply k_D by (1 − 0.24)."
+   },
+   {
+    "id": "forgot-minus-rf",
+    "label": "Used the market return as the premium",
+    "value": 12.03,
+    "check": "(20/75)*((1+0.06/12)**12-1)*100*0.76+(55/75)*(3+1.3*9)",
+    "explain": "Beta multiplies E[R_M] − R_F = 6%, not 9%."
+   }
+  ],
+  "explanation": "k_D = 6.1678% EAR (4.6875% after tax); k_E = 10.8% by CAPM; weights 26.67%/73.33%; WACC = 9.17% per annum.",
+  "source": "generated",
+  "ref": "TB 14 Q&P 9 variant"
+ }
+]

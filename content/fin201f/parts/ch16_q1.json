@@ -1,0 +1,2885 @@
+[
+ {
+  "id": "q16-001",
+  "concept": "c16-interest-tax-shield",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 1,
+  "stem": "Why do many firms like getting into debt?",
+  "options": [
+   "It reduces the amount of tax that they pay.",
+   "It increases the discount rate they use in evaluating projects.",
+   "It enables creditors to be more confident that they will be paid.",
+   "It increases the plowback ratio.",
+   "None of the above."
+  ],
+  "answer": 0,
+  "explanation": "Interest is tax deductible, so debt creates an interest tax shield: the tax bill falls by T_C × interest every year, worth D × T_C in present value (MM Proposition I with taxes). Debt does not raise the discount rate (with taxes the WACC falls as leverage rises), more debt makes creditors less confident, not more, and borrowing has nothing to do with the plowback ratio. Official answer: reduces tax.",
+  "source": "official",
+  "ref": "PRAC q5"
+ },
+ {
+  "id": "q16-002",
+  "concept": "c16-interest-tax-shield",
+  "also": [
+   "c16-recapitalisation"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Great Prospects Corporation makes $5 million per year before tax, pays 30% in tax, and pays out all of the remainder as dividends. It has no debt and its stock is worth $50 million. It decides to borrow $20 million from a bank at 4% to repurchase (buy back) 40% of its stock. (a) What is the change in interest tax shield worth? Answer in $ million.",
+  "answer": 6.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "20*0.30",
+  "steps": [
+   {
+    "label": "ΔITS = ΔD × T ($ million)",
+    "value": 6.0,
+    "check": "20*0.30",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "ΔITS = ΔD × T: the yearly saving k_D × ΔD × T is a perpetuity discounted at k_D, so k_D cancels",
+   "= +$20M × 30% = +$6M"
+  ],
+  "keystrokes": [
+   "20 × 0.30 = 6"
+  ],
+  "errors": [
+   {
+    "id": "its-annual-not-pv",
+    "label": "Gave one year's tax saving",
+    "value": 0.24,
+    "check": "0.04*20*0.30",
+    "explain": "That is the annual saving k_D ΔD T = $0.24M; as a perpetuity it is worth $0.24M/0.04 = $6M."
+   },
+   {
+    "id": "its-interest-not-shield",
+    "label": "Gave the annual interest",
+    "value": 0.8,
+    "check": "0.04*20",
+    "explain": "$0.8M is the interest paid; the shield is the tax saved on it."
+   },
+   {
+    "id": "its-one-minus-t",
+    "label": "Multiplied by (1 − T)",
+    "value": 14.0,
+    "check": "20*0.70",
+    "explain": "Each dollar of permanent debt saves T in present value, not (1 − T)."
+   }
+  ],
+  "explanation": "Official answer $6 million: ΔITS = ΔD × T = $20M × 30%. The value of the shield does not depend on the 4% interest rate because the rate cancels.",
+  "source": "official",
+  "ref": "PRAC q14(a)"
+ },
+ {
+  "id": "q16-003",
+  "concept": "c16-recapitalisation",
+  "also": [
+   "c16-interest-tax-shield",
+   "c16-mm1-tax"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Great Prospects Corporation makes $5 million per year before tax, pays 30% in tax, and pays out all of the remainder as dividends. It has no debt and its stock is worth $50 million. It decides to borrow $20 million from a bank at 4% to repurchase (buy back) 40% of its stock. (b) What is the expected market value of the stock afterwards? Answer in $ million.",
+  "answer": 36.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "50-20+20*0.30",
+  "steps": [
+   {
+    "label": "Value of the change in interest tax shield ΔD × T",
+    "value": 6.0,
+    "check": "20*0.30",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Stock afterwards = $50M − $20M + ΔITS",
+    "value": 36.0,
+    "check": "50-20+20*0.30",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Before: $0 debt, $50M stock",
+   "The firm gains ΔD × T = $20M × 30% = $6M of interest tax shield; with the debt fixed at $20M the gain goes to the shareholders",
+   "After: $20M debt and ($50M − $20M + $6M) = $36M stock"
+  ],
+  "keystrokes": [
+   "20 × 0.30 = 6",
+   "50 − 20 + 6 = 36"
+  ],
+  "errors": [
+   {
+    "id": "forgot-its",
+    "label": "Ignored the tax shield",
+    "value": 30.0,
+    "check": "50-20",
+    "explain": "With corporate tax the new debt adds ΔD × T = $6M of value, and it belongs to the shareholders."
+   },
+   {
+    "id": "reported-firm-value",
+    "label": "Gave the firm value V_L",
+    "value": 56.0,
+    "check": "50+20*0.30",
+    "explain": "$56M is the whole firm (debt plus stock); the stock is V_L − D = 56 − 20."
+   },
+   {
+    "id": "subtracted-its",
+    "label": "Subtracted the tax shield",
+    "value": 24.0,
+    "check": "50-20-20*0.30",
+    "explain": "The tax shield is a gain to the firm, so it is added, not subtracted."
+   }
+  ],
+  "explanation": "Official answer $36 million: firm value rises from $50M to $56M (MM Proposition I with taxes), the bank's claim is $20M, so the stock is worth $50M − $20M + $6M = $36M.",
+  "source": "official",
+  "ref": "PRAC q14(b)"
+ },
+ {
+  "id": "q16-004",
+  "concept": "c16-recapitalisation",
+  "also": [
+   "c16-mm2-tax",
+   "c16-eps-ebit"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Great Prospects Corporation makes $5 million per year before tax, pays 30% in tax, and pays out all of the remainder as dividends. It has no debt and its stock is worth $50 million. It decides to borrow $20 million from a bank at 4% to repurchase (buy back) 40% of its stock. (c) What is the expected return on equity afterwards? Answer in % per annum.",
+  "answer": 8.1667,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(5-0.04*20)*(1-0.30)/(50-20+20*0.30)*100",
+  "steps": [
+   {
+    "label": "Interest = 4% × $20M ($ million)",
+    "value": 0.8,
+    "check": "0.04*20",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Earnings before tax ($ million)",
+    "value": 4.2,
+    "check": "5-0.04*20",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Tax at 30% ($ million)",
+    "value": 1.26,
+    "check": "(5-0.04*20)*0.30",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Net profit after tax ($ million)",
+    "value": 2.94,
+    "check": "(5-0.04*20)*0.70",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Equity value afterwards ($ million)",
+    "value": 36.0,
+    "check": "50-20+20*0.30",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Return on equity = NPAT / equity",
+    "value": 8.1667,
+    "check": "(5-0.04*20)*0.70/36*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "EBIT $5M; less interest 4% × $20M = $0.8M; earnings before tax $4.2M",
+   "Less tax at 30% = $1.26M; net profit after tax = $2.94M",
+   "This $2.94M is paid on equity capital worth $36M (part b)",
+   "Return = $2.94M/$36M = 8.1667% p.a. EAR",
+   "Check with MM II: k_U = 5 × 0.7/50 = 7%; k_E = 7% + (20/36)(1 − 0.3)(7% − 4%) = 8.1667%"
+  ],
+  "keystrokes": [
+   "5 − 0.04 × 20 = 4.2",
+   "4.2 × 0.7 = 2.94",
+   "2.94 ÷ 36 = 0.081667 → 8.1667%"
+  ],
+  "errors": [
+   {
+    "id": "old-equity-base",
+    "label": "Divided by the old $50M of stock",
+    "value": 5.88,
+    "check": "(5-0.04*20)*0.7/50*100",
+    "explain": "After the buyback the equity is worth $36M, not $50M."
+   },
+   {
+    "id": "forgot-its",
+    "label": "Used $30M of equity (no tax shield)",
+    "value": 9.8,
+    "check": "(5-0.04*20)*0.7/30*100",
+    "explain": "The equity afterwards includes the $6M tax shield: $36M."
+   },
+   {
+    "id": "forgot-tax",
+    "label": "Left out the 30% tax",
+    "value": 11.6667,
+    "check": "(5-0.04*20)/36*100",
+    "explain": "Shareholders receive earnings after interest and tax: 4.2 × 0.7 = $2.94M."
+   },
+   {
+    "id": "forgot-interest",
+    "label": "Left out the interest",
+    "value": 9.7222,
+    "check": "5*0.7/36*100",
+    "explain": "The bank is paid 4% × $20M = $0.8M before tax is computed."
+   }
+  ],
+  "explanation": "Official answer 8.1667%: net profit after interest and tax ($2.94M) over the market value of the equity afterwards ($36M). It equals the MM II cost of equity, rising from the unlevered 7% because of the financial risk.",
+  "source": "official",
+  "ref": "PRAC q14(c)"
+ },
+ {
+  "id": "q16-005",
+  "concept": "c16-recapitalisation",
+  "also": [
+   "c16-mm2-tax"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Your firm has $30M of debt and $70M of equity at market value. The debt is paying 4% and the equity is receiving 10% per annum, and the tax rate is 30%. You then issue $10M of debt to repurchase $10M of equity. The new debt stays fixed, and the cost of debt and the unlevered cost of capital do not change. What is the equity return (cost of equity) afterwards? Answer in % per annum.",
+  "answer": 10.6667,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((10+4*(30/70)*0.7)/(1+(30/70)*0.7)+(40/63)*0.7*((10+4*(30/70)*0.7)/(1+(30/70)*0.7)-4))",
+  "steps": [
+   {
+    "label": "Unlevered cost of capital k_U",
+    "value": 8.6154,
+    "check": "(10+4*(30/70)*0.7)/(1+(30/70)*0.7)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Tax shield gained ΔD × T ($ million)",
+    "value": 3.0,
+    "check": "10*0.3",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New equity value = 70 − 10 + 3 ($ million)",
+    "value": 63.0,
+    "check": "70-10+3",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New D/E = 40/63",
+    "value": 0.6349,
+    "check": "40/63",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New k_E = k_U + (D/E)(1 − T)(k_U − k_D)",
+    "value": 10.6667,
+    "check": "((10+4*(30/70)*0.7)/(1+(30/70)*0.7)+(40/63)*0.7*((10+4*(30/70)*0.7)/(1+(30/70)*0.7)-4))",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Unlever: k_U = [10% + 4% × (30/70)(0.7)]/[1 + (30/70)(0.7)] = 11.2/1.3 = 8.615385%",
+   "Relever: ΔD × T = $10M × 30% = $3M, so V = $103M with D = $40M and E = $70M − $10M + $3M = $63M",
+   "New k_E = 8.615385% + (40/63)(0.7)(8.615385% − 4%) = 8.615385% + 2.051282% = 10.6667%",
+   "The equity return rises from 10% to 10.6667% (financial risk is higher)"
+  ],
+  "keystrokes": [
+   "30 ÷ 70 × 0.7 = 0.3; 4 × 0.3 = 1.2; (10 + 1.2) ÷ 1.3 = 8.615385",
+   "40 ÷ 63 × 0.7 = 0.444444",
+   "8.615385 − 4 = 4.615385; × 0.444444 = 2.051282; + 8.615385 = 10.666667"
+  ],
+  "errors": [
+   {
+    "id": "forgot-its",
+    "label": "Used E = $60M (no tax shield)",
+    "value": 10.7692,
+    "check": "(10+4*(30/70)*0.7)/(1+(30/70)*0.7)+(40/60)*0.7*((10+4*(30/70)*0.7)/(1+(30/70)*0.7)-4)",
+    "explain": "The $3M tax shield goes to the equity, so E = $63M."
+   },
+   {
+    "id": "wacc-as-ku",
+    "label": "Used the old WACC (7.84%) as k_U",
+    "value": 9.5467,
+    "check": "7.84+(40/63)*0.7*(7.84-4)",
+    "explain": "With taxes the WACC is below k_U; unlever the 10% cost of equity with the sheet's formula."
+   },
+   {
+    "id": "ke-as-ku",
+    "label": "Used the old 10% as k_U",
+    "value": 12.6667,
+    "check": "10+(40/63)*0.7*(10-4)",
+    "explain": "10% is the levered cost of equity at D/E = 30/70; unlever it first."
+   },
+   {
+    "id": "no-tax-mm2",
+    "label": "Dropped (1 − T) when relevering",
+    "value": 11.5458,
+    "check": "(10+4*(30/70)*0.7)/(1+(30/70)*0.7)+(40/63)*((10+4*(30/70)*0.7)/(1+(30/70)*0.7)-4)",
+    "explain": "With corporate tax and fixed debt, MM II carries the factor (1 − T)."
+   }
+  ],
+  "explanation": "Unlever the old cost of equity to k_U = 8.6154%, add the $3M tax shield to the equity, then relever at D/E = 40/63: the equity return rises to 10.6667%.",
+  "source": "official",
+  "ref": "REV s31"
+ },
+ {
+  "id": "q16-006",
+  "concept": "c16-wacc-leverage",
+  "also": [
+   "c16-recapitalisation"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A firm has $30M of debt paying 4% and $70M of equity receiving 10% per annum (market values); the tax rate is 30%. It issues $10M of new debt and uses it to repurchase $10M of equity. Debt then stays fixed, and k_D and the unlevered cost of capital are unchanged. What is the WACC afterwards? Answer in % per annum.",
+  "answer": 7.6117,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "40/103*4*0.7+63/103*((10+4*(30/70)*0.7)/(1+(30/70)*0.7)+(40/63)*0.7*((10+4*(30/70)*0.7)/(1+(30/70)*0.7)-4))",
+  "steps": [
+   {
+    "label": "WACC before = 0.3 × 4% × 0.7 + 0.7 × 10%",
+    "value": 7.84,
+    "check": "0.3*4*0.7+0.7*10",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Unlevered cost of capital k_U",
+    "value": 8.6154,
+    "check": "(10+4*(30/70)*0.7)/(1+(30/70)*0.7)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New weight of debt w_D = 40/103",
+    "value": 38.835,
+    "check": "40/103*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New cost of equity k_E",
+    "value": 10.6667,
+    "check": "((10+4*(30/70)*0.7)/(1+(30/70)*0.7)+(40/63)*0.7*((10+4*(30/70)*0.7)/(1+(30/70)*0.7)-4))",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New WACC",
+    "value": 7.6117,
+    "check": "40/103*4*0.7+63/103*((10+4*(30/70)*0.7)/(1+(30/70)*0.7)+(40/63)*0.7*((10+4*(30/70)*0.7)/(1+(30/70)*0.7)-4))",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Before: WACC = 0.3 × 4% × (1 − 0.3) + 0.7 × 10% = 0.84% + 7% = 7.84%",
+   "k_U = [10 + 4 × (30/70)(0.7)]/[1 + (30/70)(0.7)] = 8.615385%",
+   "After: V = 100 + 10 × 0.3 = $103M, D = $40M, E = $63M; w_D = 38.8350%, w_E = 61.1650%",
+   "k_E = 8.615385% + (40/63)(0.7)(4.615385%) = 10.666667%",
+   "WACC = 0.388350 × 4% × 0.7 + 0.611650 × 10.666667% = 1.087379% + 6.524272% = 7.6117%",
+   "Check: k_U (1 − T D/V) = 8.615385% × (1 − 0.3 × 40/103) = 7.6117%; the WACC falls by about 0.23 points"
+  ],
+  "keystrokes": [
+   "0.3 × 4 × 0.7 + 0.7 × 10 = 7.84",
+   "k_U = 11.2 ÷ 1.3 = 8.615385",
+   "40 ÷ 103 = 0.388350",
+   "0.388350 × 2.8 = 1.087379; 63 ÷ 103 × 10.666667 = 6.524272; sum = 7.611650"
+  ],
+  "errors": [
+   {
+    "id": "pre-tax-kd",
+    "label": "Used the pre-tax cost of debt",
+    "value": 8.0777,
+    "check": "40/103*4+63/103*((10+4*(30/70)*0.7)/(1+(30/70)*0.7)+(40/63)*0.7*((10+4*(30/70)*0.7)/(1+(30/70)*0.7)-4))",
+    "explain": "The WACC uses the after-tax cost of debt k_D (1 − T) = 2.8%."
+   },
+   {
+    "id": "old-firm-value",
+    "label": "Used weights 40/100 and 60/100",
+    "value": 7.52,
+    "check": "0.4*4*0.7+0.6*((10+4*(30/70)*0.7)/(1+(30/70)*0.7)+(40/63)*0.7*((10+4*(30/70)*0.7)/(1+(30/70)*0.7)-4))",
+    "explain": "The firm is now worth $103M and the equity $63M, because the tax shield was added."
+   },
+   {
+    "id": "old-weights",
+    "label": "Kept the old 30/70 weights",
+    "value": 8.3067,
+    "check": "0.3*4*0.7+0.7*((10+4*(30/70)*0.7)/(1+(30/70)*0.7)+(40/63)*0.7*((10+4*(30/70)*0.7)/(1+(30/70)*0.7)-4))",
+    "explain": "After the buyback the weights are 40/103 and 63/103."
+   }
+  ],
+  "explanation": "WACC before 7.84%; after the $10M debt-for-equity swap the firm is worth $103M and the WACC falls to 7.6117% while the equity return rises: D↑ E↓ w_D↑ w_E↓ WACC↓ k_E↑.",
+  "source": "official",
+  "ref": "REV s31"
+ },
+ {
+  "id": "q16-007",
+  "concept": "c16-mm2-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "A company has $30M outstanding in debt and $70M in equity (market values). Its cost of debt is 5% before tax, its cost of equity is 11% and tax is 35%. Unlever the cost of equity: what is the company's unlevered cost of capital k_U? Answer in % per annum.",
+  "answer": 9.6927,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(11+5*(30/70)*0.65)/(1+(30/70)*0.65)",
+  "steps": [
+   {
+    "label": "D/E",
+    "value": 0.4286,
+    "check": "30/70",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "(D/E)(1 − T)",
+    "value": 0.2786,
+    "check": "30/70*0.65",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Numerator k_E + k_D (D/E)(1 − T) (in %)",
+    "value": 12.3929,
+    "check": "11+5*30/70*0.65",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Denominator 1 + (D/E)(1 − T)",
+    "value": 1.2786,
+    "check": "1+30/70*0.65",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "k_U",
+    "value": 9.6927,
+    "check": "(11+5*(30/70)*0.65)/(1+(30/70)*0.65)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "k_E = k_U + (D/E)(1 − T)(k_U − k_D) ⇒ k_U = [k_E + k_D (D/E)(1 − T)]/[1 + (D/E)(1 − T)]",
+   "= [0.11 + 0.05 × (30/70)(1 − 0.35)]/[1 + (30/70)(1 − 0.35)]",
+   "= 0.1239286/1.2785714 = 9.692737% p.a. EAR"
+  ],
+  "keystrokes": [
+   "30 ÷ 70 × 0.65 = 0.278571",
+   "5 × 0.278571 = 1.392857; + 11 = 12.392857",
+   "12.392857 ÷ 1.278571 = 9.692737"
+  ],
+  "errors": [
+   {
+    "id": "wacc-as-ku",
+    "label": "Gave the WACC (8.675%)",
+    "value": 8.675,
+    "check": "0.3*5*0.65+0.7*11",
+    "explain": "With taxes the WACC is below k_U because of the tax shield; k_U comes from unlevering k_E."
+   },
+   {
+    "id": "no-tax-mm2",
+    "label": "Unlevered without (1 − T)",
+    "value": 9.2,
+    "check": "(11+5*30/70)/(1+30/70)",
+    "explain": "With corporate tax the sheet's formula uses (D/E)(1 − T_C)."
+   },
+   {
+    "id": "de-vs-dv",
+    "label": "Used D/V = 0.3 instead of D/E",
+    "value": 10.0209,
+    "check": "(11+5*0.3*0.65)/(1+0.3*0.65)",
+    "explain": "MM II uses the debt-to-equity ratio 30/70 = 0.4286."
+   }
+  ],
+  "explanation": "The professor's 'unlever' step: rearrange MM II with taxes (it is on the formula sheet) to get k_U = 9.692737%. It is between k_D and k_E and above the 8.675% WACC.",
+  "source": "generated",
+  "ref": "HW 1119 p1"
+ },
+ {
+  "id": "q16-008",
+  "concept": "c16-recapitalisation",
+  "also": [
+   "c16-mm1-tax",
+   "c16-interest-tax-shield"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Our company has $30M outstanding in debt and $70M in equity. Our cost of debt is 5% before tax, our cost of equity is 11%, and tax is 35%. We decide to issue $10M more debt and use this to buy back $10M in equity. What is the value of our firm afterwards? Answer in $ million.",
+  "answer": 103.5,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "30+70+10*0.35",
+  "steps": [
+   {
+    "label": "Interest tax shield gained ΔD × T",
+    "value": 3.5,
+    "check": "10*0.35",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New firm value",
+    "value": 103.5,
+    "check": "30+70+10*0.35",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Before: V = $30M + $70M = $100M",
+   "We gain an interest tax shield of ΔD × T = $10M × 35% = $3.5M",
+   "Firm total becomes $103.5M (debt $40M, equity $63.5M)"
+  ],
+  "keystrokes": [
+   "10 × 0.35 = 3.5",
+   "100 + 3.5 = 103.5"
+  ],
+  "errors": [
+   {
+    "id": "forgot-its",
+    "label": "Value unchanged at $100M",
+    "value": 100.0,
+    "check": "30+70",
+    "explain": "That is MM I without taxes; with tax the new debt adds ΔD × T."
+   },
+   {
+    "id": "its-one-minus-t",
+    "label": "Added ΔD × (1 − T)",
+    "value": 106.5,
+    "check": "100+10*0.65",
+    "explain": "The gain per dollar of permanent debt is T, not (1 − T)."
+   },
+   {
+    "id": "added-new-debt",
+    "label": "Added the whole $10M",
+    "value": 110.0,
+    "check": "100+10",
+    "explain": "The $10M raised is paid straight out to buy back shares; only the tax shield is new value."
+   },
+   {
+    "id": "its-on-total-debt",
+    "label": "Took 35% of all $40M of debt",
+    "value": 114.0,
+    "check": "100+40*0.35",
+    "explain": "The existing $30M of debt's shield is already in the $100M; only the new $10M adds value."
+   }
+  ],
+  "explanation": "Firm value rises by the PV of the new interest tax shield, ΔD × T = $3.5M, from $100M to $103.5M (MM Proposition I with taxes).",
+  "source": "official",
+  "ref": "L09 s37-38; HW 1119"
+ },
+ {
+  "id": "q16-009",
+  "concept": "c16-mm2-tax",
+  "also": [
+   "c16-recapitalisation"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Our company has $30M of debt and $70M of equity; the cost of debt is 5% before tax, the cost of equity 11%, and tax 35%. We issue $10M more debt and use it to buy back $10M of equity, holding the new debt fixed and letting the interest tax shield go to equity. What is our new cost of equity? Answer in % per annum.",
+  "answer": 11.6142,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((11+5*(30/70)*0.65)/(1+(30/70)*0.65)+(40/63.5)*0.65*((11+5*(30/70)*0.65)/(1+(30/70)*0.65)-5))",
+  "steps": [
+   {
+    "label": "Unlevered cost of capital k_U",
+    "value": 9.6927,
+    "check": "(11+5*(30/70)*0.65)/(1+(30/70)*0.65)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New firm value ($ million)",
+    "value": 103.5,
+    "check": "100+10*0.35",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New equity value ($ million)",
+    "value": 63.5,
+    "check": "70-10+10*0.35",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New D/E = 40/63.5",
+    "value": 0.6299,
+    "check": "40/63.5",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New k_E",
+    "value": 11.6142,
+    "check": "((11+5*(30/70)*0.65)/(1+(30/70)*0.65)+(40/63.5)*0.65*((11+5*(30/70)*0.65)/(1+(30/70)*0.65)-5))",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Unlever: k_U = 9.692737% (from k_E = 11% at D/E = 30/70)",
+   "Relever: V = $103.5M; debt stays fixed at $40M, so E = $63.5M",
+   "New k_E = k_U + (D/E)(1 − T)(k_U − k_D) = 0.09692737 + (40/63.5)(1 − 0.35)(0.09692737 − 0.05)",
+   "= 11.61417% p.a. EAR"
+  ],
+  "keystrokes": [
+   "k_U = 12.392857 ÷ 1.278571 = 9.692737",
+   "40 ÷ 63.5 × 0.65 = 0.409449",
+   "9.692737 − 5 = 4.692737; × 0.409449 = 1.921437; + 9.692737 = 11.614173"
+  ],
+  "errors": [
+   {
+    "id": "forgot-its",
+    "label": "Used E = $60M (no tax shield)",
+    "value": 11.7263,
+    "check": "(11+5*(30/70)*0.65)/(1+(30/70)*0.65)+(40/60)*0.65*((11+5*(30/70)*0.65)/(1+(30/70)*0.65)-5)",
+    "explain": "The $3.5M tax shield belongs to the equity: E = $63.5M."
+   },
+   {
+    "id": "wacc-as-ku",
+    "label": "Used the old WACC as k_U",
+    "value": 10.1797,
+    "check": "8.675+(40/63.5)*0.65*(8.675-5)",
+    "explain": "Unlever the 11% cost of equity; the 8.675% WACC already includes the tax shield."
+   },
+   {
+    "id": "ke-as-ku",
+    "label": "Relevered the old 11%",
+    "value": 13.4567,
+    "check": "11+(40/63.5)*0.65*(11-5)",
+    "explain": "11% is the levered cost of equity; unlever it to k_U first."
+   },
+   {
+    "id": "de-vs-dv",
+    "label": "Used D/V = 40/103.5",
+    "value": 10.8716,
+    "check": "(11+5*(30/70)*0.65)/(1+(30/70)*0.65)+(40/103.5)*0.65*((11+5*(30/70)*0.65)/(1+(30/70)*0.65)-5)",
+    "explain": "MM II uses D/E = 40/63.5, not the debt weight."
+   }
+  ],
+  "explanation": "Official answer 11.61417%: unlever to k_U = 9.692737%, add the $3.5M shield to equity, relever at D/E = 40/63.5. The cost of equity rises because the equity now carries more financial risk.",
+  "source": "official",
+  "ref": "L09 s37-38; HW 1119 p2"
+ },
+ {
+  "id": "q16-010",
+  "concept": "c16-wacc-leverage",
+  "also": [
+   "c16-recapitalisation"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "A company with $30M of debt and $70M of equity (cost of debt 5% before tax, cost of equity 11%, tax 35%) issues $10M more debt to buy back $10M of equity. Debt then stays fixed at $40M and the interest tax shield goes to equity. What is the company's new WACC? Answer in % per annum.",
+  "answer": 8.3816,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "40/103.5*5*0.65+63.5/103.5*((11+5*(30/70)*0.65)/(1+(30/70)*0.65)+(40/63.5)*0.65*((11+5*(30/70)*0.65)/(1+(30/70)*0.65)-5))",
+  "steps": [
+   {
+    "label": "WACC before",
+    "value": 8.675,
+    "check": "0.3*5*0.65+0.7*11",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New weight of debt w_D = 40/103.5",
+    "value": 38.6473,
+    "check": "40/103.5*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New weight of equity w_E = 63.5/103.5",
+    "value": 61.3527,
+    "check": "63.5/103.5*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New cost of equity k_E",
+    "value": 11.6142,
+    "check": "((11+5*(30/70)*0.65)/(1+(30/70)*0.65)+(40/63.5)*0.65*((11+5*(30/70)*0.65)/(1+(30/70)*0.65)-5))",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "New WACC",
+    "value": 8.3816,
+    "check": "40/103.5*5*0.65+63.5/103.5*((11+5*(30/70)*0.65)/(1+(30/70)*0.65)+(40/63.5)*0.65*((11+5*(30/70)*0.65)/(1+(30/70)*0.65)-5))",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Before: WACC = 0.3 × 0.05 × (1 − 0.35) + 0.7 × 0.11 = 8.675%",
+   "New weights: w_D = 40/103.5 = 38.6473%, w_E = 63.5/103.5 = 61.3527%",
+   "New k_E = 11.61417% (unlever to 9.692737%, relever at D/E = 40/63.5)",
+   "New WACC = 38.6473% × 0.05 × (1 − 0.35) + 61.3527% × 11.61417% = 8.381643% p.a. EAR",
+   "Common-sense checks: D↑ E↓ w_D↑ w_E↓ WACC↓ k_E↑"
+  ],
+  "keystrokes": [
+   "40 ÷ 103.5 = 0.386473; × 3.25 = 1.256039",
+   "63.5 ÷ 103.5 = 0.613527; × 11.614173 = 7.125604",
+   "1.256039 + 7.125604 = 8.381643"
+  ],
+  "errors": [
+   {
+    "id": "old-weights",
+    "label": "Kept the 30/70 weights",
+    "value": 9.1049,
+    "check": "0.3*5*0.65+0.7*((11+5*(30/70)*0.65)/(1+(30/70)*0.65)+(40/63.5)*0.65*((11+5*(30/70)*0.65)/(1+(30/70)*0.65)-5))",
+    "explain": "After the swap the weights are 40/103.5 and 63.5/103.5."
+   },
+   {
+    "id": "pre-tax-kd",
+    "label": "Used the pre-tax cost of debt",
+    "value": 9.058,
+    "check": "40/103.5*5+63.5/103.5*((11+5*(30/70)*0.65)/(1+(30/70)*0.65)+(40/63.5)*0.65*((11+5*(30/70)*0.65)/(1+(30/70)*0.65)-5))",
+    "explain": "The WACC uses k_D (1 − T) = 3.25%."
+   },
+   {
+    "id": "old-firm-value",
+    "label": "Used weights 40/100 and 60/100",
+    "value": 8.2685,
+    "check": "0.4*5*0.65+0.6*((11+5*(30/70)*0.65)/(1+(30/70)*0.65)+(40/63.5)*0.65*((11+5*(30/70)*0.65)/(1+(30/70)*0.65)-5))",
+    "explain": "The firm is worth $103.5M afterwards; the equity is $63.5M."
+   },
+   {
+    "id": "old-ke",
+    "label": "Kept the old 11% cost of equity",
+    "value": 8.0048,
+    "check": "40/103.5*5*0.65+63.5/103.5*11",
+    "explain": "More leverage raises k_E to 11.61417%; it must be relevered."
+   }
+  ],
+  "explanation": "Official answer: the WACC falls from 8.675% to 8.381643%. With taxes, extra debt lowers the WACC even though the cost of equity rises.",
+  "source": "official",
+  "ref": "L09 s37-38; HW 1119 p2"
+ },
+ {
+  "id": "q16-011",
+  "concept": "c16-mm1-no-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "apply",
+  "difficulty": 1,
+  "stem": "White Rabbit Inc. (WRI) is an all-equity firm worth $5 million, operating where the corporate tax rate is zero and financial distress has no bankruptcy or agency costs. It plans to issue $2 million of bonds and use the proceeds to repurchase part of its stock. The cost of debt is 10% and the cost of unlevered equity is 14%. What is the firm worth after the repurchase?",
+  "options": [
+   "$3.0 million",
+   "$5.0 million",
+   "$7.0 million",
+   "None of the above"
+  ],
+  "answer": 1,
+  "explanation": "MM Proposition I without taxes: raising $2M of debt and paying it out to buy back stock brings no cash in; it only changes the capital structure, so V_L = V_U = $5 million. $3 million is the equity left after the repurchase (E = V − D), not the firm, and adding the $2M of debt on top double-counts it.",
+  "source": "official",
+  "ref": "S9 ex1"
+ },
+ {
+  "id": "q16-012",
+  "concept": "c16-mm2-no-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "WRI is an all-equity firm worth $5 million in a world with no corporate tax and no costs of financial distress. It issues $2 million of bonds at 10% and uses the proceeds to repurchase stock. The cost of unlevered equity is 14%. What is WRI's cost of equity after the repurchase? Answer in % per annum.",
+  "answer": 16.6667,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "14+(14-10)*2/3",
+  "steps": [
+   {
+    "label": "Equity after the repurchase = $5M − $2M ($ million)",
+    "value": 3.0,
+    "check": "5-2",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "D/E = 2/3",
+    "value": 0.6667,
+    "check": "2/3",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "k_E = k_U + (k_U − k_D) D/E",
+    "value": 16.6667,
+    "check": "14+(14-10)*2/3",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "MM I: V stays $5M, so after the repurchase D = $2M and E = $3M",
+   "MM II (no tax): k_E = k_U + (k_U − k_D)(D/E) = 14% + (14% − 10%)(2/3) = 16.67%",
+   "Debt increases financial risk and makes the equity riskier"
+  ],
+  "keystrokes": [
+   "14 − 10 = 4; × 2 ÷ 3 = 2.6667; + 14 = 16.6667"
+  ],
+  "errors": [
+   {
+    "id": "de-vs-dv",
+    "label": "Used D/V = 0.4",
+    "value": 15.6,
+    "check": "14+(14-10)*0.4",
+    "explain": "MM II uses D/E = 2/3, not the debt weight 2/5."
+   },
+   {
+    "id": "kd-for-spread",
+    "label": "Multiplied k_D (not k_U − k_D) by D/E",
+    "value": 20.6667,
+    "check": "14+10*2/3",
+    "explain": "The premium is (k_U − k_D) × D/E."
+   },
+   {
+    "id": "inverted-de",
+    "label": "Used E/D = 1.5",
+    "value": 20.0,
+    "check": "14+(14-10)*1.5",
+    "explain": "D/E = 2/3: debt on top, equity underneath."
+   }
+  ],
+  "explanation": "Official answer 16.67%: with no taxes the cost of equity rises in a straight line with D/E, from 14% to 16.67% at D/E = 2/3.",
+  "source": "official",
+  "ref": "S9 ex1"
+ },
+ {
+  "id": "q16-013",
+  "concept": "c16-mm2-no-tax",
+  "also": [
+   "c16-wacc-leverage"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "WRI is an all-equity firm worth $5 million with no corporate tax and no costs of financial distress; its cost of unlevered equity is 14%. It issues $2 million of 10% bonds and uses the proceeds to buy back stock. What is its WACC after the repurchase? Answer in % per annum.",
+  "answer": 14.0,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "2/5*10+3/5*(14+(14-10)*2/3)",
+  "steps": [
+   {
+    "label": "Cost of equity after (MM II, no tax)",
+    "value": 16.6667,
+    "check": "14+(14-10)*2/3",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Weight of debt D/V = 2/5",
+    "value": 40.0,
+    "check": "2/5*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "WACC = (D/V) k_D + (E/V) k_E",
+    "value": 14.0,
+    "check": "2/5*10+3/5*(14+(14-10)*2/3)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "After the repurchase D = $2M and E = $5M − $2M = $3M (V unchanged at $5M)",
+   "k_E = 14% + (14% − 10%)(2/3) = 16.67%",
+   "WACC = (2/5)(10%) + (3/5)(16.67%) = 4% + 10% = 14%",
+   "The WACC before the repurchase (14%) equals the WACC after it: MM with no taxes"
+  ],
+  "keystrokes": [
+   "0.4 × 10 = 4",
+   "0.6 × 16.6667 = 10",
+   "4 + 10 = 14"
+  ],
+  "errors": [
+   {
+    "id": "ke-as-ku",
+    "label": "Kept k_E at 14%",
+    "value": 12.4,
+    "check": "2/5*10+3/5*14",
+    "explain": "After the buyback the equity is riskier: k_E = 16.67%."
+   },
+   {
+    "id": "weights-swapped",
+    "label": "Swapped the weights",
+    "value": 12.6667,
+    "check": "3/5*10+2/5*(14+(14-10)*2/3)",
+    "explain": "Debt is $2M of $5M (40%); equity is $3M (60%)."
+   },
+   {
+    "id": "equity-only",
+    "label": "Gave the cost of equity",
+    "value": 16.6667,
+    "check": "14+(14-10)*2/3",
+    "explain": "The WACC blends both sources; 16.67% is k_E alone."
+   }
+  ],
+  "explanation": "Official answer 14%: with no taxes the cheaper debt is exactly offset by the higher cost of equity, so the WACC stays at k_U.",
+  "source": "official",
+  "ref": "S9 ex1"
+ },
+ {
+  "id": "q16-014",
+  "concept": "c16-mm1-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "An all-equity firm has perpetual after-tax cash flows of $300,000 per year (no growth). Its cost of unlevered equity is 15%; it can borrow $1 million at 8%; the corporate tax rate is 40% and interest is tax deductible. What is the value of the all-equity firm? Answer in $.",
+  "answer": 2000000.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "300000/0.15",
+  "steps": [
+   {
+    "label": "V_U = after-tax cash flow / k_U",
+    "value": 2000000.0,
+    "check": "300000/0.15",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "V_U = CF/k_U = $300,000/0.15 = $2,000,000 (the cash flow is already after tax)"
+  ],
+  "keystrokes": [
+   "300,000 ÷ 0.15 = 2,000,000"
+  ],
+  "errors": [
+   {
+    "id": "taxed-twice",
+    "label": "Took 40% tax off again",
+    "value": 1200000.0,
+    "check": "300000*0.6/0.15",
+    "explain": "The $300,000 is already after tax."
+   },
+   {
+    "id": "wrong-rate",
+    "label": "Discounted at the 8% cost of debt",
+    "value": 3750000.0,
+    "check": "300000/0.08",
+    "explain": "An unlevered firm's cash flows are discounted at k_U = 15%."
+   },
+   {
+    "id": "added-its",
+    "label": "Added a tax shield",
+    "value": 2400000.0,
+    "check": "300000/0.15+1000000*0.4",
+    "explain": "The firm has no debt yet, so there is no tax shield."
+   }
+  ],
+  "explanation": "Official answer $2,000,000: a level perpetuity of after-tax cash flow divided by the unlevered cost of equity.",
+  "source": "official",
+  "ref": "S9 ex2"
+ },
+ {
+  "id": "q16-015",
+  "concept": "c16-mm1-tax",
+  "also": [
+   "c16-interest-tax-shield"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "An all-equity firm has perpetual after-tax cash flows of $300,000 per year (no growth). Its cost of unlevered equity is 15%; it can borrow $1 million at 8%; the corporate tax rate is 40% and interest is tax deductible. What will the value of the firm be if management borrows the $1,000,000 to repurchase some of its equity? Answer in $.",
+  "answer": 2400000.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "300000/0.15+1000000*0.40",
+  "steps": [
+   {
+    "label": "V_U",
+    "value": 2000000.0,
+    "check": "300000/0.15",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "PV of interest tax shield D × T_C",
+    "value": 400000.0,
+    "check": "1000000*0.40",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "V_L = V_U + D × T_C",
+    "value": 2400000.0,
+    "check": "300000/0.15+1000000*0.40",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "V_U = $300,000/0.15 = $2,000,000",
+   "With taxes but no costs of distress, value rises with debt: V_L = V_U + D × T_C",
+   "V_L = $2,000,000 + $1,000,000 × 0.40 = $2,400,000"
+  ],
+  "keystrokes": [
+   "300,000 ÷ 0.15 = 2,000,000",
+   "1,000,000 × 0.40 = 400,000",
+   "2,000,000 + 400,000 = 2,400,000"
+  ],
+  "errors": [
+   {
+    "id": "forgot-its",
+    "label": "Value unchanged",
+    "value": 2000000.0,
+    "check": "300000/0.15",
+    "explain": "That is the no-tax answer; with tax the debt adds D × T_C."
+   },
+   {
+    "id": "its-annual-not-pv",
+    "label": "Added one year's tax saving",
+    "value": 2032000.0,
+    "check": "300000/0.15+0.08*1000000*0.4",
+    "explain": "Permanent debt's shield is worth D × T_C, not k_D D T_C."
+   },
+   {
+    "id": "reported-equity",
+    "label": "Gave the equity value",
+    "value": 1400000.0,
+    "check": "300000/0.15+1000000*0.4-1000000",
+    "explain": "$1.4M is E = V_L − D; the firm is worth $2.4M."
+   },
+   {
+    "id": "its-one-minus-t",
+    "label": "Added D × (1 − T)",
+    "value": 2600000.0,
+    "check": "300000/0.15+1000000*0.6",
+    "explain": "The gain per dollar of debt is T_C = 0.40."
+   }
+  ],
+  "explanation": "Official answer $2.4 million: MM Proposition I with taxes, V_L = V_U + D T_C.",
+  "source": "official",
+  "ref": "S9 ex2"
+ },
+ {
+  "id": "q16-016",
+  "concept": "c16-mm2-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "An all-equity firm has perpetual after-tax cash flows of $300,000 per year (no growth). Its cost of unlevered equity is 15%; it can borrow $1 million at 8%; the corporate tax rate is 40% and interest is tax deductible. If it borrows the $1,000,000 to repurchase equity, what is its cost of equity afterwards? Answer in % per annum.",
+  "answer": 18.0,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "15+(15-8)*(1/1.4)*(1-0.4)",
+  "steps": [
+   {
+    "label": "V_L = V_U + D T_C ($)",
+    "value": 2400000.0,
+    "check": "300000/0.15+1000000*0.4",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "E = V_L − D ($)",
+    "value": 1400000.0,
+    "check": "300000/0.15+1000000*0.4-1000000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "D/E = 1/1.4",
+    "value": 0.7143,
+    "check": "1/1.4",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "k_E = k_U + (k_U − k_D)(D/E)(1 − T)",
+    "value": 18.0,
+    "check": "15+(15-8)*(1/1.4)*(1-0.4)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "V_L = $2.4M, D = $1M, so E = $1.4M",
+   "k_E = 15% + (15% − 8%)(1/1.4)(1 − 0.4) = 15% + 3% = 18%"
+  ],
+  "keystrokes": [
+   "1 ÷ 1.4 = 0.714286; × 0.6 = 0.428571",
+   "7 × 0.428571 = 3; + 15 = 18"
+  ],
+  "errors": [
+   {
+    "id": "no-tax-mm2",
+    "label": "Left out (1 − T)",
+    "value": 20.0,
+    "check": "15+(15-8)*(1/1.4)",
+    "explain": "With corporate tax, MM II carries the factor (1 − T_C)."
+   },
+   {
+    "id": "forgot-its",
+    "label": "Used E = $1M (no tax shield)",
+    "value": 19.2,
+    "check": "15+(15-8)*1*0.6",
+    "explain": "The equity is V_L − D = $1.4M, including the $0.4M shield."
+   },
+   {
+    "id": "de-vs-dv",
+    "label": "Used D/V = 1/2.4",
+    "value": 16.75,
+    "check": "15+(15-8)*(1/2.4)*0.6",
+    "explain": "MM II uses D/E = 1/1.4."
+   }
+  ],
+  "explanation": "With corporate tax the cost of equity rises from 15% to 18% at D/E = 1/1.4; the (1 − T) factor makes the rise smaller than without taxes.",
+  "source": "generated",
+  "ref": "S9 ex2"
+ },
+ {
+  "id": "q16-017",
+  "concept": "c16-wacc-leverage",
+  "also": [
+   "c16-mm2-tax"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "An all-equity firm has perpetual after-tax cash flows of $300,000 per year (no growth). Its cost of unlevered equity is 15%; it can borrow $1 million at 8%; the corporate tax rate is 40% and interest is tax deductible. If it borrows the $1,000,000 to repurchase equity, what is the firm's WACC afterwards? Answer in % per annum.",
+  "answer": 12.5,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "1/2.4*8*0.6+1.4/2.4*(15+(15-8)*(1/1.4)*0.6)",
+  "steps": [
+   {
+    "label": "V_L ($)",
+    "value": 2400000.0,
+    "check": "300000/0.15+1000000*0.4",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "Cost of equity after",
+    "value": 18.0,
+    "check": "15+(15-8)*(1/1.4)*0.6",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Weight of debt D/V = 1/2.4",
+    "value": 41.6667,
+    "check": "1/2.4*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "WACC",
+    "value": 12.5,
+    "check": "1/2.4*8*0.6+1.4/2.4*(15+(15-8)*(1/1.4)*0.6)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "V_L = $2.4M, D = $1M, E = $1.4M; k_E = 18%",
+   "WACC = (1/2.4) × 8% × (1 − 0.4) + (1.4/2.4) × 18% = 2% + 10.5% = 12.5%",
+   "The new WACC is less than the unlevered 15% although the cost of equity is higher",
+   "Check: $300,000/$2,400,000 = 12.5%"
+  ],
+  "keystrokes": [
+   "1 ÷ 2.4 × 4.8 = 2",
+   "1.4 ÷ 2.4 × 18 = 10.5",
+   "2 + 10.5 = 12.5"
+  ],
+  "errors": [
+   {
+    "id": "pre-tax-kd",
+    "label": "Used the pre-tax 8%",
+    "value": 13.8333,
+    "check": "1/2.4*8+1.4/2.4*18",
+    "explain": "Interest is deductible: use k_D (1 − T) = 4.8%."
+   },
+   {
+    "id": "wacc-unchanged",
+    "label": "Kept the WACC at 15%",
+    "value": 15.0,
+    "check": "15+0",
+    "explain": "Unchanged WACC is the no-tax result; with tax the shield lowers it."
+   },
+   {
+    "id": "forgot-its",
+    "label": "Used V = $2M and E = $1M",
+    "value": 12.0,
+    "check": "0.5*8*0.6+0.5*(15+(15-8)*1*0.6)",
+    "explain": "The firm is worth $2.4M after borrowing, so the weights are 1/2.4 and 1.4/2.4."
+   }
+  ],
+  "explanation": "Official answer 12.5%: with taxes the WACC falls from 15% to 12.5% when $1M of debt replaces equity.",
+  "source": "official",
+  "ref": "S9 ex2"
+ },
+ {
+  "id": "q16-018",
+  "concept": "c16-capital-structure",
+  "also": [
+   "c16-wacc-leverage"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "PSP Inc. has perpetual before-tax cash flows of $18,000 a year and a corporate tax rate of 35%. It has a debt-to-equity ratio of 0.75, a WACC of 9% and a cost of debt of 9.5%. What is PSP's cost of equity? Answer in % per annum.",
+  "answer": 11.1188,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(9-(0.75/1.75)*9.5*0.65)/(1/1.75)",
+  "steps": [
+   {
+    "label": "E/V = 1/(1 + D/E)",
+    "value": 0.5714,
+    "check": "1/1.75",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "D/V = 1 − E/V",
+    "value": 0.4286,
+    "check": "0.75/1.75",
+    "unit": "",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "After-tax cost of debt",
+    "value": 6.175,
+    "check": "9.5*0.65",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "k_E = (WACC − (D/V) k_D (1 − T)) / (E/V)",
+    "value": 11.1188,
+    "check": "(9-(0.75/1.75)*9.5*0.65)/(1/1.75)",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "E/V = 1/(1 + 0.75) = 0.5714; D/V = 1 − 0.5714 = 0.4286",
+   "WACC = (D/V) k_D (1 − T) + (E/V) k_E: 9% = 0.4286 × 9.5% × 0.65 + 0.5714 × k_E",
+   "k_E = (9% − 2.6464%)/0.5714 = 11.12%"
+  ],
+  "keystrokes": [
+   "1 ÷ 1.75 = 0.571429",
+   "0.428571 × 9.5 × 0.65 = 2.646429",
+   "9 − 2.646429 = 6.353571; ÷ 0.571429 = 11.11875"
+  ],
+  "errors": [
+   {
+    "id": "de-vs-dv",
+    "label": "Used 0.75 as the debt weight",
+    "value": 17.475,
+    "check": "(9-0.75*9.5*0.65)/0.25",
+    "explain": "0.75 is D/E; the debt weight is 0.75/1.75 = 0.4286."
+   },
+   {
+    "id": "pre-tax-kd",
+    "label": "Used the pre-tax 9.5%",
+    "value": 8.625,
+    "check": "(9-(0.75/1.75)*9.5)/(1/1.75)",
+    "explain": "The WACC uses k_D (1 − T)."
+   },
+   {
+    "id": "forgot-divide-we",
+    "label": "Did not divide by E/V",
+    "value": 6.3536,
+    "check": "9-(0.75/1.75)*9.5*0.65",
+    "explain": "What remains is w_E × k_E; divide by w_E = 0.5714."
+   }
+  ],
+  "explanation": "Turn D/E into weights (E/V = 1/1.75, D/V = 0.75/1.75), then solve the WACC formula for k_E: 11.12% (Seminar 9 shows 0.1112).",
+  "source": "generated",
+  "ref": "S9 ex3"
+ },
+ {
+  "id": "q16-019",
+  "concept": "c16-mm1-tax",
+  "also": [
+   "c16-mm2-tax"
+  ],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "PSP Inc. has perpetual before-tax cash flows of $18,000 a year and a corporate tax rate of 35%. It has a debt-to-equity ratio of 0.75, a WACC of 9% and a cost of debt of 9.5%. What would the firm's value be if it had no debt? Answer in $.",
+  "answer": 110500.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 20
+  },
+  "check": "18000*0.65/0.09-0.35*(0.75/1.75)*18000*0.65/0.09",
+  "steps": [
+   {
+    "label": "V_L = EBIT (1 − T)/WACC",
+    "value": 130000.0,
+    "check": "18000*0.65/0.09",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "D = (D/V) × V_L",
+    "value": 55714.29,
+    "check": "0.75/1.75*18000*0.65/0.09",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "PV of tax shield D × T",
+    "value": 19500.0,
+    "check": "0.35*0.75/1.75*18000*0.65/0.09",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "V_U = V_L − D × T",
+    "value": 110500.0,
+    "check": "18000*0.65/0.09-0.35*(0.75/1.75)*18000*0.65/0.09",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "Route 1 (Seminar 9): k_E = 11.1188% from the WACC; unlever: 11.1188% = k_U + (k_U − 9.5%)(0.75)(0.65), so k_U = 10.5882%",
+   "V_U = EBIT (1 − T)/k_U = $18,000 × 0.65/0.105882 = $110,500",
+   "Route 2: V_L = $11,700/0.09 = $130,000; D = 0.4286 × $130,000 = $55,714; V_L = V_U + D T ⇒ V_U = $130,000 − 0.35 × $55,714 = $110,500"
+  ],
+  "keystrokes": [
+   "18,000 × 0.65 = 11,700; ÷ 0.09 = 130,000",
+   "130,000 × 0.75 ÷ 1.75 = 55,714.29; × 0.35 = 19,500",
+   "130,000 − 19,500 = 110,500"
+  ],
+  "errors": [
+   {
+    "id": "reported-firm-value",
+    "label": "Gave the levered value",
+    "value": 130000.0,
+    "check": "18000*0.65/0.09",
+    "explain": "$130,000 is V_L; without debt the firm loses the D × T shield."
+   },
+   {
+    "id": "added-its-to-vl",
+    "label": "Added the shield instead of removing it",
+    "value": 149500.0,
+    "check": "18000*0.65/0.09+0.35*(0.75/1.75)*18000*0.65/0.09",
+    "explain": "V_U = V_L − D T: the unlevered firm has no tax shield."
+   },
+   {
+    "id": "forgot-tax",
+    "label": "Used the pre-tax cash flow",
+    "value": 200000.0,
+    "check": "18000/0.09",
+    "explain": "Value comes from after-tax cash flow, EBIT (1 − T)."
+   }
+  ],
+  "explanation": "Official answer $110,500: either unlever k_E to k_U = 10.59% and capitalise the after-tax cash flow (Seminar 9 divides by k_U rounded to 10.59%, which gives about $110,480 and is accepted), or value the levered firm at the WACC and remove the D × T shield.",
+  "source": "official",
+  "ref": "S9 ex3"
+ },
+ {
+  "id": "q16-020",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Larchmont Foods is comparing three capital structures. The all-equity plan would have 20,000 shares outstanding. Plan I would have 16,000 shares and $152,000 of debt; Plan II would have 12,500 shares and $285,000 of debt. The interest rate on debt is 9% and there are no taxes. If EBIT is $61,000, what is EPS under Plan II? Answer in $.",
+  "answer": 2.83,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(61000-0.09*285000)/12500",
+  "steps": [
+   {
+    "label": "Interest = 9% × $285,000",
+    "value": 25650.0,
+    "check": "0.09*285000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Net income",
+    "value": 35350.0,
+    "check": "61000-0.09*285000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "EPS = NI / 12,500",
+    "value": 2.83,
+    "check": "(61000-0.09*285000)/12500",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Interest = 0.09 × $285,000 = $25,650",
+   "NI = $61,000 − $25,650 = $35,350",
+   "EPS = $35,350/12,500 = $2.83",
+   "For comparison: all-equity $61,000/20,000 = $3.05; Plan I ($61,000 − $13,680)/16,000 = $2.96"
+  ],
+  "keystrokes": [
+   "0.09 × 285,000 = 25,650",
+   "61,000 − 25,650 = 35,350",
+   "÷ 12,500 = 2.828"
+  ],
+  "errors": [
+   {
+    "id": "eps-old-shares",
+    "label": "Divided by 20,000 shares",
+    "value": 1.7675,
+    "check": "(61000-0.09*285000)/20000",
+    "explain": "Plan II has repurchased shares, leaving 12,500."
+   },
+   {
+    "id": "forgot-interest",
+    "label": "Left out the interest",
+    "value": 4.88,
+    "check": "61000/12500",
+    "explain": "Plan II must pay 9% on $285,000 before shareholders are paid."
+   },
+   {
+    "id": "wrong-plan-debt",
+    "label": "Used Plan I's debt",
+    "value": 3.7856,
+    "check": "(61000-0.09*152000)/12500",
+    "explain": "Plan II carries $285,000 of debt."
+   }
+  ],
+  "explanation": "EPS = (EBIT − interest)/shares. At EBIT $61,000 the all-equity plan has the highest EPS and Plan II the lowest, because EBIT is below the break-even level.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 6"
+ },
+ {
+  "id": "q16-021",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Larchmont Foods is comparing three capital structures. The all-equity plan would have 20,000 shares outstanding. Plan I would have 16,000 shares and $152,000 of debt; Plan II would have 12,500 shares and $285,000 of debt. The interest rate on debt is 9% and there are no taxes. With EBIT of $61,000, which plan gives the highest EPS, and why?",
+  "options": [
+   "Plan II: it has the fewest shares outstanding",
+   "All-equity: EBIT is below the break-even level",
+   "Plan I: it balances debt against equity best",
+   "All three: EPS is identical under MM Proposition I",
+   "Plan I: it has the lowest break-even EBIT of the three"
+  ],
+  "answer": 1,
+  "explanation": "EPS is $3.05 all-equity, $2.96 under Plan I and $2.83 under Plan II. The break-even EBIT is 9% × $760,000 = $68,400; below it, the fixed interest costs more than the shares saved, so less debt gives higher EPS. Fewer shares only helps above the break-even. MM I says firm value, not EPS, is the same under every plan.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 6"
+ },
+ {
+  "id": "q16-022",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Larchmont Foods (no taxes, debt at 9%) compares an all-equity plan with 20,000 shares outstanding to Plan I, which would have 16,000 shares and $152,000 of debt. At what level of EBIT do the two plans give the same EPS? Answer in $.",
+  "answer": 68400.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "0.09*152000*20000/(20000-16000)",
+  "steps": [
+   {
+    "label": "Plan I interest",
+    "value": 13680.0,
+    "check": "0.09*152000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Break-even EBIT",
+    "value": 68400.0,
+    "check": "0.09*152000*20000/(20000-16000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "EPS at break-even",
+    "value": 3.42,
+    "check": "0.09*152000*20000/(20000-16000)/20000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "EBIT/20,000 = (EBIT − 0.09 × $152,000)/16,000 = (EBIT − $13,680)/16,000",
+   "16,000 EBIT = 20,000 EBIT − 20,000 × $13,680 ⇒ 4,000 EBIT = $273,600,000",
+   "EBIT = $68,400 (EPS = $3.42 under both plans)"
+  ],
+  "keystrokes": [
+   "0.09 × 152,000 = 13,680",
+   "13,680 × 20,000 ÷ 4,000 = 68,400"
+  ],
+  "errors": [
+   {
+    "id": "be-wrong-shares",
+    "label": "Multiplied by the wrong share count",
+    "value": 54720.0,
+    "check": "0.09*152000*16000/(20000-16000)",
+    "explain": "Solve EBIT × 16,000 = (EBIT − 13,680) × 20,000: the 20,000 goes with the interest."
+   },
+   {
+    "id": "be-interest-only",
+    "label": "Gave the interest bill",
+    "value": 13680.0,
+    "check": "0.09*152000",
+    "explain": "The break-even EBIT is where EPS is equal, not where NI is zero."
+   },
+   {
+    "id": "wrong-plan-debt",
+    "label": "Used Plan II's debt",
+    "value": 128250.0,
+    "check": "0.09*285000*20000/(20000-16000)",
+    "explain": "Plan I carries $152,000 of debt."
+   }
+  ],
+  "explanation": "Set the two EPS expressions equal and solve: $68,400. Check: EBIT/V = 68,400/(20,000 × $38) = 9%, the interest rate.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 6"
+ },
+ {
+  "id": "q16-023",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Larchmont Foods' Plan I would have 16,000 shares and $152,000 of debt; its Plan II would have 12,500 shares and $285,000 of debt. The interest rate is 9% and there are no taxes. At what EBIT are EPS under Plans I and II equal? Answer in $.",
+  "answer": 68400.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "(0.09*285000*16000-0.09*152000*12500)/(16000-12500)",
+  "steps": [
+   {
+    "label": "Plan I interest",
+    "value": 13680.0,
+    "check": "0.09*152000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Plan II interest",
+    "value": 25650.0,
+    "check": "0.09*285000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Break-even EBIT",
+    "value": 68400.0,
+    "check": "(0.09*285000*16000-0.09*152000*12500)/(16000-12500)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "(EBIT − $13,680)/16,000 = (EBIT − $25,650)/12,500",
+   "12,500 EBIT − $171,000,000 = 16,000 EBIT − $410,400,000 ⇒ 3,500 EBIT = $239,400,000",
+   "EBIT = $68,400: the same break-even as each plan against all-equity (MM Proposition I)"
+  ],
+  "keystrokes": [
+   "25,650 × 16,000 = 410,400,000",
+   "13,680 × 12,500 = 171,000,000",
+   "(410,400,000 − 171,000,000) ÷ 3,500 = 68,400"
+  ],
+  "errors": [
+   {
+    "id": "be-wrong-shares",
+    "label": "Paired each interest bill with its own share count",
+    "value": 29070.0,
+    "check": "(0.09*285000*12500-0.09*152000*16000)/(16000-12500)",
+    "explain": "Cross-multiply: Plan II's interest is multiplied by Plan I's 16,000 shares."
+   },
+   {
+    "id": "be-interest-only",
+    "label": "Gave the difference in interest",
+    "value": 11970.0,
+    "check": "0.09*285000-0.09*152000",
+    "explain": "That is the extra interest, not the EBIT where EPS is equal."
+   },
+   {
+    "id": "price-not-ebit",
+    "label": "Divided the extra debt by the extra shares",
+    "value": 38.0,
+    "check": "(285000-152000)/(16000-12500)",
+    "explain": "$38 is the price per share repurchased, not the break-even EBIT."
+   }
+  ],
+  "explanation": "Plans I and II break even at $68,400, the same EBIT at which each breaks even with the all-equity plan, because all plans buy back shares at the same $38.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 6"
+ },
+ {
+  "id": "q16-024",
+  "concept": "c16-eps-ebit",
+  "also": [
+   "c16-mm1-no-tax"
+  ],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 3,
+  "stem": "Larchmont Foods finds that Plan I and Plan II each break even with its all-equity plan at exactly the same EBIT, although Plan II uses almost twice as much debt. Why?",
+  "options": [
+   "Both plans buy back shares at the same price, as MM I requires",
+   "Both plans pay the identical 9% interest rate on all of their debt",
+   "Each plan's interest bill equals its EBIT at break-even",
+   "Plan II has more debt, but it also keeps more shares outstanding",
+   "Plan II pays a lower interest rate on its larger debt"
+  ],
+  "answer": 0,
+  "explanation": "Under MM Proposition I (no taxes) every plan repurchases shares at the same price ($152,000/4,000 = $285,000/7,500 = $38), so firm value is $760,000 in every case and the break-even EBIT is k_D × V = 9% × $760,000 = $68,400 for any amount of debt. A common interest rate alone would not do it if the repurchase prices differed, and Plan II keeps fewer shares, not more.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 6"
+ },
+ {
+  "id": "q16-025",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Larchmont Foods' Plan I would leave 16,000 shares outstanding and $152,000 of debt at 9%. The corporate tax rate is 27% and EBIT is expected to be $61,000. What is EPS under Plan I? Answer in $.",
+  "answer": 2.16,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(61000-0.09*152000)*(1-0.27)/16000",
+  "steps": [
+   {
+    "label": "Interest",
+    "value": 13680.0,
+    "check": "0.09*152000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Earnings before tax",
+    "value": 47320.0,
+    "check": "61000-0.09*152000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Net income after 27% tax",
+    "value": 34543.6,
+    "check": "(61000-0.09*152000)*0.73",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "EPS",
+    "value": 2.16,
+    "check": "(61000-0.09*152000)*0.73/16000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Interest = $13,680; EBT = $61,000 − $13,680 = $47,320",
+   "NI = $47,320 × (1 − 0.27) = $34,543.60",
+   "EPS = $34,543.60/16,000 = $2.16"
+  ],
+  "keystrokes": [
+   "61,000 − 13,680 = 47,320",
+   "× 0.73 = 34,543.6",
+   "÷ 16,000 = 2.159"
+  ],
+  "errors": [
+   {
+    "id": "forgot-tax",
+    "label": "Left out the tax",
+    "value": 2.9575,
+    "check": "(61000-0.09*152000)/16000",
+    "explain": "With a 27% tax, NI = EBT × 0.73."
+   },
+   {
+    "id": "eps-old-shares",
+    "label": "Divided by 20,000 shares",
+    "value": 1.7272,
+    "check": "(61000-0.09*152000)*0.73/20000",
+    "explain": "Plan I has 16,000 shares outstanding."
+   },
+   {
+    "id": "interest-after-tax",
+    "label": "Taxed EBIT before deducting interest",
+    "value": 1.9281,
+    "check": "(61000*0.73-0.09*152000)/16000",
+    "explain": "Interest is deducted before tax is calculated."
+   }
+  ],
+  "explanation": "EPS = (EBIT − k_D D)(1 − T_C)/N = $2.16. Tax scales every plan's EPS by the same 0.73, so the ranking of the plans does not change.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 6"
+ },
+ {
+  "id": "q16-026",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 2,
+  "stem": "Larchmont Foods computed the break-even EBIT between its all-equity plan and Plan I ignoring taxes. If a 27% corporate tax is introduced, the break-even EBIT:",
+  "options": [
+   "Rises by 27%, since more EBIT is needed to cover the tax bill",
+   "Stays the same: tax multiplies every plan's EPS by (1 − T)",
+   "Falls by 27%, since interest is now a tax-deductible expense",
+   "Rises to EBIT/(1 − T), since EPS is now measured after tax",
+   "Falls to EBIT × (1 − T), since interest comes off first"
+  ],
+  "answer": 1,
+  "explanation": "EBIT(1 − T)/N_1 = (EBIT − k_D D)(1 − T)/N_2: the (1 − T) appears on both sides and cancels, so the break-even EBIT is unchanged. Taxes reduce every plan's EPS by the same percentage, so the plans do not move relative to one another.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 6"
+ },
+ {
+  "id": "q16-027",
+  "concept": "c16-mm1-no-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Ignoring taxes, Larchmont Foods' all-equity plan would have 20,000 shares outstanding and its Plan II would have 12,500 shares and $285,000 of debt, the debt being raised to repurchase shares. Using MM Proposition I, what is the price per share under Plan II? Answer in $.",
+  "answer": 38.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "285000/(20000-12500)",
+  "steps": [
+   {
+    "label": "Shares repurchased",
+    "value": 7500,
+    "check": "20000-12500",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Price per share = debt raised / shares repurchased",
+    "value": 38.0,
+    "check": "285000/(20000-12500)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Shares repurchased = 20,000 − 12,500 = 7,500",
+   "Price = $285,000/7,500 = $38.00",
+   "Plan I gives $152,000/4,000 = $38.00 too: the shareholder does not care which plan is chosen (MM I without taxes)"
+  ],
+  "keystrokes": [
+   "20,000 − 12,500 = 7,500",
+   "285,000 ÷ 7,500 = 38"
+  ],
+  "errors": [
+   {
+    "id": "divided-by-remaining",
+    "label": "Divided by the 12,500 shares left",
+    "value": 22.8,
+    "check": "285000/12500",
+    "explain": "The debt buys the 7,500 shares that are repurchased."
+   },
+   {
+    "id": "divided-by-original",
+    "label": "Divided by all 20,000 shares",
+    "value": 14.25,
+    "check": "285000/20000",
+    "explain": "Only 7,500 shares were bought with the $285,000."
+   }
+  ],
+  "explanation": "The repurchase price is the debt raised over the shares bought back: $38 under every plan, so firm value is $38 × 20,000 = $760,000 whatever the capital structure.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 7"
+ },
+ {
+  "id": "q16-028",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Brightwater Ltd. has no debt, a market value of $240,000 and 8,000 shares outstanding. EBIT is expected to be $30,000 in a normal economy, 25% higher in an expansion and 35% lower in a recession. It plans to issue $72,000 of debt at 8% and use the proceeds to repurchase shares. Ignoring taxes, what will EPS be in a recession after the recapitalisation? Answer in $.",
+  "answer": 2.45,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(30000*0.65-0.08*72000)/(8000-72000/30)",
+  "steps": [
+   {
+    "label": "Share price = $240,000/8,000",
+    "value": 30.0,
+    "check": "240000/8000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Shares repurchased",
+    "value": 2400,
+    "check": "72000/30",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Recession EBIT",
+    "value": 19500.0,
+    "check": "30000*0.65",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Net income = EBIT − interest",
+    "value": 13740.0,
+    "check": "30000*0.65-0.08*72000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "EPS",
+    "value": 2.45,
+    "check": "(30000*0.65-0.08*72000)/(8000-72000/30)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Price = $240,000/8,000 = $30; shares repurchased = $72,000/$30 = 2,400, leaving 5,600",
+   "Recession EBIT = $30,000 × 0.65 = $19,500; interest = 0.08 × $72,000 = $5,760",
+   "NI = $13,740; EPS = $13,740/5,600 = $2.45"
+  ],
+  "keystrokes": [
+   "240,000 ÷ 8,000 = 30; 72,000 ÷ 30 = 2,400",
+   "19,500 − 5,760 = 13,740",
+   "÷ 5,600 = 2.4536"
+  ],
+  "errors": [
+   {
+    "id": "eps-old-shares",
+    "label": "Divided by 8,000 shares",
+    "value": 1.7175,
+    "check": "(30000*0.65-0.08*72000)/8000",
+    "explain": "After the buyback 5,600 shares remain."
+   },
+   {
+    "id": "forgot-interest",
+    "label": "Left out the interest",
+    "value": 3.4821,
+    "check": "30000*0.65/5600",
+    "explain": "The firm now pays $5,760 of interest before shareholders."
+   },
+   {
+    "id": "wrong-scenario",
+    "label": "Used normal-economy EBIT",
+    "value": 4.3286,
+    "check": "(30000-0.08*72000)/5600",
+    "explain": "A recession cuts EBIT by 35% to $19,500."
+   }
+  ],
+  "explanation": "After the recapitalisation, recession EPS = ($19,500 − $5,760)/5,600 = $2.45 (versus $2.44 before): the fixed interest takes a bigger bite when EBIT is low.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 1"
+ },
+ {
+  "id": "q16-029",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Brightwater Ltd. (no taxes) has 8,000 shares worth $30 each and no debt. Normal EBIT is $30,000 and expansion EBIT is 25% higher. If it borrows $72,000 at 8% to repurchase shares, by what percentage does EPS rise from the normal economy to an expansion? Answer in %.",
+  "answer": 30.9406,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "((30000*1.25-0.08*72000)/(30000-0.08*72000)-1)*100",
+  "steps": [
+   {
+    "label": "Normal EPS after recap",
+    "value": 4.33,
+    "check": "(30000-0.08*72000)/5600",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Expansion EPS after recap",
+    "value": 5.67,
+    "check": "(30000*1.25-0.08*72000)/5600",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Percentage change",
+    "value": 30.9406,
+    "check": "((30000*1.25-0.08*72000)/(30000-0.08*72000)-1)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Shares left = 8,000 − 72,000/30 = 5,600; interest = $5,760",
+   "Normal EPS = ($30,000 − $5,760)/5,600 = $4.3286; expansion EPS = ($37,500 − $5,760)/5,600 = $5.6679",
+   "% change = 5.6679/4.3286 − 1 = 30.94% (versus 25% with no debt)"
+  ],
+  "keystrokes": [
+   "30,000 − 5,760 = 24,240; 37,500 − 5,760 = 31,740",
+   "31,740 ÷ 24,240 = 1.309406",
+   "− 1 = 30.9406%"
+  ],
+  "errors": [
+   {
+    "id": "ignored-leverage",
+    "label": "Gave the unlevered 25%",
+    "value": 25.0,
+    "check": "25+0",
+    "explain": "With fixed interest, EPS rises by more than EBIT."
+   },
+   {
+    "id": "units",
+    "label": "Gave the dollar change in EPS",
+    "value": 1.3393,
+    "check": "(31740-24240)/5600",
+    "explain": "The question asks for a percentage change."
+   },
+   {
+    "id": "wrong-base",
+    "label": "Measured the change from the expansion EPS",
+    "value": 23.6295,
+    "check": "(1-24240/31740)*100",
+    "explain": "A rise from normal to expansion is measured against the normal EPS."
+   }
+  ],
+  "explanation": "Leverage magnifies the swing: a 25% rise in EBIT becomes a 30.94% rise in EPS.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 1"
+ },
+ {
+  "id": "q16-030",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "mc",
+  "angle": "interpret",
+  "difficulty": 1,
+  "stem": "After a debt-financed share buyback, a firm's EPS swings by larger percentages between recession and expansion than before, although its EBIT forecasts are unchanged. What explains this?",
+  "options": [
+   "Fewer shares outstanding make the firm's EBIT itself more volatile",
+   "Buying back shares increases the business risk of the operations",
+   "Interest is tax deductible, so the tax bill magnifies the swings",
+   "Interest is a fixed charge, so leverage magnifies EPS swings",
+   "The buyback raised the tax bill relative to the firm's EBIT"
+  ],
+  "answer": 3,
+  "explanation": "This is financial leverage: interest must be paid whatever EBIT turns out to be, so shareholders' earnings move by a larger percentage than EBIT. EBIT and business risk depend on the operations, which the buyback does not change, and the percentage swings are the same with or without taxes.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 1"
+ },
+ {
+  "id": "q16-031",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Brightwater Ltd. (8,000 shares at $30, no debt) will borrow $72,000 at 8% to repurchase shares. Normal-economy EBIT is $30,000 and the corporate tax rate is 25%. What is EPS in the normal economy after the recapitalisation? Answer in $.",
+  "answer": 3.25,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(30000-0.08*72000)*0.75/(8000-72000/30)",
+  "steps": [
+   {
+    "label": "Shares remaining",
+    "value": 5600,
+    "check": "8000-72000/30",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Earnings before tax",
+    "value": 24240.0,
+    "check": "30000-0.08*72000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Net income after 25% tax",
+    "value": 18180.0,
+    "check": "(30000-0.08*72000)*0.75",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "EPS",
+    "value": 3.25,
+    "check": "(30000-0.08*72000)*0.75/(8000-72000/30)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "Shares remaining = 8,000 − 2,400 = 5,600",
+   "EBT = $30,000 − $5,760 = $24,240; NI = $24,240 × 0.75 = $18,180",
+   "EPS = $18,180/5,600 = $3.25"
+  ],
+  "keystrokes": [
+   "30,000 − 5,760 = 24,240",
+   "× 0.75 = 18,180",
+   "÷ 5,600 = 3.2464"
+  ],
+  "errors": [
+   {
+    "id": "forgot-tax",
+    "label": "Left out the 25% tax",
+    "value": 4.3286,
+    "check": "(30000-0.08*72000)/5600",
+    "explain": "NI is after tax: multiply EBT by 0.75."
+   },
+   {
+    "id": "eps-old-shares",
+    "label": "Divided by 8,000 shares",
+    "value": 2.2725,
+    "check": "(30000-0.08*72000)*0.75/8000",
+    "explain": "2,400 shares were repurchased."
+   },
+   {
+    "id": "ignored-recap",
+    "label": "Gave the EPS without the debt",
+    "value": 2.8125,
+    "check": "30000*0.75/8000",
+    "explain": "The question asks for EPS after the recapitalisation."
+   }
+  ],
+  "explanation": "EPS = (EBIT − interest)(1 − T)/shares remaining = $3.25.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 2"
+ },
+ {
+  "id": "q16-032",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "mc",
+  "angle": "not",
+  "difficulty": 2,
+  "stem": "A levered firm adds a corporate tax to its recession, normal and expansion EPS scenarios. Which statement is NOT true?",
+  "options": [
+   "Every scenario's EPS falls by the same factor (1 − T)",
+   "The percentage changes in EPS between scenarios are unchanged",
+   "The break-even EBIT against an all-equity plan is unchanged",
+   "Leverage magnifies EPS swings by less once tax is deducted"
+  ],
+  "answer": 3,
+  "explanation": "Tax multiplies net income by (1 − T) in every scenario, so EPS falls proportionally, the percentage changes between scenarios stay exactly the same and the break-even EBIT does not move. Leverage therefore magnifies the swings by just as much after tax.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 2"
+ },
+ {
+  "id": "q16-033",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Brightwater Ltd. has a market-to-book ratio of 1.0, equity of $240,000 (8,000 shares at $30) and no debt; normal EBIT is $30,000. It borrows $72,000 at 8% and repurchases shares, and the share price stays at $30. Ignoring taxes, what is ROE in the normal economy after the recapitalisation? Answer in %.",
+  "answer": 14.4286,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(30000-0.08*72000)/(240000-72000)*100",
+  "steps": [
+   {
+    "label": "Interest",
+    "value": 5760.0,
+    "check": "0.08*72000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Net income",
+    "value": 24240.0,
+    "check": "30000-0.08*72000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Equity after the buyback",
+    "value": 168000.0,
+    "check": "240000-72000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "ROE = NI / equity",
+    "value": 14.4286,
+    "check": "(30000-0.08*72000)/(240000-72000)*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "NI = $30,000 − $5,760 = $24,240",
+   "Equity = $240,000 − $72,000 = $168,000",
+   "ROE = $24,240/$168,000 = 14.43% (versus 12.50% with no debt)"
+  ],
+  "keystrokes": [
+   "30,000 − 5,760 = 24,240",
+   "240,000 − 72,000 = 168,000",
+   "24,240 ÷ 168,000 = 0.144286"
+  ],
+  "errors": [
+   {
+    "id": "old-equity-base",
+    "label": "Divided by the old $240,000",
+    "value": 10.1,
+    "check": "(30000-0.08*72000)/240000*100",
+    "explain": "The buyback reduces equity to $168,000."
+   },
+   {
+    "id": "ignored-recap",
+    "label": "Gave the unlevered ROE",
+    "value": 12.5,
+    "check": "30000/240000*100",
+    "explain": "The question is about the capital structure after the recapitalisation."
+   },
+   {
+    "id": "forgot-interest",
+    "label": "Left out the interest",
+    "value": 17.8571,
+    "check": "30000/168000*100",
+    "explain": "NI is after the $5,760 of interest."
+   }
+  ],
+  "explanation": "ROE = NI/E: with less equity carrying the same operations, normal-economy ROE rises from 12.5% to 14.43%.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 3"
+ },
+ {
+  "id": "q16-034",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Brightwater Ltd. (market-to-book 1.0) will have $168,000 of equity and $72,000 of 8% debt after its recapitalisation. Recession EBIT is $19,500 and the corporate tax rate is 25%. What is ROE in a recession after the recapitalisation? Answer in %.",
+  "answer": 6.1339,
+  "unit": "%",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "(19500-0.08*72000)*0.75/168000*100",
+  "steps": [
+   {
+    "label": "Earnings before tax",
+    "value": 13740.0,
+    "check": "19500-0.08*72000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Net income after tax",
+    "value": 10305.0,
+    "check": "(19500-0.08*72000)*0.75",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "ROE",
+    "value": 6.1339,
+    "check": "(19500-0.08*72000)*0.75/168000*100",
+    "unit": "%",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "EBT = $19,500 − $5,760 = $13,740",
+   "NI = $13,740 × 0.75 = $10,305",
+   "ROE = $10,305/$168,000 = 6.13%"
+  ],
+  "keystrokes": [
+   "19,500 − 5,760 = 13,740",
+   "× 0.75 = 10,305",
+   "÷ 168,000 = 0.061339"
+  ],
+  "errors": [
+   {
+    "id": "forgot-tax",
+    "label": "Left out the tax",
+    "value": 8.1786,
+    "check": "(19500-0.08*72000)/168000*100",
+    "explain": "NI is after the 25% tax."
+   },
+   {
+    "id": "old-equity-base",
+    "label": "Divided by $240,000",
+    "value": 4.2938,
+    "check": "(19500-0.08*72000)*0.75/240000*100",
+    "explain": "Equity after the buyback is $168,000."
+   },
+   {
+    "id": "forgot-interest",
+    "label": "Left out the interest",
+    "value": 8.7054,
+    "check": "19500*0.75/168000*100",
+    "explain": "Interest of $5,760 comes off before tax."
+   }
+  ],
+  "explanation": "ROE = (EBIT − interest)(1 − T)/E = 6.13% in a recession.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 3"
+ },
+ {
+  "id": "q16-035",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Ridgeline Software is comparing an all-equity plan with 150,000 shares outstanding to a levered plan with 110,000 shares and $1.2 million of debt at 7.5%. There are no taxes. What is the break-even EBIT? Answer in $.",
+  "answer": 337500.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "0.075*1200000*150000/(150000-110000)",
+  "steps": [
+   {
+    "label": "Interest under the levered plan",
+    "value": 90000.0,
+    "check": "0.075*1200000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Break-even EBIT",
+    "value": 337500.0,
+    "check": "0.075*1200000*150000/(150000-110000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   },
+   {
+    "label": "EPS at break-even",
+    "value": 2.25,
+    "check": "0.075*1200000*150000/(150000-110000)/150000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "EBIT/150,000 = (EBIT − $90,000)/110,000",
+   "110,000 EBIT = 150,000 EBIT − $13,500,000,000",
+   "EBIT = $337,500 (EPS $2.25 under both)"
+  ],
+  "keystrokes": [
+   "0.075 × 1,200,000 = 90,000",
+   "90,000 × 150,000 ÷ 40,000 = 337,500"
+  ],
+  "errors": [
+   {
+    "id": "be-wrong-shares",
+    "label": "Multiplied by 110,000",
+    "value": 247500.0,
+    "check": "0.075*1200000*110000/40000",
+    "explain": "The interest is multiplied by the all-equity share count, 150,000."
+   },
+   {
+    "id": "be-interest-only",
+    "label": "Gave the interest bill",
+    "value": 90000.0,
+    "check": "0.075*1200000",
+    "explain": "Break-even is where EPS is equal, not where NI is zero."
+   },
+   {
+    "id": "arithmetic",
+    "label": "Scaled the interest by 150/110",
+    "value": 122727.2727,
+    "check": "0.075*1200000*150000/110000",
+    "explain": "Solve the equation: divide by the difference in shares, 40,000."
+   }
+  ],
+  "explanation": "Break-even EBIT = $337,500; check: 7.5% × $4.5 million firm value = $337,500. Above it the levered plan gives the higher EPS.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 4"
+ },
+ {
+  "id": "q16-036",
+  "concept": "c16-eps-ebit",
+  "also": [],
+  "type": "mc",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Ridgeline Software is comparing an all-equity plan (150,000 shares) with a levered plan (110,000 shares and $1.2 million of 7.5% debt). There are no taxes. If EBIT is $400,000, what is EPS under the levered plan?",
+  "options": [
+   "$2.67",
+   "$3.64",
+   "$2.82",
+   "$2.07",
+   "None of the above"
+  ],
+  "answer": 2,
+  "explanation": "EPS = ($400,000 − 0.075 × $1,200,000)/110,000 = $310,000/110,000 = $2.82, above the all-equity $2.67 because EBIT exceeds the $337,500 break-even. $3.64 forgets the $90,000 of interest, and $2.07 divides by the original 150,000 shares.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 4"
+ },
+ {
+  "id": "q16-037",
+  "concept": "c16-mm1-no-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 1,
+  "stem": "Ridgeline Software's levered plan would raise $1.2 million of debt to repurchase shares, cutting the share count from 150,000 to 110,000. There are no taxes. Using MM Proposition I, what is the value of the firm under either plan? Answer in $.",
+  "answer": 4500000.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 1
+  },
+  "check": "1200000/(150000-110000)*150000",
+  "steps": [
+   {
+    "label": "Price per share = $1.2M / 40,000",
+    "value": 30.0,
+    "check": "1200000/(150000-110000)",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Value all-equity = price × 150,000",
+    "value": 4500000.0,
+    "check": "1200000/(150000-110000)*150000",
+    "unit": "$",
+    "tolerance": {
+     "abs": 1
+    }
+   }
+  ],
+  "solution": [
+   "Price = $1,200,000/(150,000 − 110,000) = $30",
+   "All-equity: V = $30 × 150,000 = $4,500,000",
+   "Levered: V = $30 × 110,000 + $1,200,000 = $4,500,000 (MM I)"
+  ],
+  "keystrokes": [
+   "1,200,000 ÷ 40,000 = 30",
+   "30 × 150,000 = 4,500,000"
+  ],
+  "errors": [
+   {
+    "id": "reported-equity",
+    "label": "Gave the levered plan's equity",
+    "value": 3300000.0,
+    "check": "30*110000",
+    "explain": "Add the $1.2 million of debt: V = D + E."
+   },
+   {
+    "id": "divided-by-remaining",
+    "label": "Priced shares off the 110,000 left",
+    "value": 1636363.6364,
+    "check": "1200000/110000*150000",
+    "explain": "The debt buys the 40,000 shares repurchased."
+   },
+   {
+    "id": "added-new-debt",
+    "label": "Added the debt to the all-equity value",
+    "value": 5700000.0,
+    "check": "4500000+1200000",
+    "explain": "The $1.2M replaces equity; it does not add to the firm."
+   }
+  ],
+  "explanation": "Under MM Proposition I the firm is worth $4.5 million whichever plan is chosen.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 5"
+ },
+ {
+  "id": "q16-038",
+  "concept": "c16-mm1-no-tax",
+  "also": [],
+  "type": "numeric",
+  "angle": "calc",
+  "difficulty": 2,
+  "stem": "Maplecrest Inc. is all-equity with 6,000 shares priced at $50 and expects EBIT of $36,000 a year forever; it pays out all earnings and there are no taxes. It plans to switch to 40% debt at 7%, using the debt to repurchase shares. You own 200 shares and will keep them. What will your annual cash flow be under the new capital structure? Answer in $.",
+  "answer": 1533.33,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.01
+  },
+  "check": "200*(36000-0.07*0.4*6000*50)/(6000-0.4*6000*50/50)",
+  "steps": [
+   {
+    "label": "New debt = 40% × $300,000",
+    "value": 120000.0,
+    "check": "0.4*6000*50",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Shares repurchased",
+    "value": 2400,
+    "check": "0.4*6000*50/50",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Net income",
+    "value": 27600.0,
+    "check": "36000-0.07*0.4*6000*50",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "EPS",
+    "value": 7.67,
+    "check": "(36000-0.07*120000)/3600",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Your cash flow = 200 × EPS",
+    "value": 1533.33,
+    "check": "200*(36000-0.07*120000)/3600",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   }
+  ],
+  "solution": [
+   "V = 6,000 × $50 = $300,000; debt = 0.4 × $300,000 = $120,000; shares repurchased = $120,000/$50 = 2,400",
+   "NI = $36,000 − 0.07 × $120,000 = $27,600; EPS = $27,600/3,600 = $7.6667",
+   "Your cash flow = 200 × $7.6667 = $1,533.33 (it was 200 × $6.00 = $1,200)"
+  ],
+  "keystrokes": [
+   "0.4 × 300,000 = 120,000; ÷ 50 = 2,400",
+   "36,000 − 8,400 = 27,600; ÷ 3,600 = 7.6667",
+   "× 200 = 1,533.33"
+  ],
+  "errors": [
+   {
+    "id": "ignored-recap",
+    "label": "Gave today's cash flow",
+    "value": 1200.0,
+    "check": "200*36000/6000",
+    "explain": "That is the all-equity cash flow; the question is after the switch."
+   },
+   {
+    "id": "eps-old-shares",
+    "label": "Divided NI by 6,000 shares",
+    "value": 920.0,
+    "check": "200*27600/6000",
+    "explain": "Only 3,600 shares remain after the buyback."
+   },
+   {
+    "id": "forgot-interest",
+    "label": "Left out the interest",
+    "value": 2000.0,
+    "check": "200*36000/3600",
+    "explain": "The firm pays $8,400 of interest before dividends."
+   }
+  ],
+  "explanation": "Your dividends rise to $1,533.33, but so does your risk. Under MM I that does not make you better off: you could have created the same position yourself.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 8"
+ },
+ {
+  "id": "q16-039",
+  "concept": "c16-mm1-no-tax",
+  "also": [],
+  "type": "multistep",
+  "angle": "calc",
+  "difficulty": 3,
+  "stem": "Maplecrest Inc. (no taxes, EBIT $36,000 a year forever, all earnings paid out) has 6,000 shares at $50 and switches from all-equity to 40% debt at 7%, repurchasing shares at $50. You own 200 shares but prefer the all-equity structure, so you sell 40% of your shares and lend the proceeds at 7%. What is your total annual cash flow? Answer in $.",
+  "answer": 1200.0,
+  "unit": "$",
+  "tolerance": {
+   "abs": 0.5
+  },
+  "check": "0.6*200*(36000-0.07*120000)/3600+0.4*200*50*0.07",
+  "steps": [
+   {
+    "label": "Shares sold = 40% × 200",
+    "value": 80,
+    "check": "0.4*200",
+    "unit": "shares",
+    "tolerance": {
+     "abs": 0.5
+    }
+   },
+   {
+    "label": "Amount lent = 80 × $50",
+    "value": 4000.0,
+    "check": "0.4*200*50",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Interest received at 7%",
+    "value": 280.0,
+    "check": "0.4*200*50*0.07",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Dividends on 120 shares",
+    "value": 920.0,
+    "check": "0.6*200*(36000-0.07*120000)/3600",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.01
+    }
+   },
+   {
+    "label": "Total cash flow",
+    "value": 1200.0,
+    "check": "0.6*200*(36000-0.07*120000)/3600+0.4*200*50*0.07",
+    "unit": "$",
+    "tolerance": {
+     "abs": 0.5
+    }
+   }
+  ],
+  "solution": [
+   "After the switch EPS = ($36,000 − $8,400)/3,600 = $7.6667",
+   "Sell 80 shares for $4,000 and lend it at 7%: interest = $280",
+   "Dividends on the remaining 120 shares = 120 × $7.6667 = $920",
+   "Total = $920 + $280 = $1,200: exactly the all-equity cash flow (200 × $6)"
+  ],
+  "keystrokes": [
+   "0.4 × 200 = 80; × 50 = 4,000; × 0.07 = 280",
+   "120 × 7.6667 = 920",
+   "920 + 280 = 1,200"
+  ],
+  "errors": [
+   {
+    "id": "ignored-unlevering",
+    "label": "Kept all 200 shares",
+    "value": 1533.3333,
+    "check": "200*(36000-0.07*120000)/3600",
+    "explain": "Unlevering means selling 40% and lending the proceeds."
+   },
+   {
+    "id": "forgot-interest",
+    "label": "Left out the interest received",
+    "value": 920.0,
+    "check": "0.6*200*(36000-0.07*120000)/3600",
+    "explain": "The $4,000 lent at 7% earns $280 a year."
+   },
+   {
+    "id": "borrowed-not-lent",
+    "label": "Borrowed and bought more shares",
+    "value": 1866.6667,
+    "check": "1.4*200*(36000-0.07*120000)/3600-0.4*200*50*0.07",
+    "explain": "Borrowing adds leverage; to undo the firm's leverage you lend."
+   }
+  ],
+  "explanation": "Homemade unlevering: selling 40% of the shares and lending the proceeds recreates the $1,200 all-equity cash flow, so the firm's choice of capital structure cannot change the shareholder's position.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 8"
+ },
+ {
+  "id": "q16-040",
+  "concept": "c16-mm1-no-tax",
+  "also": [],
+  "type": "mc",
+  "angle": "why",
+  "difficulty": 2,
+  "stem": "With no taxes, why is Maplecrest Inc.'s choice between all-equity and 40% debt irrelevant to its shareholders?",
+  "options": [
+   "The firm's EPS rises after the switch, which offsets the extra risk",
+   "Shareholders can lever or unlever on their own at the same rate",
+   "Debt holders absorb all of the extra risk created by the switch",
+   "The interest rate on debt is below the firm's return on assets",
+   "Debt is cheaper than equity, so the WACC falls as it borrows"
+  ],
+  "answer": 1,
+  "explanation": "Homemade leverage: any shareholder can borrow or lend on personal account at the same rate to recreate whichever pattern of payoffs they prefer, so they will not pay more for one capital structure than another (MM Proposition I). Higher EPS comes with higher risk, the extra risk falls on the shareholders, not the debt holders, and a spread between the asset return and the interest rate does not by itself create value.",
+  "source": "generated",
+  "ref": "TB 16 Q&P 8"
+ }
+]
