@@ -31,7 +31,7 @@
 .a-xpring .fill, .a-ring .fill { fill: none; stroke: var(--aurum); stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 0 3px rgba(224, 188, 94, 0.55)); }
 :root[data-theme="light"] .a-xpring .track { stroke: rgba(74, 56, 32, 0.35); }
 :root[data-theme="light"] .a-xpring .fill { stroke: #B8862E; }
-.a-who { grid-area: who; min-width: 0; display: grid; gap: 0.32rem; }
+.a-who { grid-area: who; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.32rem; }   /* the column never outgrows the card, whatever a long rank line would like */
 .a-name { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: clamp(1.7rem, 3.2vw, 2.7rem); line-height: 1.02; letter-spacing: 0.03em; text-transform: uppercase; overflow-wrap: anywhere; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5); }
 :root[data-theme="light"] .a-name { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9); }
 .a-rank { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.8rem; }
@@ -112,7 +112,7 @@ a.v-dock-item:active { transform: translateY(1px); }
   .a-name { font-size: 1.4rem; }
   .a-who > .v-eyebrow { display: none; }
   .a-xp { font-size: var(--hud-sm); } .a-xp b { font-size: var(--hud-md); }
-  .a-purse { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; }
+  .a-purse { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; } .a-purse:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* four counters (laurels joined in Phase 3) sit two by two */
   .a-purse .v-count { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 0.15rem 0.35rem; min-height: 0; padding: 0.35rem 0.3rem 0.4rem; border-radius: 9px; }
   .a-purse .v-count b { font-size: var(--hud-md); } .a-purse .v-count span:not(.ico) { grid-column: 1 / -1; text-align: center; font-size: 0.64rem; letter-spacing: 0.08em; }
   .a-self { justify-content: flex-start; margin: -0.2rem 0 -0.3rem -0.5rem; }

@@ -4,6 +4,11 @@ import { h, clear, ring, bar, fmtPct, timeAgo, modal } from '../ui.js';
 import { icon } from '../icons.js';
 import { COURSES, loadPack, packIfLoaded, examInfo, courseStatus, STATUS_LABEL } from '../courses/index.js';
 import { readiness, levelForXp, LEVELS, masteryLevel, chapterMastery } from '../engine.js';
+import { flag } from '../flags.js';
+import { rankBadge, rankOfRow, insignia } from '../rankui.js';
+const rankPill = lv => flag('ranks30') ? rankBadge(lv, { size: 30, detail: true }) : h('span', { class: 'level-pill' }, `Lv ${lv.number} · ${lv.title}`);
+const titleOf = cos => { if (!flag('mercatus')) return ''; const lo = equippedFrom(cos || {}).lo; return (lo && lo.title && lo.title.p && lo.title.p.text) || ''; };
+const rankLine = prof => { if (!flag('ranks30')) return `Lv ${prof.level || 1} · ${(LEVELS[Math.max(0, (prof.level || 1) - 1)] || LEVELS[0]).title}`; const t = titleOf(prof.cosmetics); return rankOfRow(prof).label + (t ? ` · ${t}` : ''); };
 import { v3 } from '../look.js';
 import { legionaryAvatar, equipped, equippedFrom, brazier, dailyOrders, rankLadder } from '../legion.js';
 import { getDenarii } from '../cosmetic.js';
@@ -20,7 +25,7 @@ export function render(app) {
       h('div', { class: 'eyebrow' }, 'The Forum · your profile'),
       h('h1', null, p.username),
       h('div', { class: 'row wrap dash-rank' },
-        h('span', { class: 'level-pill' }, `Lv ${lv.number} · ${lv.title}`),
+        rankPill(lv),
         h('span', { class: 'chip denarii', dataset: { denarii: '1' } }, icon('coin', { size: 14, tone: 'gold' }), `${getDenarii()}`),
         brazier(app),
         h('span', { class: 'chip sync', dataset: { sync: '1' } }, syncLabel(app.syncer))),
@@ -131,10 +136,10 @@ export function leaderboardCard(app) {
         const prof = kind === 'readiness' ? (r.profiles || {}) : r; const id = kind === 'readiness' ? r.profile_id : r.id;
         const me = app.profile && id === app.profile.id;
         const value = kind === 'readiness' ? `${Math.round((r.readiness || 0) * 100)}%` : kind === 'week' ? `${r.xp_week || 0} XP` : `${r.total_xp || 0} XP`;
-        const sub = kind === 'readiness' ? `${r.mastered_count || 0}/${r.total_concepts || 0} mastered` : `Lv ${prof.level || 1} · ${(LEVELS[Math.max(0, (prof.level || 1) - 1)] || LEVELS[0]).title}${r.streak ? ` · ${r.streak} day streak` : ''}`;
+        const sub = kind === 'readiness' ? `${r.mastered_count || 0}/${r.total_concepts || 0} mastered` : `${rankLine(prof)}${r.streak ? ` · ${r.streak} day streak` : ''}`;
         list.appendChild(h('li', { class: 'board-row' + (me ? ' me' : '') },
           h('span', { class: 'board-rank' }, i < 3 ? icon('laurel', { size: 16, tone: 'gold' }) : String(i + 1)),
-          legionaryAvatar(30, equippedFrom(prof.cosmetics || {})),
+          legionaryAvatar(30, equippedFrom(prof.cosmetics || {})), flag('ranks30') ? insignia(rankOfRow(prof).number, 26) : null,
           h('a', { class: 'grow board-name', href: `#/legion/${id}` }, h('span', { class: 't' }, prof.username || '—', me ? h('span', { class: 'badge', style: { marginLeft: '6px' } }, 'you') : null), h('span', { class: 's' }, sub)),
           h('span', { class: 'board-val mono' }, value)));
       });
@@ -170,7 +175,7 @@ export function renderProfile(app, params) {
       clear(host);
       host.append(back(),
         h('section', { class: 'dash-hero' }, h('div', { class: 'dash-you' }, h('div', { class: 'you-avatar' }, legionaryAvatar(120, eq)), eq.name ? h('div', { class: 'tiny muted center' }, eq.name) : null),
-          h('div', { class: 'dash-main' }, h('div', { class: 'eyebrow' }, 'Legionary · public record'), h('h1', null, row.username), h('div', { class: 'row wrap dash-rank' }, h('span', { class: 'level-pill' }, `Lv ${lv.number} · ${lv.title}`), h('span', { class: 'chip' }, icon('flame', { size: 13, tone: 'gold' }), `${row.streak || 0} day streak`), h('span', { class: 'chip' }, `${row.xp_week || 0} XP this week`), h('span', { class: 'chip' }, `on the rolls since ${new Date(row.created_at).toLocaleDateString()}`)),
+          h('div', { class: 'dash-main' }, h('div', { class: 'eyebrow' }, 'Legionary · public record'), h('h1', null, row.username), h('div', { class: 'row wrap dash-rank' }, rankPill(lv), h('span', { class: 'chip' }, icon('flame', { size: 13, tone: 'gold' }), `${row.streak || 0} day streak`), h('span', { class: 'chip' }, `${row.xp_week || 0} XP this week`), h('span', { class: 'chip' }, `on the rolls since ${new Date(row.created_at).toLocaleDateString()}`)),
             h('div', { class: 'xpbar wide' }, bar(lv.progress, { color: 'var(--gold-leaf)', height: 8 }), h('span', { class: 'mono small muted' }, `${total} XP`))),
           h('div', { class: 'dash-side' })),
         panels.length ? h('div', { class: 'grid two' }, panels) : h('div', { class: 'empty' }, 'No campaigns recorded yet.'));

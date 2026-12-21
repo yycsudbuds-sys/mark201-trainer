@@ -117,7 +117,7 @@ export async function createWarTable(app, opts = {}) {
 
   // ---- table
   const woodCanvas = document.createElement('canvas'); woodCanvas.width = 1024; woodCanvas.height = 1024;
-  { const c = woodCanvas.getContext('2d'); const g = c.createLinearGradient(0, 0, 1024, 0); g.addColorStop(0, '#5A3F22'); g.addColorStop(0.5, '#6B4B2A'); g.addColorStop(1, '#4A3418'); c.fillStyle = g; c.fillRect(0, 0, 1024, 1024);
+  { const c = woodCanvas.getContext('2d'); const g = c.createLinearGradient(0, 0, 1024, 0); const tw = (() => { const std = ['#5A3F22', '#6B4B2A', '#4A3418']; try { const r = document.documentElement; if (!r.dataset.skinTable) return std; const cs = getComputedStyle(r); const v = (n, d) => cs.getPropertyValue(n).trim() || d; return [v('--skin-table-wood-dark', std[0]), v('--skin-table-wood', std[1]), v('--skin-table-edge', std[2])]; } catch { return std; } })(); g.addColorStop(0, tw[0]); g.addColorStop(0.5, tw[1]); g.addColorStop(1, tw[2]);   // V3 Phase 3: the equipped table skin c.fillStyle = g; c.fillRect(0, 0, 1024, 1024);
     for (let i = 0; i < 9; i++) { c.fillStyle = `rgba(0,0,0,${0.12 + (i % 2) * 0.08})`; c.fillRect(0, i * 114, 1024, 4); } c.strokeStyle = 'rgba(30,18,8,0.35)'; c.lineWidth = 1.2;
     for (let i = 0; i < 160; i++) { const y = Math.random() * 1024; c.beginPath(); c.moveTo(0, y); for (let x = 0; x <= 1024; x += 64) c.lineTo(x, y + Math.sin(x / 90 + i) * 4); c.stroke(); } }
   const woodTex = new THREE.CanvasTexture(woodCanvas); woodTex.colorSpace = THREE.SRGBColorSpace; woodTex.wrapS = woodTex.wrapT = THREE.RepeatWrapping; woodTex.repeat.set(2, 2);

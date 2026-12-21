@@ -7,6 +7,8 @@ import { levelForXp } from './engine.js';
 import { legionaryAvatar } from './legion.js';
 import { getDenarii } from './cosmetic.js';
 import { examInfo, courseStatus } from './courses/index.js';
+import { flag } from './flags.js';
+import { insignia, laurelCount } from './rankui.js';
 
 const fmtInt = n => Number(n || 0).toLocaleString('en-CA');
 
@@ -32,17 +34,17 @@ export function renderHud(app, host, extra = []) {
   const R = 26; const C = 2 * Math.PI * R;
   const me = h('a', { class: 'v-hud-me v-focus', href: '#/atrium', title: 'Back to the Atrium' },
     h('span', { class: 'v-hud-medal' },
-      cssVars(h('span', { class: 'v-medal' }, h('span', { class: 'v-well' }, legionaryAvatar(36))), { '--medal': '46px' }),
-      h('span', { class: 'v-hud-ring', 'aria-hidden': 'true', html: `<svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="${R}" class="track"/><circle cx="29" cy="29" r="${R}" class="fill" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - lv.progress)}" transform="rotate(-90 29 29)"/></svg>` })),
+      flag('mercatus') ? legionaryAvatar(46) : cssVars(h('span', { class: 'v-medal' }, h('span', { class: 'v-well' }, legionaryAvatar(36))), { '--medal': '46px' }),
+      h('span', { class: 'v-hud-ring', 'aria-hidden': 'true', html: `<svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="${R}" class="track"/><circle cx="29" cy="29" r="${R}" class="fill" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - lv.progress)}" transform="rotate(-90 29 29)"/></svg>` }), flag('ranks30') ? insignia(lv.number, 24) : null),
     h('span', { class: 'v-hud-who' },
       h('b', null, app.profile.username),
-      h('span', { class: 'v-hud-rank' }, `${lv.title} · `, h('span', { class: 'v-num' }, fmtInt(total)), ' XP')));
+      h('span', { class: 'v-hud-rank' }, flag('ranks30') ? insignia(lv.number, 20, { title: false }) : null, `${lv.title} · `, h('span', { class: 'v-num' }, fmtInt(total)), ' XP')));
   host.append(
     h('div', { class: 'v-hud-left' }, h('a', { class: 'v-gate v-btn sm', href: '#/atrium', title: 'Back to the Atrium' }, icon('gate', { size: 16, tone: 'mono' }), h('span', null, 'Atrium')), me),
     h('div', { class: 'v-hud-right' },
       countdown(app),
       h('span', { class: 'v-count', title: streak ? `${streak} day streak. Study today to keep the flame.` : 'Answer one question today to light the flame.' }, icon('flame', { size: 18, tone: 'gold' }), h('b', { class: 'v-num' }, String(streak)), h('span', null, 'streak')),
-      h('span', { class: 'v-count', title: 'Denarii: earned by studying, spent in the shop', dataset: { vden: '1' } }, icon('coin', { size: 18, tone: 'gold' }), h('b', { class: 'v-num' }, fmtInt(getDenarii())), h('span', null, 'denarii')),
+      h('span', { class: 'v-count', title: 'Denarii: earned by studying, spent in the shop', dataset: { vden: '1' } }, icon('coin', { size: 18, tone: 'gold' }), h('b', { class: 'v-num' }, fmtInt(getDenarii())), h('span', null, 'denarii')), laurelCount(app),
       h('span', { class: 'v-hud-tools' }, extra)));
 }
 

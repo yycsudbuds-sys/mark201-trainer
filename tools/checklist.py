@@ -40,9 +40,14 @@ try:
             if pg.locator(".qcard").count(): break
             pg.keyboard.press("Enter"); pg.wait_for_timeout(400)
         check("briefing advances with Enter only", pg.locator(".qcard").count() > 0)
-        answered = 0
+        answered = 0; promoted = False
         for i in range(40):
             if pg.locator(".score-big").count(): break
+            if pg.locator(".v-cer").count():   # a promotion can arrive mid-battle (the ladder of thirty starts at 150 XP): one key moves on
+                pg.keyboard.press("Enter"); pg.wait_for_timeout(700); promoted = True
+                if pg.locator(".score-big").count(): break
+                if pg.locator(".feedback").count() and not pg.locator(".option:not([disabled])").count(): pg.keyboard.press("Enter"); pg.wait_for_timeout(300)
+                if pg.locator(".score-big").count(): break
             pg.wait_for_selector(".option:not([disabled])", timeout=6000)
             n = pg.locator(".option").count()
             pg.keyboard.press(str(1 + (i % n))); pg.wait_for_timeout(220)

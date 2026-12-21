@@ -1,4 +1,6 @@
 // Campaign: the Marketing Archipelago. World map → island trail → lesson → checkpoint → boss.
+import { triumphColours } from '../world.js';
+import { pay } from '../earn.js';
 import { h, plural } from '../ui.js';
 import { masteryLevel, buildExam } from '../engine.js';
 import { worldMap, islandTrail, chapterProgress, nextIsland, provinceState, zoomToProvince } from '../map.js';
@@ -152,7 +154,7 @@ function checkpoint(app, ch, t) {
       const cleared = topicConceptsSolid(app, t);
       const rec = app.state.campaign.topics[t.id] || (app.state.campaign.topics[t.id] = {});
       let first = false;
-      if (cleared && !rec.cleared) { rec.cleared = Date.now(); first = true; app.grantXp(100, 'standard planted'); addDenarii(20, 'standard'); app.confetti({ colors: ['#8B1E1E', '#C9A227', '#E3C76A', '#EADBC0'] }); app.sound('horn'); }
+      if (cleared && !rec.cleared) { rec.cleared = Date.now(); first = true; app.grantXp(100, 'standard planted'); addDenarii(pay('standard'), 'standard'); app.confetti({ colors: ['#8B1E1E', '#C9A227', '#E3C76A', '#EADBC0'] }); app.sound('horn'); }
       else if (cleared) rec.lastCleared = Date.now();
       app.store.save();
       host.innerHTML = '';
@@ -208,13 +210,13 @@ function boss(app, ch, retry = false) {
       if (complete && !won) rec.lastMisses = [...new Set(sum.log.filter(l => !l.correct).map(l => l.cid))];
       if (won) delete rec.lastMisses;
       const first = won && !rec.cleared;
-      if (won && !rec.cleared) { rec.cleared = Date.now(); app.grantXp(300, 'province conquered'); addDenarii(50, 'conquest'); }
+      if (won && !rec.cleared) { rec.cleared = Date.now(); app.grantXp(300, 'province conquered'); addDenarii(pay('conquest'), 'conquest'); }
       else if (won) { app.grantXp(100, 'the city holds for Rome'); }
       app.store.save();
       const show = () => {
         if (host.dead) return;
         host.innerHTML = '';
-        if (won) { app.confetti({ count: first ? 220 : 120, colors: ['#8B1E1E', '#C9A227', '#E3C76A', '#EADBC0'] }); host.appendChild(h('div', { class: 'claim crown', style: { '--ch': ch.color } }, h('div', { class: 'claim-crown' }, icon('aquila', { size: 48, tone: 'gold' })), h('div', { class: 'claim-text' }, h('div', { class: 'eyebrow' }, isRetry ? 'The breach is taken' : 'Chapter boss cleared'), h('h2', null, `Chapter ${ch.chapter} conquered`), h('p', { class: 'small muted' }, `${sum.correct}/${qn}. ${ch.title} is yours.`)))); }
+        if (won) { app.confetti({ count: first ? 220 : 120, colors: triumphColours(['#8B1E1E', '#C9A227', '#E3C76A', '#EADBC0']) }); host.appendChild(h('div', { class: 'claim crown', style: { '--ch': ch.color } }, h('div', { class: 'claim-crown' }, icon('aquila', { size: 48, tone: 'gold' })), h('div', { class: 'claim-text' }, h('div', { class: 'eyebrow' }, isRetry ? 'The breach is taken' : 'Chapter boss cleared'), h('h2', null, `Chapter ${ch.chapter} conquered`), h('p', { class: 'small muted' }, `${sum.correct}/${qn}. ${ch.title} is yours.`)))); }
         host.appendChild(resultCard(app, won ? 'Chapter boss cleared' : complete ? 'Not yet · the walls held' : 'Boss attempt stopped', sum,
           h('div', { class: 'stack mt' },
             won ? null : complete ? h('p', null, `You need ${pct}% (${Math.ceil(qn * pass)}/${qn}) to clear the chapter boss. Retake the breach: a shorter siege on just the concepts you missed or hold weakly. Passing it takes the city.`) : h('p', { class: 'muted' }, 'Finish every question to record the attempt.'),

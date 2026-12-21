@@ -1,0 +1,130 @@
+/* Imperium V3 Phase 3: the Mercatus (layer v3.screens). The Quartermaster's stall: a stand with the thing you are
+   looking at, the six goods of Market Day, the shelves (twenty slots), the sets. Marble slabs carry the words,
+   wells carry the goods, and rarity is a coloured edge on the well, never the colour of the text. */
+.mx { display: grid; gap: clamp(0.8rem, 2vh, 1.2rem); min-width: 0; --r-common: #B4A58A; --r-rare: #6FA0B8; --r-epic: #A98BC9; --r-legendary: #E3C76A; }
+.mx > section { padding: clamp(0.9rem, 2.2vw, 1.4rem); border-radius: 4px; min-width: 0; }
+.mx h2 { margin: 0; font-size: clamp(1.15rem, 2.6vw, 1.5rem); letter-spacing: 0.08em; line-height: 1.15; }
+.mx-head { display: flex; align-items: end; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+.mx-head > div { display: grid; gap: 0.1rem; }
+
+/* the stand */
+.mx-stall { display: grid; grid-template-columns: minmax(220px, 340px) minmax(0, 1fr); gap: clamp(0.9rem, 2.4vw, 1.6rem); align-items: stretch; }
+.mx-stage { position: relative; display: grid; place-items: center; align-content: center; gap: 0.5rem; padding: 0.7rem 0.7rem 0.6rem; border-radius: 4px; background: var(--well-bg); box-shadow: var(--well-edge); min-height: 300px; }
+.mx-stage[data-rarity="rare"] { box-shadow: var(--well-edge), inset 0 0 0 2px var(--r-rare); }
+.mx-stage[data-rarity="epic"] { box-shadow: var(--well-edge), inset 0 0 0 2px var(--r-epic); }
+.mx-stage[data-rarity="legendary"] { box-shadow: var(--well-edge), inset 0 0 0 2px var(--r-legendary), inset 0 0 34px rgba(227, 199, 106, 0.28); }
+.mx-figure { display: block; width: min(100%, 300px); line-height: 0; border-radius: 3px; overflow: hidden; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6), 6px 14px 26px -8px rgba(0, 0, 0, 0.75); animation: mxIn var(--t-med) var(--ease-out) both; }
+.mx-figure > svg { display: block; width: 100%; height: auto; }
+.mx-stage-cap { font-family: var(--font-hud); font-weight: 700; font-size: var(--hud-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); text-align: center; }
+.mx-side { display: grid; align-content: start; gap: 0.9rem; min-width: 0; }
+.mx-purse { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.mx-detail { display: grid; justify-items: start; align-content: start; gap: 0.5rem; padding: 1rem clamp(0.9rem, 2vw, 1.4rem) 1.1rem; border-radius: 3px; min-height: 200px; }
+.mx-detail h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); letter-spacing: 0.04em; }
+.mx-where, .mx-setline, .mx-how { margin: 0; font-size: 1.05rem; line-height: 1.45; max-width: 52ch; }
+.mx-setline, .mx-how { display: flex; align-items: center; gap: 0.45rem; }
+.mx-how { align-items: start; padding: 0.55rem 0.75rem; border-radius: 3px; background: var(--tag-bg); box-shadow: var(--tag-edge); }
+.mx-how svg { flex: none; margin-top: 0.2rem; }
+.mx-rarity { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-hud); font-weight: 800; font-size: var(--hud-xs); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+.mx-rarity::before { content: ''; width: 11px; height: 11px; transform: rotate(45deg); background: var(--r-common); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.3); }
+.mx-rarity[data-rarity="rare"]::before { background: var(--r-rare); }
+.mx-rarity[data-rarity="epic"]::before { background: var(--r-epic); }
+.mx-rarity[data-rarity="legendary"]::before { background: var(--r-legendary); }
+.mx-buy { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.3rem; }
+.mx-buy .v-btn { gap: 0.6rem; }
+.mx-short { font-family: var(--font-hud); font-weight: 700; font-size: var(--hud-sm); letter-spacing: 0.06em; color: var(--ink-bad); }
+.mx-short.day { color: var(--ink-soft); }
+.mx-back { margin-top: 0.2rem; }
+.mx-detail > .v-btn, .mx-detail > .v-tabula { margin-top: 0.3rem; }
+
+/* a price */
+.mx-price { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-hud); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.mx-price b { font-weight: 800; font-size: var(--hud-md); }
+.mx-price.sm b { font-size: var(--hud-sm); }
+.mx-coin { display: inline-flex; align-items: center; gap: 0.22rem; }
+.mx-was { font-size: var(--hud-xs); font-weight: 700; color: var(--ink-faint); }
+
+/* goods */
+.mx-row, .mx-grid { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+.mx-row { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.mx-item { position: relative; display: grid; justify-items: center; align-content: start; gap: 0.3rem; min-height: 44px; padding: 0.55rem 0.4rem 0.6rem; border: 0; border-radius: 4px; background: var(--well-bg); box-shadow: var(--well-edge); color: inherit; font: inherit; text-align: center; cursor: pointer; transition: transform var(--t-fast) var(--ease-out), filter var(--t-fast) var(--ease-out); }
+.mx-item::before { content: ''; position: absolute; left: 8px; right: 8px; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--r-common); opacity: 0.85; }
+.mx-item[data-rarity="rare"]::before { background: var(--r-rare); }
+.mx-item[data-rarity="epic"]::before { background: var(--r-epic); }
+.mx-item[data-rarity="legendary"]::before { background: var(--r-legendary); box-shadow: 0 0 10px rgba(227, 199, 106, 0.7); }
+.mx-item:hover { transform: translateY(-2px); filter: brightness(1.12); }
+.mx-item:active { transform: translateY(1px); }
+.mx-item.picked { box-shadow: var(--well-edge), 0 0 0 2px var(--aurum); }
+.mx-item[data-state="equipped"] { background: var(--tag-bg); box-shadow: var(--well-edge), inset 0 0 0 1px var(--oliva-light); }
+.mx-item[data-state="locked"] .mx-thumb { filter: saturate(0.35) brightness(0.8); }
+.mx-thumb { display: block; width: min(100%, 96px); aspect-ratio: 1; line-height: 0; }
+.mx-thumb > svg { display: block; width: 100%; height: 100%; }
+/* gear is drawn on the whole legionary: zoom each shelf picture to the part that changes */
+.mx-thumb[data-slot] { overflow: hidden; border-radius: 3px; }
+.mx-thumb:is([data-slot="helmet"], [data-slot="crest"]) > svg { transform: scale(2.7); transform-origin: 50% 13%; }
+.mx-thumb[data-slot="armour"] > svg { transform: scale(2.1); transform-origin: 50% 46%; }
+.mx-thumb[data-slot="cloak"] > svg { transform: scale(1.5); transform-origin: 50% 52%; }
+.mx-thumb:is([data-slot="shield"], [data-slot="emblem"]) > svg { transform: scale(2.3); transform-origin: 68% 52%; }
+.mx-thumb[data-slot="weapon"] > svg { transform: scale(2.2); transform-origin: 34% 44%; }
+.mx-thumb[data-slot="banner"] > svg { transform: scale(1.9); transform-origin: 26% 22%; }
+.mx-name { font-family: var(--font-body); font-size: 1rem; line-height: 1.2; min-height: 2.4em; display: grid; align-items: center; overflow-wrap: anywhere; }
+.mx-slot { font-family: var(--font-hud); font-weight: 700; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.mx-state { display: inline-flex; align-items: center; gap: 0.25rem; font-family: var(--font-hud); font-weight: 800; font-size: var(--hud-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.mx-state.on { color: var(--ink-good); }
+
+/* shelves */
+.mx-tabs { display: flex; flex-wrap: wrap; gap: 0.7rem 1.4rem; margin-bottom: 1rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--marble-cut); box-shadow: 0 1px 0 var(--marble-cut-lit); }
+.mx-group { display: grid; gap: 0.3rem; min-width: 0; }
+.mx-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.mx-chip { min-height: 36px; padding: 0.25rem 0.8rem; border: 0; border-radius: 999px; background: var(--well-bg); box-shadow: var(--well-edge); color: inherit; font-family: var(--font-hud); font-weight: 700; font-size: var(--hud-sm); letter-spacing: 0.04em; cursor: pointer; }
+.mx-chip:hover { filter: brightness(1.15); }
+.mx-chip.on { background: var(--cloth-weave), var(--cloth-red); background-blend-mode: normal, overlay, normal; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15); color: var(--on-dark); }
+
+/* sets */
+.mx-setlist { display: grid; gap: 0.7rem; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.mx-set { display: grid; align-content: start; justify-items: start; gap: 0.45rem; padding: 0.8rem 0.9rem 0.9rem; border-radius: 4px; background: var(--well-bg); box-shadow: var(--well-edge); min-width: 0; }
+.mx-set.done { box-shadow: var(--well-edge), inset 0 0 0 1px var(--aurum); }
+.mx-set-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; width: 100%; }
+.mx-set-top b { font-family: var(--font-display, inherit); font-size: 1.1rem; letter-spacing: 0.04em; }
+.mx-set p { margin: 0; font-style: italic; font-size: 1rem; line-height: 1.35; }
+.mx-set .v-groove { width: 100%; }
+.mx-set-pieces { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.mx-piece { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 4px; background: rgba(0, 0, 0, 0.3); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5); cursor: pointer; filter: saturate(0.2) brightness(0.7); line-height: 0; }
+.mx-piece.have { filter: none; box-shadow: inset 0 0 0 1px var(--aurum); }
+.mx-piece-art > svg { display: block; width: 44px; height: 44px; }
+
+/* the legion's name */
+.mx-name-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.mx-name-row > div:first-child { display: grid; gap: 0.1rem; }
+.mx-name-form { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+.mx-name-form input { min-height: 44px; min-width: min(100%, 15rem); padding: 0.4rem 0.8rem; border: 0; border-radius: 4px; background: var(--well-bg); box-shadow: var(--well-edge); color: inherit; font: inherit; font-size: 1.05rem; }
+.mx-name-form input::placeholder { color: var(--ink-soft); opacity: 1; }
+.mx-name-form input:focus-visible { outline: var(--focus); outline-offset: 2px; }
+.mx-name-form .v-btn { gap: 0.6rem; }
+
+/* the purchase moment */
+.mx-veil { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 1rem; background: rgba(8, 6, 5, 0.78); animation: mxFade var(--t-med) var(--ease-out) both; }
+.mx-moment { display: grid; justify-items: center; gap: 0.7rem; width: min(100%, 26rem); max-height: calc(100dvh - 2rem); overflow: auto; padding: 1.3rem clamp(1rem, 4vw, 2rem) 1.5rem; border-radius: 5px; text-align: center; animation: mxRise var(--t-slow) var(--ease-press) both; }
+.mx-moment[data-rarity="rare"] { box-shadow: var(--marble-edge), 0 0 0 2px var(--r-rare), var(--shadow-lift); }
+.mx-moment[data-rarity="epic"] { box-shadow: var(--marble-edge), 0 0 0 2px var(--r-epic), var(--shadow-lift); }
+.mx-moment[data-rarity="legendary"] { box-shadow: var(--marble-edge), 0 0 0 2px var(--r-legendary), 0 0 60px rgba(227, 199, 106, 0.45), var(--shadow-lift); }
+.mx-moment-art { display: block; width: min(100%, 220px); line-height: 0; border-radius: 3px; overflow: hidden; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6), 6px 14px 26px -8px rgba(0, 0, 0, 0.75); }
+.mx-moment-art > svg { display: block; width: 100%; height: auto; }
+.mx-moment h2 { font-size: clamp(1.3rem, 4vw, 1.7rem); }
+.mx-moment-go { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-top: 0.3rem; }
+
+@keyframes mxIn { from { opacity: 0; transform: translateY(6px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes mxFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mxRise { from { opacity: 0; transform: translateY(18px) scale(0.94); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mx-figure, .mx-veil, .mx-moment { animation: none; } .mx-item { transition: none; } }
+[data-motion="off"] .mx-figure, [data-motion="off"] .mx-veil, [data-motion="off"] .mx-moment { animation: none; }
+
+@media (max-width: 760px) {
+  .mx-chip { min-height: 44px; min-width: 44px; }
+  .mx-stall { grid-template-columns: 1fr; }
+  .mx-stage { min-height: 0; }
+  .mx-figure { width: min(72%, 250px); }
+  .mx-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mx-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 0.45rem; }
+  .mx-tabs { gap: 0.6rem; }
+  .mx-name-form { width: 100%; } .mx-name-form input { flex: 1; }
+}

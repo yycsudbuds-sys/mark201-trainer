@@ -8,6 +8,9 @@ import { icon } from '../icons.js';
 import { art } from '../art.js';
 import { COURSES, SUMMARY, loadPack, packIfLoaded, examInfo, courseStatus } from '../courses/index.js';
 import { readiness, levelForXp, masteryLevel } from '../engine.js';
+import { flag } from '../flags.js';
+import { rankBadge, laurelCount } from '../rankui.js';
+const titleLine = eq => { const t = eq && eq.lo && eq.lo.title && eq.lo.title.p ? (eq.lo.title.p.text || '') : ''; return t ? h('div', { class: 'v-title a-title' }, t) : null; };
 import { legionaryAvatar, equipped } from '../legion.js';
 import { getDenarii } from '../cosmetic.js';
 import { examDateModal, switchProfile } from './dash.js';
@@ -25,7 +28,7 @@ export function render(app) {
   // ---- who you are
   const R = 61; const C = 2 * Math.PI * R;
   const medal = h('div', { class: 'a-medal' },
-    cssVars(h('div', { class: 'v-medal' }, h('div', { class: 'v-well' }, legionaryAvatar(92, eq))), { '--medal': '112px' }),
+    flag('mercatus') ? legionaryAvatar(112, eq) : cssVars(h('div', { class: 'v-medal' }, h('div', { class: 'v-well' }, legionaryAvatar(92, eq))), { '--medal': '112px' }),
     h('div', { class: 'a-xpring', 'aria-hidden': 'true', html: `<svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="${R}" class="track"/><circle cx="66" cy="66" r="${R}" class="fill" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - lv.progress)}" transform="rotate(-90 66 66)"/></svg>` }));
   const place = h('b', { class: 'v-num' }, '–');
   const placeItem = h('a', { class: 'v-count', href: '#/rankings', title: 'Your place on this week\'s board' }, icon('laurel', { size: 20, tone: 'gold' }), place, h('span', null, 'this week'));
@@ -33,13 +36,13 @@ export function render(app) {
     medal,
     h('div', { class: 'a-who' },
       h('div', { class: 'v-eyebrow' }, 'The Atrium'),
-      h('h1', { class: 'a-name' }, p.username),
+      h('h1', { class: 'a-name' }, p.username), titleLine(eq),
       h('div', { class: 'a-rank' },
-        h('span', { class: 'v-tabula v-cloth tyrian' }, `Rank ${lv.number} · ${lv.title}`),
+        flag('ranks30') ? rankBadge(lv, { size: 34, detail: true, cls: 'a-rankbadge' }) : h('span', { class: 'v-tabula v-cloth tyrian' }, `Rank ${lv.number} · ${lv.title}`),
         h('span', { class: 'a-xp' }, h('b', { class: 'v-num' }, fmtInt(total)), ' XP', lv.next ? h('span', { class: 'a-xp-next' }, `${fmtInt(lv.next.xp - total)} to ${lv.next.title}`) : h('span', { class: 'a-xp-next' }, 'the ladder is climbed'))),
       h('div', { class: 'v-groove', role: 'progressbar', 'aria-label': 'Progress to the next rank', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(lv.progress * 100)) }, h('i', { style: { width: (lv.progress * 100).toFixed(1) + '%' } }))),
     h('div', { class: 'a-purse' },
-      h('span', { class: 'v-count', title: 'Denarii: earned by studying, spent in the shop', dataset: { vden: '1' } }, icon('coin', { size: 20, tone: 'gold' }), h('b', { class: 'v-num' }, fmtInt(getDenarii())), h('span', null, 'denarii')),
+      h('span', { class: 'v-count', title: 'Denarii: earned by studying, spent in the shop', dataset: { vden: '1' } }, icon('coin', { size: 20, tone: 'gold' }), h('b', { class: 'v-num' }, fmtInt(getDenarii())), h('span', null, 'denarii')), laurelCount(app, 20),
       h('span', { class: 'v-count', title: streak ? `${streak} day streak. Study today to keep the flame.` : 'Answer one question today to light the flame.' }, icon('flame', { size: 20, tone: 'gold' }), h('b', { class: 'v-num' }, String(streak)), h('span', null, streak === 1 ? 'day streak' : 'day streak')),
       placeItem),
     h('nav', { class: 'a-self', 'aria-label': 'Your profile' },

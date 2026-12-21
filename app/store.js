@@ -4,6 +4,7 @@
 // The old single-course saves (mark201.*) are never touched: they stay as a backup and can be claimed into a profile.
 import { SESSION_GAP_MIN } from './engine.js';
 import { bindCosmetic } from './cosmetic.js';
+import { flag } from './flags.js';
 import { COURSE_IDS } from './courses/index.js';
 
 export const NS = 'imperium';
@@ -368,7 +369,9 @@ export function mergeProfile(a, b) {
   const n = newer(a, b, 'updatedAt'); const o = n === a ? b : a;
   const out = migrateProfile(JSON.parse(JSON.stringify(n)));
   out.createdAt = minTs(a.createdAt, b.createdAt) || out.createdAt;
-  out.coins = Math.max(a.coins || 0, b.coins || 0);
+  // With the wallet, this device's coins are the mirror of its wallet (a is always the local profile): a remote row
+  // never raises them. What another device earned or spent arrives through the ledger (wallet_sync), exactly once.
+  out.coins = flag('wallet') ? Math.max(0, Math.round(a.coins || 0)) : Math.max(a.coins || 0, b.coins || 0);
   const ca = a.cosmetics || {}, cb = b.cosmetics || {}, cn = n.cosmetics || {}, co = o.cosmetics || {};
   out.cosmetics = Object.assign({}, co, cn, {
     owned: [...new Set([...(ca.owned || []), ...(cb.owned || [])])],

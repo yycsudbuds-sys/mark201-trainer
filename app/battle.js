@@ -4,6 +4,8 @@
 // Siege: the enemy capital with walls, gate, towers and defenders; ballista bolts and onager stones crack the
 // wall; arrows rain on the testudo after a miss; the breach, the storming and the eagle over the city.
 // Everything here is cosmetic and driven only by calls from the runner (advance/setback/hit/miss/breach/win).
+import { flag } from './flags.js';
+import { loadout } from './catalogue.js';
 import { h } from './ui.js';
 import { commanderFor, portraitSvg } from './commanders.js';
 import { getCosmetic } from './cosmetic.js';
@@ -156,6 +158,9 @@ const HERO_COLORS = { red: '#8B1E1E', white: '#F0E1BC', black: '#1A1410', gold: 
 let HERO = { crest: '#8B1E1E', cloak: null };
 export function createBattle({ province = 'default', mode = 'field', needed = 0, motion = true, chapter = null } = {}) {
   try { const eq = getCosmetic().equipped || {}; HERO = { crest: HERO_COLORS[eq.crest] || '#8B1E1E', cloak: eq.cloak && eq.cloak !== 'red' ? HERO_COLORS[eq.cloak] : null }; } catch { HERO = { crest: '#8B1E1E', cloak: null }; }
+  try { if (flag('mercatus')) { const lo = loadout(getCosmetic()); HERO = { crest: (lo.crest && lo.crest.p && lo.crest.p.colour) || HERO.crest, cloak: lo.cloak && !lo.cloak.base && lo.cloak.p ? lo.cloak.p.colour : null }; } } catch { /* cosmetic */ }
+  // V3 Phase 3: a battlefield skin, when one is worn (app/world.js publishes it on the root element)
+  const FIELD = (() => { try { const r = document.documentElement; if (!r.dataset.skinField) return null; const cs = getComputedStyle(r); const v = n => cs.getPropertyValue(n).trim(); const hex = x => /^#[0-9a-f]{6}$/i.test(x); const f = { sky1: v('--skin-field-sky-1'), sky2: v('--skin-field-sky-2'), ground: v('--skin-field-ground') }; return hex(f.sky1) && hex(f.sky2) && hex(f.ground) ? f : null; } catch { return null; } })();
   const en = ENEMY[province] || ENEMY.default;
   const cmd = mode === 'siege' ? commanderFor(province) : null;
   const root = h('div', { class: 'battle-band canvas' + (mode === 'siege' ? ' siege' : ''), 'aria-hidden': 'true' });
@@ -343,7 +348,7 @@ export function createBattle({ province = 'default', mode = 'field', needed = 0,
     let sx = 0, sy = 0; if (S.shake > 0) { sx = (R() - 0.5) * S.shake; sy = (R() - 0.5) * S.shake * 0.6; }
     ctx.save(); ctx.translate(sx, sy);
     // ground
-    const g = ctx.createLinearGradient(0, 110, 0, H); g.addColorStop(0, 'rgba(74,58,38,0)'); g.addColorStop(0.45, 'rgba(58,44,28,0.85)'); g.addColorStop(1, '#160F09');
+    const g = ctx.createLinearGradient(0, 110, 0, H); if (FIELD) { const sk = ctx.createLinearGradient(0, 0, 0, 150); sk.addColorStop(0, FIELD.sky1 + '00'); sk.addColorStop(0.5, FIELD.sky1 + '66'); sk.addColorStop(1, FIELD.sky2 + '80'); ctx.fillStyle = sk; ctx.fillRect(-20, 0, LW + 40, 150); g.addColorStop(0, FIELD.ground + '00'); g.addColorStop(0.4, FIELD.ground + 'E0'); g.addColorStop(1, '#160F09'); } else { g.addColorStop(0, 'rgba(74,58,38,0)'); g.addColorStop(0.45, 'rgba(58,44,28,0.85)'); g.addColorStop(1, '#160F09'); }
     ctx.fillStyle = g; ctx.fillRect(-20, 110, LW + 40, H - 110);
     const hz = ctx.createRadialGradient(LW / 2, H, 10, LW / 2, H, LW * 0.5); hz.addColorStop(0, 'rgba(205,186,146,0.28)'); hz.addColorStop(1, 'rgba(205,186,146,0)'); ctx.fillStyle = hz; ctx.fillRect(0, 100, LW, H - 100);
     if (siege) drawCity();

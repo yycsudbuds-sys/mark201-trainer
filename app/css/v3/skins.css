@@ -1,0 +1,23 @@
+/* Imperium V3 Phase 3: world skins (layer v3.screens). Each rule applies only while a skin other than the base one
+   is worn (app/world.js sets data-skin-<slot> on the root), so the standard look is exactly what it was. */
+
+/* the campaign map: parchment, sea and ink */
+:root[data-skin-map] .worldmap linearGradient[id$="parchGrad"] stop { stop-color: var(--skin-map-land); }
+:root[data-skin-map] .worldmap linearGradient[id$="seaParch"] stop { stop-color: var(--skin-map-sea); }
+:root[data-skin-map] .worldmap .coast { stroke: var(--skin-map-ink); }
+:root[data-skin-map] .worldmap .sea-line { stroke: var(--skin-map-ink); }
+
+/* the table under it */
+:root[data-skin-table] .map-frame { border-color: var(--skin-table-wood-dark); border-image: linear-gradient(135deg, var(--skin-table-wood-light), var(--skin-table-wood-dark) 40%, var(--skin-table-wood-light) 70%, var(--skin-table-edge)) 1; }
+:root[data-skin-table] .peek-tilt { border-color: var(--skin-table-wood-dark); }
+
+/* your legion's standards, and the cities you have taken */
+:root[data-skin-army] .worldmap .std-cloth { fill: var(--skin-army); }
+:root[data-skin-army] .worldmap .tents { fill: var(--skin-army-dark); }
+:root[data-skin-capital] .worldmap :is(.cap-core, .temple, .wall, .col) { fill: var(--skin-capital-stone); }
+
+/* the battlefield's sky and ground are painted on the battle canvas (app/battle.js reads --skin-field-*) */
+
+/* the seal on a correct answer */
+:root[data-skin-seal] .feedback .verdict.ok::after { content: ''; flex: none; align-self: center; width: 1.35rem; height: 1.35rem; margin-left: 0.7rem; border-radius: 46% 54% 50% 50% / 52% 48% 54% 46%;
+  background: radial-gradient(circle at 34% 30%, var(--skin-seal-wax-light), var(--skin-seal-wax) 56%, var(--skin-seal-wax-dark)); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.18), 0 1px 2px rgba(0, 0, 0, 0.55); }

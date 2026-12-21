@@ -4,6 +4,7 @@
 import * as CFG from './config.js';
 import { mergeProfile, mergeCourseState, migrateProfile, nameKey, normalizeName } from './store.js';
 import { levelForXp } from './engine.js';
+import { flag } from './flags.js';
 
 const SUPABASE_URL = CFG.SUPABASE_URL;
 const BASE = SUPABASE_URL.replace(/\/$/, '') + '/rest/v1';
@@ -35,7 +36,8 @@ export async function rest(path, { method = 'GET', body, prefer, keepalive = fal
 }
 
 // ---- row <-> profile
-export function profileToRow(p) {
+export function profileToRow(p) { const row = profileRow(p); if (flag('wallet')) delete row.coins; return row; }   // the server ledger owns coins
+function profileRow(p) {
   const total = Object.values(p.courseXp || {}).reduce((s, x) => s + (x || 0), 0);
   return {
     id: p.id, username: p.username, username_key: nameKey(p.username),

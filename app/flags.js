@@ -4,6 +4,9 @@
 //   localStorage['imperium.flags.v1'] = '{"name": true}'     (or call setFlagOverride from the console)
 // Overrides live on the device only. They never sync and never touch a profile.
 export const FLAGS = Object.freeze({
+  ranks30: true,   // Phase 3: the thirty-rank ladder, insignia, rank rewards, the Reform of the Ranks
+  wallet: true,    // Phase 3: denarii and laurels move through the server ledger (app/wallet.js, app/purse.js)
+  mercatus: true,  // Phase 3: the Mercatus (catalogue, avatar renderer, skins) in place of the old shop
   // name: false,
   v3look: true,    // Phase 2: the new look (Atrium, places, materials, HUD). On since Phase 2 passed its gate; ?look=classic turns it off on one device.
 });

@@ -629,3 +629,101 @@ Mauretania are new (`app/courses/fin201f/scenes.js`).
 **Tests.** `tools/probe_fin201f.py` (browser: hall, titles, parts panel, fronts, carry-over, banks, exam paper,
 phone, cloud row, no bleed), `tools/exam_format_test.mjs` (60/20/20 by part and the typed share), and the four-course
 counts in the older probes. `tools/release.sh` validates the ten chapters and runs the solver and the probe.
+
+### 10.9 Phase 3: progression and economy
+
+Shipped 2026-12-21, tag `v3-phase-3`, `APP_VERSION` 7. Gate: `tools/release.sh` green, contrast audit 0 failures in 511
+states (25,902 text elements). The migrations `v3_phase3_wallet` and `v3_phase3_wallet_privileges` were applied the
+same morning, before any client used them.
+
+Flags: `ranks30`, `wallet`, `mercatus` in `app/flags.js`. Each can be switched off on one device
+(`localStorage['imperium.flags.v1']`) and the app then behaves exactly as it did before the phase.
+
+**The ladder of thirty** (`app/ranks.js`). Thirty named ranks in six tiers of five (Recruits, Principales,
+Centurions, Officers, Magistrates, Rulers), thresholds as approved on 2026-12-19, then one Triumph per 100,000 XP
+after Augustus, with no cap. A rank is only a reading of total XP: nothing here stores or changes XP.
+`engine.levelForXp()` delegates to `rankForXp()` and keeps its return shape `{ index, number, title, next, progress }`
+with extra fields (`rank` 1..30, `tier`, `tierIndex`, `triumphs`, `label`). `next` is never null any more.
+`profiles.level` now holds 1..30 and 31+ for Triumphs. Old clients read it as an index into eleven levels with a
+fallback, so a larger number shows the first rank's name on their rankings and nothing breaks; new clients never
+read `level` for another player, they compute the rank from `total_xp` (`rankui.rankOfRow`).
+
+**Insignia** (`app/insignia.js`, `app/rankui.js`). One drawn device per tier, with the step inside the tier shown on
+the device (studs, discs, stars), and a numeral plaque for Triumphs. `rankui.rankBadge()` is the one way a rank is
+shown: HUD, Atrium, rankings, public record, Progress (`rankui.ladder()` draws all thirty), the promotion ceremony.
+
+**Two currencies** (`app/economy.js` holds every number).
+- Denarii, for effort. Earn rules are the ones that existed (correct answers, the Favor, pursuits, standards,
+  conquests, simulations at the debrief, daily orders, wagers), with amounts tuned for 300 to 600 a day, plus
+  25 x rank for every rank reached and 20 for every honour (once per honour and course, also for those already
+  held: `laurels.honourProofs`). `app/earn.js` is the single place the views ask for an amount. Weekly standings,
+  duel winnings and tribute arrive with the phases that build those places (4, 6 and 5).
+- Laurels, for proven learning: 1 per concept Mastered, 3 per chapter conquered, 5 per simulation of at least ten
+  questions at 85% or better, 5 per new tier. Never wagered, never traded. `app/laurels.js` turns a course state
+  into proofs with fixed keys (`laurel:m:<profile>:<concept>` and so on), so they are granted retroactively and
+  exactly once. Chapters 8 to 13 exist in both finance courses: a concept Mastered in both earns one laurel.
+- The quarter rule: an answer on a concept that is Mastered, not due and not under pursuit earns a quarter of the
+  answer reward and of any wager winnings (a lost wager still costs the stake). Fractions accumulate in the wallet.
+- Timed simulations stay clean: nothing is paid or shown during one; the per-correct pay arrives at the debrief.
+
+**The wallet.** Tables `ledger` (append only, unique `idem_key`) and `wallets` (one row per profile and currency,
+with `coins_seen`, the highest `profiles.coins` the server has accounted for). Functions `wallet_apply(profile,
+entries)` (atomic, all or nothing, refuses a negative balance unless the entry is a clamped wager loss, idempotent
+by key) and `wallet_sync(profile, local_coins)` (opens the wallet, reconciles, returns balances). Both are
+`security definer`; the public key can call those two and read the two tables, and nothing else. SQL as applied:
+`docs/sql/v3_phase3_wallet.sql`.
+- Opening balance: `open:<profile_id>` = `profiles.coins` on the day of the migration.
+- Mirror: after every movement the server writes the denarii balance to `profiles.coins`, so old clients and the
+  rankings keep reading a true number.
+- An old client that is still running writes `profiles.coins` itself. If it raises the value above anything the
+  server has seen, `wallet_sync` credits the difference once (`old:<profile>:<total>`). A stale total written back
+  (lower than the highest seen) is ignored, so it cannot undo a purchase.
+- New clients never write `profiles.coins` (`sync.profileToRow` drops it) and `store.mergeProfile` no longer takes
+  the larger of two coin totals: the device's coins are the mirror of its wallet.
+- Client: `app/wallet.js` (pure, tested with a fake server) keeps `server` balances plus an outbox. Earnings are
+  coalesced per reason, sealed into batches with keys `w:<profile>:<device>:<seq>` and flushed in the background
+  and on page hide; they work offline. Spending calls the server and needs a connection. `app/purse.js` is the
+  only glue: it opens the wallet at login, routes `cosmetic.addDenarii()` through it, claims what the record has
+  proven (`claim()`: rank entries, laurel proofs, earned items), recovers a purchase that was paid but not
+  recorded, and prepares the Reform.
+
+**The Reform of the Ranks** (`app/reform.js`, `purse.reformDue()`). Shown once to a player who had XP before the
+phase: old rank, new rank, XP untouched, what the passed ranks and proofs pay. The paying is done by `claim()` with
+fixed keys, with or without the ceremony, on any device, so it is idempotent by construction; the ceremony is marked
+by `cosmetics.reform = { at, xp }`, which syncs with the profile. A player at 20,000 XP or more on that day keeps
+the title and frame "Imperator of the Old Ladder" (`title:oldimperator`, `frame:oldladder`), which nobody can earn
+afterwards. A player still at rank 1 is marked silently.
+
+**The Mercatus** (`app/catalogue.js`, `app/market.js`, `app/views/mercatus.js`, `app/css/v3/mercatus.css`). The Shop
+place is now the Quartermaster's stall: a stand with a large live preview, six goods of Market Day (date seed, the
+same for everyone, 20% off), twenty shelves, sets, the legion name. 159 goods in 20 slots, four rarities with price
+bands (legendary goods also cost laurels), earned-only goods that say how they are earned, set bonuses paid once.
+Old item ids (`crest:gold` and the rest) keep their meaning; `cosmetics.owned` holds ids, `cosmetics.equipped` holds
+one key per slot, both as before. A purchase is one `wallet_apply` with the key `buy:<profile>:<item>`.
+
+**One avatar renderer** (`app/avatar.js`): a layered legionary (helmet, crest, armour, cloak, shield, emblem,
+weapon, banner, frame, backdrop) drawn from the loadout. `legion.legionaryAvatar()` delegates to it, so the HUD,
+the Atrium, the rankings and the public record all draw the same figure. `app/skins.js` draws the preview of every
+other slot and publishes the equipped world skins as CSS custom properties (`--skin-*`).
+
+**Skins in the world** (`app/world.js`, `app/css/v3/skins.css`). `dressWorld(loadout)` runs at login and after
+every change in the Mercatus. It publishes the `--skin-*` properties, sets `data-skin-<slot>` on the root element
+only while something other than the base item is worn (so the standard look is byte for byte what it was), hands
+the horn to `audio.setHorn()` and keeps the Triumph's colours for the confetti of a conquest or a strong simulation.
+The campaign map (parchment, sea, ink), its frame, the 3D table's wood, the standards and cities on the map and the
+seal on a correct answer are styled from those properties; the battlefield's sky and ground and the hero's crest and
+cloak are painted by `app/battle.js` from the same loadout. `undressWorld()` runs at logout. Duel emotes, the
+capital and army pieces are sold now and shown in full when the Empire and the Colosseum open (Phases 5 and 6).
+
+**The old shop.** `app/shop.js` is still what the classic look shows (`?look=classic`). Under the wallet it is a
+wardrobe only: it wears what is owned and refuses to sell or rename, pointing to the Mercatus, so there is one
+price list and one way to pay. In the new look it is not reachable: the Shop place is the Mercatus.
+
+**Tests added**: `tools/economy_test.mjs` (ladder, pay rules, proofs, market), `tools/wallet_test.mjs` (wallet
+client against a fake server), `tools/catalogue_test.mjs` (loops the whole catalogue: every item has a renderer and
+a preview, prices in band, insignia for every rank), `tools/wallet_sql_test.py` (the real functions on a throwaway
+profile), `tools/v3_phase3_test.py` (browser: Reform once, promotion pays, buy and wear, refusals, offline, a stale
+old client, a second device). All are in `tools/release.sh`. `tools/migration_test.mjs` now checks the wallet rules against the real
+backup: no client row carries coins, a stale device's purse shows the server balance, and each real player's Reform
+pays every passed rank exactly once. The contrast audit visits the Mercatus (a good on the stand, the title shelf, a
+legendary good), the thirty-rank promotion and the Reform.

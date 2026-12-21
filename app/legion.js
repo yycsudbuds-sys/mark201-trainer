@@ -7,14 +7,21 @@ import { masteryLevel, chapterMastery, LEVELS, levelForXp } from './engine.js';
 import { ACHIEVEMENTS } from './achievements.js';
 import { getCosmetic, setCosmetic, getDenarii, addDenarii } from './cosmetic.js';
 import { examInfo, courseStatus, EXAM_GRACE_MS } from './courses/index.js';
+import { flag } from './flags.js';
+import { loadout } from './catalogue.js';
+import { avatarEl } from './avatar.js';
+import { ladder } from './rankui.js';
+import { orderPay } from './earn.js';
 
 export const COLORS = { red: '#8B1E1E', white: '#F0E1BC', black: '#1A1410', gold: '#C9A227', purple: '#66023C', green: '#4F6A3F', blue: '#2E4A7A' };
 /** Equipped gear from any cosmetics object (yours, or another legionary's from the leaderboard). */
-export function equippedFrom(cos = {}) { const c = (cos && cos.equipped) || {}; return { crest: c.crest || 'red', emblem: c.emblem || 'wings', cloak: c.cloak || 'red', banner: c.banner || 'spqr', table: c.table || 'oak', name: c.name || '' }; }
+export function equippedFrom(cos = {}) { const eq = equippedOld(cos); if (flag('mercatus')) eq.lo = loadout(cos || {}); return eq; }   // lo: the full loadout for the shared avatar renderer
+function equippedOld(cos = {}) { const c = (cos && cos.equipped) || {}; return { crest: c.crest || 'red', emblem: c.emblem || 'wings', cloak: c.cloak || 'red', banner: c.banner || 'spqr', table: c.table || 'oak', name: c.name || '' }; }
 export function equipped() { return equippedFrom(getCosmetic()); }
 
 /** Your legionary: a bust with the equipped crest, shield emblem and cloak. */
-export function legionaryAvatar(size = 40, eq = equipped()) {
+export function legionaryAvatar(size = 40, eq = equipped(), opts = {}) {
+  if (flag('mercatus')) { const w = avatarEl(eq.lo || loadout(getCosmetic()), Object.assign({ size, view: 'bust', frame: true }, opts)); w.style.width = size + 'px'; w.style.height = size + 'px'; return w; }   // V3 Phase 3: one renderer everywhere (app/avatar.js)
   const crest = COLORS[eq.crest] || COLORS.red; const cloak = COLORS[eq.cloak] || COLORS.red;
   const emblem = eq.emblem === 'bolt' ? '<path d="M 36 44 l -5 9 h 4 l -3 8 l 7 -10 h -4 l 3 -7 z" fill="#E3C76A"/>' : eq.emblem === 'boar' ? '<ellipse cx="35" cy="50" rx="6" ry="4" fill="#E3C76A"/><circle cx="40" cy="49" r="2.4" fill="#E3C76A"/>' : eq.emblem === 'eagle' ? '<path d="M 35 44 l -8 5 l 5 -1 l -2 5 l 5 -4 l 5 4 l -2 -5 l 5 1 z" fill="#E3C76A"/>' : '<path d="M 34 47 l -5 -5 M 36 47 l 5 -5 M 33 51 l -6 3 M 37 51 l 6 3" stroke="#E3C76A" stroke-width="1.2" fill="none"/>';
   const w = h('span', { class: 'avatar', 'aria-hidden': 'true' }); w.style.width = size + 'px'; w.style.height = size + 'px';
@@ -80,6 +87,7 @@ function soldierSvg(lvl, wounded, due, color) {
 
 /** The rank ladder: the existing levels shown as a Roman cursus honorum. */
 export function rankLadder(app, { compact = false } = {}) {
+  if (flag('ranks30')) return ladder(app.xp(), { compact });
   const lv = levelForXp(app.xp());
   const el = h('div', { class: 'ladder' + (compact ? ' compact' : '') });
   LEVELS.forEach((L, i) => {
@@ -123,9 +131,9 @@ export function dailyOrders(app) {
   const planted = app.content.chapters.reduce((s, ch) => s + ch.topics.filter(t => (st.campaign.topics[t.id]?.cleared || 0) >= dayStart).length, 0);
   const odd = Number(today.slice(-2)) % 2 === 1;
   const quests = [
-    { id: 'answer25', title: 'Answer 25 questions', have: day.answered, need: 25, reward: 15, ico: 'gladius' },
-    { id: 'pursuit1', title: 'Clear a pursuit', have: Math.max(0, (st.stats.pursuitsCleared || 0) - (o.base.pursuits || 0)), need: 1, reward: 10, ico: 'target' },
-    odd ? { id: 'standard1', title: 'Plant a standard', have: planted, need: 1, reward: 20, ico: 'standard' } : { id: 'skirmish1', title: 'Finish a Blitz', have: getCosmetic().lastBlitzDay === today ? 1 : 0, need: 1, reward: 10, ico: 'horn' },
+    { id: 'answer25', title: 'Answer 25 questions', have: day.answered, need: 25, reward: orderPay('answer25', 15), ico: 'gladius' },
+    { id: 'pursuit1', title: 'Clear a pursuit', have: Math.max(0, (st.stats.pursuitsCleared || 0) - (o.base.pursuits || 0)), need: 1, reward: orderPay('pursuit1', 10), ico: 'target' },
+    odd ? { id: 'standard1', title: 'Plant a standard', have: planted, need: 1, reward: orderPay('standard1', 20), ico: 'standard' } : { id: 'skirmish1', title: 'Finish a Blitz', have: getCosmetic().lastBlitzDay === today ? 1 : 0, need: 1, reward: orderPay('skirmish1', 10), ico: 'horn' },
   ];
   const el = h('div', { class: 'orders' }, h('div', { class: 'orders-head' }, h('div', { class: 'eyebrow' }, icon('tablet', { size: 14, tone: 'crimson' }), 'Daily orders'), h('span', { class: 'small muted' }, 'reset at midnight')));
   for (const q of quests) {

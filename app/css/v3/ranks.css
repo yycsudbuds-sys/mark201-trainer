@@ -1,0 +1,74 @@
+/* Imperium V3 Phase 3: ranks (layer v3.screens). The drawn insignia wherever a rank is shown, the two purses
+   (denarii and laurels), the Reform of the Ranks, and the pay line of a promotion. */
+
+/* ---------- the insignia: a drawing, never a text pill ---------- */
+.insignia { display: inline-grid; place-items: center; flex: none; line-height: 0; vertical-align: middle; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55)); }
+.insignia > svg { display: block; }
+.v-rank { display: inline-flex; align-items: center; gap: 0.4rem; min-width: 0; }
+.v-rank > .v-rank-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.a-rankbadge > .v-rank-name { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }   /* in the Atrium the rank line wraps instead of being cut */
+.v-hud-rank { display: flex; align-items: center; gap: 0.35rem; }
+.v-hud-medal > .insignia { display: none; position: absolute; right: -6px; bottom: -5px; z-index: 2; }
+@media (max-width: 760px) { .v-hud-medal > .insignia { display: inline-grid; } .v-hud-right .v-count[data-vlaurel] { display: none; } }
+.a-account .insignia, .board-row .insignia { margin-right: 0.15rem; }
+.v-title { font-family: var(--font-body); font-style: italic; font-size: 0.92em; color: var(--ink-soft); }
+
+/* the ladder of thirty: six tiers, five steps each */
+.v-ladder { display: grid; gap: 0.7rem; }
+.v-ladder-tier { display: grid; grid-template-columns: minmax(7.5rem, 10rem) minmax(0, 1fr); gap: 0.7rem; align-items: center; padding: 0.55rem 0.7rem; border-radius: 4px; background: var(--well-bg); box-shadow: var(--well-edge); }
+.v-ladder-tier > header { display: grid; gap: 0.1rem; min-width: 0; }
+.v-ladder-tier > header b { font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.v-ladder-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
+.v-ladder-step { display: grid; justify-items: center; gap: 0.2rem; padding: 0.3rem 0.15rem; border-radius: 3px; text-align: center; min-width: 0; }
+.v-ladder-step span { font-family: var(--font-hud); font-weight: 700; font-size: var(--hud-xs); letter-spacing: 0.04em; line-height: 1.15; overflow-wrap: anywhere; }
+.v-ladder-step i { font-family: var(--font-hud); font-style: normal; font-size: var(--hud-xs); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.v-ladder-step[data-state="ahead"] .insignia { filter: grayscale(1) brightness(0.62); opacity: 0.75; }
+.v-ladder-step[data-state="now"] { box-shadow: inset 0 0 0 2px var(--gold, #C9A227); background: rgba(201, 162, 39, 0.12); }
+.v-ladder-next { margin: 0; font-family: var(--font-hud); font-size: var(--hud-sm); color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .v-ladder-tier { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+  .v-ladder-step span { font-size: 0.62rem; }
+}
+
+/* ---------- the second purse ---------- */
+.v-count[data-vlaurel] b { min-width: 1ch; }
+.v-purses { display: inline-flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; justify-content: flex-end; }
+
+/* ---------- a promotion's pay ---------- */
+.v-cer-medal > .v-well > .insignia { width: 74%; height: 74%; }
+.v-cer-medal > .v-well > .insignia > svg { width: 100%; height: 100%; }
+/* the promotion cloth: one column that cannot outgrow the cloth, and type sized by the rank's longest word (--len) */
+.v-cer-banner { grid-template-columns: minmax(0, 1fr); width: min(100%, 25rem); }
+.v-cer-title { max-width: 100%; overflow-wrap: anywhere; font-size: min(clamp(1.9rem, 7vw, 2.9rem), calc((min(100vw - 3rem, 25rem) - 2.8rem) / (var(--len, 8) * 0.95))); }
+.v-cer-pay { display: flex; align-items: center; justify-content: center; gap: 0.5rem 0.9rem; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; font-family: var(--font-hud); font-weight: 800; font-size: var(--hud-md, 0.95rem); }
+.v-cer-pay li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.v-cer.show .v-cer-pay { animation: aRise 320ms var(--ease-out) 980ms both; }
+
+/* ---------- the Reform of the Ranks ---------- */
+.v-rf { width: min(100%, 38rem); }
+.v-cer-in:has(.v-rf) { width: min(100%, 38rem); max-height: 100%; overflow-y: auto; overscroll-behavior: contain; padding-block: 0.4rem; }
+/* a long list of rewards scrolls under the button, which stays in reach at the bottom of the screen */
+.v-cer-in:has(.v-rf) > .v-cer-go { position: sticky; bottom: 0.3rem; z-index: 2; }
+.v-rf-slab { display: grid; gap: 0.75rem; width: 100%; padding: clamp(1rem, 3.5vw, 1.6rem); text-align: center; justify-items: center; }
+.v-cer.show .v-rf-slab { animation: aRise 380ms var(--ease-out) 120ms both; }
+.v-rf-title { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: clamp(1.35rem, 5.2vw, 2.1rem); letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.1; }
+.v-rf-lede { margin: 0; max-width: 32rem; font-size: 1rem; line-height: 1.45; }
+.v-rf-move { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0.6rem; width: 100%; padding: 0.7rem; border-radius: 4px; background: var(--well-bg); box-shadow: var(--well-edge); }
+.v-rf-side { display: grid; justify-items: center; gap: 0.25rem; min-width: 0; }
+.v-rf-side b { font-family: var(--font-display); font-size: clamp(1rem, 3.6vw, 1.35rem); letter-spacing: 0.07em; text-transform: uppercase; line-height: 1.15; overflow-wrap: anywhere; }
+.v-rf-side:not(.now) b { opacity: 0.85; }
+.v-rf-badge { display: block; line-height: 0; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6)); }
+.v-cer.show .v-rf-badge { animation: vCerStrike 380ms cubic-bezier(0.3, 1.5, 0.5, 1) 620ms both; }
+.v-rf-arrow { line-height: 0; }
+.v-rf-pay { display: grid; gap: 0.3rem; width: 100%; margin: 0; padding: 0; list-style: none; }
+.v-rf-pay li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.55rem; padding: 0.4rem 0.6rem; border-radius: 3px; background: var(--well-bg); box-shadow: var(--well-edge); text-align: left; font-size: 0.95rem; }
+.v-rf-pay li b { white-space: nowrap; }
+.v-rf-old { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.55rem; align-items: start; margin: 0; padding: 0.6rem 0.7rem; border-radius: 3px; text-align: left; font-size: 0.95rem; line-height: 1.4; background: rgba(201, 162, 39, 0.14); box-shadow: inset 0 0 0 1px rgba(201, 162, 39, 0.55); }
+@media (max-width: 520px) {
+  .v-rf-move { grid-template-columns: minmax(0, 1fr); }
+  .v-rf-arrow { transform: rotate(90deg); justify-self: center; }
+}
+.v-cer:has(.v-rf) .v-cer-skip { display: none; }   /* the Reform moves on by its button only, and the button says how */
+@media (max-height: 700px), (max-width: 520px) { .v-rf-slab { gap: 0.5rem; padding: 0.8rem; } .v-rf-lede { font-size: 0.92rem; } .v-rf > .v-cer-say { display: none; } }
+@media (prefers-reduced-motion: reduce) { .v-cer.show :is(.v-rf-slab, .v-rf-badge, .v-cer-pay) { animation: none !important; } }
+[data-motion="off"] .v-cer.show :is(.v-rf-slab, .v-rf-badge, .v-cer-pay) { animation: none !important; }

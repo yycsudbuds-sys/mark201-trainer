@@ -2,6 +2,7 @@
 // Presentation: parchment question panel over the scene, carved answer tablets with bronze coin keys,
 // a layered feedback panel with wax seals, the +XP coin flying to the XP bar, and the front-line band.
 // The study logic (pickNext, pursuits, app.answer) is untouched.
+import { pay, shareBefore, answerPay, payText } from '../earn.js';
 import { h, clear, coinFlight, fmtTime, cssVars } from '../ui.js';
 import { art } from '../art.js';
 import { shuffleOptions, ANGLE_LABELS, pickNext, masteryLevel, MASTERY_LABELS } from '../engine.js';
@@ -52,7 +53,7 @@ export function createRunner(app, cfg) {
     if (state.finished) return;
     state.finished = true;
     const won = reason === 'goal' || (cfg.siege && state.correct >= cfg.siege.needed);
-    if (cfg.feedback === 'deferred' && state.correct) addDenarii(state.correct, 'great battle');
+    if (cfg.feedback === 'deferred' && state.correct) addDenarii(state.correct * pay('simulationPerCorrect'), 'great battle');
     if (won && el.battlefield && !el.battlefield.inline) { el.battlefield.win(); el.battlefield.deferDestroy(2800); if (!cfg.siege) { app.sound('rout'); setTimeout(() => app.sound('horn'), 500); } }
     cleanup();
     cfg.onFinish && cfg.onFinish(summary(), reason);
@@ -217,10 +218,10 @@ export function createRunner(app, cfg) {
         else if (j === i) b.classList.add('wrong');
         else b.classList.add('dim');
       });
-      const res = afterAnswer(q, correct, i, options, answer, pick);
-      let dn = correct ? 1 : 0; if (wager) dn += correct ? wager : -wager;
+      const share = shareBefore(app.state, q); const res = afterAnswer(q, correct, i, options, answer, pick);
+      let dn = answerPay({ correct, wager, share });
       let favor = false;
-      if (correct && state.combo - 1 - state.furyMark >= 8) { favor = true; dn = Math.max(2, dn * 2); state.furyMark = state.combo; app.sound('fanfare'); const fx = h('div', { class: 'favor' }, icon('aquila', { size: 42, tone: 'gold' }), h('div', null, h('div', { class: 'favor-title' }, "Imperator's Favor"), h('div', { class: 'small' }, 'Double denarii for eight in a row'))); document.body.appendChild(fx); setTimeout(() => fx.remove(), 2200); }
+      if (correct && state.combo - 1 - state.furyMark >= 8) { favor = true; dn = answerPay({ correct, wager, share, favor: true }); state.furyMark = state.combo; app.sound('fanfare'); const fx = h('div', { class: 'favor' }, icon('aquila', { size: 42, tone: 'gold' }), h('div', null, h('div', { class: 'favor-title' }, "Imperator's Favor"), h('div', { class: 'small' }, 'Double denarii for eight in a row'))); document.body.appendChild(fx); setTimeout(() => fx.remove(), 2200); }
       if (!correct) state.furyMark = 0;
       if (dn !== 0) { const bal = getDenarii(); dn = Math.max(dn, -bal); addDenarii(dn, wager ? 'wager' : 'answer'); if (dn > 0) app.sound('coins'); }
       if (wagerEl) wagerEl.classList.add('settled');
@@ -299,8 +300,8 @@ export function createRunner(app, cfg) {
       const correct = within(val, q.answer, q.tolerance);
       const typed = { chosen: fmtNum(val, q.unit), answer: fmtNum(q.answer, q.unit) };
       if (cfg.feedback === 'deferred') { afterAnswer(q, correct, -1, [], -1, pick, typed); recorded = true; work.querySelectorAll('input,button').forEach(x => { x.disabled = true; }); setTimeout(next, 220); return; }
-      const res = afterAnswer(q, correct, -1, [], -1, pick, typed); recorded = true;
-      let dn = correct ? 1 : 0; if (correct && state.combo - 1 - state.furyMark >= 8) { dn = 2; state.furyMark = state.combo; app.sound('fanfare'); } if (!correct) state.furyMark = 0;
+      const share = shareBefore(app.state, q); const res = afterAnswer(q, correct, -1, [], -1, pick, typed); recorded = true;
+      let dn = answerPay({ correct, share }); if (correct && state.combo - 1 - state.furyMark >= 8) { dn = answerPay({ correct, share, favor: true }); state.furyMark = state.combo; app.sound('fanfare'); } if (!correct) state.furyMark = 0;
       if (dn) { addDenarii(dn, 'answer'); app.sound('coins'); }
       if (cfg.siege) { const old = headEl.querySelector('.wall-bar'); if (old) old.replaceWith(wallBar()); }
       const diag = correct ? null : diagnose(q, val);
@@ -343,8 +344,8 @@ export function createRunner(app, cfg) {
       if (!recorded) {
         const typed = { chosen: fmtNum(stepResults.typed[steps.length - 1], steps[steps.length - 1].unit || q.unit), answer: fmtNum(q.answer, q.unit) };
         if (cfg.feedback === 'deferred') { afterAnswer(q, allOk, -1, [], -1, pick, typed); recorded = true; setTimeout(next, 220); return; }
-        res = afterAnswer(q, allOk, -1, [], -1, pick, typed); recorded = true;
-        if (allOk) { addDenarii(1, 'answer'); app.sound('coins'); } else state.furyMark = 0;
+        const share = shareBefore(app.state, q); res = afterAnswer(q, allOk, -1, [], -1, pick, typed); recorded = true;
+        if (allOk) { addDenarii(answerPay({ correct: true, share }), 'answer'); app.sound('coins'); } else state.furyMark = 0;
         if (cfg.siege) { const old = headEl.querySelector('.wall-bar'); if (old) old.replaceWith(wallBar()); }
       }
       const diag = allOk ? null : { id: 'step-' + (firstWrong + 1), label: `First wrong step: ${steps[firstWrong].label}`, explain: `Expected ${fmtNum(steps[firstWrong].value, steps[firstWrong].unit || '')}, you entered ${fmtNum(stepResults.typed[firstWrong], steps[firstWrong].unit || '')}. Everything after it inherits the slip.` };
@@ -383,7 +384,7 @@ export function createRunner(app, cfg) {
     else if (correct) { app.sound('correct'); if (!arena && !cfg.siege) app.sound('pila'); if (state.combo >= 2) app.sound('combo', { n: state.combo }); if (state.combo === 3 && !cfg.siege) app.sound('impact'); if (state.combo === 5 && !cfg.siege) app.sound('charge'); }
     else { app.sound('wrong'); if (!arena && !cfg.siege) app.sound('shieldcrack'); }
     for (const ev of res.events) {
-      if (ev.type === 'pursuitCleared') { state.pursuitsCleared++; app.state.stats.pursuitsCleared = (app.state.stats.pursuitsCleared || 0) + 1; if (cfg.feedback !== 'deferred') addDenarii(5, 'pursuit'); }
+      if (ev.type === 'pursuitCleared') { state.pursuitsCleared++; app.state.stats.pursuitsCleared = (app.state.stats.pursuitsCleared || 0) + 1; if (cfg.feedback !== 'deferred') addDenarii(pay('pursuit'), 'pursuit'); }
       if (reveal && el.battlefield && el.battlefield.plantFlag) { if (ev.type === 'pursuitStarted') el.battlefield.plantFlag(ev.cid); else if (ev.type === 'pursuitCleared') el.battlefield.clearFlag(ev.cid); }
     }
     // Pursuit scheduling (adaptive modes only)
@@ -460,7 +461,7 @@ function feedbackPanel(app, q, entry, correct, res, dn = 0, wager = 0) {
   if (visBox && !below) requestAnimationFrame(() => { if (visBox.isConnected && widerThanBox(visBox)) grid.classList.add('vis-below'); });
   grid.append(
       h('div', { class: 'feedback-main' },
-        h('div', { class: 'verdict ' + (correct ? 'ok' : 'no') }, icon(correct ? 'laurel' : 'shieldcrack', { size: 22, tone: correct ? 'laurel' : 'crimson' }), correct ? 'The line holds' : 'The line breaks', res && res.xp ? h('span', { class: 'xp-gain' }, icon('coin', { size: 16, tone: 'gold' }), `+${res.xp} XP`) : null, dn ? h('span', { class: 'dn-gain ' + (dn > 0 ? 'win' : 'loss') }, `${dn > 0 ? '+' : ''}${dn} denari${Math.abs(dn) === 1 ? 'us' : 'i'}${wager ? ' · wager' : ''}`) : null),
+        h('div', { class: 'verdict ' + (correct ? 'ok' : 'no') }, icon(correct ? 'laurel' : 'shieldcrack', { size: 22, tone: correct ? 'laurel' : 'crimson' }), correct ? 'The line holds' : 'The line breaks', res && res.xp ? h('span', { class: 'xp-gain' }, icon('coin', { size: 16, tone: 'gold' }), `+${res.xp} XP`) : null, dn ? h('span', { class: 'dn-gain ' + (dn > 0 ? 'win' : 'loss') }, `${payText(dn)} denari${Math.abs(dn) === 1 ? 'us' : 'i'}${wager ? ' · wager' : ''}`) : null),
         h('p', { class: 'explanation' }, mathText(q.explanation)),
         h('p', { class: 'small muted' }, 'Stronghold: ', h('b', null, c.term), ' · now ', MASTERY_LABELS[masteryLevel(app.state.concepts[q.concept])]),
         scroll ? scroll.btn : null,
@@ -539,7 +540,7 @@ function numericFeedback(app, q, entry, correct, res, { typed, diag, dn = 0, ste
   const scroll = correct ? null : scrollOffer(app, q.concept);
   return h('div', { class: 'feedback ' + (correct ? 'ok' : 'no') },
     h('div', { class: 'feedback-main' },
-      h('div', { class: 'verdict ' + (correct ? 'ok' : 'no') }, icon(correct ? 'laurel' : 'shieldcrack', { size: 22, tone: correct ? 'laurel' : 'crimson' }), verdictText, res && res.xp ? h('span', { class: 'xp-gain' }, icon('coin', { size: 16, tone: 'gold' }), `+${res.xp} XP`) : null, dn ? h('span', { class: 'dn-gain win' }, `+${dn} denari${dn === 1 ? 'us' : 'i'}`) : null),
+      h('div', { class: 'verdict ' + (correct ? 'ok' : 'no') }, icon(correct ? 'laurel' : 'shieldcrack', { size: 22, tone: correct ? 'laurel' : 'crimson' }), verdictText, res && res.xp ? h('span', { class: 'xp-gain' }, icon('coin', { size: 16, tone: 'gold' }), `+${res.xp} XP`) : null, dn ? h('span', { class: 'dn-gain win' }, `${payText(dn)} denari${dn === 1 ? 'us' : 'i'}`) : null),
       h('div', { class: 'num-compare' }, h('span', { class: 'num-you' + (correct ? ' ok' : ' no') }, 'You: ', h('b', null, fmtNum(typed, q.unit))), h('span', { class: 'num-right' }, 'Answer: ', h('b', null, fmtNum(q.answer, q.unit)), h('span', { class: 'tiny muted' }, ` (${tolText(q.tolerance, q.unit)})`))),
       diag ? h('div', { class: 'diagnosis' }, icon('target', { size: 16, tone: 'crimson' }), h('div', null, h('b', null, mathText(diag.label)), h('div', { class: 'small' }, mathText(diag.explain)))) : null,
       h('div', { class: 'worked' }, h('div', { class: 'eyebrow' }, icon('scroll', { size: 14, tone: 'gold' }), 'Worked solution'), h('ol', { class: 'worked-lines' }, (q.solution || [q.explanation]).map(line => h('li', null, mathText(line))))),

@@ -101,6 +101,19 @@ function metal(ctx, dest, { t0 = ctx.currentTime, base = 900, gain = 0.18, decay
   ratios.forEach((rt, i) => tone(ctx, dest, { f: base * rt, type: i % 2 ? 'triangle' : 'sine', t0, a: 0.002, d: decay * (1 - i * 0.12), r: 0.05, gain: gain / (i + 1.5), sus: 0.05 }));
   noise(ctx, dest, { t0, a: 0.002, d: 0.04, r: 0.02, gain: gain * 0.9, type: 'highpass', f: 3000 });
 }
+let HORN = null; // V3 Phase 3: the equipped horn ({ osc, base, voices, percussive }), or null for the standard cornu
+/** Change what the battle horn plays (app/world.js). Cosmetic: nothing else reads it. */
+export function setHorn(spec) { HORN = spec && spec.base ? spec : null; }
+function hornCall(ctx, dest, { osc = 'sawtooth', base = 196, voices = 2, percussive = false }) {
+  const steps = [0, 7, 12, 16, 19, 24].slice(0, Math.max(1, Math.min(5, voices)) + 1); let t = ctx.currentTime;
+  for (const st of steps) {
+    const f = base * Math.pow(2, st / 12);
+    if (percussive) tone(ctx, dest, { f: base * (st % 12 ? 1.5 : 1), type: 'triangle', t0: t, a: 0.005, d: 0.09, s: 0.02, r: 0.08, gain: 0.2, sus: 0.2, lp: [300, 900] });
+    else [0, 7].forEach(dt => tone(ctx, dest, { f, type: osc, t0: t, a: 0.02, d: 0.16, s: 0.13, r: 0.12, gain: 0.055, sus: 0.7, detune: dt, lp: [900, 3200] }));
+    t += percussive ? 0.16 : 0.24;
+  }
+  return t + 0.3;
+}
 function brass(ctx, dest, notes, { t0 = ctx.currentTime, dur = 0.22, gap = 0.16, gain = 0.16 } = {}) {
   let t = t0;
   for (const n of notes) {
@@ -142,7 +155,7 @@ const SFX = {
   ballista: (c, d) => { tone(c, d, { f: 90, f2: 40, type: 'triangle', a: 0.002, d: 0.12, r: 0.1, gain: 0.3, sus: 0.1 }); whoosh(c, d, { t0: c.currentTime + 0.05, dur: 0.5, f: 200, f2: 1800, gain: 0.14 }); },
   crumble: (c, d) => { for (let i = 0; i < 8; i++) { const tt = c.currentTime + i * 0.06 + Math.random() * 0.05; drum(c, d, { t0: tt, f: 70 + Math.random() * 60, gain: 0.14 }); noise(c, d, { t0: tt, a: 0.002, d: 0.08, r: 0.1, gain: 0.08, type: 'lowpass', f: 900 }); } },
   gate: (c, d) => { noise(c, d, { a: 0.002, d: 0.08, r: 0.1, gain: 0.25, type: 'lowpass', f: 1500 }); drum(c, d, { f: 60, gain: 0.4 }); crackle(c, d, { t0: c.currentTime + 0.05, dur: 0.5, gain: 0.12 }); metal(c, d, { t0: c.currentTime + 0.1, base: 380, gain: 0.08, decay: 0.5 }); },
-  horn: (c, d) => brass(c, d, [60, 67, 72], { dur: 0.32, gap: 0.26, gain: 0.14 }),
+  horn: (c, d) => HORN ? hornCall(c, d, HORN) : brass(c, d, [60, 67, 72], { dur: 0.32, gap: 0.26, gain: 0.14 }),
   fanfare: (c, d) => { brass(c, d, [60, 64, 67, 72, 72, 74, 76], { dur: 0.2, gap: 0.17, gain: 0.13 }); drum(c, d, { t0: c.currentTime + 1.2, f: 100, gain: 0.3 }); },
   coin: (c, d) => coinSfx(c, d, c.currentTime, 2),
   coins: (c, d) => coinSfx(c, d, c.currentTime, 6),

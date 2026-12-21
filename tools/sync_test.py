@@ -14,9 +14,12 @@ def check(name, ok, detail=""):
     results.append(ok); print(("PASS " if ok else "FAIL ") + name + (" — " + str(detail) if detail else ""))
 
 def drill(page, n):
-    page.goto(BASE + "#/drill", wait_until="load"); page.wait_for_timeout(250); page.click("text=March out"); page.wait_for_selector(".qcard", timeout=15000)
+    page.goto(BASE + "#/drill", wait_until="load"); page.wait_for_timeout(250); x0 = page.evaluate("window.__app.xp()"); page.click("text=March out"); page.wait_for_selector(".qcard", timeout=15000)
     for _ in range(n):
         page.wait_for_selector(".option:not([disabled])", timeout=8000); page.keyboard.press("1"); page.wait_for_timeout(150); page.keyboard.press("Enter"); page.wait_for_timeout(150)
+    for _ in range(24):   # a blind key can miss every time: go on until the XP has moved
+        if page.evaluate("window.__app.xp()") > x0 or not page.locator(".option:not([disabled])").count(): break
+        page.keyboard.press("1"); page.wait_for_timeout(150); page.keyboard.press("Enter"); page.wait_for_timeout(250)
     page.evaluate("window.__app.store.flush()")
 
 name = test_name("sync"); legacy_name = test_name("legacy"); errors = []
@@ -39,7 +42,9 @@ try:
         check("device B: XP grew and saved", xb > xa1 and cloud_profile(name)["total_xp"] == xb, (xa1, xb))
         # device A goes offline, keeps studying, comes back: both devices' work must survive
         A.set_offline(True)
-        drill(a, 6); a.wait_for_timeout(2500)
+        drill(a, 6)
+        try: a.wait_for_function("() => window.__app.syncer.status === 'offline'", timeout=10000)
+        except Exception: pass
         st = a.evaluate("window.__app.syncer.status"); dirty = a.evaluate("window.__app.syncer.hasDirty()")
         check("device A offline: status offline, work queued", st == "offline" and dirty, (st, dirty))
         xa_off = a.evaluate("window.__app.xp()")
@@ -69,13 +74,19 @@ try:
         c.reload(wait_until="load"); c.wait_for_selector(".login-legacy", timeout=15000)
         check("legacy save is offered at the gate", c.locator(".login-legacy .li").count() == 1 and "777 XP" in c.locator(".login-legacy").inner_text())
         c.click("text=Bring this progress into a profile"); c.fill(".login input[type=text]", legacy_name); c.click("text=Create profile"); c.wait_for_selector(HALL, timeout=30000); c.wait_for_timeout(600)
+        coins = c.evaluate("async () => { const [r, e, f, l] = await Promise.all([import('./app/ranks.js'), import('./app/economy.js'), import('./app/flags.js'), import('./app/laurels.js')]); return f.flag('wallet') ? 50 + [...e.rankEntries('x', 1, r.rankForXp(777).number), ...l.honourProofs('x', window.__app.store.courses)].filter(x => x.currency === 'denarii').reduce((a, x) => a + x.delta, 0) : 50; }")
+        try: c.wait_for_function("n => window.__app.profile.coins === n", arg=coins, timeout=15000)
+        except Exception: pass
         got = c.evaluate("() => { const a = window.__app; const s = a.store.courseState('mark201'); return [a.xp(), !!s.concepts['mark201-c07-product'], !!s.campaign.topics['mark201-t07-1'], a.profile.coins, (a.profile.cosmetics.owned || []).includes('crest:gold'), a.profile.cosmetics.equipped && a.profile.cosmetics.equipped.crest, !!localStorage.getItem('mark201.state.v1.pLegacy'), Object.keys(s.concepts).every(k => k.startsWith('mark201-'))]; }")
-        check("claimed legacy save: XP, prefixed ids, coins and gear carried; old keys kept", got == [777, True, True, 50, True, "gold", True, True], got)
+        check("claimed legacy save: XP, prefixed ids, coins and gear carried; old keys kept", got == [777, True, True, coins, True, "gold", True, True], (coins, got))
         to_camp(c, BASE); c.wait_for_timeout(300)
         check("claimed profile's camp shows the legacy XP in the header", "777" in c.locator(XP_SHOWN).first.inner_text())
         wait_saved(c, 20000)
         cpl = cloud_profile(legacy_name)
-        check("claimed progress reached the cloud", cpl is not None and cpl["total_xp"] == 777 and cpl["coins"] == 50, cpl and (cpl["total_xp"], cpl["coins"]))
+        for _ in range(20):
+            if cpl is not None and cpl["coins"] == coins: break
+            c.wait_for_timeout(500); cpl = cloud_profile(legacy_name)
+        check("claimed progress reached the cloud", cpl is not None and cpl["total_xp"] == 777 and cpl["coins"] == coins, cpl and (cpl["total_xp"], cpl["coins"], coins))
         # phone width: gate and Forum have no horizontal overflow
         M = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2); m = M.new_page()
         m.on("pageerror", lambda e: errors.append("M " + str(e)))

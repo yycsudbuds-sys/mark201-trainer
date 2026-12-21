@@ -156,11 +156,11 @@ try:
         check("exam setup offers the real paper: 36 questions, 2 hours", "36 q" in eb and "final exam simulation" in eb and "2 hours" in eb)
         papers = pg.evaluate("""async () => { const { buildExam } = await import('./app/engine.js'); const a = window.__app; const out = [];
           for (let k = 0; k < 6; k++) { const qs = buildExam(a.content, { questions: {}, concepts: {} }, { n: 36, format: a.pack.exam.format }); const by = {}; let typed = 0;
-            for (const q of qs) { const ch = a.conceptOf(q.concept).chapter.chapter; by[ch] = (by[ch] || 0) + 1; if (q.type === 'numeric' || q.type === 'multistep' || q.type === 'gen') typed++; }
+            for (const q of qs) { const ch = a.conceptOf(q.concept).chapter.chapter; by[ch] = (by[ch] || 0) + 1; if (q.type === 'numeric' || q.type === 'multistep') typed++; if (q.type === 'gen') by.gen = (by.gen || 0) + 1; }
             out.push({ n: qs.length, uniq: new Set(qs.map(q => q.id)).size, by, typed }); } return out; }""")
-        def part(by, chs): return sum(v for k, v in by.items() if int(k) in chs)
-        ok = all(p_["n"] == 36 and p_["uniq"] == 36 and 20 <= part(p_["by"], FINAL) <= 23 and 6 <= part(p_["by"], MID2) <= 9 and 5 <= part(p_["by"], MID1) <= 9 and 9 <= p_["typed"] <= 14 for p_ in papers)
-        check("a 36-question paper is 60% final part, 20% each midterm, about eleven typed", ok, [(part(p_["by"], MID1), part(p_["by"], MID2), part(p_["by"], FINAL), p_["typed"]) for p_ in papers])
+        def part(by, chs): return sum(v for k, v in by.items() if k != "gen" and int(k) in chs)
+        ok = all(p_["n"] == 36 and p_["uniq"] == 36 and 20 <= part(p_["by"], FINAL) <= 23 and 6 <= part(p_["by"], MID2) <= 9 and 5 <= part(p_["by"], MID1) <= 9 and p_["typed"] == 11 and p_["by"].get("gen", 0) <= 9 for p_ in papers)
+        check("a 36-question paper is 60% final part, 20% each midterm, with eleven typed boxes (generator questions among the other 25 add a few more)", ok, [(part(p_["by"], MID1), part(p_["by"], MID2), part(p_["by"], FINAL), p_["typed"], p_["by"].get("gen", 0)) for p_ in papers])
         pg.click("text=Give battle"); pg.wait_for_selector(".qcard", timeout=15000); pg.wait_for_timeout(400); shot(pg, "ff9_exam")
         check("the simulation starts clean (no wager, no feedback)", pg.locator(".qcard").count() == 1 and pg.locator(".wager, .feedback").count() == 0)
         # ---- phone width: the camp panel and a typed question fit

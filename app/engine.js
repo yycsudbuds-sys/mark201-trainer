@@ -11,6 +11,9 @@ export const BOX_INTERVALS_MIN = [0, 10, 60, 240, 720, 2160];
 export const SESSION_GAP_MIN = 45;
 export const PURSUIT_NEED = 3;
 
+import { flag } from './flags.js';
+import { rankForXp } from './ranks.js';
+
 export const LEVELS = [
   { xp: 0, title: 'Tiro' },
   { xp: 300, title: 'Miles' },
@@ -26,6 +29,7 @@ export const LEVELS = [
 ];
 
 export function levelForXp(xp) {
+  if (flag('ranks30')) return rankForXp(xp);   // V3 Phase 3: thirty ranks, then Triumphs (app/ranks.js). Same shape, more detail.
   let idx = 0;
   for (let i = 0; i < LEVELS.length; i++) if (xp >= LEVELS[i].xp) idx = i;
   const cur = LEVELS[idx];

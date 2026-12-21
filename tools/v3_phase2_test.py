@@ -111,12 +111,16 @@ try:
         check("the profile's places downloaded no course data and no formula library", pg.evaluate(heavy) == [], str(pg.evaluate(heavy)))
         check("Duels and the Empire say plainly that they open later", all(pg.evaluate("k => { location.hash = '#/' + k; return new Promise(r => setTimeout(() => r(/later update/i.test(document.querySelector('.v-place').textContent) && !document.querySelector('.v-place input, .v-place .shop-item')), 500)); }", k) for k in ("duels", "empire")))
         # the Shop: buying spends denarii once, equips the item and moves the purse
-        pg.evaluate("location.hash = '#/shop'"); pg.wait_for_selector(".v-place[data-place=shop] .shop-item", timeout=15000)
-        pg.evaluate("async () => { const c = await import('./app/cosmetic.js'); c.addDenarii(200 - c.getDenarii(), 'test'); }"); pg.evaluate("location.hash = '#/rankings'"); pg.wait_for_timeout(300); pg.evaluate("location.hash = '#/shop'"); pg.wait_for_selector(".v-place[data-place=shop] .shop-item", timeout=15000); pg.wait_for_timeout(400)
-        item = pg.locator(".shop-item:not(.owned)").first; price = int("".join(ch for ch in item.locator(".shop-price").inner_text() if ch.isdigit())); item.click(); pg.wait_for_timeout(600)
-        after = pg.evaluate("async () => { const c = await import('./app/cosmetic.js'); return { den: c.getDenarii(), owned: (c.getCosmetic().owned || []).length, purse: document.querySelector('.v-place-top [data-vden] b').textContent.replace(/\\D/g, ''), on: document.querySelectorAll('.shop-item.on').length }; }")
-        check("Shop: a purchase spends the price once, equips the item and the purse follows", after["den"] == 200 - price and after["owned"] == 1 and after["purse"] == str(200 - price), f"price {price}: {after}")
-        check("Shop: the Quartermaster answers the purchase", "quartermaster" in pg.locator(".v-place .v-cast").inner_text().lower() and pg.evaluate("document.querySelector('.v-place .v-cast').dataset.said") == "bought")
+        if pg.evaluate("import('./app/flags.js').then(m => m.flag('mercatus'))"):   # Phase 3: the Mercatus stands here; buying and wearing are checked in tools/v3_phase3_test.py
+            pg.evaluate("location.hash = '#/shop'"); pg.wait_for_selector(".v-place[data-place=shop] .mx-item", timeout=15000); pg.wait_for_timeout(400)
+            check("Shop: the Mercatus stands in the Shop place with the Quartermaster and the purse", "quartermaster" in pg.locator(".v-place .v-cast").inner_text().lower() and pg.locator(".v-place [data-vden]").count() >= 1 and pg.locator(".mx-chips [data-slot]").count() == 20)
+        else:
+            pg.evaluate("location.hash = '#/shop'"); pg.wait_for_selector(".v-place[data-place=shop] .shop-item", timeout=15000)
+            pg.evaluate("async () => { const c = await import('./app/cosmetic.js'); c.addDenarii(200 - c.getDenarii(), 'test'); }"); pg.evaluate("location.hash = '#/rankings'"); pg.wait_for_timeout(300); pg.evaluate("location.hash = '#/shop'"); pg.wait_for_selector(".v-place[data-place=shop] .shop-item", timeout=15000); pg.wait_for_timeout(400)
+            item = pg.locator(".shop-item:not(.owned)").first; price = int("".join(ch for ch in item.locator(".shop-price").inner_text() if ch.isdigit())); item.click(); pg.wait_for_timeout(600)
+            after = pg.evaluate("async () => { const c = await import('./app/cosmetic.js'); return { den: c.getDenarii(), owned: (c.getCosmetic().owned || []).length, purse: document.querySelector('.v-place-top [data-vden] b').textContent.replace(/\\D/g, ''), on: document.querySelectorAll('.shop-item.on').length }; }")
+            check("Shop: a purchase spends the price once, equips the item and the purse follows", after["den"] == 200 - price and after["owned"] == 1 and after["purse"] == str(200 - price), f"price {price}: {after}")
+            check("Shop: the Quartermaster answers the purchase", "quartermaster" in pg.locator(".v-place .v-cast").inner_text().lower() and pg.evaluate("document.querySelector('.v-place .v-cast').dataset.said") == "bought")
         # Rankings: the rolls, a public record, and the way back
         pg.evaluate("location.hash = '#/rankings'"); pg.wait_for_selector(".v-place[data-place=rankings] .board-row, .v-place[data-place=rankings] .board-body .empty", timeout=20000); pg.wait_for_timeout(500)
         check("Rankings: the rolls list players and hide test profiles", pg.locator(".board-row").count() >= 1 and "zztest" not in pg.locator(".board-body").inner_text().lower())

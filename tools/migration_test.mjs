@@ -65,6 +65,22 @@ const { Store, mergeProfile, mergeCourseState, migrate, migrateProfile } = await
 const { Syncer, rowToProfile, profileToRow } = await import('../app/sync.js');
 const { enterProfile } = await import('../app/account.js');
 const { levelForXp } = await import('../app/engine.js');
+const { flag } = await import('../app/flags.js');
+const { Wallet } = await import('../app/wallet.js');
+const { rankForXp } = await import('../app/ranks.js');
+const { rankEntries } = await import('../app/economy.js');
+const { honourProofs } = await import('../app/laurels.js');
+const WALLET = flag('wallet');   // V3 Phase 3: the purse lives in the server ledger; profiles.coins is only its mirror
+/** A wallet server for one player that follows docs/sql/v3_phase3_wallet.sql: opening balance = the coins in the
+ *  profile row, an old client's total is credited only above the highest total ever seen, keys pay once. */
+function walletServer(coins) {
+  const w = { denarii: coins, laurels: 0, seen: coins }; const keys = new Set();
+  return { w, keys, async rpc(name, body) {
+    if (name === 'wallet_sync') { const top = Math.max(w.seen, body.p_local_coins || 0); if (top > w.seen) { w.denarii += top - w.seen; w.seen = top; } }
+    else for (const e of body.p_entries) { if (!e.delta || keys.has(e.idem_key)) continue; if (e.delta < 0 && w[e.currency] + e.delta < 0) { const err = new Error('insufficient funds'); err.status = 400; throw err; } w[e.currency] += e.delta; keys.add(e.idem_key); }
+    w.seen = Math.max(w.seen, w.denarii); return { balances: { denarii: w.denarii, laurels: w.laurels } };
+  } };
+}
 const contents = await loadContents();
 
 let fails = 0; let checks = 0;
@@ -112,7 +128,8 @@ for (const [key, was] of real) {
   if (wp) {
     ok(wp.row.id === was.id && wp.row.username_key === key, `${name}: written row keeps id and name key`, [wp.row.id, wp.row.username_key]);
     ok(wp.row.total_xp === was.totalXp, `${name}: written total_xp`, [was.totalXp, wp.row.total_xp]);
-    ok(wp.row.coins === was.coins, `${name}: written coins`, [was.coins, wp.row.coins]);
+    if (WALLET) ok(!('coins' in wp.row), `${name}: the client no longer writes coins (the ledger owns them)`, wp.row.coins);
+    else ok(wp.row.coins === was.coins, `${name}: written coins`, [was.coins, wp.row.coins]);
     ok(was.owned.every(x => (wp.row.cosmetics.owned || []).includes(x)), `${name}: written owned items`, wp.row.cosmetics.owned);
     ok(JSON.stringify(Object.fromEntries(Object.entries(wp.row.cosmetics.equipped || {}).sort())) === JSON.stringify(was.equipped), `${name}: written equipped gear`, wp.row.cosmetics.equipped);
     ok(Number.isInteger(wp.row.level) && wp.row.level >= 1, `${name}: written level is a positive integer`, wp.row.level);
@@ -150,7 +167,19 @@ for (const [key, was] of real) {
   const merged = storeBaseline(store);
   const loss = compareBaseline(was, merged);
   ok(loss.length === 0, `${name} D (stale device + cloud): nothing lost`, loss);
-  ok(merged.coins >= was.coins, `${name} D: coins not reduced by the stale copy`, [was.coins, merged.coins]);
+  if (!WALLET) ok(merged.coins >= was.coins, `${name} D: coins not reduced by the stale copy`, [was.coins, merged.coins]);
+  else {
+    // the stale number stays on the device: no row it writes carries coins, and the purse, once it has spoken to the
+    // server, shows the server's balance (opening balance = the coins the player had, plus the Reform's rank rewards)
+    const n0 = cloud.writes.length; store.flush(); await syncer.flushNow();
+    ok(cloud.writes.slice(n0).filter(w => w.table === 'profiles').every(w => !('coins' in w.row)), `${name} D: the stale coins are never written to the server`);
+    const srv = walletServer(was.coins); let box = null;
+    const wal = new Wallet(was.id, { load: () => box, save: w => { box = structuredClone(w); }, rpc: (n, b) => srv.rpc(n, b), online: () => true, onChange: () => {} }, store.profile.coins);
+    ok(await wal.sync() !== false && wal.balance('denarii') === was.coins, `${name} D: the purse shows the server balance, not the stale copy`, [was.coins, wal.balance('denarii'), store.profile.coins]);
+    const due = [...rankEntries(was.id, 1, rankForXp(was.totalXp).number), ...honourProofs(was.id, store.courses)]; const pay = due.filter(e => e.currency === 'denarii').reduce((a, e) => a + e.delta, 0);
+    await wal.grant(due); await wal.flush(); await wal.grant(due); await wal.flush();
+    ok(wal.balance('denarii') === was.coins + pay && srv.w.denarii === was.coins + pay, `${name} D: the Reform pays every passed rank and every honour held once (+${pay})`, [was.coins, pay, wal.balance('denarii'), srv.w.denarii]);
+  }
   // merging is symmetric and idempotent for the guarded numbers
   for (const [cid, st] of Object.entries(raw)) {
     const m1 = mergeCourseState(staleStates[cid], st); const m2 = mergeCourseState(st, staleStates[cid]); const m3 = mergeCourseState(m1, st);

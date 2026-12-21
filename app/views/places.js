@@ -8,6 +8,11 @@ import { shopView, SHOP } from '../shop.js';
 import { getCosmetic } from '../cosmetic.js';
 import { castSays } from '../cast.js';
 import { leaderboardCard, renderProfile } from './dash.js';
+import { flag } from '../flags.js';
+import { laurelCount } from '../rankui.js';
+import { mercatusView } from './mercatus.js';
+import { cheapest } from '../market.js';
+import { dayKey } from '../store.js';
 
 const fmtInt = n => Number(n || 0).toLocaleString('en-CA');
 export const PLACES = [
@@ -27,6 +32,8 @@ export function placesDock(current = 'atrium') {
     PLACES.map(p => item(p.key, p.ico, p.label, p.latin, p.soon)));
 }
 
+/** The purse in a place's header: denarii, and laurels once the wallet is open. */
+function purseEl(app) { const den = h('span', { class: 'v-count', title: 'Denarii: earned by studying, spent in the shop', dataset: { vden: '1' } }, icon('coin', { size: 18, tone: 'gold' }), h('b', { class: 'v-num' }, fmtInt(getDenarii())), h('span', null, 'denarii')); return flag('wallet') ? h('span', { class: 'v-purses' }, den, laurelCount(app)) : den; }
 function said(el, key) { if (el) el.dataset.said = key; return el; }
 /** The frame every place shares. `body` is the place's own content. */
 function place(app, { key, title, latin, cast, says, body, purse = true }) {
@@ -34,13 +41,24 @@ function place(app, { key, title, latin, cast, says, body, purse = true }) {
     h('header', { class: 'v-place-top' },
       h('a', { class: 'v-btn sm v-gate', href: '#/atrium', title: 'Back to the Atrium' }, icon('gate', { size: 16, tone: 'mono' }), h('span', null, 'Atrium')),
       h('div', { class: 'v-place-title v-marble' }, h('span', { class: 'v-eyebrow' }, latin), h('h1', null, title)),
-      purse ? h('span', { class: 'v-count', title: 'Denarii: earned by studying, spent in the shop', dataset: { vden: '1' } }, icon('coin', { size: 18, tone: 'gold' }), h('b', { class: 'v-num' }, fmtInt(getDenarii())), h('span', null, 'denarii')) : h('span')),
+      purse ? purseEl(app) : h('span')),
     cast ? said(castSays(cast, says, { size: 76, cls: 'v-plate v-marble' }), says) : null,
     h('div', { class: 'v-place-body' }, body),
     placesDock(key));
 }
 
-export const Shop = { render(app) {
+/** V3 Phase 3: the Quartermaster's stall. #/shop/<slot> opens on a shelf. */
+function mercatusPlace(app, params) {
+  let el = null;
+  const say = key => { const old = el && el.querySelector('.v-place > .v-cast'); if (old) old.replaceWith(said(castSays('quartermaster', key, { size: 76, cls: 'v-plate v-marble' }), key)); };
+  const low = cheapest(getCosmetic(), dayKey(Date.now()));
+  const purse = app.wallet ? app.wallet.balance('denarii') : getDenarii();
+  el = place(app, { key: 'shop', title: 'The Shop', latin: 'Mercatus', cast: 'quartermaster', says: purse < low && low !== Infinity ? 'poor' : 'open', body: mercatusView(app, { slot: params && params[0], onSay: say }), purse: false });
+  return el;
+}
+
+export const Shop = { render(app, params) {
+  if (flag('mercatus')) return mercatusPlace(app, params);
   const owned = new Set(getCosmetic().owned || []);
   const cheapest = Math.min(...SHOP.flatMap(g => g.items.filter(([id, , price]) => price > 0 && !owned.has(`${g.cat}:${id}`)).map(i => i[2])), Infinity);
   const el = place(app, { key: 'shop', title: 'The Shop', latin: 'Mercatus', cast: 'quartermaster', says: getDenarii() < cheapest && cheapest !== Infinity ? 'poor' : 'open', body: shopView(app) });

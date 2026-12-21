@@ -252,7 +252,7 @@ export function ceremony(app, level) {
       h('div', { class: 'briefing' },
         h('div', { class: 'brief-name' }, icon('galea', { size: 18, tone: 'gold' }), LEGATUS, h('span', { class: 'muted' }, '· Promotion')),
         h('div', { class: 'brief-text' }, `${app.state.name}. By the Senate's decree and the legion's acclaim, you are raised to `, h('b', null, level.title), `. Wear this phalera on your cuirass. The next rank is earned the same way: hold your ground, answer true.`),
-        h('div', { class: 'brief-actions' }, h('div', { class: 'row wrap' }, h('span', { class: 'brief-step' }, `Rank ${LEVELS_INDEX(level) + 1} of ${LEVELS.length}`)), h('div', { class: 'row' }, go))));
+        h('div', { class: 'brief-actions' }, h('div', { class: 'row wrap' }, h('span', { class: 'brief-step' }, (level.rank ? `Rank ${level.rank} of 30` : `Rank ${LEVELS_INDEX(level) + 1} of ${LEVELS.length}`))), h('div', { class: 'row' }, go))));
     overlay.appendChild(tent);
     document.body.appendChild(overlay);
     requestAnimationFrame(() => { overlay.classList.add('show'); setTimeout(() => cuirass.classList.add('pinned'), 700); });

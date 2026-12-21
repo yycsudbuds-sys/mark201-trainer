@@ -6,6 +6,11 @@ import { flag, allFlags } from './flags.js';
 import { watchVersion } from './version.js';
 import { v3, applyLook, readLookParam } from './look.js';
 import { renderHud, bumpDenarii } from './hud.js';
+import { Purse } from './purse.js';
+import { bindPurse, getCosmetic as cosmeticsNow } from './cosmetic.js';
+import { stepTitle } from './ranks.js';
+import { loadout } from './catalogue.js';
+import { dressWorld, undressWorld } from './world.js';
 import { COURSES, courseMeta, loadPack, packIfLoaded } from './courses/index.js';
 import { recordAttempt, levelForXp, readiness, dueCount, LEVELS, masteryLevel } from './engine.js';
 import { h, clear, toast, confetti, bar } from './ui.js';
@@ -143,9 +148,10 @@ const app = {
     }
     const lvBefore = levelForXp(this.xp() - res.xp).index;
     const lvAfter = levelForXp(this.xp()).index;
-    if (lvAfter > lvBefore) { toast(`Promotion! You are now ${LEVEL_TITLE(lvAfter)}`, 'xp', 3200); this.confetti({ count: 80 }); this.sound('fanfare'); if (this.state.settings.briefings !== false) setTimeout(() => (v3() ? import('./ceremony.js').then(m => m.rankUp(this, LEVELS[lvAfter])) : import('./cutscene.js').then(m => m.ceremony(this, LEVELS[lvAfter]))).catch(() => { /* a ceremony is a nicety */ }), 900); }
+    if (lvAfter > lvBefore) { toast(`Promotion! You are now ${LEVEL_TITLE(lvAfter)}`, 'xp', 3200); this.confetti({ count: 80 }); this.sound('fanfare'); if (this.state.settings.briefings !== false) setTimeout(() => (v3() ? import('./ceremony.js').then(m => m.rankUp(this, LEVEL_OBJ(lvAfter))) : import('./cutscene.js').then(m => m.ceremony(this, LEVEL_OBJ(lvAfter)))).catch(() => { /* a ceremony is a nicety */ }), 900); }
     const unlocked = checkAchievements(this);
     for (const a of unlocked) { toast(`Honour earned: ${a.title}`, 'xp', 3000); }
+    if (this.wallet) this.wallet.claimSoon();
     this.store.save();
     renderHeader();
     return res;
@@ -161,11 +167,40 @@ const app = {
     if (after > before) { toast(`Promotion! You are now ${LEVEL_TITLE(after)}`, 'xp', 3200); this.sound('fanfare'); }
     const unlocked = checkAchievements(this);
     for (const a of unlocked) toast(`Honour earned: ${a.title}`, 'xp', 3000);
+    if (this.wallet) this.wallet.claimSoon();
     this.store.save();
     renderHeader();
   },
 };
-const LEVEL_TITLE = i => (LEVELS[i] || LEVELS[LEVELS.length - 1]).title;
+const LEVEL_TITLE = i => flag('ranks30') ? stepTitle(i + 1) : (LEVELS[i] || LEVELS[LEVELS.length - 1]).title;
+const LEVEL_OBJ = i => flag('ranks30') ? levelForXp(app.xp()) : LEVELS[i];
+
+// ---- the purse (V3 Phase 3): open with the profile, closed at logout
+function closePurse() { undressWorld(); if (app.wallet) { try { app.wallet.close(); } catch { /* closing must not block a logout */ } } app.wallet = null; bindPurse(null); }
+function openPurse() {
+  closePurse();
+  if (!flag('wallet') || !app.profile) return;
+  app.wallet = new Purse(app); bindPurse(app.wallet);
+}
+let reformOpen = false;
+/** After login and the first pull: dress the world, settle the purse with the server, then the Reform if it is due. */
+async function greet() {
+  if (!app.profile) return;
+  if (flag('mercatus')) dressWorld(loadout(cosmeticsNow()));
+  const w = app.wallet; if (!w) return;
+  try { await w.sync(); } catch { /* offline: the purse works from what it has */ }
+  if (app.wallet !== w || !app.profile) return;
+  offerReform();
+}
+function offerReform() {
+  const w = app.wallet; if (!w || reformOpen || !app.profile) return;
+  const due = w.reformDue(); if (!due) return;
+  if (due.now.number < 2) { w.reformSeen(due.xp); return; }   // a recruit has nothing to be told
+  if (!isCalmRoute() || document.querySelector('.v-cer, .v-entry')) return;   // asked again on the next route change
+  reformOpen = true; let shown = false;
+  import('./reform.js').then(m => { shown = true; return m.reformCeremony(app, due); }).catch(err => { console.error(err); })
+    .then(() => { reformOpen = false; if (shown && app.wallet === w) { w.reformSeen(due.xp); renderHeader(); if (isCalmRoute()) route(); } });
+}
 window.__app = app; // handy for debugging in the console
 
 // ---------- shell ----------
@@ -334,6 +369,7 @@ function showLogin() {
 
 /** A profile is open: pick its last course, build the shell and go to the Forum (or the deep link). */
 async function enter({ pull }) {
+  openPurse();
   const remembered = app.profile.lastCourse || (safeGet(DEVICE_KEY) || {}).lastCourse || 'mark201';
   const want = courseMeta(remembered)?.ready ? remembered : 'mark201';
   // V3: the Atrium needs the profile and each course's saved state, never a pack. The pack of the course you last
@@ -346,7 +382,8 @@ async function enter({ pull }) {
   const hall = v3() ? '#/atrium' : '#/dash';
   if (!location.hash || !ROUTES[key] || (!pull && key !== 'dash' && key !== 'atrium')) { if (location.hash === hall) route(); else location.hash = hall; }
   else route();
-  if (pull && app.syncer) app.syncer.pull().then(changed => { if (changed && app.profile) { applySettings(); renderHeader(); if (isCalmRoute()) route(); } });
+  const settled = pull && app.syncer ? app.syncer.pull().then(changed => { if (changed && app.profile) { applySettings(); renderHeader(); if (isCalmRoute()) route(); } }) : Promise.resolve();
+  settled.catch(() => { /* offline */ }).then(greet);
 }
 
 function boot() {
@@ -356,10 +393,16 @@ function boot() {
   app.syncer = new Syncer(app.store, { derive: (courseId, state) => { const pack = packIfLoaded(courseId); if (!pack) return null; const r = readiness(pack.content, state); let mastered = 0; for (const ch of pack.content.chapters) for (const c of ch.concepts) if (masteryLevel(state.concepts[c.id]) >= 4) mastered++; return { readiness: Math.round(r.score * 1000) / 1000, mastered, total: pack.content.stats.concepts }; } });
   app.syncer.on(renderSyncChips);
   app.store.on(type => {
-    if (type === 'logout') { showLogin(); return; }
+    if (type === 'logout') { closePurse(); showLogin(); return; }
     if (type === 'profile' && shell && app.pack) { applySettings(); renderHeader(); }
   });
   window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', () => setTimeout(offerReform, 600));
+  window.addEventListener('wallet', e => {   // the purse changed (an earning, a purchase, the server's word)
+    const b = e.detail.balances; const fmt = n => Number(n || 0).toLocaleString('en-CA');
+    if (e.detail.before !== b.denarii) { document.querySelectorAll('[data-denarii]').forEach(c => { c.lastChild.textContent = String(b.denarii); }); bumpDenarii(b.denarii); }
+    document.querySelectorAll('[data-vlaurel] b').forEach(x => { const t = fmt(b.laurels); if (x.textContent === t) return; x.textContent = t; const c = x.parentNode; c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); });
+  });
   window.addEventListener('denarii', e => { document.querySelectorAll('[data-denarii]').forEach(c => { c.lastChild.textContent = String(e.detail.after); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }); bumpDenarii(e.detail.after); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && app.state) { app.store.touchSession(); renderHeader(); } });
   window.addEventListener('beforeunload', () => { app.store.flush(); app.syncer && app.syncer.flushNow({ keepalive: true }); });

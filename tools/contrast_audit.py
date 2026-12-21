@@ -290,6 +290,22 @@ def run_states(A, pg, vp, theme, shared):
             goto(pg, "#/home", 600)
             pg.evaluate("() => { import('./app/ceremony.js').then(m => m.rankUp(window.__app, { title: 'Centurio' })); }"); pg.wait_for_selector(".v-cer.show", timeout=5000); pg.wait_for_timeout(2300)
             A.page(pg, L("rankup")); pg.keyboard.press("Enter"); pg.wait_for_timeout(600)
+        # V3 Phase 3: the Mercatus with a good on the stand, the title shelf, the ladder's ceremonies
+        for name, sel in (("shop_item", ".mx-grid .mx-item[data-state='sale']"), ("shop_titles", None), ("shop_legendary", ".mx-grid .mx-item[data-rarity='legendary']")):
+            if not A.wanted(L(name)) or not pg.evaluate("import('./app/flags.js').then(m => m.flag('mercatus'))"): continue
+            goto(pg, "#/shop", 900); pg.wait_for_selector(".v-place[data-place=shop] .mx", timeout=15000); pg.wait_for_timeout(400)
+            if name == "shop_titles": pg.locator(".mx-chips [data-slot='title']").click(); pg.wait_for_timeout(300); pg.locator(".mx-grid .mx-item[data-state='locked']").first.click()
+            else: pg.locator(sel).first.click()
+            pg.wait_for_timeout(500); A.page(pg, L(name))
+        if A.wanted(L("rankup30")) and pg.evaluate("import('./app/flags.js').then(m => m.flag('ranks30'))"):
+            goto(pg, "#/home", 600)
+            pg.evaluate("() => { Promise.all([import('./app/ranks.js'), import('./app/ceremony.js')]).then(([r, m]) => m.rankUp(window.__app, r.rankForXp(13500))); }"); pg.wait_for_selector(".v-cer.show", timeout=5000); pg.wait_for_timeout(2300)
+            A.page(pg, L("rankup30")); pg.keyboard.press("Enter"); pg.wait_for_timeout(600)
+        if A.wanted(L("reform")) and pg.evaluate("import('./app/flags.js').then(m => m.flag('ranks30'))"):
+            goto(pg, "#/atrium", 900); pg.wait_for_selector(".a-vex[data-status]", timeout=20000)
+            pg.evaluate("() => { Promise.all([import('./app/ranks.js'), import('./app/reform.js')]).then(([r, m]) => m.reformCeremony(window.__app, { xp: 50445, old: r.oldLevelForXp(50445), now: r.rankForXp(50445), steps: new Array(17).fill(0), denarii: 4250, tierLaurels: 15, honours: { count: 29, denarii: 580 }, proofLaurels: { mastered: 15, chapter: 3, simulation: 5 }, laurels: 38, oldTop: true })); }")
+            pg.wait_for_selector(".v-cer.show .v-rf", timeout=5000); pg.wait_for_timeout(2300)
+            A.page(pg, L("reform")); pg.keyboard.press("Enter"); pg.wait_for_timeout(600)
         if A.wanted(L("drill_result")):
             goto(pg, "#/drill", 500); pg.click("text=March out"); pg.wait_for_selector(".qcard, .intro-note", timeout=15000); pg.wait_for_timeout(300)
             for right in (True, False, False):

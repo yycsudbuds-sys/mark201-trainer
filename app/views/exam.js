@@ -1,4 +1,5 @@
 // Midterm simulator: timed, deferred feedback, exam-weighted; full debrief.
+import { triumphColours } from '../world.js';
 import { h, fmtTime, timeAgo } from '../ui.js';
 import { icon } from '../icons.js';
 import { mathText } from '../math.js';
@@ -58,7 +59,7 @@ function run(app, cfg) {
       const rec = { t: Date.now(), n: questions.length, answered: sum.answered, correct: sum.correct, score: sum.answered ? sum.correct / questions.length : 0, durationSec: sum.durationSec, byChapter, chapters: [...chapters].sort((a, b) => a - b), misses: sum.log.filter(l => !l.correct).map(l => l.qid), log: sum.log.map(l => ({ qid: l.qid, correct: l.correct, chosen: l.chosen, answer: l.answer })), reason };
       app.state.exams.push(rec); if (app.state.exams.length > 30) app.state.exams.shift();
       app.grantXp(100 + Math.round(rec.score * 200), 'simulation complete');
-      if (rec.score >= 0.9) app.confetti({ count: 200 });
+      if (rec.score >= 0.9) app.confetti({ count: 200, colors: triumphColours(undefined) });
       app.store.save();
       sessionStorage.setItem(`examresult.${app.course}`, JSON.stringify(rec));
       app.navigate('#/exam/result');
