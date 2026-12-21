@@ -268,7 +268,7 @@ every phase. Sections 1 to 9 above are history; where they disagree with this se
 |---|---|---|
 | 0 | Safety net: backups, version history, migration test, version gate, publishable key, test cleanup | shipped 2026-12-19, `APP_VERSION` 3 |
 | 1 | Fix what is broken (contrast, diagrams, maths, drill card switch, exam dates, favicon) | shipped 2026-12-19, `APP_VERSION` 4 (§10.6) |
-| 2 | Look, feel and structure | shipped 2026-12-20, `APP_VERSION` 5 (§10.7). The art in `app/art/` is still placeholder |
+| 2 | Look, feel and structure | shipped 2026-12-21, `APP_VERSION` 5, tag `v3-phase-2` (§10.7). The art in `app/art/` is still placeholder |
 | 3 to 8 | Progression and economy, question formats, rankings, duels, empire, handover | not started |
 
 ### 10.1 Rules that hold in every phase
