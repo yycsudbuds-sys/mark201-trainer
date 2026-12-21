@@ -4,6 +4,8 @@ import { Syncer, keyKind } from './sync.js';
 import { APP_VERSION } from './config.js';
 import { flag, allFlags } from './flags.js';
 import { watchVersion } from './version.js';
+import { v3, applyLook, readLookParam } from './look.js';
+import { renderHud, bumpDenarii } from './hud.js';
 import { COURSES, courseMeta, loadPack, packIfLoaded } from './courses/index.js';
 import { recordAttempt, levelForXp, readiness, dueCount, LEVELS, masteryLevel } from './engine.js';
 import { h, clear, toast, confetti, bar } from './ui.js';
@@ -17,6 +19,7 @@ import { brazier, clepsydra, legionaryAvatar } from './legion.js';
 import { ceremony } from './cutscene.js';
 import { loginScreen, brandSvg } from './views/login.js';
 import * as Dash from './views/dash.js';
+import * as Atrium from './views/atrium.js';
 import * as Home from './views/home.js';
 import * as Campaign from './views/campaign.js';
 import * as Drill from './views/drill.js';
@@ -27,7 +30,7 @@ import * as Progress from './views/progress.js';
 import * as Settings from './views/settings.js';
 
 const ROUTES = {
-  dash: Dash, legion: { render: Dash.renderProfile },
+  dash: Dash, atrium: Atrium, legion: { render: Dash.renderProfile },
   home: Home, campaign: Campaign, drill: Drill, exam: Exam, arcade: Arcade, learn: Learn, progress: Progress, settings: Settings,
 };
 const COURSE_ROUTES = new Set(['home', 'campaign', 'drill', 'exam', 'arcade', 'learn', 'progress', 'settings']);
@@ -142,17 +145,18 @@ function buildShell() {
   const title = app.pack ? app.pack.title : 'Imperium';
   const sub = app.pack ? 'Imperium' : 'Study campaigns';
   navEl = h('nav', { class: 'nav', 'aria-label': 'Main' },
-    h('a', { class: 'brand', href: '#/dash' },
+    h('a', { class: 'brand', href: v3() ? '#/atrium' : '#/dash', title: v3() ? 'Back to the Atrium' : null },
       h('div', { class: 'brand-mark', html: brandSvg() }),
       h('div', null, h('div', { class: 'brand-name' }, title), h('div', { class: 'brand-sub' }, sub))),
-    NAV.map(([key, ico, label, roman]) => h('a', { class: 'nav-link', href: '#/' + key, dataset: { route: key } }, h('span', { class: 'ico' }, icon(ico, { size: 20, tone: 'gold' })), h('span', { class: 'nav-text' }, h('span', { class: 'nav-main' }, key === 'exam' ? examTitle() : label), h('span', { class: 'nav-sub' }, roman)), key === 'drill' ? h('span', { class: 'badge quiet', dataset: { due: '1' } }, '') : null)),
+    NAV.filter(([key]) => !(v3() && key === 'dash')).map(([key, ico, label, roman]) => h('a', { class: 'nav-link', href: '#/' + key, dataset: { route: key } }, h('span', { class: 'ico' }, icon(ico, { size: 20, tone: 'gold' })), h('span', { class: 'nav-text' }, h('span', { class: 'nav-main' }, key === 'exam' ? examTitle() : label), h('span', { class: 'nav-sub' }, roman)), key === 'drill' ? h('span', { class: 'badge quiet', dataset: { due: '1' } }, '') : null)),
     h('div', { class: 'nav-foot small muted' }, h('div', { dataset: { profileName: '1' } }), h('div', { class: 'tiny faint' }, app.content ? `${app.content.stats.questions} questions · ${app.content.stats.concepts} concepts` : '')),
   );
   headerEl = h('div', { class: 'topbar' });
   mainEl = h('main', { class: 'main', id: 'main' }, headerEl, h('div', { class: 'view' }));
   bottomEl = h('nav', { class: 'bottom-nav', 'aria-label': 'Main' },
-    NAV.filter(([k]) => ['dash', 'home', 'campaign', 'drill', 'exam', 'progress'].includes(k)).map(([key, ico, label]) =>
-      h('a', { href: '#/' + key, dataset: { route: key } }, h('span', { class: 'ico' }, icon(ico, { size: 22, tone: 'gold' })), key === 'exam' ? examShort() : label === 'Smart Drill' ? 'Drill' : label)));
+    NAV.filter(([k]) => ['dash', 'home', 'campaign', 'drill', 'exam', 'progress'].includes(k)).map(([key, ico, label]) => v3() && key === 'dash'
+      ? h('a', { href: '#/atrium', dataset: { route: 'atrium' } }, h('span', { class: 'ico' }, icon('gate', { size: 22, tone: 'gold' })), 'Atrium')
+      : h('a', { href: '#/' + key, dataset: { route: key } }, h('span', { class: 'ico' }, icon(ico, { size: 22, tone: 'gold' })), key === 'exam' ? examShort() : label === 'Smart Drill' ? 'Drill' : label)));
   shell = h('div', { class: 'shell' }, navEl, mainEl, bottomEl);
   root.appendChild(shell);
 }
@@ -161,6 +165,11 @@ export function renderHeader() {
   if (!headerEl || !app.state || !app.profile) return;
   clear(headerEl);
   const st = app.state;
+  headerEl.classList.toggle('v-hud', v3());
+  if (v3()) { // V3: a compact HUD; readiness and the profile live on the pages that own them
+    renderHud(app, headerEl, [h('span', { class: 'chip sync ' + (app.syncer ? app.syncer.status : 'off'), dataset: { sync: '1' }, title: 'Cloud save status' }, syncLabel()), volumeControl()]);
+    afterHeader(st); return;
+  }
   const total = app.xp();
   const lv = levelForXp(total);
   const r = readiness(app.content, st);
@@ -178,6 +187,9 @@ export function renderHeader() {
     volumeControl(),
     h('a', { class: 'btn sm ghost you', href: '#/dash', title: 'Your profile and courses' }, legionaryAvatar(26), app.profile.username),
   ));
+  afterHeader(st);
+}
+function afterHeader(st) {
   const due = dueCount(app.content, st);
   navEl.querySelectorAll('[data-due]').forEach(b => { b.textContent = due ? `${due} due` : ''; b.classList.toggle('hidden', !due); });
   navEl.querySelectorAll('[data-profile-name]').forEach(el => { el.textContent = app.profile.username; });
@@ -207,7 +219,7 @@ function parseHash() {
   const parts = raw.split('/').map(decodeURIComponent);
   return { key: parts[0] || 'dash', params: parts.slice(1) };
 }
-const CALM = new Set(['dash', 'legion', 'home', 'progress', 'learn', 'settings']);
+const CALM = new Set(['dash', 'atrium', 'legion', 'home', 'progress', 'learn', 'settings']);
 function isCalmRoute() { return CALM.has(parseHash().key) && !/\/(drill|boss|go)\b/.test(location.hash); }
 
 function examTitle() { return (app.pack && app.pack.exam && app.pack.exam.title) || 'Midterm Simulation'; }
@@ -218,6 +230,11 @@ function route() {
   if (!shell) buildShell();
   const { key, params } = parseHash();
   if (!ROUTES[key]) { location.hash = '#/dash'; return; }
+  // V3: the Atrium replaces the Forum. Old links keep working in both directions.
+  if (key === 'dash' && v3()) { location.replace('#/atrium'); return; }
+  if (key === 'atrium' && !v3()) { location.replace('#/dash'); return; }
+  if (key === 'atrium') { renderBare(key, params); return; }
+  shell.classList.remove('bare');
   if (!app.pack) { // a course is always active, so every view can read app.state
     if (routing) return; routing = true;
     const want = courseMeta(app.profile.lastCourse)?.ready ? app.profile.lastCourse : 'mark201';
@@ -242,10 +259,24 @@ function route() {
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
+/** A profile-level place (V3): full screen, no navigation, no course needed. */
+function renderBare(key, params) {
+  const viewHost = mainEl.querySelector('.view');
+  if (app.director) { try { const sc = sceneForRoute(key, params, app.pack); app.director.setScene(sc.kind, sc); } catch { /* scene is cosmetic */ } }
+  if (app.currentView && app.currentView.cleanup) { try { app.currentView.cleanup(); } catch { /* ignore */ } }
+  clear(viewHost); clear(headerEl);
+  shell.classList.add('bare');
+  let el;
+  try { el = ROUTES[key].render(app, params); } catch (err) { console.error(err); el = h('div', { class: 'card' }, h('h2', null, 'Something went wrong'), h('p', { class: 'muted' }, String(err && err.message || err))); }
+  app.currentView = el; viewHost.appendChild(el); setActive(key);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
 function applySettings() {
   const s = app.state ? app.state.settings : (app.profile ? app.profile.settings : { theme: 'dark', motion: true });
   document.documentElement.dataset.theme = s.theme || 'dark';
   document.documentElement.dataset.motion = s.motion === false ? 'off' : 'on';
+  applyLook();
   if (s.motion === false) document.querySelectorAll('canvas.confetti').forEach(c => c.remove()); // motion off also ends any confetti mid-flight
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', s.theme === 'light' ? '#E3D1A6' : '#1C1612'); // day parchment / basalt, matching favicon.svg
   if (app.director) { app.director.refreshTheme(); if (s.sound === false) Audio.ambience(null); else { try { const { key, params } = parseHash(); const sc = sceneForRoute(ROUTES[key] ? key : 'dash', params, app.pack); Audio.ambience(sc.amb || null); } catch { /* cosmetic */ } } }
@@ -272,12 +303,14 @@ async function enter({ pull }) {
   applySettings();
   buildShell();
   const { key } = parseHash();
-  if (!location.hash || !ROUTES[key] || (!pull && key !== 'dash')) { if (location.hash === '#/dash') route(); else location.hash = '#/dash'; }
+  const hall = v3() ? '#/atrium' : '#/dash';
+  if (!location.hash || !ROUTES[key] || (!pull && key !== 'dash' && key !== 'atrium')) { if (location.hash === hall) route(); else location.hash = hall; }
   else route();
   if (pull && app.syncer) app.syncer.pull().then(changed => { if (changed && app.profile) { applySettings(); renderHeader(); if (isCalmRoute()) route(); } });
 }
 
 function boot() {
+  readLookParam(); applyLook();
   Audio.initAudio(() => app.state?.settings?.sound !== false);
   app.director = new SceneDirector({ getTheme: () => (app.state?.settings?.theme || app.profile?.settings?.theme || 'dark'), getMotion: () => (app.state ? app.state.settings.motion !== false : app.profile ? app.profile.settings.motion !== false : true), audio: Audio });
   app.syncer = new Syncer(app.store, { derive: (courseId, state) => { const pack = packIfLoaded(courseId); if (!pack) return null; const r = readiness(pack.content, state); let mastered = 0; for (const ch of pack.content.chapters) for (const c of ch.concepts) if (masteryLevel(state.concepts[c.id]) >= 4) mastered++; return { readiness: Math.round(r.score * 1000) / 1000, mastered, total: pack.content.stats.concepts }; } });
@@ -287,7 +320,7 @@ function boot() {
     if (type === 'profile' && shell && app.pack) { applySettings(); renderHeader(); }
   });
   window.addEventListener('hashchange', route);
-  window.addEventListener('denarii', e => { document.querySelectorAll('[data-denarii]').forEach(c => { c.lastChild.textContent = String(e.detail.after); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }); });
+  window.addEventListener('denarii', e => { document.querySelectorAll('[data-denarii]').forEach(c => { c.lastChild.textContent = String(e.detail.after); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }); bumpDenarii(e.detail.after); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && app.state) { app.store.touchSession(); renderHeader(); } });
   window.addEventListener('beforeunload', () => { app.store.flush(); app.syncer && app.syncer.flushNow({ keepalive: true }); });
   watchVersion(app); // a client older than the server's min_client refreshes itself

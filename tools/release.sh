@@ -36,6 +36,7 @@ python tools/checklist.py | tail -1
 python tools/probe_fin201.py | tail -1
 python tools/probe_mark201f.py | tail -1
 python tools/v3_phase1_test.py | tail -1
+python tools/v3_phase2_test.py | tail -1
 echo "== contrast and cut-off audit: both themes, 1440x900 and 390x844 (about 25 minutes; zero failures or the release stops)"
 python -W ignore tools/contrast_audit.py | tail -1
 echo "release pipeline passed"

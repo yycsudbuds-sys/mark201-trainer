@@ -1,5 +1,9 @@
 // Small DOM + feedback helpers.
 
+/** Set CSS custom properties on an element (V3). h()'s style object cannot: Object.assign on a style drops '--x' keys,
+ *  and the classic look has come to depend on that, so h() stays as it is. */
+export function cssVars(el, vars) { for (const [k, v] of Object.entries(vars)) el.style.setProperty(k, String(v)); return el; }
+
 export function h(tag, attrs, ...children) {
   const el = document.createElement(tag);
   if (attrs) {

@@ -5,6 +5,7 @@
 // Overrides live on the device only. They never sync and never touch a profile.
 export const FLAGS = Object.freeze({
   // name: false,
+  v3look: false,   // Phase 2: the new look (Atrium, materials, HUD). Off until the art-direction slice is signed off.
 });
 
 const KEY = 'imperium.flags.v1';

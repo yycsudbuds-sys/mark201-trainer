@@ -97,6 +97,12 @@ def main():
         swt = _re.sub(r"const VERSION = '[^']*';", f"const VERSION = '{digest}';", swt)
         with open(sw, "w", encoding="utf-8") as fh:
             fh.write(swt)
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import build_art
+        build_art.build()   # app/art/manifest.js: the pictures that exist (V3)
+    except Exception as err:
+        print('art manifest not rebuilt:', err)
     print(f"Bundled {len(chapters)} chapters: {total_c} concepts, {total_q} questions, {total_a} activities -> app/courses/{COURSE}/data.js (v{digest}, {len(text)//1024} KB)")
 
 

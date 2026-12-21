@@ -268,7 +268,8 @@ every phase. Sections 1 to 9 above are history; where they disagree with this se
 |---|---|---|
 | 0 | Safety net: backups, version history, migration test, version gate, publishable key, test cleanup | shipped 2026-12-19, `APP_VERSION` 3 |
 | 1 | Fix what is broken (contrast, diagrams, maths, drill card switch, exam dates, favicon) | shipped 2026-12-19, `APP_VERSION` 4 (§10.6) |
-| 2 to 8 | Look and structure, progression and economy, question formats, rankings, duels, empire, handover | not started |
+| 2 | Look, feel and structure | in progress on branch `v3-phase-2`: the art-direction slice is built behind the `v3look` flag and awaits sign-off (§10.7). Nothing of it is deployed |
+| 3 to 8 | Progression and economy, question formats, rankings, duels, empire, handover | not started |
 
 ### 10.1 Rules that hold in every phase
 
@@ -446,3 +447,91 @@ values (the migration test's byte-for-byte checks still pass).
 layout at both sizes, course status, favicon), `tools/ink_lint.py`, section F of `tools/migration_test.mjs` (the new
 settings keys: defaults, no effect on study data, survive merges with older copies and old clients), and the audit
 above. All four run in `tools/release.sh`.
+
+### 10.7 Phase 2: look, feel and structure (in progress)
+
+**State.** The sign-off slice exists: the Atrium, one question with its answered state, and a result screen, in the
+new look. It is on branch `v3-phase-2`, not deployed. The rest of the app still wears the classic look inside the new
+shell when the flag is on, so the flag stays off until the whole phase is done.
+
+**The switch.** `FLAGS.v3look` in `app/flags.js` (default `false`). `app/look.js` reads it: `v3()` is the test every
+branch uses, `applyLook()` writes `data-look="v3"` or `"classic"` on `<html>`, and opening the site with `?look=v3`
+(or `?look=classic`) sets the override on that device only. With the flag off, no V3 rule matches anything and no V3
+branch runs.
+
+**Cascade layers (`index.html`).** One inline `<style>` declares the order and imports every sheet:
+
+```
+@layer audit, legacy, v3.tokens, v3.materials, v3.screens;
+```
+
+- `legacy`: the seven classic sheets and KaTeX's, in their old order. Inside one layer the cascade is what it was.
+- `v3.*`: `app/css/v3/tokens.css` (pigments, type, easing, shadows, texture paths), `materials.css` (the materials and
+  their ink), `atrium.css` (the painted world and the Atrium), `course.css` (rail, HUD, question, result). A later
+  layer beats an earlier one whatever the specificity, which is how V3 re-clads a classic component without the
+  override-on-override stack `modes.css` grew. That stack is retired screen by screen after sign-off.
+- `audit` is empty in the app. `tools/contrast_audit.py` puts its text-hiding rules there, because among `!important`
+  declarations the *first* layer wins.
+- Two things to know. (1) A classic `!important` declaration beats any V3 declaration, important or not. The classic
+  `.btn` has three (`background`, `border`, `box-shadow`), so V3 casts a button's bronze on `::before`, as the classic
+  paint does. (2) `h()`'s `style: {…}` cannot set a CSS custom property (`Object.assign` on a style drops `--x`), and
+  the classic look has come to depend on those being dropped. `h()` is unchanged; V3 code calls `cssVars(el, {...})`
+  from `app/ui.js`.
+
+**Materials (`app/css/v3/materials.css`).** Three materials and one reading surface, each a class that paints a
+texture from `app/art/` and sets the ink tokens of §10.6, so text on it is readable by construction:
+
+| Class | Material | Ink |
+|---|---|---|
+| `.v-marble` | carved stone: Nero by night, Carrara by day (`.v-carrara` is always light) | on-dark by night, on-light by day |
+| `.v-bronze`, `.v-btn`, `.v-medal`, `.v-count` | cast bronze: anything you can press; `.v-btn.primary` is the one polished button on a screen | on-dark (polished: on-light) |
+| `.v-cloth` (`.tyrian`, `.oliva`) | dyed wool for emphasis; the dye is `--dye` over a neutral weave. Cloth dyes (`--cloth-*`) are darker than the pigments because the weave lifts the tone | on-dark |
+| `.v-charta` | parchment, for study content you read and nothing else | on-light |
+
+One light, from the upper left: every bevel is light on its top and left edges, every shadow falls down and right.
+Motion uses one easing set and three durations (`--ease-out`, `--ease-in-out`, `--ease-press`; 150, 240, 400 ms) and
+is switched off by `data-motion="off"` and `prefers-reduced-motion`. Type: Cinzel for display, EB Garamond for
+anything studied, Alegreya Sans (`--font-hud`) for HUD labels and numbers. All three are self-hosted in `app/fonts/`
+(SIL OFL); nothing loads from another origin any more.
+
+Ink tokens may be set in exactly two files, `surfaces.css` and `v3/materials.css`; `tools/ink_lint.py` enforces it
+and now reads `app/css/v3/` too. Classic components that V3 re-clads keep their class names (tests find them by
+those), so the last block of `materials.css` names their material.
+
+**Art by file name.** `app/art/` holds the pictures, `tools/build_art.py` (run by `tools/build.py`) lists them in
+`app/art/manifest.js`, and `app/art.js` gives `art(name)`: an absolute URL, or `null` when there is no such file, in
+which case the caller draws its own fallback. Nothing ever requests a file that is not there. Replacing a file of the
+same name upgrades the game with no code change. `docs/ART_BRIEF.md` (written by `tools/art/make_brief.py`) lists all
+104 pictures with sizes, uses and prompts. Everything in `app/art/` today is a placeholder painted in code by
+`tools/art/make_placeholders.py` and listed in `app/art/placeholders.json`; that script never overwrites a supplied
+file. No image generation tool was available (the connected account has no credits).
+
+**The world.** In V3 the scene layer covers the whole window. `sceneForRoute()` returns the classic scene plus, when
+the picture exists, `art: 'scene-atrium' | 'scene-camp'`; `SceneDirector` then shows a painted scene (picture, shade,
+a shaft of light, drifting dust, a few pixels of pointer parallax) and otherwise the drawn one.
+
+**The Atrium (`app/views/atrium.js`, route `#/atrium`).** A profile-level place: `route()` hands it to
+`renderBare()`, which hides the rail, the top bar and the dock (`.shell.bare`) and needs no course loaded. It shows
+the account (medallion with XP ring, name, rank plate, XP to the next rank, denarii, streak, place this week), one
+hanging banner per active course (readiness, mastered, days to the exam, Continue), archived courses as plaques on a
+trophy shelf, and a dock of four places (Empire, Duels, Shop, Rankings; Empire, Duels and Rankings are marked as
+opening in a later phase, Shop goes to Settings for now). In V3 `#/dash` redirects to `#/atrium`; in the classic look
+`#/atrium` redirects to `#/dash`. Laurels do not exist until Phase 3 and are not shown.
+
+**Inside a course.** `renderHeader()` calls `renderHud()` (`app/hud.js`) in V3: a gate back to the Atrium, the player
+medallion with rank and XP ring, and three counters (time to the exam, streak, denarii). The rail drops the Courses
+tab; its brand and the phone dock's first item lead to the Atrium. On a phone the dock is hidden during a battle.
+
+**A question.** `runner.js` is unchanged in behaviour. In V3 `sheetify()` gathers the part you read (pursuit strip,
+labels, stem, figure) into one `.v-sheet.v-charta` inside the same `.qcard`; the answers, wager and feedback remain
+the card's later children, so `.qcard .option` and every test selector hold. `resultCard()` has a V3 branch
+(`resultStele()`): pediment, wreathed score, the spoils as medallions, one line from the Legatus.
+
+**Tools.** `tools/v3_slice_shots.py` takes the slice's screenshots (desktop and phone, both themes) into
+`tools/shots/v3-phase-2/`. `tools/contrast_audit.py --look v3` audits the new look: it sets the flag on the test
+device, swaps the Forum states for `atrium`, `atrium_tools` and `drill_result`, and runs every other state as before.
+
+**Not done yet (after sign-off).** The rest of the screens in the new look and the retirement of the `modes.css`
+stack; the course entry transition and View Transitions; lazy loading by route and the budgets; CC0 sound samples;
+the four named characters beyond the Legatus's one line; the Gate; public profiles, shop and rankings as
+profile-level routes; true/false and typed-answer questions in the new materials; the version bump, tag and deploy.

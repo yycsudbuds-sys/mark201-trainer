@@ -1,0 +1,203 @@
+/* Imperium V3: inside a course (layer v3.screens). The rail, the HUD, a question with its answered state, the result.
+   Everything is scoped to [data-look="v3"], so the classic look never sees it. Ink comes from v3/materials.css. */
+
+/* ---------- the rail: a column of night marble ---------- */
+[data-look="v3"] .nav { background: linear-gradient(90deg, rgba(255, 238, 205, 0.05), rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.35)), var(--tex-marble-dark) 0 0 / 440px, #1A1613; border-right: 0; box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.8), inset -2px 0 0 rgba(255, 238, 205, 0.1), 6px 0 22px rgba(0, 0, 0, 0.5); backdrop-filter: none; }
+[data-look="v3"] .nav-link { font-family: var(--font-hud); font-weight: 800; font-size: var(--hud-md); letter-spacing: 0.1em; transition: background var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out); }
+[data-look="v3"] .nav-link .nav-sub { font-family: var(--font-hud); font-style: normal; font-weight: 500; letter-spacing: 0.02em; text-transform: none; font-size: var(--hud-sm); }
+[data-look="v3"] .nav-link:hover { transform: translateX(2px); }
+[data-look="v3"] .nav-link.active { background: linear-gradient(90deg, rgba(0, 0, 0, 0.25), rgba(255, 255, 255, 0.06) 30%, rgba(0, 0, 0, 0.2)), var(--tex-cloth) 0 0 / 128px, var(--cloth-red); background-blend-mode: normal, overlay, normal; box-shadow: none; }
+[data-look="v3"] .brand-name { font-size: 1rem; letter-spacing: 0.04em; }
+
+/* ---------- the HUD: pieces that float over the world, no bar ---------- */
+[data-look="v3"] .main { padding-top: 0.9rem; }
+[data-look="v3"] .topbar.v-hud { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+.v-hud-left, .v-hud-right, .v-hud-tools { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.v-hud-left { flex: 1 1 0; }
+.v-hud-right { flex: none; flex-wrap: wrap; justify-content: flex-end; }
+.v-hud-me { flex: 0 1 auto; }
+.v-hud-me { display: flex; align-items: center; gap: 0.55rem; min-width: 0; padding: 0 1rem 0 0; border-radius: 999px; text-decoration: none;
+  background: linear-gradient(180deg, rgba(255, 238, 205, 0.1), rgba(0, 0, 0, 0.2)), rgba(24, 18, 13, 0.86); box-shadow: inset 0 0 0 1px rgba(214, 170, 90, 0.5), inset 0 1px 0 rgba(255, 238, 205, 0.22), 2px 5px 10px -3px rgba(0, 0, 0, 0.6);
+  transition: filter var(--t-fast) var(--ease-out); }
+.v-hud-me:hover { filter: brightness(1.15); }
+.v-hud-medal { position: relative; width: 58px; height: 58px; margin: -5px 0 -5px -4px; display: grid; place-items: center; flex: none; }
+.v-hud-ring { position: absolute; inset: 0; }
+.v-hud-ring svg { width: 100%; height: 100%; display: block; }
+.v-hud-ring .track { fill: none; stroke: rgba(0, 0, 0, 0.7); stroke-width: 4; }
+.v-hud-ring .fill { fill: none; stroke: var(--aurum); stroke-width: 4; stroke-linecap: round; }
+.v-hud-who { display: grid; min-width: 0; line-height: 1.15; }
+.v-hud-who b { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 16rem; }
+.v-hud-rank { font-family: var(--font-hud); font-weight: 700; font-size: var(--hud-sm); color: var(--ink-soft); white-space: nowrap; }
+.v-hud-rank .v-num { color: var(--accent-ink); }
+.v-hud .v-count { min-height: 38px; padding: 0.25rem 0.75rem 0.25rem 0.45rem; }
+.v-hud .v-count b { font-size: var(--hud-md); }
+.v-hud .v-count.urgent { box-shadow: inset 0 0 0 1px var(--pompeii-light), 0 0 12px rgba(192, 74, 60, 0.5); }
+.v-gate { text-decoration: none; }
+
+/* ---------- a question ---------- */
+[data-look="v3"] .runner { max-width: 900px; }
+[data-look="v3"] .runner .runner-head { padding: 0.3rem 0.5rem 0.3rem 1rem; margin-bottom: 0.7rem; gap: 0.3rem 1rem; border: 0; border-radius: 3px; backdrop-filter: none;
+  background: linear-gradient(135deg, rgba(255, 240, 214, 0.2), rgba(255, 240, 214, 0.07) 38%, rgba(255, 240, 214, 0.02)), var(--tex-marble-dark) 0 0 / 440px, #3A322C; box-shadow: var(--bevel-dark), inset 0 0 0 1px rgba(0, 0, 0, 0.55), var(--shadow-rest); }
+[data-look="v3"][data-theme="light"] .runner .runner-head { background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 40%, rgba(96, 78, 52, 0.16)), var(--tex-marble) 0 0 / 440px, var(--carrara); box-shadow: var(--bevel-light), inset 0 0 0 1px rgba(88, 72, 50, 0.4), var(--shadow-rest); }
+[data-look="v3"] .runner .runner-head > .row:first-child > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.8rem; }
+[data-look="v3"] .runner .runner-head .eyebrow { font-family: var(--font-display); font-weight: 700; font-size: 0.86rem; letter-spacing: 0.14em; color: var(--ink); }
+[data-look="v3"] .runner .runner-head .small { font-family: var(--font-hud); font-weight: 500; font-size: var(--hud-md); }
+[data-look="v3"] .runner .runner-head .chip { background: none; border: 0; box-shadow: none; clip-path: none; padding: 0 0.3rem; font-family: var(--font-hud); font-weight: 800; font-size: var(--hud-md); letter-spacing: 0.06em; font-variant-numeric: tabular-nums lining-nums; }
+[data-look="v3"] .runner .runner-head .chip::before, [data-look="v3"] .runner .runner-head .chip::after { display: none; }
+[data-look="v3"] .runner .runner-head .btn.sm.ghost { min-height: 34px; font-family: var(--font-hud); font-weight: 800; font-size: var(--hud-sm); letter-spacing: 0.12em; filter: none; }
+[data-look="v3"] .runner .runner-head .btn.sm.ghost::before { clip-path: none; border-radius: 4px; background: rgba(0, 0, 0, 0.28); box-shadow: inset 0 0 0 1px rgba(128, 110, 80, 0.55); }
+[data-look="v3"] .runner .runner-head > .bar { height: 4px !important; margin: 0 0 0.15rem; border-radius: 3px; background: rgba(0, 0, 0, 0.5); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8); }
+
+/* the card is only a frame now: the sheet you read from, then the tablets you press */
+[data-look="v3"] .runner .qcard.v-q { padding: 0; filter: none; }
+[data-look="v3"] .runner .qcard.v-q::before { display: none; }
+.v-sheet { padding: 1.15rem 1.5rem 1.35rem; clip-path: polygon(0 5px, 0.8% 0, 28% 3px, 52% 0, 77% 4px, 99.2% 0, 100% 6px, 99.6% 45%, 100% calc(100% - 5px), 99% 100%, 70% calc(100% - 3px), 42% 100%, 18% calc(100% - 4px), 1% 100%, 0 calc(100% - 6px), 0.4% 52%); }
+[data-look="v3"] .runner .qcard.v-q { filter: drop-shadow(5px 14px 16px rgba(0, 0, 0, 0.55)); }
+[data-look="v3"] .v-sheet .qhead { align-items: center; gap: 0.7rem; margin-bottom: 0.7rem; padding-bottom: 0.6rem; border-bottom: 1px solid rgba(96, 66, 28, 0.3); }
+[data-look="v3"] .v-sheet .qicon { width: 38px; height: 38px; border: 0; background: conic-gradient(from 300deg, #F8E2A6, #B98A36 14%, #5E3E12 34%, #2E1D07 50%, #6E4A18 68%, #C99A44 86%, #F8E2A6); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 2px 4px 6px rgba(60, 40, 10, 0.45); position: relative; }
+[data-look="v3"] .v-sheet .qicon::after { inset: 3px; border: 0; background: radial-gradient(circle at 35% 28%, #4A3A2C, #1A130E 75%); z-index: 0; }
+[data-look="v3"] .v-sheet .qicon > * { position: relative; z-index: 1; }
+[data-look="v3"] .v-sheet .qicon svg { width: 20px; height: 20px; }
+/* the labels are ink on the sheet, not little boxes */
+[data-look="v3"] .v-sheet .qmeta { gap: 0.15rem 0.2rem; }
+[data-look="v3"] .v-sheet .qmeta .chip { background: none; border: 0; box-shadow: none; clip-path: none; padding: 0 0.55rem 0 0; min-height: 0; font-family: var(--font-hud); font-weight: 700; font-size: var(--hud-sm); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+[data-look="v3"] .v-sheet .qmeta .chip::before, [data-look="v3"] .v-sheet .qmeta .chip::after { display: none; }
+[data-look="v3"] .v-sheet .qmeta .chip.ch { color: var(--accent-ink); font-weight: 800; }
+[data-look="v3"] .v-sheet .qmeta .chip + .chip { padding-left: 0.6rem; border-left: 1px solid rgba(96, 66, 28, 0.35); border-radius: 0; }
+[data-look="v3"] .v-sheet .qmeta .chip.reason { margin-left: auto; color: var(--accent-ink); }
+[data-look="v3"] .v-sheet .qmeta .chip.pips .pip { border-color: rgba(74, 46, 8, 0.7); background: transparent; }
+[data-look="v3"] .v-sheet .qmeta .chip.pips .pip.on { background: #8A5E20; }
+[data-look="v3"] .runner .v-sheet .stem { font-size: 1.3rem; line-height: 1.48; font-weight: 500; }
+/* a pursuit is a strip of crimson cloth pinned across the top of the sheet */
+[data-look="v3"] .v-sheet .pursuit-banner { margin: -0.3rem -0.6rem 0.9rem; padding: 0.5rem 0.9rem; border: 0; border-radius: 2px; font-family: var(--font-hud); font-size: var(--hud-md); font-weight: 500;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.07) 14%, rgba(0, 0, 0, 0.14) 60%, rgba(0, 0, 0, 0.34)), var(--tex-cloth) 0 0 / 128px, var(--cloth-red); background-blend-mode: normal, overlay, normal; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 2px 4px 6px rgba(60, 20, 10, 0.4); }
+
+/* the wager: three bronze coins on a dark tray */
+[data-look="v3"] .runner .wager { margin: 0.7rem 0 0; padding: 0.3rem 0.9rem 0.3rem 0.7rem; border: 0; background: linear-gradient(180deg, rgba(255, 238, 205, 0.1), rgba(0, 0, 0, 0.2)), rgba(24, 18, 13, 0.86); box-shadow: inset 0 0 0 1px rgba(214, 170, 90, 0.5), inset 0 1px 0 rgba(255, 238, 205, 0.22), 2px 5px 10px -3px rgba(0, 0, 0, 0.6); }
+[data-look="v3"] .runner .wager-label, [data-look="v3"] .runner .wager-bal { font-family: var(--font-hud); font-weight: 700; font-size: var(--hud-xs); letter-spacing: 0.12em; }
+
+/* the answers: slabs of Carrara with a bronze boss for the key */
+[data-look="v3"] .runner .options { gap: 0.55rem; margin-top: 0.65rem; }
+[data-look="v3"] .option.tablet { min-height: 54px; padding: 0.5rem 1.1rem 0.5rem 0.65rem; gap: 0.85rem; border: 0; border-radius: 3px; font-size: 1.14rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 42%, rgba(96, 78, 52, 0.2)), var(--tex-marble) 0 0 / 440px, var(--carrara);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.95), inset -1px -1px 0 rgba(88, 72, 50, 0.5), inset 0 0 0 1px rgba(88, 72, 50, 0.35), 0 3px 0 #8E8472, 4px 9px 14px -2px rgba(0, 0, 0, 0.6);
+  transition: transform var(--t-fast) var(--ease-press), box-shadow var(--t-fast) var(--ease-out), filter var(--t-fast) var(--ease-out); }
+[data-look="v3"] .option.tablet::before { display: none; }
+[data-look="v3"] .option.tablet::after { inset: 5px; border: 1px solid rgba(88, 72, 50, 0.28); border-radius: 2px; box-shadow: 1px 1px 0 rgba(255, 255, 255, 0.75); animation: none; }
+[data-look="v3"] .option.tablet .key.coin { width: 38px; height: 38px; border: 0; background: conic-gradient(from 300deg, #FBEFC0, #D4A84E 16%, #8A5E20 36%, #4A2E08 50%, #9A6C26 68%, #E0BC5E 86%, #FBEFC0); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 2px 3px 5px rgba(40, 28, 10, 0.5); position: relative; }
+[data-look="v3"] .option.tablet .key.coin::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #F7DC98, #C99A44 60%, #9A6C26); box-shadow: inset 0 1px 2px rgba(74, 46, 8, 0.6); }
+[data-look="v3"] .option.tablet .key.coin .key-n { position: relative; font-family: var(--font-display); font-weight: 900; font-size: 0.95rem; text-shadow: 0 1px 0 rgba(255, 244, 208, 0.7); }
+[data-look="v3"] .option.tablet:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.03); background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 42%, rgba(96, 78, 52, 0.2)), var(--tex-marble) 0 0 / 440px, var(--carrara);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.95), inset -1px -1px 0 rgba(88, 72, 50, 0.5), inset 0 0 0 1px rgba(168, 116, 46, 0.9), 0 5px 0 #8E8472, 6px 14px 20px -2px rgba(0, 0, 0, 0.65), 0 0 18px rgba(224, 188, 94, 0.35); }
+[data-look="v3"] .option.tablet:hover:not(:disabled) .key.coin { transform: scale(1.08); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 2px 3px 5px rgba(40, 28, 10, 0.5), 0 0 10px rgba(224, 188, 94, 0.8); }
+[data-look="v3"] .option.tablet:active:not(:disabled), [data-look="v3"] .option.tablet.sealed { transform: translateY(3px); box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.95), inset -1px -1px 0 rgba(88, 72, 50, 0.5), inset 0 0 0 1px rgba(88, 72, 50, 0.35), 0 0 0 #8E8472, 1px 2px 4px rgba(0, 0, 0, 0.5); }
+[data-look="v3"] .option.tablet:focus-visible { outline: 2px solid var(--aurum-pale); outline-offset: 3px; }
+/* right: the incised line is filled with gold leaf and a laurel is set in the stone */
+[data-look="v3"] .option.tablet.correct { background: linear-gradient(135deg, rgba(255, 252, 232, 0.8), rgba(255, 244, 200, 0.25) 42%, rgba(168, 122, 36, 0.25)), var(--tex-marble) 0 0 / 440px, #F1E6C4;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.95), inset -1px -1px 0 rgba(88, 72, 50, 0.5), inset 0 0 0 2px #C99A44, 0 3px 0 #8E8472, 4px 9px 14px -2px rgba(0, 0, 0, 0.6), 0 0 26px rgba(224, 188, 94, 0.55); }
+[data-look="v3"] .option.tablet.correct::after { border-color: #B8862E; box-shadow: none; }
+/* wrong: the slab is struck, sinks and goes cold */
+[data-look="v3"] .option.tablet.wrong { transform: translateY(3px); background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 42%, rgba(96, 40, 30, 0.3)), var(--tex-marble) 0 0 / 440px, #D9C7BC;
+  box-shadow: inset 0 3px 7px rgba(60, 20, 14, 0.45), inset 0 0 0 2px #8E2620, 1px 2px 4px rgba(0, 0, 0, 0.5); }
+[data-look="v3"] .option.tablet.wrong::before { display: block; opacity: 0.85; }
+/* a boss that is out of play goes from bronze to iron, and its numeral from engraved to light */
+[data-look="v3"] .option.tablet.wrong .key.coin, [data-look="v3"] .option.tablet.dim .key.coin { background: conic-gradient(from 300deg, #B9B9BE, #6E6E74 16%, #3A3A3E 36%, #1C1C1F 50%, #4A4A4F 68%, #8A8A90 86%, #B9B9BE); }
+[data-look="v3"] .option.tablet.wrong .key.coin::before, [data-look="v3"] .option.tablet.dim .key.coin::before { background: radial-gradient(circle at 36% 30%, #4E4E53, #2A2A2E 70%); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7); }
+[data-look="v3"] .option.tablet.wrong .key.coin::after { display: none; }
+[data-look="v3"] .option.tablet.wrong .key.coin .key-n, [data-look="v3"] .option.tablet.dim .key.coin .key-n { color: var(--ink); text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.7); }
+[data-look="v3"] .option.tablet.dim { filter: saturate(0.35) brightness(0.78); box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(88, 72, 50, 0.35), 1px 3px 5px rgba(0, 0, 0, 0.5); transform: translateY(2px); }
+
+/* what the answer meant: a second sheet, with the verdict on a ribbon of cloth */
+[data-look="v3"] .runner .feedback { margin-top: 0.9rem; padding: 1.15rem 1.5rem 1.25rem; filter: drop-shadow(5px 12px 14px rgba(0, 0, 0, 0.5)); animation: vUnroll var(--t-slow) var(--ease-out) both; transform-origin: 50% 0; }
+[data-look="v3"] .runner .feedback::before, [data-look="v3"] .runner .feedback.no::before { background: radial-gradient(120% 90% at 50% 40%, rgba(255, 250, 232, 0.5), rgba(255, 250, 232, 0) 55%, rgba(150, 108, 52, 0.2)), var(--tex-charta) 0 0 / 520px, var(--charta); clip-path: polygon(0 5px, 0.8% 0, 28% 3px, 52% 0, 77% 4px, 99.2% 0, 100% 6px, 99.6% 45%, 100% calc(100% - 5px), 99% 100%, 70% calc(100% - 3px), 42% 100%, 18% calc(100% - 4px), 1% 100%, 0 calc(100% - 6px), 0.4% 52%); }
+[data-look="v3"] .feedback .verdict { margin: -0.15rem 0 0.75rem -2.1rem; padding: 0.42rem 1.4rem 0.42rem 2.1rem; width: fit-content; max-width: calc(100% + 2.1rem); font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.1em; row-gap: 0.1rem;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.08) 18%, rgba(0, 0, 0, 0.12) 60%, rgba(0, 0, 0, 0.3)), var(--tex-cloth) 0 0 / 128px, var(--dye); background-blend-mode: normal, overlay, normal;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%); padding-right: 2rem; filter: drop-shadow(2px 3px 3px rgba(40, 20, 8, 0.45)); }
+[data-look="v3"] .feedback .verdict.ok { --dye: var(--cloth-olive); }
+[data-look="v3"] .feedback .verdict.no { --dye: var(--cloth-red); }
+[data-look="v3"] .feedback .verdict .xp-gain { margin-left: 0.9rem; font-family: var(--font-hud); font-weight: 800; }
+[data-look="v3"] .feedback .verdict .dn-gain { font-family: var(--font-hud); font-weight: 700; font-size: var(--hud-sm); letter-spacing: 0.06em; }
+[data-look="v3"] .feedback .explanation { font-size: 1.12rem; }
+@keyframes vUnroll { from { opacity: 0; scale: 1 0.6; } to { opacity: 1; scale: 1 1; } }
+
+/* the way on: one polished bronze button */
+[data-look="v3"] .runner .runner-foot { padding: 0.75rem 0 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; }
+[data-look="v3"] .runner .runner-foot:empty { display: none; }
+[data-look="v3"] .runner .runner-foot > .small { font-family: var(--font-hud); font-weight: 700; font-size: var(--hud-sm); letter-spacing: 0.06em; padding: 0.3rem 0.8rem; border-radius: 999px; background: rgba(24, 18, 13, 0.82); box-shadow: inset 0 0 0 1px rgba(214, 170, 90, 0.3); }
+[data-look="v3"] .runner .btn.primary, [data-look="v3"] .v-result .btn.primary { min-height: 48px; padding: 0.6rem 1.7rem; font-family: var(--font-display); font-weight: 700; font-size: 0.98rem; letter-spacing: 0.1em; text-transform: uppercase; text-shadow: 0 1px 0 rgba(255, 244, 208, 0.6); filter: none;
+  transition: transform var(--t-fast) var(--ease-press), filter var(--t-fast) var(--ease-out); }
+[data-look="v3"] .runner .btn.primary::before, [data-look="v3"] .v-result .btn.primary::before { clip-path: none; border-radius: 5px; background: linear-gradient(180deg, #F7DC98, #DDB05A 46%, #B98A36 54%, #C99A44);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 225, 0.9), inset 0 -2px 0 rgba(96, 62, 14, 0.6), inset 0 0 0 1px rgba(74, 46, 8, 0.9), 0 3px 0 #4A2E08, 3px 10px 16px -2px rgba(0, 0, 0, 0.6); }
+[data-look="v3"] .runner .btn.primary::after, [data-look="v3"] .v-result .btn.primary::after, [data-look="v3"] .v-result .btn.ghost::after { display: none; }
+[data-look="v3"] .runner .btn.primary:hover, [data-look="v3"] .v-result .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+[data-look="v3"] .runner .btn.primary:active, [data-look="v3"] .v-result .btn:active { transform: translateY(2px); filter: none; }
+[data-look="v3"] .runner .btn.primary:active::before, [data-look="v3"] .v-result .btn:active::before { box-shadow: inset 0 1px 0 rgba(255, 250, 225, 0.5), inset 0 0 0 1px rgba(40, 24, 4, 0.9), 0 1px 0 #2B1C09, 1px 2px 4px rgba(0, 0, 0, 0.5); }
+[data-look="v3"] .runner .btn.primary .kbd { background: rgba(255, 250, 225, 0.6); border: 0; box-shadow: inset 0 0 0 1px rgba(74, 46, 8, 0.5); color: var(--ink); }
+[data-look="v3"] .runner .btn.primary:focus-visible, [data-look="v3"] .v-result .btn:focus-visible { outline: 2px solid var(--aurum-pale); outline-offset: 3px; }
+
+/* ---------- the result: a stele under a pediment ---------- */
+.v-result { position: relative; z-index: 1; max-width: 700px; margin: 0.2rem auto 0; padding: 0 12px; filter: drop-shadow(8px 20px 22px rgba(0, 0, 0, 0.6)); animation: aRise var(--t-slow) var(--ease-out) both; }
+.v-pediment { position: relative; height: 84px; margin: 0 -12px; border-radius: 0; box-shadow: none !important; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+.v-pediment::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.28)); clip-path: polygon(9% 88%, 50% 19%, 91% 88%); }
+.v-pediment::after { content: ''; position: absolute; inset: 0; background: rgba(255, 238, 205, 0.16); clip-path: polygon(9% 88%, 91% 88%, 91.6% 90.5%, 8.4% 90.5%); }
+[data-theme="light"] .v-pediment::before { background: linear-gradient(180deg, rgba(74, 56, 32, 0.34), rgba(74, 56, 32, 0.16)); }
+.v-pediment .v-stele-crest { position: absolute; left: 50%; top: 52%; translate: -50% -50%; z-index: 1; }
+.v-cornice { position: relative; height: 16px; margin: 0 -12px; border-radius: 0; }
+.v-cornice::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: -6px; height: 6px; background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)); }
+.v-stele { display: grid; justify-items: center; gap: 0.5rem; padding: 1.5rem clamp(1rem, 4vw, 2.4rem) 1.7rem; text-align: center; border-radius: 0 0 3px 3px; }
+.v-stele .v-eyebrow { font-size: var(--hud-md); letter-spacing: 0.24em; }
+.v-wreath { position: relative; width: 236px; height: 200px; display: grid; place-items: center; }
+.v-wreath svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.v-wreath .score-big { position: relative; font-size: 2.9rem; font-weight: 900; letter-spacing: 0; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); margin-top: -8px; }
+[data-theme="light"] .v-wreath .score-big { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9); }
+.v-spoils { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.5rem; margin-top: 0.1rem; }
+.v-spoil { display: flex; align-items: center; gap: 0.55rem; text-align: left; }
+.v-spoil > div { display: grid; line-height: 1.12; }
+.v-spoil b { font-family: var(--font-hud); font-weight: 800; font-size: 1.3rem; font-variant-numeric: tabular-nums lining-nums; }
+.v-spoil i { font-family: var(--font-hud); font-style: normal; font-weight: 700; font-size: var(--hud-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+.v-legatus { display: flex; align-items: center; gap: 0.8rem; text-align: left; max-width: 34rem; margin: 0.5rem 0 0.3rem; padding: 0.7rem 0 0; border-top: 1px solid rgba(128, 110, 80, 0.4); }
+.v-legatus p { margin: 0; font-family: var(--font-body); font-size: 1.12rem; line-height: 1.4; font-style: italic; }
+.v-legatus p b { display: block; font-family: var(--font-hud); font-style: normal; font-weight: 800; font-size: var(--hud-xs); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-ink); }
+.v-result .stack { margin-top: 0.3rem; gap: 0.6rem; }
+[data-look="v3"] .v-result .btn.ghost { min-height: 44px; padding: 0.5rem 1.2rem; font-family: var(--font-hud); font-weight: 800; font-size: var(--hud-sm); letter-spacing: 0.12em; text-transform: uppercase; text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6); filter: none; transition: transform var(--t-fast) var(--ease-press), filter var(--t-fast) var(--ease-out); }
+[data-look="v3"] .v-result .btn.ghost::before { clip-path: none; border-radius: 5px; background: linear-gradient(180deg, rgba(255, 222, 150, 0.22), rgba(255, 222, 150, 0) 46%, rgba(0, 0, 0, 0.32)), linear-gradient(rgba(38, 24, 8, 0.5), rgba(38, 24, 8, 0.5)), var(--tex-bronze) 0 0 / 260px, #6B4A1E;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.55), inset 0 -2px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(30, 18, 4, 0.85), 0 3px 0 var(--aes-dark), 3px 9px 14px -2px rgba(0, 0, 0, 0.55); }
+/* nothing is written straight onto the painted world: the heading over the misses gets a strip of cloth */
+[data-look="v3"] .v-result + .mt > h3 { width: fit-content; margin: 1.4rem 0 0.7rem; padding: 0.4rem 2rem 0.4rem 1.1rem; font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.1em; text-transform: uppercase;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.08) 18%, rgba(0, 0, 0, 0.12) 60%, rgba(0, 0, 0, 0.3)), var(--tex-cloth) 0 0 / 128px, var(--cloth-red); background-blend-mode: normal, overlay, normal; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%); }
+/* what was missed is study content: it goes on parchment */
+[data-look="v3"] .review-item { border: 0; border-radius: 2px; padding: 0.95rem 1.2rem 1rem; backdrop-filter: none; background: radial-gradient(120% 90% at 50% 40%, rgba(255, 250, 232, 0.5), rgba(255, 250, 232, 0) 55%, rgba(150, 108, 52, 0.2)), var(--tex-charta) 0 0 / 520px, var(--charta); box-shadow: inset 0 0 0 1px rgba(120, 88, 44, 0.35), 4px 9px 14px -4px rgba(0, 0, 0, 0.55); }
+[data-look="v3"] .review-item.wrong { border-left: 5px solid var(--pompeii); }
+[data-look="v3"] .review-item.right { border-left: 5px solid #46542A; }
+[data-look="v3"] .review-item p.small { font-size: 1.02rem; }
+[data-look="v3"] .review-item .opt { font-size: 1rem; }
+
+/* ---------- phone ---------- */
+@media (max-width: 760px) {
+  [data-look="v3"] .topbar.v-hud { flex-wrap: nowrap; gap: 0.4rem; margin-bottom: 0.6rem; }
+  .v-gate > span:not(.ico) { display: none; } .v-gate { padding: 0.35rem 0.6rem; }
+  .v-hud-who { display: none; }   /* the medallion and its ring say who and how far; the name is on the Atrium */
+  .v-hud-medal { width: 48px; height: 48px; } .v-hud-medal .v-medal { --medal: 38px !important; } .v-hud-medal .avatar, .v-hud-medal .avatar svg { width: 30px !important; height: 30px !important; }
+  .v-hud-me { padding: 0; background: none; box-shadow: none; }
+  .v-hud-medal { margin: 0; }
+  .v-hud-right { flex-wrap: nowrap; gap: 0.3rem; } .v-hud .v-count { padding: 0.2rem 0.55rem 0.2rem 0.35rem; gap: 0.3rem; min-height: 34px; } .v-hud .v-count span:not(.ico) { display: none; }
+  .v-hud-tools { display: none; }
+  /* in a battle the screen belongs to the question: no dock, and the HUD keeps only what matters */
+  [data-look="v3"] .shell:has(.runner) .bottom-nav { display: none; }
+  [data-look="v3"] .shell:has(.runner) .main { padding-bottom: 1.2rem; }
+  .v-sheet { padding: 0.9rem 1rem 1.05rem; }
+  [data-look="v3"] .v-sheet .stem-row { grid-template-columns: minmax(0, 1fr); }
+  [data-look="v3"] .v-sheet .vignette { display: none; }   /* a decoration; on a phone the answers matter more */
+  [data-look="v3"] .runner .v-sheet .stem { font-size: 1.16rem; }
+  [data-look="v3"] .v-sheet .qmeta .chip.reason { margin-left: 0; }
+  [data-look="v3"] .option.tablet { font-size: 1.06rem; min-height: 54px; padding: 0.55rem 0.8rem 0.55rem 0.6rem; gap: 0.65rem; }
+  [data-look="v3"] .runner .feedback { padding: 1rem 1rem 1.1rem; }
+  [data-look="v3"] .feedback .verdict { margin-left: -1.4rem; padding-left: 1.4rem; }
+  [data-look="v3"] .runner .runner-foot > .small { display: none; }
+  [data-look="v3"] .runner .runner-foot .btn.primary { width: 100%; }
+  .v-pediment { height: 54px; } .v-stele { padding-top: 1.1rem; }
+  .v-wreath { width: 200px; height: 170px; } .v-wreath .score-big { font-size: 2.45rem; }
+}
+@media (prefers-reduced-motion: reduce) { [data-look="v3"] .runner .feedback, .v-result { animation: none; } [data-look="v3"] .option.tablet, [data-look="v3"] .nav-link { transition: none; } }
+[data-look="v3"][data-motion="off"] .runner .feedback, [data-motion="off"] .v-result { animation: none; }
+[data-look="v3"][data-motion="off"] .option.tablet, [data-look="v3"][data-motion="off"] .nav-link { transition: none; }

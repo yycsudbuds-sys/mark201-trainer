@@ -3,7 +3,7 @@
 Every `color:` declaration in app/css must read a surface ink token (--ink, --ink-soft, --ink-faint, --accent-ink,
 --ink-good, --ink-bad, --ink-warn, --ink-gold, --ink-link), a palette token (--on-dark*, --on-light*, for a label that
 sits on a fixed fill), or inherit / currentColor / transparent. The same holds for `fill:` on SVG text classes and for
-inline `color:` styles in the scripts. The ink tokens themselves may only be set in app/css/surfaces.css.
+inline `color:` styles in the scripts. The ink tokens themselves may only be set in app/css/surfaces.css and app/css/v3/materials.css.
 Exit code 1 on any finding.  Usage: python tools/ink_lint.py"""
 import glob, io, os, re, sys
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
@@ -25,8 +25,11 @@ def rules(text):
             start = i + 1
         elif c == ";" and not stack: start = i + 1
 
-for path in sorted(glob.glob(os.path.join(ROOT, "app", "css", "*.css"))):
-    name = os.path.basename(path); text = open(path, encoding="utf-8").read()
+# The classic sheets and the V3 ones (app/css/v3). Ink tokens are set in two places only: surfaces.css for the classic
+# components and v3/materials.css for the V3 materials.
+INK_HOMES = {"surfaces.css", "v3/materials.css"}
+for path in sorted(glob.glob(os.path.join(ROOT, "app", "css", "*.css")) + glob.glob(os.path.join(ROOT, "app", "css", "v3", "*.css"))):
+    name = os.path.relpath(path, os.path.join(ROOT, "app", "css")).replace(os.sep, "/"); text = open(path, encoding="utf-8").read()
     for sel, b0, body in rules(text):
         line = text.count("\n", 0, b0) + 1; short = re.sub(r"\s+", " ", sel)[:70]
         for m in re.finditer(r"(?<![-a-zA-Z])color:\s*([^;}]+)", body):
@@ -34,8 +37,8 @@ for path in sorted(glob.glob(os.path.join(ROOT, "app", "css", "*.css"))):
         if TEXT_FILL.search(sel):
             for m in re.finditer(r"(?<![-a-zA-Z])fill:\s*([^;}]+)", body):
                 if not OK_VALUE.match(m.group(1).strip()): findings.append(f"{name}:{line}  {short}  fill: {m.group(1).strip()[:50]}")
-        if name != "surfaces.css":
-            for m in re.finditer(r"(--(?:ink(?:-[a-z]+)?|accent-ink))\s*:", body): findings.append(f"{name}:{line}  {short}  sets {m.group(1)} (only surfaces.css may)")
+        if name not in INK_HOMES:
+            for m in re.finditer(r"(--(?:ink(?:-[a-z]+)?|accent-ink))\s*:", body): findings.append(f"{name}:{line}  {short}  sets {m.group(1)} (only surfaces.css and v3/materials.css may)")
 
 INLINE = re.compile(r"""(?<![A-Za-z])color:\s*((?:[^,}'"`]|'[^']*'|"[^"]*"|`[^`]*`)+)""")
 for path in sorted(glob.glob(os.path.join(ROOT, "app", "*.js")) + glob.glob(os.path.join(ROOT, "app", "views", "*.js"))):

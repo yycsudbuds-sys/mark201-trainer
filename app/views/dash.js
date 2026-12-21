@@ -38,7 +38,7 @@ export function render(app) {
 
 function syncLabel(syncer) { const s = syncer ? syncer.status : 'off'; return { idle: 'Saved', saved: 'Saved', pending: 'Saving…', saving: 'Saving…', offline: 'Offline', error: 'Sync error', off: 'Local only' }[s] || s; }
 
-function switchProfile(app) {
+export function switchProfile(app) {
   modal({ title: 'Switch profile?', body: h('p', null, 'Your progress is saved. The next name typed at the gate opens its own camp.'), actions: [{ label: 'Stay', kind: 'ghost' }, { label: 'Switch profile', kind: 'primary', onClick: () => { app.syncer && app.syncer.flushNow(); app.store.logout(); } }] });
 }
 
@@ -94,7 +94,7 @@ function courseCard(app, c) {
 }
 function fmtDate(t) { const d = new Date(t); return d.toLocaleDateString('en-CA', { day: 'numeric', month: 'short', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }); }
 /** Edit (or clear) a course's exam date without opening the course. */
-function examDateModal(app, c, pack, done) {
+export function examDateModal(app, c, pack, done) {
   const st = app.store.courseState(c.id);
   const cur = examInfo(pack, st);
   const input = h('input', { type: 'datetime-local', value: cur.iso || '', 'aria-label': `${c.title} exam date and time` });

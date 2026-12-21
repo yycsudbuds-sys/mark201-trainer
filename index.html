@@ -7,17 +7,26 @@
   <meta name="description" content="Adaptive, game-style exam trainer for MARK 201 (midterm, Chapters 1, 6-12) and FIN 201 (Midterm 2, Chapters 8-13): mastery tracking, pursuit drills, exam simulations, cloud profiles and a leaderboard.">
   <meta name="theme-color" content="#1C1612">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="app/css/tokens.css">
-  <link rel="stylesheet" href="app/css/base.css">
-  <link rel="stylesheet" href="app/css/components.css">
-  <link rel="stylesheet" href="app/css/scenes.css">
-  <link rel="stylesheet" href="app/css/modes.css">
-  <link rel="stylesheet" href="app/css/dash.css">
-  <link rel="stylesheet" href="app/css/surfaces.css">
-  <link rel="stylesheet" href="app/vendor/katex/katex.min.css">
+  <link rel="preload" as="font" type="font/woff2" href="app/fonts/cinzel-normal-400-900-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="app/fonts/eb-garamond-normal-400-800-latin.woff2" crossorigin>
+  <!-- Cascade layers (V3): the shipped styles are one layer, the new look sits above it and wins without a
+       specificity fight. "audit" is first so tools/contrast_audit.py can hide text whatever a later layer says. -->
+  <style>
+    @layer audit, legacy, v3.tokens, v3.materials, v3.screens;
+    @import url("app/fonts/fonts.css");
+    @import url("app/css/tokens.css") layer(legacy);
+    @import url("app/css/base.css") layer(legacy);
+    @import url("app/css/components.css") layer(legacy);
+    @import url("app/css/scenes.css") layer(legacy);
+    @import url("app/css/modes.css") layer(legacy);
+    @import url("app/css/dash.css") layer(legacy);
+    @import url("app/css/surfaces.css") layer(legacy);
+    @import url("app/vendor/katex/katex.min.css") layer(legacy);
+    @import url("app/css/v3/tokens.css") layer(v3.tokens);
+    @import url("app/css/v3/materials.css") layer(v3.materials);
+    @import url("app/css/v3/atrium.css") layer(v3.screens);
+    @import url("app/css/v3/course.css") layer(v3.screens);
+  </style>
   <script defer src="app/vendor/katex/katex.min.js"></script>
 </head>
 <body>

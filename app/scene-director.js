@@ -1,8 +1,10 @@
 // SceneDirector: one persistent backdrop layer behind every route. Crossfades between scenes,
 // honours Night camp / Day march, drops to a still frame when motion is off, pauses when the tab is hidden,
 // and drives per-scene ambience through audio.js.
-import { h } from './ui.js';
+import { h, cssVars } from './ui.js';
 import { sceneFor } from './scenes.js';
+import { art } from './art.js';
+import { v3 } from './look.js';
 
 const ROUTE_SCENES = {
   home: { kind: 'camp', amb: 'camp', tint: 0.5, blur: 3 },
@@ -17,8 +19,14 @@ const ROUTE_SCENES = {
 
 /** Decide the scene for a route. Battle routes get the province landscape as the sky behind the front line. */
 export function sceneForRoute(key, params, pack = null) {
+  const sc = classicSceneForRoute(key, params, pack);
+  // V3: a painted picture from app/art when there is one for this place; the drawn scene above is the fallback.
+  if (v3()) { const name = key === 'atrium' ? 'scene-atrium' : sc.battle || key === 'drill' || key === 'home' ? 'scene-camp' : null; if (name && art(name)) return Object.assign({}, sc, { art: name, blur: key === 'atrium' ? 1.5 : 3 }); }
+  return sc;
+}
+function classicSceneForRoute(key, params, pack = null) {
   const base = ROUTE_SCENES[key] || ROUTE_SCENES.home;
-  if (key === 'dash' || key === 'legion') return { kind: 'curia', amb: 'senate', tint: 0.5, blur: 4 };
+  if (key === 'dash' || key === 'legion' || key === 'atrium') return { kind: 'curia', amb: 'senate', tint: 0.5, blur: 4 };
   if (key === 'campaign' && params[0]) {
     const num = parseInt(params[0], 10);
     const kind = (pack && pack.chapterMeta(num).scene) || 'italia';
@@ -39,6 +47,12 @@ export function sceneForRoute(key, params, pack = null) {
   return base;
 }
 
+/** A painted scene from app/art: the picture, a shade for legibility, a shaft of light and drifting dust. */
+function paintedScene(url, opts) {
+  return cssVars(h('div', { class: 'v-scene scene' }, h('div', { class: 'v-scene-img' }), h('div', { class: 'v-scene-shade' }), h('div', { class: 'v-scene-shaft' }), h('div', { class: 'v-scene-dust' })),
+    { '--img': `url("${url}")`, '--scene-blur': (opts.blur ?? 2) + 'px' });
+}
+
 export class SceneDirector {
   constructor({ getTheme, getMotion, audio }) {
     this.getTheme = getTheme; this.getMotion = getMotion; this.audio = audio;
@@ -46,6 +60,10 @@ export class SceneDirector {
     this.current = null; this.currentKind = null; this.currentOpts = null;
     document.body.prepend(this.stage);
     document.addEventListener('visibilitychange', () => this.stage.classList.toggle('paused', document.hidden));
+    // V3 depth: the painting and the dust in front of it shift a few pixels against each other as the pointer moves
+    if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+      let raf = 0; window.addEventListener('pointermove', e => { if (raf || !this.current || !this.current.classList.contains('v-scene') || (this.getMotion && this.getMotion() === false)) return; raf = requestAnimationFrame(() => { raf = 0; this.stage.style.setProperty('--px', ((e.clientX / innerWidth) - 0.5).toFixed(3)); this.stage.style.setProperty('--py', ((e.clientY / innerHeight) - 0.5).toFixed(3)); }); }, { passive: true });
+    }
     this.refreshTheme();
   }
   refreshTheme() {
@@ -56,6 +74,8 @@ export class SceneDirector {
   /** Show a scene (crossfade). opts: {amb, tint, blur, battle} */
   setScene(kind, opts = {}) {
     this.refreshTheme();
+    const picture = opts.art ? art(opts.art) : null;
+    if (picture) kind = 'art:' + opts.art;
     if (kind === this.currentKind && this.current) {
       this.current.style.setProperty('--scene-tint', opts.tint ?? 0.5);
       this.current.style.setProperty('--scene-blur', (opts.blur ?? 5) + 'px');
@@ -63,7 +83,7 @@ export class SceneDirector {
       if (this.audio) this.audio.ambience(opts.amb || null);
       return;
     }
-    const next = sceneFor(kind, { blur: opts.blur ?? 5, tint: opts.tint ?? 0.5 });
+    const next = picture ? paintedScene(picture, opts) : sceneFor(kind, { blur: opts.blur ?? 5, tint: opts.tint ?? 0.5 });
     next.classList.add('director');
     const prev = this.current;
     this.stage.appendChild(next);

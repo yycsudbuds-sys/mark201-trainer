@@ -2,7 +2,8 @@
 // Presentation: parchment question panel over the scene, carved answer tablets with bronze coin keys,
 // a layered feedback panel with wax seals, the +XP coin flying to the XP bar, and the front-line band.
 // The study logic (pickNext, pursuits, app.answer) is untouched.
-import { h, clear, coinFlight, fmtTime } from '../ui.js';
+import { h, clear, coinFlight, fmtTime, cssVars } from '../ui.js';
+import { art } from '../art.js';
 import { shuffleOptions, ANGLE_LABELS, pickNext, masteryLevel, MASTERY_LABELS } from '../engine.js';
 import { conceptCard, figureEl } from './concept.js';
 import { visualFor } from '../visuals.js';
@@ -11,6 +12,11 @@ import { richText, icon } from '../icons.js';
 import { mathText } from '../math.js';
 import { getCosmetic, getDenarii, addDenarii } from '../cosmetic.js';
 import { vignetteFor } from '../vignettes.js';
+import { v3 } from '../look.js';
+
+/** V3: gather what has been put in the card so far (the part you read) into one parchment sheet. The answers, the
+ *  wager and the feedback follow it as the card's later children, so '.qcard .option' and friends are unchanged. */
+function sheetify(card) { if (!v3()) return; const sheet = h('div', { class: 'v-sheet v-charta' }); sheet.append(...card.childNodes); card.appendChild(sheet); card.classList.add('v-q'); }
 
 const REASON_LABEL = { pursuit: 'Pursuit', weak: 'Weak spot', due: 'Due for review', new: 'New ground', review: 'Review', exam: 'Midterm', boss: 'Chapter boss', campaign: 'Checkpoint', blitz: 'Blitz', duel: 'Duel' };
 const REASON_ICON = { pursuit: 'standard', weak: 'shieldcrack', due: 'sundial', new: 'pilum', review: 'scroll', exam: 'scutum', boss: 'siegetower', campaign: 'swords', blitz: 'gladius', duel: 'gladius' };
@@ -172,6 +178,7 @@ export function createRunner(app, cfg) {
       const onUp = e => { tok.removeEventListener('pointermove', onMove); tok.removeEventListener('pointerup', onUp); tok.removeEventListener('pointercancel', onUp); if (!moved) return; dragMovedIdx = i; ghost && ghost.remove(); stemEl.classList.remove('slot-target'); const under = document.elementFromPoint(e.clientX, e.clientY); if (under && under.closest && under.closest('.stem')) choose(i); };
       tok.addEventListener('pointermove', onMove); tok.addEventListener('pointerup', onUp); tok.addEventListener('pointercancel', onUp);
     }
+    sheetify(card);
     // the confidence wager: cosmetic denarii only, keys Q W E, never in deferred (exam) mode
     const wagerOn = cfg.feedback !== 'deferred' && getCosmetic().wagers !== false;
     let wager = 0; let wagerEl = null;
@@ -260,6 +267,7 @@ export function createRunner(app, cfg) {
     card.appendChild(abacusDrawer(app));
     const fig = figureForQuestion(app, q, entry);
     if (fig) card.appendChild(h('div', { class: 'qfigure' }, h('div', { class: 'eyebrow' }, icon('scroll', { size: 14, tone: 'gold' }), fig.label || 'Reference'), h('div', { class: 'qfigure-body open' }, fig.el)));
+    sheetify(card);
     if (el.battlefield && el.battlefield.inline) card.appendChild(el.battlefield);
     if (cs && cs.pursuit && cfg.feedback !== 'deferred' && el.battlefield && el.battlefield.plantFlag) el.battlefield.plantFlag(q.concept);
     const work = h('div', { class: 'numeric-work' }); card.appendChild(work);
@@ -573,8 +581,46 @@ function figureForQuestion(app, q, entry) {
   return null;
 }
 
+/** A laurel wreath, open at the top: two branches of paired leaves. */
+function wreathSvg() {
+  const cx = 118, cy = 96, r = 84; let out = ''; let stems = '';
+  for (const side of [1, -1]) {
+    const p0 = (90 + side * 8) * Math.PI / 180, p1 = (90 + side * 166) * Math.PI / 180;
+    stems += `<path d="M ${(cx + r * Math.cos(p0)).toFixed(1)} ${(cy + r * Math.sin(p0)).toFixed(1)} A ${r} ${r} 0 0 ${side > 0 ? 1 : 0} ${(cx + r * Math.cos(p1)).toFixed(1)} ${(cy + r * Math.sin(p1)).toFixed(1)}" fill="none" stroke="#7A5418" stroke-width="2.4" stroke-linecap="round"/>`;
+    for (let i = 0; i < 12; i++) {
+      const a = (90 + side * (12 + i * 13.6)) * Math.PI / 180; const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+      const tan = (a * 180 / Math.PI) + side * 90; const len = 25 - i * 0.75;
+      for (const tilt of [-30, 30]) out += `<path d="M 0 0 Q ${(len * 0.45).toFixed(1)} ${(-len * 0.3).toFixed(1)} ${len.toFixed(1)} 0 Q ${(len * 0.45).toFixed(1)} ${(len * 0.3).toFixed(1)} 0 0 Z" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(tan + tilt * side).toFixed(1)})" fill="${tilt * side > 0 ? '#EBCB7C' : '#B98A36'}" stroke="#4E3413" stroke-width="0.8"/>`;
+    }
+  }
+  return `<svg viewBox="0 0 236 200" aria-hidden="true">${stems}${out}<path d="M 106 181 q 12 7 24 0 M 110 180 l -7 12 M 126 180 l 7 12" fill="none" stroke="#A8322A" stroke-width="4.5" stroke-linecap="round"/></svg>`;
+}
+const LEGATUS_LINES = [[0.9, 'Clean work. Rome notices.'], [0.7, 'The line held. Tighten the flanks and march again.'], [0.4, 'Ground was lost today. Read what fell, then take it back.'], [0, 'A hard field. Every miss below is tomorrow\'s drill.']];
+/** V3 result: a marble stele under a pediment. Wreathed score, the spoils as phalerae, a word from the Legatus. */
+function resultStele(app, title, sum, extra, pct) {
+  const spoil = (ico, value, label) => h('div', { class: 'v-spoil' }, cssVars(h('span', { class: 'v-medal' }, h('span', { class: 'v-well' }, icon(ico, { size: 20, tone: 'gold' }))), { '--medal': '44px' }), h('div', null, h('b', null, value), h('i', null, label)));
+  const face = art('portrait-legatus');
+  const line = sum.answered ? LEGATUS_LINES.find(([min]) => pct >= min)[1] : 'No answers were given. The field waits.';
+  return h('section', { class: 'v-result result' },
+    h('div', { class: 'v-pediment v-marble', 'aria-hidden': 'true' }, h('span', { class: 'v-stele-crest' }, icon('aquila', { size: 30, tone: 'gold' }))),
+    h('div', { class: 'v-cornice v-marble', 'aria-hidden': 'true' }),
+    h('div', { class: 'v-stele v-marble' },
+    h('div', { class: 'v-eyebrow' }, title),
+    h('div', { class: 'v-wreath', html: wreathSvg() }, h('div', { class: 'score-big', style: { color: pct >= 0.9 ? 'var(--ink-good)' : pct >= 0.7 ? 'var(--ink-gold)' : 'var(--ink-bad)' } }, `${Math.round(pct * 100)}%`)),
+    h('div', { class: 'v-spoils' },
+      spoil('scutum', `${sum.correct} / ${sum.answered}`, 'correct'),
+      spoil('hourglass', fmtTime(sum.durationSec), 'time'),
+      spoil('laurel', `+${sum.xp}`, 'XP'),
+      sum.pursuitsCleared ? spoil('standard', String(sum.pursuitsCleared), sum.pursuitsCleared === 1 ? 'pursuit cleared' : 'pursuits cleared') : null),
+    h('div', { class: 'v-legatus' },
+      cssVars(h('span', { class: 'v-medal' }, h('span', { class: 'v-well' }, face ? h('img', { src: face, alt: '', width: '56', height: '56' }) : icon('galea', { size: 36, tone: 'gold' }))), { '--medal': '62px' }),
+      h('p', null, h('b', null, 'The Legatus'), line)),
+    extra || null));
+}
+
 export function resultCard(app, title, sum, extra) {
   const pct = sum.answered ? sum.correct / sum.answered : 0;
+  if (v3()) return resultStele(app, title, sum, extra, pct);
   return h('div', { class: 'panel stone center result' },
     h('div', { class: 'eyebrow' }, title),
     h('div', { class: 'score-big', style: { color: pct >= 0.9 ? 'var(--ink-good)' : pct >= 0.7 ? 'var(--ink-gold)' : 'var(--ink-bad)' } }, `${Math.round(pct * 100)}%`),

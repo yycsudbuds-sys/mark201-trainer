@@ -40,15 +40,17 @@ VIEWPORTS = {"desktop": {"width": 1440, "height": 900}, "phone": {"width": 390, 
 if arg("--viewport"): VIEWPORTS = {arg("--viewport"): VIEWPORTS[arg("--viewport")]}
 QUICK = "--quick" in sys.argv
 LIST = "--list" in sys.argv
+LOOK = arg("--look", "classic")   # v3: audit the new look (sets the v3look flag on the test device)
 os.makedirs(OUT, exist_ok=True)
 
 JS_LIVE_SIG = "[...document.querySelectorAll('.chip.sync')].map(e => e.className + ':' + e.textContent).join('|')"
-NOTEXT_CSS = """
+NOTEXT_CSS = """@layer audit {
 html.audit-notext *, html.audit-notext *::before, html.audit-notext *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; text-decoration-color: transparent !important; }
 html.audit-notext ::placeholder { color: transparent !important; }
 html.audit-notext svg text, html.audit-notext svg tspan { fill: transparent !important; stroke: transparent !important; }
 html.audit .toast:not(.audit-toast) { visibility: hidden !important; }
 html.audit * { transition: none !important; animation-duration: 0s !important; animation-delay: 0s !important; scroll-behavior: auto !important; }
+}
 """
 
 JS_COLLECT = r"""() => {
@@ -266,8 +268,21 @@ def run_states(A, pg, vp, theme, shared):
     # ----- MARK 201 -----
     if pg.evaluate("window.__app.course") != "mark201": open_course(pg, "mark201")
     set_theme(pg, theme)
+    if LOOK == "v3":
+        for name in ("atrium", "atrium_tools"):
+            if not A.wanted(L(name)): continue
+            goto(pg, "#/atrium", 900); pg.wait_for_selector(".a-vex[data-status]", timeout=20000); pg.wait_for_timeout(900)
+            if name == "atrium_tools": pg.locator(".a-vex-tools").first.click(force=True); pg.wait_for_selector(".modal", timeout=5000); pg.wait_for_timeout(300)
+            A.page(pg, L(name))
+            if name == "atrium_tools": pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+        if A.wanted(L("drill_result")):
+            goto(pg, "#/drill", 500); pg.click("text=March out"); pg.wait_for_selector(".qcard, .intro-note", timeout=15000); pg.wait_for_timeout(300)
+            for right in (True, False, False):
+                answer(pg, right); pg.keyboard.press("Enter"); pg.wait_for_timeout(350)
+            pg.locator(".runner-head button", has_text="End").first.click(); pg.wait_for_selector(".result", timeout=8000); pg.wait_for_timeout(700)
+            A.page(pg, L("drill_result"))
     for route, name in [("#/dash", "forum"), ("#/home", "home"), ("#/campaign", "campaign"), ("#/learn", "learn"), ("#/progress", "progress"), ("#/settings", "settings_shop"), ("#/arcade", "arcade"), ("#/exam", "exam"), ("#/drill", "drill_config")]:
-        if not A.wanted(L(name)): continue
+        if not A.wanted(L(name)) or (LOOK == "v3" and name == "forum"): continue
         goto(pg, route, 700)
         if name == "forum": pg.wait_for_selector(".board-row, .board-body .empty", timeout=20000); pg.wait_for_timeout(500)
         A.page(pg, L(name))
@@ -275,7 +290,7 @@ def run_states(A, pg, vp, theme, shared):
         goto(pg, "#/home", 500)
         pg.evaluate("""() => { let host = document.querySelector('.toasts'); if (!host) { host = document.createElement('div'); host.className = 'toasts'; document.body.appendChild(host); } for (const [k, m] of [['info', 'Saved on this device'], ['good', 'Solid: Marketing mix'], ['bad', 'The line broke: 3 denarii lost'], ['xp', 'Promotion! You are now II Legionarius']]) { const t = document.createElement('div'); t.className = 'toast toast-' + k + ' show audit-toast'; t.style.pointerEvents = 'auto'; t.textContent = m; host.appendChild(t); } }""")
         pg.wait_for_timeout(200); A.page(pg, L("toasts")); pg.evaluate("document.querySelectorAll('.audit-toast').forEach(t => t.remove())")
-    if A.wanted(L("forum_exam_modal")):
+    if A.wanted(L("forum_exam_modal")) and LOOK != "v3":
         goto(pg, "#/dash", 600); pg.locator("[data-act=exam-date]").first.click(); pg.wait_for_selector(".modal", timeout=5000); pg.wait_for_timeout(300)
         A.page(pg, L("forum_exam_modal")); pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
     if A.wanted(L("public_profile")):
@@ -408,6 +423,8 @@ def main():
                     pg.fill(".login input[type=text]", NAME); pg.keyboard.press("Enter"); pg.wait_for_selector(".dash-hero", timeout=30000)
                 pg.wait_for_timeout(400)
                 assert pg.evaluate("!!document.getElementById('audit-css') && document.documentElement.classList.contains('audit')"), "audit stylesheet missing"
+                if LOOK == "v3":
+                    pg.evaluate("localStorage.setItem('imperium.flags.v1', JSON.stringify({ v3look: true }))"); pg.reload(wait_until="load"); pg.wait_for_selector(".a-hall", timeout=30000); pg.wait_for_timeout(500)
                 open_course(pg, "mark201")
                 shared = {}
                 for theme in THEMES:

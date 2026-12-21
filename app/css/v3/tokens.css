@@ -1,0 +1,40 @@
+/* Imperium V3 tokens (layer v3.tokens). Pigments, type, light, motion. Nothing here paints anything.
+   One light: late afternoon sun from the upper left. Every bevel is light on its top and left edges, dark below and
+   to the right; every shadow falls down and to the right. */
+:root {
+  /* pigments */
+  --carrara: #EDE7DA; --carrara-shade: #CFC6B4; --carrara-deep: #9C917E;
+  --nero: #1C1815; --nero-lift: #2C2622; --nero-line: #4B4138;
+  --aes: #A8742E; --aes-light: #E8C27C; --aes-pale: #F6E3B4; --aes-deep: #553814; --aes-dark: #2B1C09;
+  --pompeii: #8E2620; --pompeii-deep: #5C1411; --pompeii-light: #C04A3C;
+  --tyrian: #5A1F4B; --tyrian-deep: #37112E; --tyrian-light: #9A4A86;
+  --aurum: #E0BC5E; --aurum-pale: #F6E6AE;
+  --lapis: #27508F; --lapis-light: #9DBBE6;
+  --oliva: #5C6B32; --oliva-light: #B4CB86;
+  /* dyes for cloth: darker than the pigments, because the weave laid over them lifts the tone */
+  --cloth-red: #751C18; --cloth-purple: #52204A; --cloth-blue: #1C3E6E; --cloth-olive: #37441F;
+  --charta: #EFE2C2; --charta-shade: #D9C69A; --atramentum: #2A1D10;
+
+  /* type: Cinzel for display, EB Garamond for anything studied, Alegreya Sans for HUD labels and numbers */
+  --font-hud: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+  --hud-xs: 0.69rem; --hud-sm: 0.78rem; --hud-md: 0.9rem; --hud-lg: 1.05rem;
+
+  /* motion: one easing set, 150 to 400 ms */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.2, 1);
+  --ease-press: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --t-fast: 150ms; --t-med: 240ms; --t-slow: 400ms;
+
+  /* depth */
+  --shadow-rest: 0 1px 0 rgba(0, 0, 0, 0.55), 4px 10px 22px -8px rgba(0, 0, 0, 0.7);
+  --shadow-lift: 0 1px 0 rgba(0, 0, 0, 0.55), 8px 22px 40px -12px rgba(0, 0, 0, 0.78);
+  --bevel-dark: inset 1px 1px 0 rgba(255, 238, 205, 0.2), inset -1px -1px 0 rgba(0, 0, 0, 0.6);
+  --bevel-light: inset 1px 1px 0 rgba(255, 255, 255, 0.85), inset -1px -1px 0 rgba(88, 72, 50, 0.45);
+
+  /* textures (app/art, replaceable by file name) */
+  --tex-marble: url("../../art/tex-marble.webp");
+  --tex-marble-dark: url("../../art/tex-marble-dark.webp");
+  --tex-bronze: url("../../art/tex-bronze.webp");
+  --tex-charta: url("../../art/tex-parchment.webp");
+  --tex-cloth: url("../../art/tex-cloth.webp");
+}

@@ -1,0 +1,134 @@
+/* Imperium V3 materials (layer v3.materials).
+   Three materials and one reading surface:
+     marble  (.v-marble)   carved stone: every surface the interface rests on. Nero by night, Carrara by day.
+     bronze  (.v-bronze, .v-btn, .v-medal)   cast metal: anything you can press.
+     cloth   (.v-cloth)    dyed wool, crimson or Tyrian purple: emphasis.
+     charta  (.v-charta)   parchment: study content you read, and nothing else.
+   A material sets the ink tokens of app/css/surfaces.css (--ink, --ink-soft, --ink-faint, --accent-ink ...), so text
+   on it is readable by construction and nested classic content keeps working. Text never carries its own colour. */
+
+/* ---------- ink per material ---------- */
+:where(.v-marble, .v-bronze, .v-cloth, .v-dark, .v-medal, .v-count, .a-vex-cloth, .a-vex-tools) {
+  --ink: var(--on-dark); --ink-soft: var(--on-dark-soft); --ink-faint: var(--on-dark-faint); --accent-ink: var(--on-dark-accent);
+  --ink-good: var(--on-dark-good); --ink-bad: var(--on-dark-bad); --ink-warn: var(--on-dark-warn); --ink-gold: var(--on-dark-gold); --ink-link: var(--on-dark-link);
+  color: var(--ink);
+}
+:where(.v-carrara, .v-charta, .v-btn.primary, .v-aurum, :root[data-theme="light"] .v-marble) {
+  --ink: var(--on-light); --ink-soft: var(--on-light-soft); --ink-faint: var(--on-light-faint); --accent-ink: var(--on-light-accent);
+  --ink-good: var(--on-light-good); --ink-bad: var(--on-light-bad); --ink-warn: var(--on-light-warn); --ink-gold: var(--on-light-gold); --ink-link: var(--on-light-link);
+  color: var(--ink);
+}
+
+/* ---------- marble ---------- */
+.v-marble {
+  position: relative; border-radius: 3px;
+  background: linear-gradient(135deg, rgba(255, 240, 214, 0.1), rgba(255, 240, 214, 0) 38%, rgba(0, 0, 0, 0.24)), var(--tex-marble-dark) 0 0 / 440px, var(--nero-lift);
+  box-shadow: var(--bevel-dark), inset 0 0 0 1px rgba(0, 0, 0, 0.55), var(--shadow-rest);
+}
+:root[data-theme="light"] .v-marble, .v-carrara {
+  position: relative; border-radius: 3px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 40%, rgba(96, 78, 52, 0.16)), var(--tex-marble) 0 0 / 440px, var(--carrara);
+  box-shadow: var(--bevel-light), inset 0 0 0 1px rgba(88, 72, 50, 0.4), var(--shadow-rest);
+}
+/* a line cut into the stone, a finger's width inside the edge */
+.v-incised::after { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(0, 0, 0, 0.5); border-radius: 2px; box-shadow: 1px 1px 0 rgba(255, 238, 205, 0.14); pointer-events: none; }
+:root[data-theme="light"] .v-incised::after, .v-carrara.v-incised::after { border-color: rgba(88, 72, 50, 0.42); box-shadow: 1px 1px 0 rgba(255, 255, 255, 0.8); }
+
+/* ---------- bronze ---------- */
+.v-bronze {
+  background: linear-gradient(180deg, rgba(255, 222, 150, 0.2), rgba(255, 222, 150, 0) 45%, rgba(0, 0, 0, 0.3)), linear-gradient(rgba(38, 24, 8, 0.46), rgba(38, 24, 8, 0.46)), var(--tex-bronze) 0 0 / 260px, #6B4A1E;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.5), inset 0 -2px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(30, 18, 4, 0.85), var(--shadow-rest);
+}
+.v-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.55rem 1.15rem;
+  border: 0; border-radius: 5px; cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent;
+  font-family: var(--font-hud); font-weight: 800; font-size: var(--hud-sm); letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.15; text-align: center;
+  --ink: var(--on-dark); --ink-soft: var(--on-dark-soft); --ink-faint: var(--on-dark-faint); --accent-ink: var(--on-dark-accent); --ink-gold: var(--on-dark-gold); color: var(--ink);
+  background: linear-gradient(180deg, rgba(255, 222, 150, 0.22), rgba(255, 222, 150, 0) 46%, rgba(0, 0, 0, 0.32)), linear-gradient(rgba(38, 24, 8, 0.5), rgba(38, 24, 8, 0.5)), var(--tex-bronze) 0 0 / 260px, #6B4A1E;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.55), inset 0 -2px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(30, 18, 4, 0.85), 0 3px 0 var(--aes-dark), 3px 9px 14px -2px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+  transition: transform var(--t-fast) var(--ease-press), box-shadow var(--t-fast) var(--ease-out), filter var(--t-fast) var(--ease-out);
+}
+.v-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.v-btn:active { transform: translateY(2px); filter: brightness(0.96); box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.4), inset 0 -1px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(30, 18, 4, 0.85), 0 1px 0 var(--aes-dark), 1px 2px 4px rgba(0, 0, 0, 0.5); }
+.v-btn:focus-visible, .v-focus:focus-visible { outline: 2px solid var(--aurum-pale); outline-offset: 3px; }
+.v-btn[disabled] { filter: saturate(0.3) brightness(0.8); cursor: not-allowed; transform: none; }
+/* the one polished button on a screen: bright bronze, engraved dark lettering */
+.v-btn.primary {
+  font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.1em; min-height: 48px; padding: 0.6rem 1.5rem;
+  --ink: var(--on-light); --ink-soft: var(--on-light-soft); --ink-faint: var(--on-light-faint); --accent-ink: var(--on-light-accent); --ink-gold: var(--on-light-gold); color: var(--ink);
+  background: linear-gradient(180deg, #F7DC98, #DDB05A 46%, #B98A36 54%, #C99A44);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 225, 0.9), inset 0 -2px 0 rgba(96, 62, 14, 0.6), inset 0 0 0 1px rgba(74, 46, 8, 0.9), 0 3px 0 #4A2E08, 3px 10px 16px -2px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 1px 0 rgba(255, 244, 208, 0.6);
+}
+.v-btn.primary:active { box-shadow: inset 0 1px 0 rgba(255, 250, 225, 0.7), inset 0 -1px 0 rgba(96, 62, 14, 0.6), inset 0 0 0 1px rgba(74, 46, 8, 0.9), 0 1px 0 #4A2E08, 1px 2px 4px rgba(0, 0, 0, 0.5); }
+.v-btn.sm { min-height: 36px; padding: 0.35rem 0.8rem; font-size: var(--hud-xs); }
+.v-btn .kbd { font-family: var(--font-hud); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.04em; padding: 0.05rem 0.38rem; border-radius: 3px; background: rgba(0, 0, 0, 0.32); box-shadow: inset 0 0 0 1px rgba(255, 238, 205, 0.25); color: var(--ink); text-shadow: none; }
+.v-btn.primary .kbd { background: rgba(255, 250, 225, 0.6); box-shadow: inset 0 0 0 1px rgba(74, 46, 8, 0.5); }
+/* a quiet action cut into the surface it sits on */
+.v-link { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 36px; padding: 0.2rem 0.5rem; border: 0; background: none; cursor: pointer; text-decoration: none; font-family: var(--font-hud); font-weight: 700; font-size: var(--hud-sm); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); border-radius: 3px; transition: color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out); }
+.v-link:hover { color: var(--ink); background: rgba(128, 128, 128, 0.16); }
+
+/* a medallion: a bronze ring lit from the upper left, with a dark well for a portrait or an icon */
+.v-medal { position: relative; display: grid; place-items: center; flex: none; width: var(--medal, 64px); height: var(--medal, 64px); border-radius: 50%; padding: calc(var(--medal, 64px) * 0.07);
+  background: conic-gradient(from 300deg, #F8E2A6, #B98A36 14%, #5E3E12 34%, #2E1D07 50%, #6E4A18 68%, #C99A44 86%, #F8E2A6);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6), 4px 9px 16px -4px rgba(0, 0, 0, 0.7); }
+.v-medal > .v-well { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: radial-gradient(circle at 35% 28%, #4A3A2C, #1A130E 75%); box-shadow: inset 2px 3px 6px rgba(0, 0, 0, 0.8), inset -1px -1px 0 rgba(255, 232, 180, 0.2); }
+.v-medal > .v-well > svg { display: block; }
+
+/* ---------- cloth ---------- */
+.v-cloth { --dye: var(--cloth-red);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.07) 14%, rgba(0, 0, 0, 0.14) 34%, rgba(255, 255, 255, 0.08) 56%, rgba(0, 0, 0, 0.16) 80%, rgba(0, 0, 0, 0.34)), var(--tex-cloth) 0 0 / 128px, var(--dye);
+  background-blend-mode: normal, overlay, normal; }
+.v-cloth.tyrian { --dye: var(--cloth-purple); }
+.v-cloth.oliva { --dye: var(--cloth-olive); }
+
+/* ---------- charta (parchment): for reading ---------- */
+.v-charta { position: relative;
+  background: radial-gradient(120% 90% at 50% 40%, rgba(255, 250, 232, 0.5), rgba(255, 250, 232, 0) 55%, rgba(150, 108, 52, 0.2)), var(--tex-charta) 0 0 / 520px, var(--charta);
+  box-shadow: inset 0 0 0 1px rgba(120, 88, 44, 0.35), inset 0 0 34px rgba(140, 100, 46, 0.22), var(--shadow-rest); }
+
+/* ---------- small parts ---------- */
+.v-eyebrow { font-family: var(--font-hud); font-weight: 700; font-size: var(--hud-xs); letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-ink); }
+.v-num { font-family: var(--font-hud); font-weight: 800; font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0.01em; }
+.v-label { font-family: var(--font-hud); font-weight: 700; font-size: var(--hud-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+/* tabula ansata: the Roman name plate with dovetail handles */
+.v-tabula { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 1.25rem; font-family: var(--font-hud); font-weight: 800; font-size: var(--hud-sm); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap;
+  clip-path: polygon(11px 0, calc(100% - 11px) 0, calc(100% - 11px) 34%, 100% 16%, 100% 84%, calc(100% - 11px) 66%, calc(100% - 11px) 100%, 11px 100%, 11px 66%, 0 84%, 0 16%, 11px 34%); }
+/* a groove cut in stone, inlaid with gold as it fills */
+.v-groove { position: relative; height: 9px; border-radius: 5px; background: rgba(0, 0, 0, 0.6); box-shadow: inset 1px 2px 3px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 238, 205, 0.2); overflow: hidden; }
+:root[data-theme="light"] .v-groove { background: rgba(74, 56, 32, 0.5); box-shadow: inset 1px 2px 3px rgba(40, 28, 10, 0.6), 0 1px 0 rgba(255, 255, 255, 0.8); }
+.v-groove > i { display: block; height: 100%; min-width: 4px; border-radius: 5px; background: linear-gradient(180deg, #FBEFC0, #DDB252 55%, #A87A24); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6); transition: width var(--t-slow) var(--ease-out); }
+/* a counter: an icon, a figure, a word */
+.v-count { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0.3rem 0.85rem 0.3rem 0.5rem; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 238, 205, 0.1), rgba(0, 0, 0, 0.2)), rgba(24, 18, 13, 0.86);
+  box-shadow: inset 0 0 0 1px rgba(214, 170, 90, 0.5), inset 0 1px 0 rgba(255, 238, 205, 0.22), 2px 5px 10px -3px rgba(0, 0, 0, 0.6); text-decoration: none; }
+.v-count b { font-family: var(--font-hud); font-weight: 800; font-size: var(--hud-lg); font-variant-numeric: tabular-nums lining-nums; line-height: 1; white-space: nowrap; }
+.v-count span { font-family: var(--font-hud); font-weight: 700; font-size: var(--hud-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); line-height: 1; }
+.v-count.bump b { animation: vBump var(--t-slow) var(--ease-press); }
+@keyframes vBump { 40% { transform: scale(1.28); } }
+/* running meander, for edges that want a border and no box */
+.v-meander { height: 9px; background: currentColor; opacity: 0.55;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='9' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M0 8H18M14 8V1H4V5.5H10V3.5'/%3E%3C/svg%3E") repeat-x left center / 18px 9px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='9' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M0 8H18M14 8V1H4V5.5H10V3.5'/%3E%3C/svg%3E") repeat-x left center / 18px 9px; }
+
+@media (prefers-reduced-motion: reduce) { .v-btn, .v-link, .v-groove > i { transition: none; } .v-count.bump b { animation: none; } }
+:root[data-motion="off"] .v-btn, :root[data-motion="off"] .v-link, :root[data-motion="off"] .v-groove > i { transition: none; }
+:root[data-motion="off"] .v-count.bump b { animation: none; }
+
+/* ---------- ink for classic components the new look re-clads ----------
+   These carry their old class names (tests and the audit find them by those), so the material is named here. */
+[data-look="v3"] :where(.v-hud-me, .v-sheet .pursuit-banner, .runner .wager, .feedback .verdict, .runner .runner-foot > .small, .v-result .btn.ghost,
+                         .option.tablet.dim .key.coin, .option.tablet.wrong .key.coin, .v-result + .mt > h3) {
+  --ink: var(--on-dark); --ink-soft: var(--on-dark-soft); --ink-faint: var(--on-dark-faint); --accent-ink: var(--on-dark-accent);
+  --ink-good: var(--on-dark-good); --ink-bad: var(--on-dark-bad); --ink-warn: var(--on-dark-warn); --ink-gold: var(--on-dark-gold); --ink-link: var(--on-dark-link);
+  color: var(--ink);
+}
+[data-look="v3"] :where(.v-sheet .qmeta .chip, .runner .btn.primary, .v-result .btn.primary, .review-item) {
+  --ink: var(--on-light); --ink-soft: var(--on-light-soft); --ink-faint: var(--on-light-faint); --accent-ink: var(--on-light-accent);
+  --ink-good: var(--on-light-good); --ink-bad: var(--on-light-bad); --ink-warn: var(--on-light-warn); --ink-gold: var(--on-light-gold); --ink-link: var(--on-light-link);
+  color: var(--ink);
+}
+[data-look="v3"] .feedback .verdict.ok, [data-look="v3"] .feedback .verdict.no { color: var(--ink); }
+/* a banner's small labels keep the full ink: dyed cloth is too mid-toned for the soft one at 11 px */
+.a-vex-cloth { --ink-soft: var(--on-dark); --accent-ink: var(--aurum-pale); }
