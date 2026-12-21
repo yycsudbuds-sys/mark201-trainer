@@ -4,6 +4,7 @@ import { icon } from '../icons.js';
 import { getCosmetic, setCosmetic } from '../cosmetic.js';
 import { shopView } from '../shop.js';
 import { MASTERY_LABELS } from '../engine.js';
+import { examInfo, courseStatus } from '../courses/index.js';
 
 export function render(app) {
   const st = app.state; const s = st.settings;
@@ -16,7 +17,11 @@ export function render(app) {
     const btn = h('button', { class: 'switch' + (on ? ' on' : ''), role: 'switch', 'aria-checked': String(on), 'aria-label': label, onClick: () => { on = !on; setCosmetic({ [key]: on }); btn.classList.toggle('on', on); btn.setAttribute('aria-checked', String(on)); } });
     return h('div', { class: 'toggle' }, h('div', null, h('div', { style: { fontWeight: 700 } }, label), h('div', { class: 'small muted' }, desc)), btn);
   };
-  const dateInput = h('input', { type: 'datetime-local', value: s.examDate || '', onChange: e => { s.examDate = e.target.value; app.store.save(); toast('Exam date saved', 'good'); } });
+  const refreshExam = () => { if (app.renderHeader) app.renderHeader(); const el = document.querySelector('.exam-status'); if (el) el.textContent = examStatusText(); };
+  const examStatusText = () => { const stt = courseStatus(app.course, app.pack, st); const info = examInfo(app.pack, st); return stt === 'archived' ? 'This course is archived. It still opens and plays as usual.' : stt === 'complete' ? 'The exam date has passed: this campaign is complete. Set a new date to bring the countdown back.' : info.iso ? 'The countdown in the top bar runs to this date.' : 'No exam date set: no countdown is shown.'; };
+  const dateInput = h('input', { type: 'datetime-local', value: s.examDate || '', onChange: e => { s.examDate = e.target.value || ''; /* never deleted: a removed key would come back from another device */ app.store.save(); toast(e.target.value ? 'Exam date saved' : 'Exam date cleared', 'good'); refreshExam(); } });
+  const archived = () => s.status === 'archived';
+  const archiveBtn = h('button', { class: 'btn sm ghost', type: 'button', onClick: () => { s.status = archived() ? 'active' : 'archived'; app.store.save(); archiveBtn.textContent = archived() ? 'Reopen this campaign' : 'Archive this course'; refreshExam(); } }, archived() ? 'Reopen this campaign' : 'Archive this course');
   const fileInput = h('input', { type: 'file', accept: 'application/json', style: { display: 'none' }, onChange: async e => {
     const f = e.target.files[0]; if (!f) return;
     try { app.store.importJSON(await f.text()); toast('Progress merged into this profile', 'good'); app.navigate('#/settings'); } catch (err) { toast(err.message, 'bad'); }
@@ -30,7 +35,9 @@ export function render(app) {
       h('p', { class: 'tiny muted' }, 'Progress saves to the cloud whenever you are online (the chip in the top bar says Saved, Saving or Offline). Offline sessions catch up the next time you are connected.')),
     shopView(app),
     h('div', { class: 'card stack' }, h('h3', null, 'Exam'),
-      h('div', { class: 'field' }, h('label', null, 'Midterm date and time (drives the countdown and plan)'), dateInput)),
+      h('div', { class: 'field' }, h('label', null, `${app.pack.title} exam date and time (drives the countdown and plan)`), dateInput),
+      h('p', { class: 'small muted exam-status' }, examStatusText()),
+      h('div', { class: 'row wrap' }, archiveBtn)),
     h('div', { class: 'card' }, h('h3', { class: 'mb' }, 'Experience'),
       h('div', { class: 'toggle' }, h('div', null, h('div', { style: { fontWeight: 700 } }, 'Watch'), h('div', { class: 'small muted' }, 'Night camp is easier on the eyes after dark; day march for daylight.')),
         h('div', { class: 'seg' }, h('button', { class: s.theme !== 'light' ? 'on' : '', onClick: e => { s.theme = 'dark'; app.store.save(); app.applySettings(); e.currentTarget.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('on')); e.currentTarget.classList.add('on'); } }, 'Night camp'), h('button', { class: s.theme === 'light' ? 'on' : '', onClick: e => { s.theme = 'light'; app.store.save(); app.applySettings(); e.currentTarget.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('on')); e.currentTarget.classList.add('on'); } }, 'Day march'))),

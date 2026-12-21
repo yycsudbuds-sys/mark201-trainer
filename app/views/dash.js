@@ -2,7 +2,7 @@
 // the exam and today's orders, the leaderboard, daily orders and the shop. Also the read-only profile page (#/legion/<id>).
 import { h, clear, ring, bar, fmtPct, timeAgo, modal } from '../ui.js';
 import { icon } from '../icons.js';
-import { COURSES, loadPack, packIfLoaded } from '../courses/index.js';
+import { COURSES, loadPack, packIfLoaded, examInfo, courseStatus, STATUS_LABEL } from '../courses/index.js';
 import { readiness, levelForXp, LEVELS, masteryLevel, chapterMastery } from '../engine.js';
 import { legionaryAvatar, equipped, equippedFrom, brazier, dailyOrders, rankLadder } from '../legion.js';
 import { getDenarii } from '../cosmetic.js';
@@ -33,7 +33,7 @@ export function render(app) {
   const cards = h('section', { class: 'grid two course-grid' }, COURSES.map(c => courseCard(app, c)));
   const board = leaderboardCard(app);
   const orders = h('div', { class: 'stack' }, dailyOrders(app), h('a', { class: 'card shop-link', href: '#/settings' }, icon('amphora', { size: 28, tone: 'gold' }), h('div', null, h('h3', null, 'The shop'), h('p', { class: 'small muted' }, 'Crests, emblems, cloaks, banners and the war table, for denarii.'))));
-  return h('div', { class: 'dash stack', style: { gap: '1.4rem' } }, hero, h('div', { class: 'page-head' }, h('div', null, h('h2', null, 'Your campaigns'), h('p', null, 'One legion, three wars. Each course keeps its own mastery and readiness; XP and coins from all of them feed one rank.'))), cards, h('section', { class: 'grid two' }, board, orders));
+  return h('div', { class: 'dash stack', style: { gap: '1.4rem' } }, hero, h('div', { class: 'page-head' }, h('div', null, h('h2', null, 'Your campaigns'), h('p', null, 'One legion, every war. Each course keeps its own mastery and readiness; XP and coins from all of them feed one rank. A campaign is complete once its exam has been sat; it stays open for review.'))), cards, h('section', { class: 'grid two' }, board, orders));
 }
 
 function syncLabel(syncer) { const s = syncer ? syncer.status : 'off'; return { idle: 'Saved', saved: 'Saved', pending: 'Saving…', saving: 'Saving…', offline: 'Offline', error: 'Sync error', off: 'Local only' }[s] || s; }
@@ -47,7 +47,10 @@ function courseCard(app, c) {
   const draw = (pack) => {
     clear(card);
     const st = app.store.courseState(c.id);
-    const head = h('div', { class: 'row between wrap' }, h('div', null, h('div', { class: 'eyebrow' }, c.name), h('h3', null, c.title), h('div', { class: 'small muted' }, c.sub)));
+    const status = pack ? courseStatus(c.id, pack, st) : 'active';
+    card.dataset.status = status; card.dataset.course = c.id;
+    const statusChip = status === 'active' ? null : h('span', { class: 'chip course-status ' + status }, icon(status === 'complete' ? 'laurel' : 'amphora', { size: 14, tone: 'gold' }), STATUS_LABEL[status]);
+    const head = h('div', { class: 'row between wrap' }, h('div', null, h('div', { class: 'eyebrow' }, c.name), h('h3', null, c.title), h('div', { class: 'small muted' }, c.sub)), statusChip);
     if (!c.ready || !pack) {
       card.append(head, h('div', { class: 'course-soon' }, icon(pack === null && c.ready ? 'hourglass' : 'lock', { size: 20, tone: 'bronze' }), pack === null && c.ready ? 'Loading…' : 'Opens soon. The legion is still mapping this province.'));
       return;
@@ -55,23 +58,54 @@ function courseCard(app, c) {
     const content = pack.content;
     const r = st ? readiness(content, st) : { score: 0, mastery: 0, coverage: 0, concepts: content.stats.concepts, attempted: 0 };
     let mastered = 0; if (st) for (const ch of content.chapters) for (const k of ch.concepts) if (masteryLevel(st.concepts[k.id]) >= 4) mastered++;
-    const examIso = (st && st.settings && st.settings.examDate) || pack.exam.date;
-    const days = examIso ? Math.ceil((new Date(examIso).getTime() - Date.now()) / 86400000) : null;
+    const exam = examInfo(pack, st);
     const lastDay = st ? Object.entries(st.days || {}).filter(([, v]) => v.answered > 0).map(([k]) => k).sort().pop() : null;
     const na = st ? nextAction(app, { content, state: st, pack }) : { title: `Start with Chapter ${pack.order[0]}`, desc: `Read the first lesson cards, then pass the checkpoint quiz.`, href: `#/campaign/${pack.order[0]}`, cta: 'Begin' };
+    const redraw = () => draw(pack);
+    const tools = h('div', { class: 'row wrap course-tools' },
+      h('button', { class: 'btn sm ghost', type: 'button', dataset: { act: 'exam-date' }, onClick: () => examDateModal(app, c, pack, redraw) }, icon('sundial', { size: 14, tone: 'mono' }), exam.iso ? 'Exam date' : 'Set exam date'),
+      status === 'archived'
+        ? h('button', { class: 'btn sm ghost', type: 'button', dataset: { act: 'reopen' }, onClick: () => { app.store.updateCourseSettings(c.id, { status: 'active' }); redraw(); } }, 'Reopen campaign')
+        : h('button', { class: 'btn sm ghost', type: 'button', dataset: { act: 'archive' }, onClick: () => { app.store.updateCourseSettings(c.id, { status: 'archived' }); redraw(); } }, 'Archive'));
+    if (status === 'archived') { // the trophy shelf: one compact row, still one tap from play
+      card.append(head,
+        h('div', { class: 'row wrap course-shelf' }, h('span', { class: 'chip' }, `${fmtPct(r.score)} ready`), h('span', { class: 'chip' }, `${mastered}/${content.stats.concepts} mastered`), h('span', { class: 'chip' }, `${(st && st.xp) || 0} XP`), exam.iso ? h('span', { class: 'chip' }, `Exam ${fmtDate(exam.time)}`) : null),
+        h('div', { class: 'row wrap' }, h('button', { class: 'btn', type: 'button', onClick: () => app.openCourse(c.id, '#/home') }, 'Open ', icon('arrow', { size: 14, tone: 'mono' })), tools));
+      return;
+    }
+    const examStat = status === 'complete' ? stat(fmtDate(exam.time), 'exam sat')
+      : exam.days === null ? stat('—', 'no exam date')
+      : exam.live || exam.days <= 0 ? stat('today', 'exam day', 'var(--ink-bad, var(--bad))')
+      : stat(String(exam.days), exam.days === 1 ? 'day to exam' : 'days to exam', exam.days <= 3 ? 'var(--ink-bad, var(--bad))' : undefined);
     card.append(head,
       h('div', { class: 'course-stats' },
         ring(r.score, { size: 84, stroke: 9, color: r.score >= 0.85 ? 'var(--good)' : 'var(--gold-leaf)', label: h('div', { class: 'center' }, h('div', { class: 'big' }, fmtPct(r.score)), h('div', { class: 'tiny muted' }, 'ready')) }),
         h('div', { class: 'course-nums' },
           stat(`${Math.round(r.mastery * 100)}%`, 'mastery'), stat(`${mastered}/${content.stats.concepts}`, 'mastered'),
-          stat(days === null ? '—' : days < 0 ? 'past' : String(days), days === 1 ? 'day to exam' : 'days to exam', days !== null && days >= 0 && days <= 3 ? 'var(--bad)' : undefined),
+          examStat,
           stat(lastDay ? relDay(lastDay) : 'never', 'last studied'))),
-      h('div', { class: 'course-plan' }, h('div', { class: 'eyebrow' }, icon('tablet', { size: 13, tone: 'crimson' }), "Today's orders"), h('div', null, h('b', null, na.title), h('span', { class: 'small muted' }, ' · ', na.desc))),
-      h('div', { class: 'row wrap' }, h('button', { class: 'btn ch big', type: 'button', onClick: () => app.openCourse(c.id, na.href) }, st && st.stats.answered ? 'Continue ' : 'Begin ', icon('arrow', { size: 14, tone: 'mono' })), h('button', { class: 'btn ghost', type: 'button', onClick: () => app.openCourse(c.id, '#/home') }, 'Camp')));
+      h('div', { class: 'course-plan' }, h('div', { class: 'eyebrow' }, icon('tablet', { size: 13, tone: 'crimson' }), status === 'complete' ? 'Keep it sharp' : "Today's orders"), h('div', null, h('b', null, na.title), h('span', { class: 'small muted' }, ' · ', na.desc))),
+      h('div', { class: 'row wrap' }, h('button', { class: 'btn ch big', type: 'button', onClick: () => app.openCourse(c.id, na.href) }, status === 'complete' ? 'Review ' : st && st.stats.answered ? 'Continue ' : 'Begin ', icon('arrow', { size: 14, tone: 'mono' })), h('button', { class: 'btn ghost', type: 'button', onClick: () => app.openCourse(c.id, '#/home') }, 'Camp')),
+      tools);
   };
   if (!c.ready) draw(undefined);
   else { const loaded = packIfLoaded(c.id); if (loaded) draw(loaded); else { draw(null); loadPack(c.id).then(draw).catch(() => draw(undefined)); } }
   return card;
+}
+function fmtDate(t) { const d = new Date(t); return d.toLocaleDateString('en-CA', { day: 'numeric', month: 'short', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }); }
+/** Edit (or clear) a course's exam date without opening the course. */
+function examDateModal(app, c, pack, done) {
+  const st = app.store.courseState(c.id);
+  const cur = examInfo(pack, st);
+  const input = h('input', { type: 'datetime-local', value: cur.iso || '', 'aria-label': `${c.title} exam date and time` });
+  const save = (value) => {
+    app.store.updateCourseSettings(c.id, { examDate: value || (pack.exam && pack.exam.date) || '', ...(value && new Date(value).getTime() > Date.now() ? { status: 'active' } : {}) });
+    if (app.course === c.id && app.renderHeader) app.renderHeader();
+    app.toast(value ? 'Exam date saved' : 'Back to the pack date', 'good'); done();
+  };
+  modal({ title: `${c.title}: exam date`,
+    body: h('div', { class: 'stack' }, h('p', null, 'The countdown and the plan run to this date. Once it has passed, the course shows as “Campaign complete” and the countdown disappears. Set a new date to march again.'), h('div', { class: 'field' }, h('label', null, 'Exam date and time'), input), pack.exam && pack.exam.date ? h('p', { class: 'tiny muted' }, `The course pack's own date: ${fmtDate(new Date(pack.exam.date).getTime())}.`) : null),
+    actions: [{ label: 'Cancel', kind: 'ghost' }, { label: 'Use the pack date', kind: 'ghost', onClick: () => save(null) }, { label: 'Save', kind: 'primary', onClick: () => { if (!input.value) { app.toast('Pick a date and time first', 'bad'); return false; } save(input.value); } }] });
 }
 function stat(v, k, color) { return h('div', { class: 'stat' }, h('div', { class: 'v', style: color ? { color } : null }, String(v)), h('div', { class: 'k' }, k)); }
 function relDay(key) { const today = new Date(); const d = new Date(key + 'T12:00:00'); const diff = Math.round((today.setHours(12, 0, 0, 0) - d.getTime()) / 86400000); return diff <= 0 ? 'today' : diff === 1 ? 'yesterday' : `${diff} d ago`; }

@@ -340,10 +340,12 @@ function katexHtml(latex) {
   try { return K.renderToString(latex, { displayMode: false, throwOnError: true, strict: 'ignore', trust: false, output: 'html' }); } catch (e) { return null; }
 }
 /** Prose with inline maths → DocumentFragment (text nodes + <span class="math">). */
-let TYPESET = true;
-/** A course pack without formulas (pack.math === false) turns inline typesetting off, so prose such as "the 80/20
- *  rule" or "yes/no" is never mistaken for a fraction. */
-export function setMathTypesetting(on) { TYPESET = on !== false; }
+let TYPESET = false;
+/** Inline typesetting is opt-in: only a course pack that declares `math: true` (FIN 201) gets it. Everywhere else
+ *  prose such as "24/7", "the 80/20 rule", "B2B" or "WHERE" stays plain text. Explicit formula lines
+ *  (formulaBlock) are always typeset. */
+export function setMathTypesetting(on) { TYPESET = on === true; }
+export function mathTypesetting() { return TYPESET; }
 export function mathText(src) {
   const frag = document.createDocumentFragment();
   if (!TYPESET) { frag.appendChild(document.createTextNode(src == null ? '' : String(src))); return frag; }

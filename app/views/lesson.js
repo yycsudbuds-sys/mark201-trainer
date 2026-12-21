@@ -60,7 +60,7 @@ export function createLesson(app, cids, opts = {}) {
 
   function slideEl(s) {
     const c = s.c; const cs = app.state.concepts[c.id];
-    const head = h('div', { class: 'slide-head' }, h('span', { class: 'glyph' }, glyphFor(c)), h('div', null, h('div', { class: 'eyebrow' }, `Ch ${chapter?.chapter ?? ''} · ${kindLabel(s.kind)}`), h('h2', { class: 'slide-title' }, c.term)));
+    const head = h('div', { class: 'slide-head' }, h('span', { class: 'glyph' }, glyphFor(c, { size: 34, tone: 'crimson' })), h('div', null, h('div', { class: 'eyebrow' }, `Ch ${chapter?.chapter ?? ''} · ${kindLabel(s.kind)}`), h('h2', { class: 'slide-title' }, c.term)));
     revealNext = null;
     if (s.kind === 'card') {
       // Finance: everything a student needs on one card: definition, formula (given or memorised), one worked
@@ -205,7 +205,7 @@ function conceptMap(app, c, chapter) {
   map.style.setProperty('--ch', chapter?.color || 'var(--accent)');
   const wires = svg('svg', { class: 'cmap-wires', viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
   map.appendChild(wires);
-  map.appendChild(h('div', { class: 'cmap-hub' }, h('span', { class: 'glyph' }, glyphFor(c)), h('span', { class: 'cmap-term' }, c.term)));
+  map.appendChild(h('div', { class: 'cmap-hub' }, h('span', { class: 'glyph' }, glyphFor(c, { size: 24, tone: 'crimson' })), h('span', { class: 'cmap-term' }, c.term)));
   stones.forEach(([label, text, ico], i) => {
     const a = -Math.PI / 2 + (i / n) * Math.PI * 2; const px = 50 + Math.cos(a) * RX; const py = 50 + Math.sin(a) * RY;
     const wire = svg('line', { class: 'cmap-wire', x1: 50, y1: 50, x2: px.toFixed(2), y2: py.toFixed(2) }); wires.appendChild(wire);

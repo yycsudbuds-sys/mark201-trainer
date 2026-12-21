@@ -64,7 +64,7 @@ function blitz(app) {
       app.store.save();
       host.innerHTML = '';
       host.append(resultCard(app, reason === 'hearts' ? 'Out of lives' : reason === 'time' ? 'Time!' : 'Blitz over', sum,
-        h('div', { class: 'stack mt' }, h('div', { class: 'score-big mono', style: { fontSize: '2.4rem', color: 'var(--accent)' } }, `${score} pts`), h('p', { class: 'muted' }, score > best ? 'New personal best.' : `Best: ${Math.max(best, score)}`),
+        h('div', { class: 'stack mt' }, h('div', { class: 'score-big mono', style: { fontSize: '2.4rem', color: 'var(--accent-ink)' } }, `${score} pts`), h('p', { class: 'muted' }, score > best ? 'New personal best.' : `Best: ${Math.max(best, score)}`),
           h('div', { class: 'row wrap', style: { justifyContent: 'center' } }, h('a', { class: 'btn primary', href: '#/arcade/blitz/go' }, 'Again'), h('a', { class: 'btn ghost', href: '#/arcade' }, 'Arcade')))),
       sum.log.some(l => !l.correct) ? h('div', { class: 'mt' }, h('h3', { class: 'mb' }, 'Misses'), missesList(app, sum.log)) : null);
     },

@@ -68,7 +68,7 @@ export function render(app) {
         h('div', { class: 'card' }, h('h3', { class: 'mb' }, 'Last 7 days'),
           days.length ? h('div', null, h('div', { class: 'spark', style: { '--ch': 'var(--accent)' } }, days.map(([d, v]) => h('span', { title: `${d}: ${v.answered} answered, ${v.xp} XP`, style: { height: Math.max(6, Math.min(100, v.answered / Math.max(1, Math.max(...days.map(x => x[1].answered))) * 100)) + '%' } }))), h('div', { class: 'row between tiny muted mt-sm' }, h('span', null, days[0][0]), h('span', null, days[days.length - 1][0]))) : h('p', { class: 'muted small' }, 'No study days yet.')),
         h('div', { class: 'card' }, h('h3', { class: 'mb' }, 'Midterm simulations'),
-          exams.length ? h('div', { class: 'list' }, exams.slice().reverse().map(e => h('div', { class: 'li' }, h('b', { style: { color: e.score >= 0.9 ? 'var(--good)' : e.score >= 0.7 ? 'var(--accent)' : 'var(--bad)' } }, `${Math.round(e.score * 100)}%`), h('span', { class: 's' }, `${e.correct}/${e.n} · ${fmtTime(e.durationSec)} · ${timeAgo(e.t)}`)))) : h('p', { class: 'muted small' }, 'Run a midterm simulation to see history here.')))),
+          exams.length ? h('div', { class: 'list' }, exams.slice().reverse().map(e => h('div', { class: 'li' }, h('b', { style: { color: e.score >= 0.9 ? 'var(--ink-good)' : e.score >= 0.7 ? 'var(--ink-gold)' : 'var(--ink-bad)' } }, `${Math.round(e.score * 100)}%`), h('span', { class: 's' }, `${e.correct}/${e.n} · ${fmtTime(e.durationSec)} · ${timeAgo(e.t)}`)))) : h('p', { class: 'muted small' }, 'Run a midterm simulation to see history here.')))),
     h('div', null, h('div', { class: 'page-head' }, h('h2', null, `Phalerae · ${Object.keys(st.achievements).length}/${ACHIEVEMENTS.length}`)), phalerae(app)));
 }
 

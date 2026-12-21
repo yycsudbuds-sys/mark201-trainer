@@ -1,5 +1,6 @@
 // Visual library: interactive, animated diagrams for concepts, plus generic renderers for figure tables/lists.
 import { h } from './ui.js';
+import { icon } from './icons.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 export function svg(tag, attrs = {}, ...children) {
@@ -17,6 +18,8 @@ export function svg(tag, attrs = {}, ...children) {
   return el;
 }
 const T = (x, y, text, attrs = {}) => svg('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle', class: 'vt', ...attrs }, text);
+/** A solid shape that carries a label: the colour lightened toward vellum, so the dark ink of .vt.on-fill always reads on it. */
+const tint = c => `color-mix(in srgb, ${c} 55%, #F3E6C8)`;
 const frame = (w, hgt, cls = '') => svg('svg', { viewBox: `0 0 ${w} ${hgt}`, class: 'viz ' + cls, role: 'img', preserveAspectRatio: 'xMidYMid meet' });
 function wrap(title, el, hint) {
   return h('figure', { class: 'vizwrap' }, title ? h('figcaption', { class: 'vizcap' }, title) : null, el, hint ? h('div', { class: 'vizhint' }, hint) : null);
@@ -301,8 +304,8 @@ export function commProcess({ color = '#FB923C', title = 'The communication proc
     if (i < 4) s.appendChild(svg('line', { x1: x + 62, y1: 88, x2: boxes[i + 1][2] - 62, y2: 88, stroke: color, 'stroke-width': 3, 'stroke-dasharray': '4 4', class: 'flow' }));
   });
   s.appendChild(svg('path', { d: 'M 680 118 C 680 190, 80 190, 80 118', fill: 'none', stroke: 'var(--muted)', 'stroke-width': 2, 'stroke-dasharray': '3 5', class: 'draw delay' }));
-  s.appendChild(T(380, 170, 'Feedback (response)', { class: 'vt tiny muted' }));
-  s.appendChild(T(380, 30, '⚡ Noise distorts the message anywhere along the way', { class: 'vt tiny', fill: '#FB7185' }));
+  s.appendChild(T(380, 152, 'Feedback (response)', { class: 'vt tiny muted' }));
+  s.appendChild(T(380, 30, 'Noise distorts the message anywhere along the way', { class: 'vt tiny bad' }));
   s.appendChild(T(380, 215, 'Field of experience: the shared understanding sender and receiver need to encode and decode the same way', { class: 'vt tiny muted' }));
   return wrap(title, s);
 }
@@ -342,8 +345,8 @@ export function fourPs({ color = '#FF6B6B', title = 'The marketing mix around th
   const w = 520; const hgt = 300; const s = frame(w, hgt);
   const ps = [['Product', 130, 80, 'a good, service or idea'], ['Price', 390, 80, 'what is exchanged'], ['Place', 130, 220, 'getting it to the consumer'], ['Promotion', 390, 220, 'communication with buyers']];
   ps.forEach(([n, x, y, d], i) => { s.appendChild(svg('rect', { x: x - 95, y: y - 32, width: 190, height: 64, rx: 14, fill: color, 'fill-opacity': 0.25, class: 'pop', style: `animation-delay:${i * 100}ms` })); s.appendChild(T(x, y - 8, n, { class: 'vt small bold' })); s.appendChild(T(x, y + 14, d, { class: 'vt tiny muted' })); });
-  s.appendChild(svg('circle', { cx: 260, cy: 150, r: 46, fill: color, class: 'pop', style: 'animation-delay:450ms' }));
-  s.appendChild(T(260, 143, 'Target', { class: 'vt small bold' })); s.appendChild(T(260, 161, 'market', { class: 'vt small bold' }));
+  s.appendChild(svg('circle', { cx: 260, cy: 150, r: 46, fill: tint(color), class: 'pop', style: 'animation-delay:450ms' }));
+  s.appendChild(T(260, 143, 'Target', { class: 'vt small bold on-fill' })); s.appendChild(T(260, 161, 'market', { class: 'vt small bold on-fill' }));
   s.appendChild(T(260, 285, 'Controllable 4 Ps inside; uncontrollable environmental forces outside', { class: 'vt tiny muted' }));
   return wrap(title, s);
 }
@@ -385,8 +388,8 @@ export function valueEquation({ color = '#38BDF8', title = 'Value = perceived be
 
 // ---------- Bespoke: four I's ----------
 export function fourIs({ color = '#A3E635', title = 'The four I\'s of services' } = {}) {
-  const items = [['👻', 'Intangibility', 'cannot be seen or touched before purchase → show tangible cues, testimonials'], ['🎲', 'Inconsistency', 'quality varies with the people delivering it → train, standardize'], ['🤝', 'Inseparability', 'produced and consumed at the same time, provider present → manage the encounter'], ['⏳', 'Inventory', 'cannot be stored; idle production capacity is costly → smooth demand with pricing, reservations']];
-  return wrap(title, h('div', { class: 'grid four', style: { '--ch': color } }, items.map(([e, n, d], i) => h('div', { class: 'icard', style: { '--i': i } }, h('div', { class: 'icard-e' }, e), h('b', null, n), h('span', { class: 'small muted' }, d)))));
+  const items = [['eye', 'Intangibility', 'cannot be seen or touched before purchase → show tangible cues, testimonials'], ['scale', 'Inconsistency', 'quality varies with the people delivering it → train, standardize'], ['hand', 'Inseparability', 'produced and consumed at the same time, provider present → manage the encounter'], ['hourglass', 'Inventory', 'cannot be stored; idle production capacity is costly → smooth demand with pricing, reservations']];
+  return wrap(title, h('div', { class: 'grid four', style: { '--ch': color } }, items.map(([e, n, d], i) => h('div', { class: 'icard', style: { '--i': i } }, h('div', { class: 'icard-e' }, icon(e, { size: 34, tone: 'crimson' })), h('b', null, n), h('span', { class: 'small muted' }, d)))));
 }
 
 // ---------- Bespoke: wheel of retailing ----------
@@ -401,64 +404,78 @@ export function wheel({ color = '#F472B6', title = 'The wheel of retailing' } = 
 // ---------- Mapping ----------
 const PROCESS_KEYS = /step|process|funnel|sequence|stages|chain|order|cycle/i;
 
+/** Hand-built diagrams for MARK 201, keyed by concept id WITHOUT the course prefix ("c08-plc" for "mark201-c08-plc"). */
+const BESPOKE_COURSE = 'mark201';
+const BESPOKE = {
+  'c01-marketing-mix': (concept, color) => fourPs({ color }),
+  'c01-marketing-process': (concept, color) => stepFlow(concept.figure.items, { color, title: 'The marketing process (Figure 1-2)' }),
+  'c06-continuum': (concept, color) => continuum(['Mass marketing', 'Segment marketing', 'Niche marketing', 'Individualized marketing'], { color, title: 'Approaches to segmentation', left: 'Broad target market', right: 'Narrow' }),
+  'c06-perceptual-map': (concept, color) => perceptualMap({ color }),
+  'c06-repositioning': (concept, color) => perceptualMap({ color, title: 'Repositioning on a perceptual map' }),
+  'c06-six-step-process': (concept, color) => stepFlow(concept.figure.items, { color, title: 'Six steps for segmenting a market (Figure 6-3)' }),
+  'c06-market-product-grid': (concept, color) => matrix2x2({ rowLabel: 'Market segments', colLabel: 'Products', rows: ['Students', 'Families'], cols: ['Compact car', 'Minivan'], cells: [[{ title: 'Large', desc: 'estimated market size: students want compact cars' }, { title: 'Small', desc: 'few students buy minivans' }], [{ title: 'Medium', desc: 'some families buy a compact second car' }, { title: 'Large', desc: 'families are the minivan market' }]], color, title: 'A market-product grid (example)' }),
+  'c07-core-product': (concept, color) => totalProduct({ color }),
+  'c07-actual-product': (concept, color) => totalProduct({ color, title: 'The actual product is the middle ring' }),
+  'c07-augmented-product': (concept, color) => totalProduct({ color, title: 'The augmented product is the outer ring' }),
+  'c07-intangibility': (concept, color) => fourIs({ color }),
+  'c07-inconsistency': (concept, color) => fourIs({ color }),
+  'c07-inseparability': (concept, color) => fourIs({ color }),
+  'c07-inventory': (concept, color) => fourIs({ color }),
+  'c08-plc': (concept, color) => plcCurve({ color }),
+  'c08-plc-stage-table': (concept, color) => plcCurve({ color, title: 'Tap each stage, then test yourself on the table below' }),
+  'c08-introduction': (concept, color) => plcCurve({ color, title: 'Introduction: few competitors, awareness, minimal profit' }),
+  'c08-growth': (concept, color) => plcCurve({ color, title: 'Growth: competitors enter, differentiation, profits peak' }),
+  'c08-maturity': (concept, color) => plcCurve({ color, title: 'Maturity: many competitors, brand loyalty, profits level off' }),
+  'c08-decline': (concept, color) => plcCurve({ color, title: 'Decline: competitors leave, rationalization, profits fall' }),
+  'c08-adoption-curve': (concept, color) => adoptionCurve({ color }),
+  'c08-ansoff': (concept, color) => matrix2x2({ rowLabel: 'Markets', colLabel: 'Products', rows: ['Current market', 'New market'], cols: ['Current product', 'New product'], cells: [[{ title: 'Market penetration', desc: 'make current products appeal to current customers (more usage, loyalty)' }, { title: 'Product development', desc: 'reach current customers with a new product' }], [{ title: 'Market development', desc: 'reach new customers (a new segment or country) with a current product' }, { title: 'Diversification', desc: 'new customers with a new product: riskiest' }]], color, title: 'Strategic approaches to growth (Figure 8-8)' }),
+  'c08-npd-process': (concept, color) => stepFlow(concept.figure.items, { color, title: 'The new product development process (Figure 8-9)' }),
+  'c09-value-pricing': (concept, color) => valueEquation({ color }),
+  'c09-break-even': (concept, color) => breakEven({ color }),
+  'c09-elasticity': (concept, color) => elasticityDemo({ color }),
+  'c09-markup': (concept, color) => markupBar({ color }),
+  'c09-final-price-steps': (concept, color) => stepFlow(concept.figure.items, { color, title: 'Four steps in setting a final price' }),
+  'c10-intermediary-value': (concept, color) => contactMath({ color }),
+  'c10-consumer-channels': (concept, color) => channelFlows([{ nodes: ['Producer', 'Consumer'], label: 'A · direct' }, { nodes: ['Producer', 'Retailer', 'Consumer'], label: 'B · large retailers' }, { nodes: ['Producer', 'Wholesaler', 'Retailer', 'Consumer'], label: 'C · most common for low-cost items' }, { nodes: ['Producer', 'Agent', 'Wholesaler', 'Retailer', 'Consumer'], label: 'D' }], { color, title: 'Consumer (B2C) channel structures' }),
+  'c10-business-channels': (concept, color) => channelFlows([{ nodes: ['Producer', 'Industrial user'], label: 'A · direct' }, { nodes: ['Producer', 'Industrial distributor', 'Industrial user'], label: 'B' }, { nodes: ['Producer', 'Agent', 'Industrial user'], label: 'C' }, { nodes: ['Producer', 'Agent', 'Industrial distributor', 'Industrial user'], label: 'D' }], { color, title: 'Business (B2B) channel structures' }),
+  'c10-direct-indirect': (concept, color) => channelFlows([{ nodes: ['Producer', 'Consumer'], label: 'Direct: no intermediaries' }, { nodes: ['Producer', 'Wholesaler', 'Retailer', 'Consumer'], label: 'Indirect: intermediaries perform channel functions' }], { color, title: 'Direct vs indirect channels' }),
+  'c10-global-channels': (concept, color) => stepFlow(concept.figure.items, { color, title: 'Channels of distribution in global marketing (Figure 10-7)' }),
+  'c10-coverage-intensity': (concept, color) => continuum(['Intensive · convenience goods', 'Selective · shopping goods', 'Exclusive · specialty goods'], { color, title: 'Target market coverage', left: 'As many outlets as possible', right: 'One outlet per area' }),
+  'c10-scm': (concept, color) => supplyChain({ color }),
+  'c10-logistics': (concept, color) => supplyChain({ color, title: 'Logistics moves goods through the whole chain' }),
+  'c11-level-of-service': (concept, color) => continuum(['Self-service', 'Limited-service', 'Full-service'], { color, title: 'Level of service', left: 'Customer does the work', right: 'Store does the work' }),
+  'c11-positioning-matrix': (concept, color) => matrix2x2({ rowLabel: 'Value added', colLabel: 'Breadth of product line', rows: ['High value added', 'Low value added'], cols: ['Broad line', 'Narrow line'], cells: [[{ title: 'Department stores', desc: 'broad line, high service and prestige (Holt Renfrew, Hudson\'s Bay)' }, { title: 'Specialty / luxury', desc: 'narrow line, high value added (Tiffany)' }], [{ title: 'Discount / warehouse', desc: 'broad line, low value added (Walmart, Costco)' }, { title: 'Narrow discounters', desc: 'narrow line, low value added (Dollarama-style)' }]], color, title: 'Retail positioning matrix' }),
+  'c11-wheel-of-retailing': (concept, color) => wheel({ color }),
+  'c11-retail-life-cycle': (concept, color) => stepFlow(concept.figure.items, { color, title: 'Retail life cycle' }),
+  'c12-communication-process': (concept, color) => commProcess({ color }),
+  'c12-feedback-noise-experience': (concept, color) => commProcess({ color, title: 'Feedback, noise and field of experience' }),
+  'c12-push-pull': (concept, color) => pushPull({ color }),
+  'c12-advocacy-funnel': (concept, color) => funnel(concept.figure.items, { color, title: 'The customer advocacy funnel (Figure 12-1)' }),
+  'c12-imc-steps': (concept, color) => stepFlow(concept.figure.items, { color, title: 'Steps in the marketing communications process (Figure 12-3)' }),
+  'c08-plc-extension': (concept, color) => pillList(concept.figure.items, { color, title: 'Four ways to extend a product life cycle' }),
+};
+export const BESPOKE_KEYS = Object.keys(BESPOKE);
+/** The bespoke key for a concept, or null. Ids carry a course prefix since the multi-course update; saves and
+ *  content from before it do not, so both forms resolve. Other courses never match (their chapters reuse numbers). */
+export function bespokeKey(concept) {
+  const id = String(concept && concept.id || '');
+  const m = /^(?:([a-z0-9]+)-)?(c\d\d-.+)$/.exec(id);
+  if (!m || (m[1] && m[1] !== BESPOKE_COURSE)) return null;
+  return BESPOKE[m[2]] ? m[2] : null;
+}
+
 /**
- * Return the best visual for a concept, or null.
- * ctx: {concept, chapter}
+ * Return the best visual for a concept, or null. The returned element carries data-visual: the bespoke key, or the
+ * generic kind ("table", "steps", "pills").
  */
 export function visualFor(concept, chapter) {
-  const color = chapter.color; const id = concept.id;
-  const B = {
-    'c01-marketing-mix': () => fourPs({ color }),
-    'c01-marketing-process': () => stepFlow(concept.figure.items, { color, title: 'The marketing process (Figure 1-2)' }),
-    'c06-continuum': () => continuum(['Mass marketing', 'Segment marketing', 'Niche marketing', 'Individualized marketing'], { color, title: 'Approaches to segmentation', left: 'Broad target market', right: 'Narrow' }),
-    'c06-perceptual-map': () => perceptualMap({ color }),
-    'c06-repositioning': () => perceptualMap({ color, title: 'Repositioning on a perceptual map' }),
-    'c06-six-step-process': () => stepFlow(concept.figure.items, { color, title: 'Six steps for segmenting a market (Figure 6-3)' }),
-    'c06-market-product-grid': () => matrix2x2({ rowLabel: 'Market segments', colLabel: 'Products', rows: ['Students', 'Families'], cols: ['Compact car', 'Minivan'], cells: [[{ title: 'Large', desc: 'estimated market size: students want compact cars' }, { title: 'Small', desc: 'few students buy minivans' }], [{ title: 'Medium', desc: 'some families buy a compact second car' }, { title: 'Large', desc: 'families are the minivan market' }]], color, title: 'A market-product grid (example)' }),
-    'c07-core-product': () => totalProduct({ color }),
-    'c07-actual-product': () => totalProduct({ color, title: 'The actual product is the middle ring' }),
-    'c07-augmented-product': () => totalProduct({ color, title: 'The augmented product is the outer ring' }),
-    'c07-intangibility': () => fourIs({ color }),
-    'c07-inconsistency': () => fourIs({ color }),
-    'c07-inseparability': () => fourIs({ color }),
-    'c07-inventory': () => fourIs({ color }),
-    'c08-plc': () => plcCurve({ color }),
-    'c08-plc-stage-table': () => plcCurve({ color, title: 'Tap each stage, then test yourself on the table below' }),
-    'c08-introduction': () => plcCurve({ color, title: 'Introduction: few competitors, awareness, minimal profit' }),
-    'c08-growth': () => plcCurve({ color, title: 'Growth: competitors enter, differentiation, profits peak' }),
-    'c08-maturity': () => plcCurve({ color, title: 'Maturity: many competitors, brand loyalty, profits level off' }),
-    'c08-decline': () => plcCurve({ color, title: 'Decline: competitors leave, rationalization, profits fall' }),
-    'c08-adoption-curve': () => adoptionCurve({ color }),
-    'c08-ansoff': () => matrix2x2({ rowLabel: 'Markets', colLabel: 'Products', rows: ['Current market', 'New market'], cols: ['Current product', 'New product'], cells: [[{ title: 'Market penetration', desc: 'make current products appeal to current customers (more usage, loyalty)' }, { title: 'Product development', desc: 'reach current customers with a new product' }], [{ title: 'Market development', desc: 'reach new customers (a new segment or country) with a current product' }, { title: 'Diversification', desc: 'new customers with a new product: riskiest' }]], color, title: 'Strategic approaches to growth (Figure 8-8)' }),
-    'c08-npd-process': () => stepFlow(concept.figure.items, { color, title: 'The new product development process (Figure 8-9)' }),
-    'c09-value-pricing': () => valueEquation({ color }),
-    'c09-break-even': () => breakEven({ color }),
-    'c09-elasticity': () => elasticityDemo({ color }),
-    'c09-markup': () => markupBar({ color }),
-    'c09-final-price-steps': () => stepFlow(concept.figure.items, { color, title: 'Four steps in setting a final price' }),
-    'c10-intermediary-value': () => contactMath({ color }),
-    'c10-consumer-channels': () => channelFlows([{ nodes: ['Producer', 'Consumer'], label: 'A · direct' }, { nodes: ['Producer', 'Retailer', 'Consumer'], label: 'B · large retailers' }, { nodes: ['Producer', 'Wholesaler', 'Retailer', 'Consumer'], label: 'C · most common for low-cost items' }, { nodes: ['Producer', 'Agent', 'Wholesaler', 'Retailer', 'Consumer'], label: 'D' }], { color, title: 'Consumer (B2C) channel structures' }),
-    'c10-business-channels': () => channelFlows([{ nodes: ['Producer', 'Industrial user'], label: 'A · direct' }, { nodes: ['Producer', 'Industrial distributor', 'Industrial user'], label: 'B' }, { nodes: ['Producer', 'Agent', 'Industrial user'], label: 'C' }, { nodes: ['Producer', 'Agent', 'Industrial distributor', 'Industrial user'], label: 'D' }], { color, title: 'Business (B2B) channel structures' }),
-    'c10-direct-indirect': () => channelFlows([{ nodes: ['Producer', 'Consumer'], label: 'Direct: no intermediaries' }, { nodes: ['Producer', 'Wholesaler', 'Retailer', 'Consumer'], label: 'Indirect: intermediaries perform channel functions' }], { color, title: 'Direct vs indirect channels' }),
-    'c10-global-channels': () => stepFlow(concept.figure.items, { color, title: 'Channels of distribution in global marketing (Figure 10-7)' }),
-    'c10-coverage-intensity': () => continuum(['Intensive · convenience goods', 'Selective · shopping goods', 'Exclusive · specialty goods'], { color, title: 'Target market coverage', left: 'As many outlets as possible', right: 'One outlet per area' }),
-    'c10-scm': () => supplyChain({ color }),
-    'c10-logistics': () => supplyChain({ color, title: 'Logistics moves goods through the whole chain' }),
-    'c11-level-of-service': () => continuum(['Self-service', 'Limited-service', 'Full-service'], { color, title: 'Level of service', left: 'Customer does the work', right: 'Store does the work' }),
-    'c11-positioning-matrix': () => matrix2x2({ rowLabel: 'Value added', colLabel: 'Breadth of product line', rows: ['High value added', 'Low value added'], cols: ['Broad line', 'Narrow line'], cells: [[{ title: 'Department stores', desc: 'broad line, high service and prestige (Holt Renfrew, Hudson\'s Bay)' }, { title: 'Specialty / luxury', desc: 'narrow line, high value added (Tiffany)' }], [{ title: 'Discount / warehouse', desc: 'broad line, low value added (Walmart, Costco)' }, { title: 'Narrow discounters', desc: 'narrow line, low value added (Dollarama-style)' }]], color, title: 'Retail positioning matrix' }),
-    'c11-wheel-of-retailing': () => wheel({ color }),
-    'c11-retail-life-cycle': () => stepFlow(concept.figure.items, { color, title: 'Retail life cycle' }),
-    'c12-communication-process': () => commProcess({ color }),
-    'c12-feedback-noise-experience': () => commProcess({ color, title: 'Feedback, noise and field of experience' }),
-    'c12-push-pull': () => pushPull({ color }),
-    'c12-advocacy-funnel': () => funnel(concept.figure.items, { color, title: 'The customer advocacy funnel (Figure 12-1)' }),
-    'c12-imc-steps': () => stepFlow(concept.figure.items, { color, title: 'Steps in the marketing communications process (Figure 12-3)' }),
-    'c08-plc-extension': () => pillList(concept.figure.items, { color, title: 'Four ways to extend a product life cycle' }),
-  };
-  if (B[id]) { try { return B[id](); } catch (e) { console.warn('visual failed', id, e); } }
+  const color = chapter.color;
+  const tag = (el, kind) => { if (el && el.dataset) el.dataset.visual = kind; return el; };
+  const key = bespokeKey(concept);
+  if (key) { try { return tag(BESPOKE[key](concept, color), key); } catch (e) { console.warn('visual failed', key, e); } }
   const fig = concept.figure;
-  if (fig && fig.type === 'table') return revealTable(fig, { color });
-  if (fig && fig.type === 'list') return PROCESS_KEYS.test(concept.term + ' ' + (fig.title || '')) ? stepFlow(fig.items, { color, title: fig.title }) : pillList(fig.items, { color, title: fig.title });
+  if (fig && fig.type === 'table') return tag(revealTable(fig, { color }), 'table');
+  if (fig && fig.type === 'list') return PROCESS_KEYS.test(concept.term + ' ' + (fig.title || '')) ? tag(stepFlow(fig.items, { color, title: fig.title }), 'steps') : tag(pillList(fig.items, { color, title: fig.title }), 'pills');
   return null;
 }
 
@@ -469,13 +486,18 @@ export function hasTableToo(concept) {
 
 // ---------- Glyph per concept ----------
 const GLYPHS = [
-  [/price|pricing|cost|markup|discount|break-even|elasticity|revenue|value/i, '🏷️'], [/brand/i, '®️'], [/segment|target|persona|niche|demograph|psychograph|behaviour/i, '🎯'],
-  [/position|perceptual|usp|parity|difference/i, '📍'], [/channel|intermediar|wholesal|distribut|logistic|supply|warehous|transport|inventory/i, '🚚'],
-  [/retail|store|shopper|merchandise|location|online/i, '🛒'], [/communicat|promotion|advertis|imc|media|public|selling|push|pull|funnel|storytell/i, '📣'],
-  [/product life|plc|introduction|growth|maturity|decline|adoption|innovation|new product|npd|commercializ|test market|prototype|screening|idea/i, '🚀'],
-  [/product|package|service|intangib|inconsist|inseparab/i, '📦'], [/exchange|need|want|market|utility|ethic|csr|societal|orientation|concept|crm|relationship|experience/i, '🧭'],
+  [/price|pricing|cost|markup|discount|break-even|elasticity|revenue|value/i, 'coin'], [/brand/i, 'seal'], [/segment|target|persona|niche|demograph|psychograph|behaviour/i, 'target'],
+  [/position|perceptual|usp|parity|difference/i, 'map'], [/channel|intermediar|wholesal|distribut|logistic|supply|warehous|transport|inventory/i, 'wagon'],
+  [/retail|store|shopper|merchandise|location|online/i, 'stall'], [/communicat|promotion|advertis|imc|media|public|selling|push|pull|funnel|storytell/i, 'horn'],
+  [/product life|plc|introduction|growth|maturity|decline|adoption|innovation|new product|npd|commercializ|test market|prototype|screening|idea/i, 'chart'],
+  [/product|package|service|intangib|inconsist|inseparab/i, 'amphora'], [/exchange|need|want|market|utility|ethic|csr|societal|orientation|concept|crm|relationship|experience/i, 'scale'],
 ];
-export function glyphFor(concept) {
+/** The icon name for a concept's subject (app/icons.js). */
+export function glyphName(concept) {
   for (const [re, g] of GLYPHS) if (re.test(concept.term)) return g;
-  return '✨';
+  return 'scroll';
+}
+/** The concept's glyph as an icon element. It used to be an emoji, which broke the Roman theme. */
+export function glyphFor(concept, { size = 26, tone = 'gold' } = {}) {
+  return icon(glyphName(concept), { size, tone });
 }

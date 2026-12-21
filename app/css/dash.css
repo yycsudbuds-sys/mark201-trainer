@@ -10,9 +10,9 @@
 .login-lede { margin: 0; }
 .login input[type=text] { font-size: 1.15rem; padding: 0.8rem 0.9rem; }
 .login-actions .btn { flex: 1 1 160px; }
-.login-msg { min-height: 1.3em; font-size: 0.92rem; color: var(--muted); }
-.login-msg.bad { color: var(--bad); }
-.login-msg.good { color: var(--good); }
+.login-msg { min-height: 1.3em; font-size: 0.92rem; color: var(--ink-soft); }
+.login-msg.bad { color: var(--ink-bad); }
+.login-msg.good { color: var(--ink-good); }
 .login-extra:empty { display: none; }
 .login-recent { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
 .login-recent .chip { cursor: pointer; }
@@ -47,7 +47,7 @@
 .course-nums .stat .v { font-size: 1.2rem; }
 .course-plan { padding: 0.7rem 0.85rem; border-radius: var(--radius-sm); background: rgba(0, 0, 0, 0.22); border: 1px solid var(--line); display: grid; gap: 0.25rem; font-size: 0.92rem; }
 [data-theme="light"] .course-plan { background: rgba(90, 67, 48, 0.08); }
-.course-soon { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); padding: 1rem 0; }
+.course-soon { display: flex; align-items: center; gap: 0.6rem; color: var(--ink-soft); padding: 1rem 0; }
 
 .shop-link { display: flex; align-items: center; gap: 0.9rem; text-decoration: none; color: inherit; }
 .shop-link h3 { margin: 0; }
@@ -57,10 +57,10 @@
 .board-row:nth-child(odd) { background: rgba(0, 0, 0, 0.14); }
 [data-theme="light"] .board-row:nth-child(odd) { background: rgba(90, 67, 48, 0.07); }
 .board-row.me { border-color: color-mix(in srgb, var(--gold-leaf) 60%, transparent); background: color-mix(in srgb, var(--gold-leaf) 14%, transparent); }
-.board-rank { width: 28px; text-align: center; font-family: var(--font-display); font-weight: 800; color: var(--muted); }
+.board-rank { width: 28px; text-align: center; font-family: var(--font-display); font-weight: 800; color: var(--ink-soft); }
 .board-name { text-decoration: none; color: inherit; display: grid; line-height: 1.2; min-width: 0; }
 .board-name .t { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.board-name .s { font-size: 0.78rem; color: var(--muted); }
+.board-name .s { font-size: 0.78rem; color: var(--ink-soft); }
 .board-val { font-weight: 700; white-space: nowrap; }
 .by-chapter { display: grid; gap: 0.35rem; }
 
@@ -73,3 +73,15 @@
   .login-card { padding: 1.1rem 1rem; }
   .course-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- V3 Phase 1: course status (active, campaign complete, archived) ---------- */
+.course-status { flex-shrink: 0; }
+.course-tools { gap: 0.4rem; border-top: 1px solid var(--line); padding-top: 0.7rem; }
+.course-tools .btn { flex: 0 1 auto; }
+.course-card[data-status="complete"] { border-top-color: var(--gold-leaf); }
+.course-card[data-status="archived"] { gap: 0.6rem; border-top-color: var(--iron, #6B6B70); }
+.course-card[data-status="archived"] h3 { font-size: 1.1rem; }
+.course-shelf { gap: 0.4rem; }
+.course-grid > .course-card[data-status="complete"] { order: 1; }
+.course-grid > .course-card[data-status="archived"] { order: 2; }
+.exam-status { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }

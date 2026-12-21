@@ -1,0 +1,99 @@
+/* SURFACES AND INK (V3, Phase 1).
+   Text never carries its own colour. Every surface sets a small set of ink variables and all text reads them:
+     --ink         body text            --ink-good   right / laurel
+     --ink-soft    secondary text       --ink-bad    wrong / danger
+     --ink-faint   tertiary text        --ink-warn   caution
+     --accent-ink  eyebrows, highlights --ink-gold   XP and denarii
+                                        --ink-link   links
+   Two palettes exist: light ink for dark surfaces (stone, dark glass, bronze, crimson cloth) and dark ink for light
+   surfaces (parchment, vellum, travertine, gold). A surface nested in another simply sets the variables again, so a
+   dark panel inside parchment gets light ink back. Section 3 lists every surface. tools/contrast_audit.py measures
+   the result on the rendered page and must report zero failures. This file replaces contrast.css. */
+
+/* 1. Palettes. Every pair below is at least 4.5:1 on the surfaces it is used on. */
+:root {
+  --on-dark: #F1E4C8;        --on-dark-soft: #D9CDB4;   --on-dark-faint: #BBAD92;  --on-dark-accent: #E3C76A;
+  --on-dark-good: #A9CC95;   --on-dark-bad: #F2A093;    --on-dark-warn: #E8B85A;   --on-dark-gold: #E3C76A;   --on-dark-link: #A9C7D9;
+  --on-light: #2E2114;       --on-light-soft: #4A3A26;  --on-light-faint: #54432E; --on-light-accent: #6E1414;
+  --on-light-good: #2E4A26;  --on-light-bad: #7A1717;   --on-light-warn: #6B4A0B;  --on-light-gold: #5A4410;  --on-light-link: #1F4E79;
+}
+
+/* 2. The page itself: dark by night, parchment by day. --t-* is the theme's own ink, for surfaces that follow the theme. */
+:root {
+  --t-ink: var(--on-dark); --t-ink-soft: var(--on-dark-soft); --t-ink-faint: var(--on-dark-faint); --t-accent-ink: var(--on-dark-accent);
+  --t-ink-good: var(--on-dark-good); --t-ink-bad: var(--on-dark-bad); --t-ink-warn: var(--on-dark-warn); --t-ink-gold: var(--on-dark-gold); --t-ink-link: var(--on-dark-link);
+}
+:root[data-theme="light"] {
+  --t-ink: var(--on-light); --t-ink-soft: var(--on-light-soft); --t-ink-faint: var(--on-light-faint); --t-accent-ink: var(--on-light-accent);
+  --t-ink-good: var(--on-light-good); --t-ink-bad: var(--on-light-bad); --t-ink-warn: var(--on-light-warn); --t-ink-gold: var(--on-light-gold); --t-ink-link: var(--on-light-link);
+}
+:root {
+  --ink: var(--t-ink); --ink-soft: var(--t-ink-soft); --ink-faint: var(--t-ink-faint); --accent-ink: var(--t-accent-ink);
+  --ink-good: var(--t-ink-good); --ink-bad: var(--t-ink-bad); --ink-warn: var(--t-ink-warn); --ink-gold: var(--t-ink-gold); --ink-link: var(--t-ink-link);
+}
+
+/* 3. Surfaces. A rule here says what a thing is painted on, and nothing else. Every list is wrapped in :where(), so it
+      has no specificity: between lists the LATER one wins (theme, then always dark, then always light, then nesting),
+      and "color: var(--ink)" is only a default that any component's own colour rule overrides. That default is what
+      makes a nested surface work: without it the text would inherit the parent's already computed colour.
+      To add a component, put its selector in the list that matches its background. Never give text its own colour. */
+
+/* 3a. Theme surfaces: stone and dark glass by night, vellum by day. They take the theme's ink wherever they sit, which is
+       what lets a stone panel inside parchment read correctly. Utility classes: .on-stone .on-glass follow the theme. */
+:where(.card, .qcard, .sheet-card, .quest, .concept, .plan-day, .li, .ach, .review-item, .mode-tile, .world, .level, .modal,
+       .vizwrap, .explain, .bucket, .chip, .btn, .pill, .m22-c, .icon-btn, .toc-item, .xpbar, .timer, .seg, .runner-head,
+       .lesson-top, .lesson-foot, .learn-side, .vault-side, .vault-main, .dash-hero, .login-card, .page-head,
+       .pursuit-banner, .option, .wager, .board, .field, .runner-foot, .course-shelf, input, select, textarea, .on-theme) { --ink: var(--t-ink); --ink-soft: var(--t-ink-soft); --ink-faint: var(--t-ink-faint); --accent-ink: var(--t-accent-ink); --ink-good: var(--t-ink-good); --ink-bad: var(--t-ink-bad); --ink-warn: var(--t-ink-warn); --ink-gold: var(--t-ink-gold); --ink-link: var(--t-ink-link); color: var(--ink); }
+
+/* 3b. Always dark: basalt, dark glass, bronze plate, crimson cloth, the night scene behind the battle. Light ink. */
+:where(.nav, .bottom-nav, .castra, .orders, .palisade-wrap, .bronze-quiz, .rung, .shop-item, .rs-node, .sheet-toc,
+       .cart, .abacus, .abacus-in, .abacus-out, .abacus-key, .abacus-hist,
+       .peek-label, .wax-slot, .cutscene, .brief-name, .cmd-text, .cmd-title, .taunt, .wall-label, .wall-pct,
+       .xp-float, .xp-coin, .standard, .badge, .btn.primary, .btn.ch, .nav-link.active, .seg button.on, .chapter-picker button.on, .wager-coin,
+       .clepsydra.urgent, .favor, .sheet-figure.bronze, .bq-col, .tri-spoils .chip, .mlabel .ml-badge, .vs-badge,
+       .match-item .tag, .order-item .idx, .mk-mk, .map-frame.map-3d.loading, .phalera, .cohort-title, .you-rank, .wp-n, .on-stone,
+       .on-glass, .on-bronze, .on-crimson) { --ink: var(--on-dark); --ink-soft: var(--on-dark-soft); --ink-faint: var(--on-dark-faint); --accent-ink: var(--on-dark-accent); --ink-good: var(--on-dark-good); --ink-bad: var(--on-dark-bad); --ink-warn: var(--on-dark-warn); --ink-gold: var(--on-dark-gold); --ink-link: var(--on-dark-link); color: var(--ink); }
+
+/* 3c. Always light: parchment, vellum scrolls, travertine tablets, gold coin faces, map paper. Dark ink. */
+:where(.brand-mark, .toast, .panel.parchment, .feedback, .seal, .scroll, .scroll-paper, .sheet-paper, .flash-face,
+       .recall-card, .mlabel, .map25, .map25-cartouche, .map-frame, .worldmap, .trail, .tri-title, .tri-arch-text, .option.tablet, .key.coin, .step-n,
+       .num-step-n, .arch-block, .icard, .cmap-term, .cmap-stone, .cmap-detail, .token.block .block-face, .slot-ghost,
+       .wager-coin.on, .vizlabel, .trap-ref, .seal-title, .order-item.placed .idx, .level.cleared .n, .on-parchment,
+       .on-gold) { --ink: var(--on-light); --ink-soft: var(--on-light-soft); --ink-faint: var(--on-light-faint); --accent-ink: var(--on-light-accent); --ink-good: var(--on-light-good); --ink-bad: var(--on-light-bad); --ink-warn: var(--on-light-warn); --ink-gold: var(--on-light-gold); --ink-link: var(--on-light-link); color: var(--ink); }
+
+/* 3d. Nesting. The runner's card is dark glass by night although it carries .panel.parchment; things that turn to paper
+       inside a scroll; buttons that stay parchment inside a modal. */
+:where(.runner .qcard.panel) { --ink: var(--t-ink); --ink-soft: var(--t-ink-soft); --ink-faint: var(--t-ink-faint); --accent-ink: var(--t-accent-ink); --ink-good: var(--t-ink-good); --ink-bad: var(--t-ink-bad); --ink-warn: var(--t-ink-warn); --ink-gold: var(--t-ink-gold); --ink-link: var(--t-ink-link); color: var(--ink); }
+:where(.scroll .vizwrap, .sheet-paper .vizwrap, .sheet-paper .figure, .scroll .chip, .scroll .vs-badge, .scroll .seg, .scroll .btn.ghost, .scroll-paper .btn.ghost, .feedback .btn.ghost,
+       .sheet-paper .btn.ghost, .flash-face .btn.ghost,
+       .scroll .pill, .scroll .m22-c, .scroll .explain, .scroll .option, .flash-host .option, .flash-face .concept,
+       .scroll .callout, .scroll .vs-side, .modal .btn:not(.primary):not(.danger), .modal input[type="text"]) { --ink: var(--on-light); --ink-soft: var(--on-light-soft); --ink-faint: var(--on-light-faint); --accent-ink: var(--on-light-accent); --ink-good: var(--on-light-good); --ink-bad: var(--on-light-bad); --ink-warn: var(--on-light-warn); --ink-gold: var(--on-light-gold); --ink-link: var(--on-light-link); color: var(--ink); }
+:where(.scroll .btn.primary, .scroll .btn.ch, .modal .btn.primary, .sheet-toc .toc-item,
+       .option.tablet.wrong .key.coin, .option.thumb.wrong .key.coin,
+       .scroll .seg button.on) { --ink: var(--on-dark); --ink-soft: var(--on-dark-soft); --ink-faint: var(--on-dark-faint); --accent-ink: var(--on-dark-accent); --ink-good: var(--on-dark-good); --ink-bad: var(--on-dark-bad); --ink-warn: var(--on-dark-warn); --ink-gold: var(--on-dark-gold); --ink-link: var(--on-dark-link); color: var(--ink); }
+
+/* a diagram frame inside the answer feedback keeps the theme's own surface, so its controls take the theme ink again */
+:where(.feedback-vis > .vizwrap, .feedback-vis > .vizwrap .btn.ghost) { --ink: var(--t-ink); --ink-soft: var(--t-ink-soft); --ink-faint: var(--t-ink-faint); --accent-ink: var(--t-accent-ink); --ink-good: var(--t-ink-good); --ink-bad: var(--t-ink-bad); --ink-warn: var(--t-ink-warn); --ink-gold: var(--t-ink-gold); --ink-link: var(--t-ink-link); color: var(--ink); }
+
+/* 4. Plates and states. Text that sits straight over a painted scene gets a plate; nothing is dimmed with opacity. */
+:root { --faint: #9C8F78; }
+:root[data-theme="light"] { --muted: #4E3D28; --faint: #6B5A42; }
+.page-head { background: rgba(16, 12, 9, 0.9); border-radius: 10px; padding: 0.7rem 0.95rem; border: 1px solid rgba(234, 219, 192, 0.10); }
+:root[data-theme="light"] .page-head { background: rgba(241, 228, 196, 0.9); border-color: rgba(59, 42, 23, 0.14); }
+.palisade-wrap .page-head { background: transparent; border: 0; padding: 0; }
+a.back { width: fit-content; padding: 0.15rem 0.6rem; border-radius: 6px; background: rgba(16, 12, 9, 0.9); }
+:root[data-theme="light"] a.back { background: rgba(241, 228, 196, 0.92); }
+::placeholder { color: var(--ink-faint); opacity: 1; }
+/* a ghost button on paper is a pencil outline, not a smoked glass pane */
+:is(.scroll, .scroll-paper, .feedback, .sheet-paper, .flash-face) .btn.ghost::before { background: rgba(59, 42, 23, 0.08); box-shadow: inset 0 0 0 1px rgba(59, 42, 23, 0.45); }
+:root:not([data-theme="light"]) .feedback-vis > .vizwrap .btn.ghost::before { background: rgba(0, 0, 0, 0.3); box-shadow: inset 0 0 0 1px rgba(234, 219, 192, 0.35); }
+.scroll .vs-badge { background: radial-gradient(circle at 40% 35%, #F4E09A, #D9B544 72%); border-color: #6B4B12; }
+.scroll .seg { background: rgba(59, 42, 23, 0.08); border-color: rgba(59, 42, 23, 0.45); }
+.option.thumb.wrong .key.coin { background: radial-gradient(circle at 42% 38%, #5E5E62, #3A3A3E 60%, #18181A 100%); }
+:root[data-theme="light"] .wager { background: rgba(59, 42, 23, 0.08); border-color: rgba(59, 42, 23, 0.3); }
+.btn.primary .kbd, .btn.ch .kbd { background: rgba(0, 0, 0, 0.32); border-color: rgba(0, 0, 0, 0.5); }
+.rung { font-size: 0.66rem; }
+.rung-xp { font-size: 0.64rem; }
+.ladder.compact .rung { min-width: 58px; font-size: 0.64rem; letter-spacing: 0.05em; }
+.ladder.compact .rung.now { min-width: 62px; font-size: 0.66rem; }
+.mlabel.locked { opacity: 1; }

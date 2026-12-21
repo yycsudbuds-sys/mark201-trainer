@@ -117,6 +117,7 @@ const PLAN = [
 
 export const PACK = {
   id: 'fin201',
+  math: true,              // formulas: inline typesetting is opt-in per pack (app/math.js)
   title: 'FIN 201',
   name: 'Imperium',
   sub: 'Midterm 2 · Chapters 8–13',

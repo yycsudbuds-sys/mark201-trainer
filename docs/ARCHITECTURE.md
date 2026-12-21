@@ -267,7 +267,7 @@ every phase. Sections 1 to 9 above are history; where they disagree with this se
 | Phase | What | Status |
 |---|---|---|
 | 0 | Safety net: backups, version history, migration test, version gate, publishable key, test cleanup | shipped 2026-12-19, `APP_VERSION` 3 |
-| 1 | Fix what is broken (contrast, diagrams, maths, drill card switch, exam dates, favicon) | not started |
+| 1 | Fix what is broken (contrast, diagrams, maths, drill card switch, exam dates, favicon) | shipped 2026-12-19, `APP_VERSION` 4 (§10.6) |
 | 2 to 8 | Look and structure, progression and economy, question formats, rankings, duels, empire, handover | not started |
 
 ### 10.1 Rules that hold in every phase
@@ -340,7 +340,7 @@ still holds the bad state must be cleared (log out, clear site data) or it will 
 
 - **Key.** `app/config.js` exports `SUPABASE_KEY`, a publishable key (`sb_publishable_…`), sent in the `apikey` header
   only (`app/sync.js`). Supabase retires legacy JWT anon keys at the end of 2026.
-- **Version gate.** `APP_VERSION` (now 3) in `app/config.js` is bumped every phase. `app/version.js` reads
+- **Version gate.** `APP_VERSION` (now 4) in `app/config.js` is bumped every phase. `app/version.js` reads
   `app_meta.min_client` at boot, when the tab becomes visible and every 15 minutes; a lower client shows
   "A new version is ready", flushes its save, updates the service worker and reloads. After two automatic tries in a
   tab it stops and offers a manual "Reload now" button, so a deploy that has not landed yet cannot cause a reload loop.
@@ -364,6 +364,85 @@ Run `bash tools/release.sh` with `python -m http.server 8791` serving the repo. 
 | `tools/prod_check.py` | now asserts the live `APP_VERSION`, the publishable key, a real cloud save and a clean leaderboard |
 
 Test profiles are cleaned in three layers: each test's `finally` block, an `atexit` hook in `tools/testlib.py` for every
-name it handed out, and the sweep that `release.sh` runs on exit. `tools/contrast_audit.py` still covers only the
-pre-V3 states and reports 274 of 3,309 text elements below AA; taking that to zero, with the answered state covered,
-is Phase 1.
+name it handed out, and the sweep that `release.sh` runs on exit. The contrast audit is described in §10.6.
+
+### 10.6 Phase 1: fix what is broken
+
+**Surfaces and ink tokens (`app/css/surfaces.css`, loaded last; `contrast.css` is gone).** Text never carries its own
+colour. A surface sets nine variables and everything on it reads them:
+
+| Token | Use |
+|---|---|
+| `--ink`, `--ink-soft`, `--ink-faint` | body text, secondary text, captions (all three pass AA on the surface) |
+| `--accent-ink` | eyebrows, emphasis, links styled as accents |
+| `--ink-good`, `--ink-bad`, `--ink-warn`, `--ink-gold`, `--ink-link` | verdicts, warnings, coin and XP figures, links |
+
+There are two palettes, `--on-dark*` and `--on-light*`, and four lists of surfaces in the file:
+
+1. **theme surfaces** (cards, chips, buttons, inputs, the runner head): dark ink set by night, light by day;
+2. **always dark** (nav, the castra, bronze and stone plates, primary buttons, rungs, the abacus);
+3. **always light** (parchment: feedback, scrolls, sheets, tablets, coins, the maps);
+4. **nesting** (a chip on a scroll, a primary button in a modal, and so on).
+
+Three rules make it hold:
+
+- Every list is wrapped in `:where(…)` (zero specificity) and sets `color: var(--ink)` as well as the variables. A
+  variable alone is not enough: a child inherits the parent's already computed colour, so a dark panel inside
+  parchment kept dark text until the surface itself declared a colour. Between lists the later one wins, and any
+  component rule still overrides the default.
+- The element resets in `base.css` are zero specificity too (`:where(button, input, select, textarea) { color: inherit }`).
+- A dimmed or locked state never fades text with `opacity`; it desaturates (`filter: saturate()`).
+
+To add a surface: put its selector in the right list. To add text: use an ink token. `tools/ink_lint.py` fails the
+release on any `color:` (or SVG text `fill:`) that is not an ink or palette token, on an inline text colour in a view,
+and on any file other than `surfaces.css` setting an ink token. The old `--accent-ink` (ink on an accent fill) was
+removed; the name now means accent text on the current surface.
+
+**Contrast and cut-off audit (`tools/contrast_audit.py`).** For every state it takes two screenshots, one with text
+transparent, and compares each text element's computed colour (CSS `color` or SVG `fill`, times alpha and ancestor
+opacity) with the real pixels behind it; the 5th percentile ratio must reach 4.5:1 (3:1 for large text: 24 px, or
+18.66 px bold). It also reports text that is cut off by a clipping ancestor. States: every route in the three
+courses, a question of each format before and after answering (right and wrong) with every seal open, typed-answer
+feedback, the concept card, every lesson slide type, all 46 bespoke diagrams in lessons and again inside the
+feedback panel, tables, step lists and pill lists, shop, leaderboard, settings, modals and toasts, in both themes at
+1440x900 and 390x844. It skips only what a player cannot read: `aria-hidden` text, text behind an open modal, the
+hidden face of a flipped card, text covered by another element, text inside a sideways scroller that is scrolled out
+of view, and toasts while they fade (toasts are measured settled, in their own state). Flags: `--only`, `--theme`,
+`--viewport`, `--quick`, `--list`. It exits 1 on any failure, cut-off or page error and writes
+`tools/shots/contrast/report.json` (gitignored).
+
+**Answer feedback.** `feedbackPanel` in `app/views/runner.js` builds `.feedback-grid`: explanation and seals in
+`.feedback-main`, the visual in `.feedback-vis`. A table, or any visual wider than the side column, gets `vis-below`
+and sits full width under the explanation; cells wrap, nothing scrolls sideways. After a miss the panel offers "Open
+the scroll" (button or S), which opens the concept card in `.feedback-scroll`.
+
+**Diagrams and glyphs (`app/visuals.js`).** `BESPOKE` maps 46 MARK 201 concept keys to their diagrams. `bespokeKey()`
+strips the course prefix, so `mark201-c08-plc` and the legacy `c08-plc` both resolve, and a concept of another
+course never does. `glyphFor()` returns an icon from `app/icons.js`; there is no emoji left in the file.
+
+**Maths.** `setMathTypesetting(pack.math === true)` in `app/main.js`. FIN 201 opts in (`math: true`); the marketing
+packs do not, so "24/7", "WHERE" and "B2B" stay plain text.
+
+**Smart Drill.** A switch, "Show the concept card before new concepts", stored as `state.settings.introCard` (per
+course, default off in every mode). When on, the card shows only before a concept that has never been answered.
+
+**Course status and exam dates (`app/courses/index.js`).** `examInfo(pack, state)` reads `state.settings.examDate`,
+falling back to the pack's date. `courseStatus()` is `archived` when `state.settings.status` says so, `complete` once
+the exam started more than six hours ago, otherwise `active`. A complete or archived course hides the countdown and
+is still fully playable. The Forum card has "Exam date" and "Archive" / "Reopen campaign". These keys live in the
+per-course settings, which old clients carry along untouched. Settings merge between devices as a union, so a key is
+never deleted: clearing writes `''`, which every reader treats as "not set". How to add a course:
+`docs/ADD_A_COURSE.md`.
+
+**`migrate()` fix.** `Object.assign(base, st)` replaced `base.settings` with the save's own object before the
+defaults were merged in, so old saves never received new default keys in `settings`, `stats`, `campaign` or
+`session`. Defaults are now set aside first and only missing keys are added; existing keys keep their order and
+values (the migration test's byte-for-byte checks still pass).
+
+**Favicon.** `favicon.svg`: a scutum in Pompeian red and gold on basalt. `theme-color` is `#1C1612` by night and
+`#E3D1A6` by day.
+
+**Tests added.** `tools/v3_phase1_test.py` (33 checks: diagrams, glyphs, maths opt-in, the drill switch, feedback
+layout at both sizes, course status, favicon), `tools/ink_lint.py`, section F of `tools/migration_test.mjs` (the new
+settings keys: defaults, no effect on study data, survive merges with older copies and old clients), and the audit
+above. All four run in `tools/release.sh`.

@@ -45,8 +45,9 @@ app/courses/<id>/        course packs: pack.js (geography, scenes, commanders, e
 app/config.js            Supabase URL + publishable key, APP_VERSION
 content/, content/fin201 chapter content (parts = source of truth, chNN.json = merged, review = verification logs)
 kb/                      ground-truth sources and the content/review specs
-docs/                    ARCHITECTURE.md, FIN201_MT2_COURSE_MAP.md
-tools/                   validate*.py, build*.py, verify_fin201.py, test suites (see docs/ARCHITECTURE.md §9)
+app/css/                 styles; surfaces.css (loaded last) owns every text colour through surface ink tokens
+docs/                    ARCHITECTURE.md (§10 = the app as it is now), ADD_A_COURSE.md, FIN201_MT2_COURSE_MAP.md
+tools/                   validate*.py, build*.py, verify_fin201.py, test suites, contrast audit, ink lint (docs/ARCHITECTURE.md §10)
 ```
 
 ## Develop
@@ -56,6 +57,7 @@ python tools/validate.py 07      # validate + merge one chapter's parts
 python tools/build.py            # bundle content -> app/data.js
 python -m http.server 8791       # then open http://127.0.0.1:8791/
 python tools/smoke_test.py http://127.0.0.1:8791/ tools/shots   # Playwright smoke test
+bash tools/release.sh            # the whole gate before a deploy: builds, every suite, ink lint, contrast audit
 ```
 
 No build step is required for the site itself; it is plain HTML, CSS and JavaScript modules.

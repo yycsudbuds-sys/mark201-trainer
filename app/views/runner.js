@@ -82,7 +82,7 @@ export function createRunner(app, cfg) {
     renderHead(); clear(bodyEl);
     const go = () => renderQuestion(pick);
     bodyEl.append(
-      h('div', { class: 'panel parchment intro-note', style: { '--ch': entry.chapter.color } }, h('div', { class: 'row wrap' }, icon('scroll', { tone: 'crimson' }), h('span', { class: 'eyebrow' }, 'Re-learn first'), h('span', { class: 'small muted' }, 'Read the scroll, then prove it with a question.'))),
+      h('div', { class: 'panel parchment intro-note', style: { '--ch': entry.chapter.color } }, h('div', { class: 'row wrap' }, icon('scroll', { tone: 'crimson' }), h('span', { class: 'eyebrow' }, 'New ground'), h('span', { class: 'small muted' }, 'Read the scroll, then prove it with a question.'))),
       conceptCard(app, pick.question.concept, { showAngles: true }),
       h('div', { class: 'runner-foot' }, h('span', { class: 'small muted' }, 'Enter to continue'), h('button', { class: 'btn primary big', onClick: go }, 'Got it, quiz me ', h('span', { class: 'kbd' }, 'Enter'))));
     currentHandlers = { choose: () => {}, count: 0, done: () => true, next: go };
@@ -399,6 +399,7 @@ export function createRunner(app, cfg) {
     if (n >= 1 && n <= currentHandlers.count && !currentHandlers.done()) { e.preventDefault(); currentHandlers.choose(n - 1); }
     else if (currentHandlers.setWager && /^[qweQWE]$/.test(e.key) && !currentHandlers.done()) { e.preventDefault(); currentHandlers.setWager('qwe'.indexOf(e.key.toLowerCase()) + 1); }
     else if (/^[aA]$/.test(e.key) && !e.ctrlKey && !e.metaKey) { const d = el.querySelector('.abacus'); if (d) { e.preventDefault(); d.classList.toggle('open'); if (d.classList.contains('open')) { d.querySelector('input')?.focus(); app.sound('rustle'); } } }
+    else if (/^[sS]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && currentHandlers.done()) { const b = el.querySelector('.open-scroll'); if (b) { e.preventDefault(); b.click(); } }
     else if ((e.key === 'Enter' || e.key === ' ') && currentHandlers.done() && cfg.feedback !== 'deferred') { e.preventDefault(); currentHandlers.next(); }
   }
   document.addEventListener('keydown', onKey);
@@ -443,14 +444,38 @@ function feedbackPanel(app, q, entry, correct, res, dn = 0, wager = 0) {
   };
   for (const [key, label, , ico] of seals) sealRow.appendChild(h('button', { class: 'seal', type: 'button', dataset: { key }, 'aria-expanded': String(open.has(key)), onClick: e => { const on = open.has(key); if (on) open.delete(key); else { open.add(key); app.sound('seal'); } e.currentTarget.setAttribute('aria-expanded', String(!on)); draw(); } }, h('span', { class: 'seal-wax' }, icon(ico, { size: 16, tone: 'parchment' })), h('span', { class: 'seal-label' }, label)));
   draw();
-  return h('div', { class: 'feedback ' + (correct ? 'ok' : 'no') },
-    h('div', { class: 'feedback-grid' + (vis ? ' with-vis' : '') },
+  const scroll = correct ? null : scrollOffer(app, q.concept);
+  // A table, or anything wider than the side column, goes full width under the explanation: nothing is cut off.
+  const below = !!vis && (vis.dataset.visual === 'table' || !!vis.querySelector('table'));
+  const visBox = vis ? h('div', { class: 'feedback-vis' }, vis) : null;
+  const grid = h('div', { class: 'feedback-grid' + (vis ? ' with-vis' : '') + (below ? ' vis-below' : '') });
+  if (visBox && !below) requestAnimationFrame(() => { if (visBox.isConnected && widerThanBox(visBox)) grid.classList.add('vis-below'); });
+  grid.append(
       h('div', { class: 'feedback-main' },
         h('div', { class: 'verdict ' + (correct ? 'ok' : 'no') }, icon(correct ? 'laurel' : 'shieldcrack', { size: 22, tone: correct ? 'laurel' : 'crimson' }), correct ? 'The line holds' : 'The line breaks', res && res.xp ? h('span', { class: 'xp-gain' }, icon('coin', { size: 16, tone: 'gold' }), `+${res.xp} XP`) : null, dn ? h('span', { class: 'dn-gain ' + (dn > 0 ? 'win' : 'loss') }, `${dn > 0 ? '+' : ''}${dn} denari${Math.abs(dn) === 1 ? 'us' : 'i'}${wager ? ' · wager' : ''}`) : null),
         h('p', { class: 'explanation' }, mathText(q.explanation)),
         h('p', { class: 'small muted' }, 'Stronghold: ', h('b', null, c.term), ' · now ', MASTERY_LABELS[masteryLevel(app.state.concepts[q.concept])]),
-        seals.length ? sealRow : null, body),
-      vis ? h('div', { class: 'feedback-vis' }, vis) : null));
+        scroll ? scroll.btn : null,
+        seals.length ? sealRow : null, body));
+  if (visBox) grid.append(visBox);
+  return h('div', { class: 'feedback ' + (correct ? 'ok' : 'no') }, grid, scroll ? scroll.holder : null);
+}
+/** True when something inside the box is wider than the box (it would be clipped or need a sideways scroll). */
+function widerThanBox(box) {
+  if (box.scrollWidth > box.clientWidth + 1) return true;
+  for (const el of box.querySelectorAll('table, svg, .steps, .pills')) if (el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().width > box.getBoundingClientRect().width + 1) return true;
+  return false;
+}
+/** After a miss: the concept card one tap (or S) away, instead of forcing it before the question. */
+function scrollOffer(app, cid) {
+  const holder = h('div', { class: 'feedback-scroll' });
+  const label = h('span', null, 'Open the scroll');
+  const btn = h('button', { class: 'btn sm open-scroll', type: 'button', 'aria-expanded': 'false', title: 'Read the concept card (S)', onClick: () => {
+    const on = holder.childElementCount > 0; clear(holder);
+    if (!on) { holder.appendChild(conceptCard(app, cid, { showMastery: false })); app.sound('rustle'); }
+    btn.setAttribute('aria-expanded', String(!on)); label.textContent = on ? 'Open the scroll' : 'Close the scroll';
+  } }, icon('scroll', { size: 14, tone: 'gold' }), label, h('span', { class: 'kbd' }, 'S'));
+  return { btn, holder };
 }
 // ---- typed answers: parsing, tolerance, diagnosis, worked solutions
 export function parseNumber(raw) {
@@ -503,6 +528,7 @@ function numericFeedback(app, q, entry, correct, res, { typed, diag, dn = 0, ste
   for (const [key, label, , ico] of seals) sealRow.appendChild(h('button', { class: 'seal', type: 'button', dataset: { key }, 'aria-expanded': String(open.has(key)), onClick: e => { const on = open.has(key); if (on) open.delete(key); else { open.add(key); app.sound('seal'); } e.currentTarget.setAttribute('aria-expanded', String(!on)); draw(); } }, h('span', { class: 'seal-wax' }, icon(ico, { size: 16, tone: 'parchment' })), h('span', { class: 'seal-label' }, label)));
   draw();
   const verdictText = correct ? (remedial ? 'Now it holds' : 'The line holds') : 'The line breaks';
+  const scroll = correct ? null : scrollOffer(app, q.concept);
   return h('div', { class: 'feedback ' + (correct ? 'ok' : 'no') },
     h('div', { class: 'feedback-main' },
       h('div', { class: 'verdict ' + (correct ? 'ok' : 'no') }, icon(correct ? 'laurel' : 'shieldcrack', { size: 22, tone: correct ? 'laurel' : 'crimson' }), verdictText, res && res.xp ? h('span', { class: 'xp-gain' }, icon('coin', { size: 16, tone: 'gold' }), `+${res.xp} XP`) : null, dn ? h('span', { class: 'dn-gain win' }, `+${dn} denari${dn === 1 ? 'us' : 'i'}`) : null),
@@ -510,7 +536,9 @@ function numericFeedback(app, q, entry, correct, res, { typed, diag, dn = 0, ste
       diag ? h('div', { class: 'diagnosis' }, icon('target', { size: 16, tone: 'crimson' }), h('div', null, h('b', null, mathText(diag.label)), h('div', { class: 'small' }, mathText(diag.explain)))) : null,
       h('div', { class: 'worked' }, h('div', { class: 'eyebrow' }, icon('scroll', { size: 14, tone: 'gold' }), 'Worked solution'), h('ol', { class: 'worked-lines' }, (q.solution || [q.explanation]).map(line => h('li', null, mathText(line))))),
       h('p', { class: 'small muted' }, 'Stronghold: ', h('b', null, c.term), ' · now ', MASTERY_LABELS[masteryLevel(app.state.concepts[q.concept])]),
-      seals.length ? sealRow : null, body));
+      scroll ? scroll.btn : null,
+      seals.length ? sealRow : null, body),
+    scroll ? scroll.holder : null);
 }
 /** The emperor's thumb, up or down. */
 function thumbSvg(up) {
@@ -549,7 +577,7 @@ export function resultCard(app, title, sum, extra) {
   const pct = sum.answered ? sum.correct / sum.answered : 0;
   return h('div', { class: 'panel stone center result' },
     h('div', { class: 'eyebrow' }, title),
-    h('div', { class: 'score-big', style: { color: pct >= 0.9 ? 'var(--good)' : pct >= 0.7 ? 'var(--gold-leaf)' : 'var(--bad)' } }, `${Math.round(pct * 100)}%`),
+    h('div', { class: 'score-big', style: { color: pct >= 0.9 ? 'var(--ink-good)' : pct >= 0.7 ? 'var(--ink-gold)' : 'var(--ink-bad)' } }, `${Math.round(pct * 100)}%`),
     h('p', { class: 'muted' }, `${sum.correct} of ${sum.answered} correct · ${fmtTime(sum.durationSec)} · +${sum.xp} XP${sum.pursuitsCleared ? ` · ${sum.pursuitsCleared} pursuit${sum.pursuitsCleared === 1 ? '' : 's'} cleared` : ''}`),
     extra || null);
 }

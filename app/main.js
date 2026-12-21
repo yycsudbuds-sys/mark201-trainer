@@ -80,7 +80,7 @@ const app = {
   async setCourse(id) {
     const pack = await loadPack(id);
     this.pack = pack; this.course = id; this.content = pack.content; this.index = buildIndex(pack.content);
-    setMathTypesetting(pack.math !== false);
+    setMathTypesetting(pack.math === true);
     this.store.setCourse(id);
     if (!this.state.settings.examDate && pack.exam && pack.exam.date) this.state.settings.examDate = pack.exam.date;
     safeSet(DEVICE_KEY, Object.assign(safeGet(DEVICE_KEY) || {}, { lastCourse: id }));
@@ -247,7 +247,7 @@ function applySettings() {
   document.documentElement.dataset.theme = s.theme || 'dark';
   document.documentElement.dataset.motion = s.motion === false ? 'off' : 'on';
   if (s.motion === false) document.querySelectorAll('canvas.confetti').forEach(c => c.remove()); // motion off also ends any confetti mid-flight
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', s.theme === 'light' ? '#EEF1F7' : '#121726');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', s.theme === 'light' ? '#E3D1A6' : '#1C1612'); // day parchment / basalt, matching favicon.svg
   if (app.director) { app.director.refreshTheme(); if (s.sound === false) Audio.ambience(null); else { try { const { key, params } = parseHash(); const sc = sceneForRoute(ROUTES[key] ? key : 'dash', params, app.pack); Audio.ambience(sc.amb || null); } catch { /* cosmetic */ } } }
 }
 app.applySettings = applySettings;

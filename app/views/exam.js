@@ -34,7 +34,7 @@ function config(app) {
       } }, 'Give battle'),
       h('p', { class: 'tiny muted' }, EX.tip || '')),
     history.length ? h('div', { class: 'mt' }, h('h2', { class: 'mb' }, 'History'), h('div', { class: 'list' }, history.slice(0, 12).map(e => h('div', { class: 'li' },
-      h('div', { class: 'score-big', style: { fontSize: '1.4rem', color: e.score >= 0.9 ? 'var(--good)' : e.score >= 0.7 ? 'var(--accent)' : 'var(--bad)' } }, `${Math.round(e.score * 100)}%`),
+      h('div', { class: 'score-big', style: { fontSize: '1.4rem', color: e.score >= 0.9 ? 'var(--ink-good)' : e.score >= 0.7 ? 'var(--ink-gold)' : 'var(--ink-bad)' } }, `${Math.round(e.score * 100)}%`),
       h('div', { class: 'grow' }, h('div', { class: 't' }, `${e.correct}/${e.n} · ${fmtTime(e.durationSec)}`), h('div', { class: 's' }, `${timeAgo(e.t)} · chapters ${e.chapters.join(', ')}`)),
       e.misses?.length ? h('a', { class: 'btn sm', href: `#/drill/concepts/${[...new Set(e.misses.map(m => app.questionOf(m)?.question.concept).filter(Boolean))].join(',')}` }, 'Drill misses') : null)))) : null);
 }
@@ -102,7 +102,7 @@ function result(app, rec) {
     h('div', { class: 'center' },
       h('div', { class: 'eyebrow' }, 'Simulation debrief · battle report'),
       h('div', { class: 'eyebrow' }, rec.reason === 'time' ? 'The sun set on the field' : 'The field is cleared'),
-      h('div', { class: 'score-big', style: { color: pct >= 90 ? 'var(--good)' : pct >= 70 ? 'var(--accent)' : 'var(--bad)' } }, `${pct}%`),
+      h('div', { class: 'score-big', style: { color: pct >= 90 ? 'var(--ink-good)' : pct >= 70 ? 'var(--ink-gold)' : 'var(--ink-bad)' } }, `${pct}%`),
       h('p', { class: 'muted' }, `${rec.correct} of ${rec.n} · ${fmtTime(rec.durationSec)}${rec.answered < rec.n ? ` · ${rec.n - rec.answered} unanswered` : ''}`),
       h('p', null, verdict(pct)),
       h('div', { class: 'row wrap mt', style: { justifyContent: 'center' } },

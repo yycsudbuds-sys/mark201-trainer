@@ -6,6 +6,7 @@ import { icon } from './icons.js';
 import { masteryLevel, chapterMastery, LEVELS, levelForXp } from './engine.js';
 import { ACHIEVEMENTS } from './achievements.js';
 import { getCosmetic, setCosmetic, getDenarii, addDenarii } from './cosmetic.js';
+import { examInfo, courseStatus, EXAM_GRACE_MS } from './courses/index.js';
 
 export const COLORS = { red: '#8B1E1E', white: '#F0E1BC', black: '#1A1410', gold: '#C9A227', purple: '#66023C', green: '#4F6A3F', blue: '#2E4A7A' };
 /** Equipped gear from any cosmetics object (yours, or another legionary's from the leaderboard). */
@@ -149,10 +150,12 @@ export function brazier(app) {
 
 /** The clepsydra: a water clock counting down to the midterm. Red in the last 24 hours. */
 export function clepsydra(app) {
-  const iso = app.state.settings.examDate; if (!iso) return null;
-  const t = new Date(iso).getTime(); if (isNaN(t)) return null;
-  const el = h('a', { class: 'clepsydra chip', href: '#/settings', title: 'Time to the midterm (set in the Quartermaster)' }, h('span', { class: 'clep-glass', 'aria-hidden': 'true' }, h('span', { class: 'clep-water' })), h('span', { class: 'clep-text' }));
+  // No date, an archived course, or an exam that is over: no chip at all (the course shows "Campaign complete").
+  const info = examInfo(app.pack, app.state); if (!info.iso || info.passed || courseStatus(app.course, app.pack, app.state) !== 'active') return null;
+  const t = info.time;
+  const el = h('a', { class: 'clepsydra chip', href: '#/settings', title: 'Time to the exam (change the date in Settings)' }, h('span', { class: 'clep-glass', 'aria-hidden': 'true' }, h('span', { class: 'clep-water' })), h('span', { class: 'clep-text' }));
   const tick = () => { const d = t - Date.now(); const txt = el.querySelector('.clep-text'); const water = el.querySelector('.clep-water'); if (!txt) return;
+    if (d <= -EXAM_GRACE_MS) { el.remove(); return; }
     if (d <= 0) { txt.textContent = 'Exam day'; el.classList.add('urgent'); water.style.height = '0%'; return; }
     const hrs = d / 3600000; txt.textContent = hrs >= 48 ? `${Math.floor(hrs / 24)} d ${Math.floor(hrs % 24)} h` : hrs >= 1 ? `${Math.floor(hrs)} h ${Math.floor((d % 3600000) / 60000)} m` : `${Math.floor(d / 60000)} min`;
     el.classList.toggle('urgent', hrs < 24); water.style.height = Math.max(4, Math.min(100, hrs / 72 * 100)) + '%'; };

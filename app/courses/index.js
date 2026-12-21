@@ -7,6 +7,30 @@ export const COURSES = [
   { id: 'fin201', title: 'FIN 201', name: 'Imperium Finance', sub: 'Midterm 2 · Chapters 8–13', ready: true, color: '#4FA3A5', load: () => import('./fin201/pack.js') },
 ];
 export const COURSE_IDS = COURSES.map(c => c.id);
+
+// ---- Course status and exam date (V3) ----
+// A registry entry may carry `status: 'archived'` (default: active). A player can override it per course with
+// state.settings.status ('active' | 'archived') and move the exam with state.settings.examDate (ISO local time).
+// Once the exam is over, an active course shows as "Campaign complete" and its countdown disappears. Nothing is
+// ever locked: a complete or archived course can still be opened and played.
+/** How long after its start an exam still counts as "today" before the course turns complete. */
+export const EXAM_GRACE_MS = 6 * 3600000;
+/** { iso, time, days, live, passed } for a course. `pack` may be null before it has loaded; `st` is the course state. */
+export function examInfo(pack, st, now = Date.now()) {
+  const iso = (st && st.settings && st.settings.examDate) || (pack && pack.exam && pack.exam.date) || null;
+  const time = iso ? new Date(iso).getTime() : NaN;
+  if (!iso || Number.isNaN(time)) return { iso: null, time: null, days: null, live: false, passed: false };
+  return { iso, time, days: Math.ceil((time - now) / 86400000), live: now >= time && now <= time + EXAM_GRACE_MS, passed: now > time + EXAM_GRACE_MS };
+}
+/** 'active' | 'complete' | 'archived'. */
+export function courseStatus(id, pack, st, now = Date.now()) {
+  const meta = courseMeta(id);
+  const own = st && st.settings && st.settings.status;
+  const base = own === 'archived' || own === 'active' ? own : (meta && meta.status === 'archived' ? 'archived' : 'active');
+  if (base === 'archived') return 'archived';
+  return examInfo(pack, st, now).passed ? 'complete' : 'active';
+}
+export const STATUS_LABEL = { active: 'On campaign', complete: 'Campaign complete', archived: 'Archived' };
 export function courseMeta(id) { return COURSES.find(c => c.id === id) || null; }
 
 const cache = new Map(); const loaded = new Map();

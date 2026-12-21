@@ -170,6 +170,45 @@ for (const [key, was] of real) {
   const parsed = JSON.parse(file);
   ok(parsed.type === 'imperium-profile' && Object.keys(parsed.courses).length === Object.keys(raw).length, `${name}: export holds every course`);
 }
+// ---- F. Phase 1 settings (drill card switch, exam date, course status): defaults for old saves, nothing else moves,
+//         and a stale or old client writing back cannot remove them
+{
+  const { examInfo, courseStatus } = await import('../app/courses/index.js');
+  for (const row of cloudCourses.filter(r => real.some(([, p]) => p.id === r.profile_id))) {
+    const who = cloudProfiles.find(p => p.id === row.profile_id).username; const cid = row.course_id; const tag = `${who}: ${cid}`;
+    const before = structuredClone(row.state);
+    const st = migrate(structuredClone(row.state), who, cid);
+    ok(st.settings.introCard === (before.settings && before.settings.introCard !== undefined ? before.settings.introCard : false), `${tag} introCard defaults to off`, st.settings.introCard);
+    ok(st.settings.status === (before.settings || {}).status, `${tag} status is not invented by migrate`, st.settings.status);
+    ok(courseStatus(cid, null, st, 0) !== 'archived' || (before.settings || {}).status === 'archived', `${tag} is not archived by default`);
+    const custom = '2031-04-20T09:00';
+    const mine = structuredClone(st); Object.assign(mine.settings, { introCard: true, status: 'archived', examDate: custom }); mine.updatedAt = Date.now();
+    ok(JSON.stringify(mine.concepts) === JSON.stringify(st.concepts) && mine.xp === st.xp, `${tag} setting them touches no study data`);
+    ok(examInfo(null, mine, Date.now()).iso === custom && courseStatus(cid, null, mine) === 'archived', `${tag} date and status are read from the course's own settings`);
+    // an older copy of the same course (another device, or a pre-V3 client that never heard of the keys) merges in, either order
+    const old = structuredClone(row.state); old.updatedAt = (mine.updatedAt || 0) - 5000;
+    for (const [label, m] of [['new then old', mergeCourseState(mine, old)], ['old then new', mergeCourseState(old, mine)]]) {
+      ok(m.settings.introCard === true && m.settings.status === 'archived' && m.settings.examDate === custom, `${tag} keys survive a merge with an older copy (${label})`, m.settings);
+      ok(JSON.stringify(m.concepts) === JSON.stringify(mergeCourseState(st, old).concepts), `${tag} merge of study data is unchanged by the new keys (${label})`);
+    }
+    // an old client saving later (its copy is newer but lacks the keys) must not remove them either
+    const later = structuredClone(row.state); later.updatedAt = (mine.updatedAt || 0) + 5000;
+    const m2 = mergeCourseState(mine, later);
+    ok(m2.settings.introCard === true && m2.settings.status === 'archived' && m2.settings.examDate === (later.settings && later.settings.examDate ? later.settings.examDate : custom), `${tag} an old client's later save keeps the new keys`, m2.settings);
+  }
+  // through the store: changing a course's settings from the Forum leaves the baseline exactly as it was
+  for (const [, was] of real) {
+    const uname = cloudProfiles.find(p => p.id === was.id).username;
+    localStorage.clear(); const store = new Store(); const syncer = new Syncer(store, {});
+    const res = await enterProfile(store, syncer, uname); if (!res.ok) { ok(false, `${uname}: enters for the settings check`); continue; }
+    const b0 = storeBaseline(store);
+    for (const cid of Object.keys(b0.courses)) { store.updateCourseSettings(cid, { examDate: '2031-04-20T09:00', status: 'archived' }); store.updateCourseSettings(cid, { status: 'active', examDate: null }); store.updateCourseSettings(cid, { introCard: true }); }
+    store.flush();
+    same(`${uname} F (after changing exam date, status and the drill switch)`, b0, storeBaseline(store));
+    for (const cid of Object.keys(b0.courses)) ok(store.courseState(cid).settings.examDate === '' && store.courseState(cid).settings.status === 'active' && store.courseState(cid).settings.introCard === true, `${uname}: ${cid} settings hold the last values, cleared as '' not removed`, store.courseState(cid).settings);
+  }
+}
+
 ok(cloud.unknown.length === 0, 'the client made no request the stub does not know', cloud.unknown.slice(0, 5));
 
 globalThis.setInterval = realSetInterval;

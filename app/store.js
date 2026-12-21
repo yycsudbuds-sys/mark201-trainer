@@ -50,7 +50,8 @@ export function freshState(name, course = null) {
     session: { id: 1, lastActive: 0, startedAt: 0, answered: 0, correct: 0 },
     sessions: [],
     days: {},
-    settings: { theme: 'dark', sound: true, motion: true, briefings: true, dailyGoal: 60 },
+    // introCard (V3): show the concept card before a never-answered concept in Smart Drill. Off by default.
+    settings: { theme: 'dark', sound: true, motion: true, briefings: true, dailyGoal: 60, introCard: false },
   };
 }
 export function freshProfile(username, id = null) {
@@ -136,6 +137,21 @@ export class Store {
   }
   _syncSettingsIn() { if (!this.state) return; for (const k of SHARED_SETTINGS) if (this.profile.settings[k] !== undefined) this.state.settings[k] = this.profile.settings[k]; this.state.name = this.profile.username; this.state.course = this.course; }
   courseState(courseId) { return this.courses.get(courseId) || null; }
+  /** Change settings of any course of this profile (not only the open one), e.g. its exam date or status from the
+   *  Forum. Only the keys in `patch` change. A key is never removed: devices merge settings as a union, so a removed
+   *  key would come back from another device. null clears it to '' (read everywhere as "not set"). */
+  updateCourseSettings(courseId, patch) {
+    if (!this.profile || !courseId) return null;
+    let st = this.courses.get(courseId);
+    if (!st) { st = freshState(this.profile.username, courseId); this.courses.set(courseId, st); }
+    for (const [k, v] of Object.entries(patch || {})) st.settings[k] = v === null || v === undefined ? '' : v;
+    st.updatedAt = Date.now();
+    safeSet(KEYS.course(this.profile.id, courseId), st);
+    this.markDirty(courseId);
+    this.onDirty && this.onDirty();
+    this.emit('course-settings');
+    return st;
+  }
   totalXp() { let s = 0; for (const st of this.courses.values()) s += st.xp || 0; return s; }
   logout() {
     this.flush();
@@ -271,11 +287,17 @@ export class Store {
 
 export function migrate(st, name, course) {
   const base = freshState(name || st.name || 'Player', course || st.course || null);
+  // Defaults are kept aside first: Object.assign(base, st) swaps base.settings for the save's own object, so merging
+  // "into base.settings" afterwards filled nothing (found in V3 Phase 1). The save's keys keep their order and values;
+  // only keys it does not have are added.
+  const defaults = { settings: base.settings, stats: base.stats, campaign: base.campaign, session: base.session };
   const out = Object.assign(base, st);
-  out.settings = Object.assign(base.settings, st.settings || {});
-  out.stats = Object.assign(base.stats, st.stats || {});
-  out.campaign = Object.assign(base.campaign, st.campaign || {});
-  out.session = Object.assign(base.session, st.session || {});
+  for (const [part, def] of Object.entries(defaults)) {
+    const own = st[part] && typeof st[part] === 'object' ? st[part] : {};
+    const filled = Object.assign({}, own);
+    for (const [k, v] of Object.entries(def)) if (filled[k] === undefined) filled[k] = v;
+    out[part] = filled;
+  }
   if (course) out.course = course;
   if (name) out.name = name;
   return out;

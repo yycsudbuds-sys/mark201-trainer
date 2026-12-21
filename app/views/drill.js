@@ -81,6 +81,11 @@ function config(app, { weak }) {
     app.navigate('#/drill/go');
   } }, 'March out');
   drawTopics(); drawCount();
+  // "Show the concept card before new concepts": off by default in every mode, remembered with this course.
+  const s = app.state.settings;
+  const introSwitch = h('button', { class: 'switch' + (s.introCard === true ? ' on' : ''), type: 'button', role: 'switch', 'aria-checked': String(s.introCard === true), 'aria-label': 'Show the concept card before new concepts',
+    onClick: () => { s.introCard = s.introCard !== true; introSwitch.classList.toggle('on', s.introCard); introSwitch.setAttribute('aria-checked', String(s.introCard)); app.store.save(); } });
+  const introRow = h('div', { class: 'toggle intro-toggle' }, h('div', null, h('div', { style: { fontWeight: 700 } }, 'Show the concept card before new concepts'), h('div', { class: 'small muted' }, 'Off: straight to the question. After a miss, the feedback offers \u201cOpen the scroll\u201d (S) instead.')), introSwitch);
   return h('div', { class: 'runner' },
     h('div', { class: 'page-head' }, h('div', null, h('h1', null, weak ? 'Weak Spot Hunter' : 'Smart Drill'), h('p', null, 'The engine picks the ground: open pursuits first, then concepts due for review, then weak and fresh ones, interleaved across the chapters. Lose one and it is contested three more times from different angles.'))),
     h('div', { class: 'card stack' },
@@ -88,8 +93,9 @@ function config(app, { weak }) {
       h('div', { class: 'field' }, h('label', null, 'Chapters'), chapterPicker(app, selected, () => { drawTopics(); drawCount(); })),
       h('div', { class: 'field' }, h('label', null, 'Topics (none selected = all)'), topicBox),
       h('div', { class: 'row wrap' }, h('div', { class: 'field' }, h('label', null, 'Which concepts'), modeSeg), h('div', { class: 'field' }, h('label', null, 'Session goal'), goalSeg)),
+      introRow,
       goBtn,
-      h('p', { class: 'tiny muted' }, 'Keyboard: 1–5 to answer, Enter to continue; typed answers accept $, commas and %. Unknown and Weak show the concept card before the first question of each concept. Your choices are remembered.')));
+      h('p', { class: 'tiny muted' }, 'Keyboard: 1–5 to answer, Enter to continue, S opens the scroll after a miss; typed answers accept $, commas and %. Your choices are remembered.')));
 }
 
 function start(app, cfg, fromSession) {
@@ -107,7 +113,8 @@ function start(app, cfg, fromSession) {
     title: cfg.title || (mode === 'weak' ? 'Weak Spot Hunter' : mode === 'unknown' ? 'Fresh ground' : 'Smart Drill'), subtitle: (chapters && chapters.size < app.content.chapters.length ? `Chapters ${[...chapters].sort((a, b) => a - b).join(', ')}` : 'All chapters, interleaved') + (mode === 'unknown' ? ' · unknown concepts only' : mode === 'weak' ? ' · weak concepts only' : ''),
     mode, chapters, concepts: cfg.concepts || null, limit: cfg.limit || null, feedback: 'immediate',
     pickOpts: { excludeMastered: mode === 'drill' && !cfg.concepts },
-    introCard: (mode === 'weak' || mode === 'unknown' || cfg.pursuitFirst) ? cid => { if (introduced.has(cid)) return false; introduced.add(cid); return true; } : null,
+    // Only when the player switched it on, and only for a concept they have never answered (once per session).
+    introCard: app.state.settings.introCard === true ? cid => { if (introduced.has(cid)) return false; const cs = app.state.concepts[cid]; if (cs && cs.a && cs.a.length) return false; introduced.add(cid); return true; } : null,
     onFinish: (sum, reason) => {
       host.innerHTML = '';
       host.append(resultCard(app, reason === 'exhausted' ? 'No ground left to contest right now' : 'Drill complete', sum,

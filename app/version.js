@@ -33,8 +33,8 @@ export async function checkMinClient(app, { force = false } = {}) {
 function showBanner(auto, onReload) {
   document.querySelector('.update-banner')?.remove();
   const btn = h('button', { type: 'button', class: 'btn sm', onClick: onReload }, 'Reload now');
-  const el = h('div', { class: 'update-banner', role: 'status', 'aria-live': 'polite',
-    style: { position: 'fixed', left: '12px', right: '12px', top: '12px', width: 'fit-content', margin: '0 auto', zIndex: '9999', display: 'flex', flexWrap: 'wrap', gap: '6px 12px', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '10px 16px', borderRadius: '6px', background: 'var(--basalt, #1C1612)', color: 'var(--papyrus, #E6D3A8)', border: '1px solid var(--gold-leaf, #C9A227)', boxShadow: '0 8px 30px rgba(0,0,0,.55)', fontFamily: 'var(--font-body, Georgia, serif)', fontSize: '16px' } },
+  const el = h('div', { class: 'update-banner on-stone', role: 'status', 'aria-live': 'polite',
+    style: { position: 'fixed', left: '12px', right: '12px', top: '12px', width: 'fit-content', margin: '0 auto', zIndex: '9999', display: 'flex', flexWrap: 'wrap', gap: '6px 12px', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '10px 16px', borderRadius: '6px', background: 'var(--basalt, #1C1612)', color: 'var(--on-dark, #F1E4C8)', border: '1px solid var(--gold-leaf, #C9A227)', boxShadow: '0 8px 30px rgba(0,0,0,.55)', fontFamily: 'var(--font-body, Georgia, serif)', fontSize: '16px' } },
     h('b', { style: { fontFamily: 'var(--font-display, serif)', letterSpacing: '.04em' } }, 'A new version is ready'),
     h('span', null, auto ? 'Saving your progress and refreshing…' : 'Reload to get it.'), auto ? null : btn);
   document.body.appendChild(el);
