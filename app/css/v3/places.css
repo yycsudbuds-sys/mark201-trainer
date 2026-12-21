@@ -1,0 +1,190 @@
+/* Imperium V3: the places inside a course and outside it (layer v3.screens). Scoped to [data-look="v3"].
+   A place is a painted scene with pieces of the three materials set in front of it. Paint comes from the component
+   tokens (v3/tokens.css), ink from v3/materials.css. */
+
+/* ---------- the rail: course places, then the four places of the whole profile ---------- */
+[data-look="v3"] .nav-rule { height: 9px; margin: 0.35rem 0.6rem; background: var(--aes-light); opacity: 0.35;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='9' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M0 8H18M14 8V1H4V5.5H10V3.5'/%3E%3C/svg%3E") repeat-x left center / 18px 9px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='9' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M0 8H18M14 8V1H4V5.5H10V3.5'/%3E%3C/svg%3E") repeat-x left center / 18px 9px; }
+[data-look="v3"] .nav { overflow-y: auto; scrollbar-width: none; }
+[data-look="v3"] .nav-link { padding-top: 0.42rem; padding-bottom: 0.42rem; }
+[data-look="v3"] .nav-link.global .nav-main { font-size: var(--hud-sm); }
+[data-look="v3"] .nav-foot { border-top: 0; padding-top: 0.3rem; }
+[data-look="v3"] .bottom-nav { background: linear-gradient(180deg, rgba(255, 238, 205, 0.06), rgba(0, 0, 0, 0.3)), var(--tex-marble-dark) 0 0 / 440px, #1A1613; border-top: 0; box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 238, 205, 0.14), 0 -5px 10px -6px rgba(0, 0, 0, 0.55); }   /* a short shadow: a long one greys the line of text above the bar */
+[data-look="v3"] .bottom-nav a { font-family: var(--font-hud); font-weight: 800; font-size: 0.64rem; letter-spacing: 0.08em; }
+[data-look="v3"] .bottom-nav a.active { background: var(--cloth-weave), var(--cloth-red); background-blend-mode: normal, overlay, normal; border-radius: 6px; }
+
+/* ---------- a place of the whole profile: the Shop, the Rankings, Duels, the Empire, a public record ---------- */
+.v-place { position: relative; z-index: 1; min-height: 100dvh; display: grid; grid-template-rows: auto auto 1fr auto; gap: clamp(0.8rem, 2vh, 1.4rem); width: min(100%, 1120px); margin: 0 auto; padding: clamp(0.9rem, 2.4vh, 1.6rem) clamp(0.9rem, 3vw, 2.2rem) clamp(0.9rem, 2vh, 1.4rem); box-sizing: border-box; }
+.v-place-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.8rem; }
+.v-place-top > :first-child { justify-self: start; } .v-place-top > :last-child { justify-self: end; }
+.v-place-title { position: relative; display: grid; justify-items: center; gap: 0.1rem; padding: 0.55rem clamp(1.2rem, 5vw, 3.4rem) 0.7rem; text-align: center; border-radius: 0 0 3px 3px; margin-top: 9px; animation: aRise var(--t-slow) var(--ease-out) both; }
+.v-place-title::before { content: ''; position: absolute; left: -10px; right: -10px; top: -9px; height: 10px; border-radius: 2px 2px 0 0; background: var(--marble-bg); box-shadow: var(--marble-edge), 0 3px 5px rgba(0, 0, 0, 0.5); }
+.v-place-title h1 { font-size: clamp(1.3rem, 3.4vw, 2rem); letter-spacing: 0.12em; line-height: 1.1; text-shadow: 0 -1px 0 var(--marble-cut), 0 1px 0 var(--marble-cut-lit); }
+.v-place-body { min-width: 0; display: grid; align-content: start; gap: 1rem; animation: aRise var(--t-slow) var(--ease-out) 120ms both; }
+.v-place .a-dock, .a-dock { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.v-dock-item.here { background: var(--cloth-weave), var(--cloth-red); background-blend-mode: normal, overlay, normal; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5); }
+.v-dock-item:focus-visible { outline: var(--focus); outline-offset: 2px; }
+
+/* someone speaking: a portrait in a medallion, a name, one line */
+.v-cast { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
+.v-cast p { margin: 0; font-family: var(--font-body); font-style: italic; font-size: 1.14rem; line-height: 1.4; max-width: 62ch; }
+.v-cast p b { display: block; font-family: var(--font-hud); font-style: normal; font-weight: 800; font-size: var(--hud-xs); letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 0.1rem; }
+.v-cast-medal > .v-well > svg { width: 100%; height: 100%; }
+.v-cast.v-plate { padding: 0.7rem 1.3rem 0.7rem 0.8rem; justify-self: center; width: fit-content; max-width: 100%; border-radius: 60px 6px 6px 60px; animation: aRise var(--t-slow) var(--ease-out) 60ms both; }
+.v-soon { justify-self: center; display: grid; justify-items: center; gap: 0.9rem; max-width: 40rem; padding: 1.6rem clamp(1rem, 4vw, 2.4rem) 1.7rem; text-align: center; }
+.v-soon p { margin: 0; font-size: 1.14rem; line-height: 1.5; }
+
+/* the Shop: goods laid out on the counter, each a bronze token you press */
+[data-look="v3"] .shop { padding: 1.2rem clamp(1rem, 3vw, 1.6rem) 1.4rem; gap: 1rem; }
+[data-look="v3"] .v-place .shop > .row:first-child > div:first-child { display: none; }   /* the place and the Quartermaster already say it */
+[data-look="v3"] .v-place .shop > .row:first-child { justify-content: center; }
+[data-look="v3"] .shop-avatar { flex-direction: row; gap: 1rem; }
+[data-look="v3"] .shop-avatar .avatar { padding: 6px; border-radius: 50%; background: var(--rim); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6), 4px 9px 16px -4px rgba(0, 0, 0, 0.7); }
+[data-look="v3"] .shop-avatar .avatar svg { border-radius: 50%; background: var(--medal-well); }
+[data-look="v3"] .shop-row { gap: 0.6rem; }
+[data-look="v3"] .shop-item { min-height: 44px; padding: 0.3rem 0.9rem 0.3rem 0.4rem; border: 0; border-radius: 999px; background: var(--well-bg); box-shadow: var(--well-edge); font-family: var(--font-body); font-size: 1.05rem; transition: transform var(--t-fast) var(--ease-press), filter var(--t-fast) var(--ease-out); }
+[data-look="v3"] .shop-item:hover { transform: translateY(-1px); filter: brightness(1.1); }
+[data-look="v3"] .shop-item .swatch { width: 30px; height: 30px; border: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 3px rgba(0, 0, 0, 0.35), 0 0 0 3px #6E4A18, 0 0 0 4px rgba(0, 0, 0, 0.6); margin: 0 0.3rem 0 0.25rem; }
+[data-look="v3"] .shop-item .shop-price { font-family: var(--font-hud); font-weight: 800; font-size: var(--hud-xs); letter-spacing: 0.1em; }
+[data-look="v3"] .shop-item.owned { background: var(--tag-bg); }
+[data-look="v3"] .shop-item.on { background: var(--cloth-weave), var(--cloth-olive); background-blend-mode: normal, overlay, normal; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15); }
+[data-look="v3"] .shop-item:focus-visible { outline: var(--focus); outline-offset: 2px; }
+
+/* the Rankings: the rolls, cut in stone */
+[data-look="v3"] .board { padding: 1.1rem clamp(0.8rem, 3vw, 1.5rem) 1.2rem; }
+[data-look="v3"] .v-place .board > .row:first-child > div:first-child h3 { display: none; }
+[data-look="v3"] .board-list { gap: 0; max-height: none; }
+[data-look="v3"] .board-row { min-height: 52px; padding: 0.4rem 0.6rem; border: 0; border-radius: 0; border-bottom: 1px solid var(--marble-cut); box-shadow: 0 1px 0 var(--marble-cut-lit); }
+[data-look="v3"] .board-row:last-child { border-bottom: 0; box-shadow: none; }
+[data-look="v3"] .board-row.me { background: var(--cloth-weave), var(--cloth-purple); background-blend-mode: normal, overlay, normal; border-bottom-color: transparent; box-shadow: none; border-radius: 3px; }
+[data-look="v3"] .board-rank { font-family: var(--font-hud); font-weight: 800; font-size: 1.1rem; }
+[data-look="v3"] .board-name .t { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.05em; }
+[data-look="v3"] .board-name .s { font-family: var(--font-hud); font-size: var(--hud-sm); }
+[data-look="v3"] .board-val { font-size: 1.05rem; }
+/* a public record */
+[data-look="v3"] .dash-hero { border: 0; border-radius: 3px; background: var(--marble-bg); box-shadow: var(--marble-edge), 0 2px 0 var(--marble-base), var(--shadow-rest); grid-template-columns: auto minmax(0, 1fr); }
+[data-look="v3"] .dash-hero::before, [data-look="v3"] .dash-hero::after, [data-look="v3"] .dash-hero .dash-side { display: none; }
+[data-look="v3"] .dash-hero .you-avatar { padding: 8px; border-radius: 50%; background: var(--rim); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6), 4px 9px 16px -4px rgba(0, 0, 0, 0.7); }
+[data-look="v3"] .dash-hero .you-avatar .avatar svg { border-radius: 50%; background: var(--medal-well); display: block; }
+[data-look="v3"] .level-pill { font-weight: 800; font-size: var(--hud-sm); letter-spacing: 0.12em; text-transform: uppercase; border: 0; border-radius: 0; padding: 0.3rem 1.25rem; background: var(--cloth-weave), var(--cloth-purple); background-blend-mode: normal, overlay, normal;
+  clip-path: polygon(11px 0, calc(100% - 11px) 0, calc(100% - 11px) 34%, 100% 16%, 100% 84%, calc(100% - 11px) 66%, calc(100% - 11px) 100%, 11px 100%, 11px 66%, 0 84%, 0 16%, 11px 34%); }
+
+/* ---------- the Camp ---------- */
+[data-look="v3"] .castra.v-camp { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.85fr); gap: 1.1rem 1.3rem; align-items: start; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+[data-look="v3"] .castra.v-camp::before, [data-look="v3"] .castra.v-camp::after { display: none; }
+.v-camp-brief { position: relative; display: grid; gap: 0.85rem; padding: 1.15rem clamp(1rem, 2.4vw, 1.7rem) 1.4rem; border-radius: 3px; background: var(--marble-bg); box-shadow: var(--marble-edge), 0 2px 0 var(--marble-base), var(--shadow-rest); }
+.v-camp-brief h1 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); letter-spacing: 0.08em; text-shadow: 0 -1px 0 var(--marble-cut), 0 1px 0 var(--marble-cut-lit); }
+.v-camp-go { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 1.1rem; }
+.v-camp-go p { margin: 0; flex: 1 1 16rem; font-size: 1.02rem; line-height: 1.35; }
+.v-camp-state { display: flex; align-items: center; flex-wrap: wrap; gap: 0.8rem 1.6rem; padding-top: 0.9rem; border-top: 1px solid var(--marble-cut); box-shadow: inset 0 1px 0 var(--marble-cut-lit); }
+[data-look="v3"] .v-camp .hq-ring { margin: 0; padding: 7px; border-radius: 50%; background: var(--rim); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6), 4px 9px 16px -4px rgba(0, 0, 0, 0.7); }
+[data-look="v3"] .v-camp .hq-ring .ring-wrap { border-radius: 50%; background: var(--medal-well); }
+[data-look="v3"] .v-camp .hq-stats { gap: 0.7rem 1.7rem; }
+[data-look="v3"] .castra-side { gap: 1rem; }
+[data-look="v3"] .peek-tilt { border: 0; box-shadow: 0 0 0 5px #5E3E12, 0 0 0 6px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 232, 180, 0.4), 6px 22px 30px rgba(0, 0, 0, 0.6); }
+[data-look="v3"] .peek-label { border: 0; border-radius: 0; padding: 0.3rem 1.3rem 0.3rem 0.9rem; font-family: var(--font-hud); font-weight: 800; font-size: var(--hud-xs); letter-spacing: 0.12em; text-transform: uppercase; background: var(--cloth-weave), var(--cloth-red); background-blend-mode: normal, overlay, normal; clip-path: var(--ribbon-cut); }
+/* daily orders: a wax tablet in a wooden frame */
+[data-look="v3"] .orders { border: 0; border-radius: 3px; padding: 0.85rem 1rem 0.95rem; background: var(--marble-bg); box-shadow: var(--marble-edge), 0 2px 0 var(--marble-base), var(--shadow-rest); }
+[data-look="v3"] .order { border: 0; border-radius: 3px; background: var(--well-bg); box-shadow: var(--well-edge); }
+[data-look="v3"] .order.done { background: var(--tag-bg); }
+/* the shields on the palisade keep their wood; their heading is a beam */
+[data-look="v3"] .palisade-wrap .page-head { background: var(--marble-bg); padding: 0.55rem 1.1rem; }
+[data-look="v3"] .cart h3 { font-size: 0.92rem; letter-spacing: 0.12em; }
+[data-look="v3"] .cart .cart-meta { font-weight: 800; letter-spacing: 0.12em; }
+/* the shield's boss sat where a third line of text lands; the text wins */
+[data-look="v3"] .v-camp-go > p { color: var(--ink); }   /* the briefing's one line of small print: full ink, the slab is veined */
+[data-look="v3"] .cart::after { display: none; }
+[data-look="v3"] .cart p { text-wrap: balance; }
+/* the legion on parade */
+[data-look="v3"] .cohort { border: 0; border-radius: 3px; background: var(--marble-bg); box-shadow: var(--marble-edge), inset 5px 0 0 var(--ch, var(--aes)), var(--shadow-rest); }
+[data-look="v3"] .cohort-title { font-size: 0.9rem; letter-spacing: 0.08em; }
+[data-look="v3"] .legion-legend { padding: 0.5rem 0.9rem; border-radius: 3px; background: var(--marble-bg); box-shadow: var(--marble-edge); width: fit-content; max-width: 100%; }
+[data-look="v3"] details.plan { padding: 0.9rem 1.2rem; }
+[data-look="v3"] details.plan summary h2 { font-size: 1.05rem; letter-spacing: 0.12em; text-transform: uppercase; }
+[data-look="v3"] .waypoint .task { border: 0; border-radius: 3px; background: var(--well-bg); box-shadow: var(--well-edge); }
+
+/* ---------- the Campaign: the war table ---------- */
+[data-look="v3"] .map-frame { border: 0; border-radius: 3px; box-shadow: 0 0 0 7px #5E3E12, 0 0 0 8px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 232, 180, 0.35), inset 0 0 46px rgba(59, 42, 23, 0.55), 10px 26px 40px -8px rgba(0, 0, 0, 0.7); margin: 7px; }
+[data-look="v3"] .quest { border: 0; border-radius: 3px; margin-top: 1.2rem; background: var(--marble-bg); box-shadow: var(--marble-edge), 0 2px 0 var(--marble-base), var(--shadow-rest); }
+[data-look="v3"] .quest-ico, [data-look="v3"] .world > .ico { border: 0; border-radius: 50%; padding: 6px; width: 60px; height: 60px; background: var(--rim); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6), 3px 7px 12px -4px rgba(0, 0, 0, 0.7); position: relative; }
+[data-look="v3"] .quest-ico::before, [data-look="v3"] .world > .ico::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: var(--medal-well); box-shadow: inset 2px 3px 6px rgba(0, 0, 0, 0.8); }
+[data-look="v3"] .quest-ico > *, [data-look="v3"] .world > .ico > * { position: relative; }
+[data-look="v3"] .road-strip { gap: 0.7rem; padding: 0.4rem 0.2rem 0.7rem; }
+[data-look="v3"] .rs-node { border: 0; border-radius: 3px; background: var(--marble-bg); box-shadow: var(--marble-edge), 0 3px 0 var(--marble-base), var(--shadow-rest); transition: transform var(--t-fast) var(--ease-press), filter var(--t-fast) var(--ease-out); }
+[data-look="v3"] .rs-node:hover { transform: translateY(-2px); filter: brightness(1.08); }
+[data-look="v3"] .rs-node.next, [data-look="v3"] .rs-node.on { box-shadow: var(--marble-edge), inset 0 0 0 2px var(--aurum), 0 3px 0 var(--marble-base), var(--shadow-rest), 0 0 18px rgba(224, 188, 94, 0.35); }
+[data-look="v3"] .rs-node.locked { filter: saturate(0.4) brightness(0.85); }
+[data-look="v3"] .rs-node + .rs-node::before { background: var(--aes); left: -0.75rem; width: 0.8rem; }
+[data-look="v3"] .rs-title { font-family: var(--font-body); font-size: 0.98rem; line-height: 1.2; }
+[data-look="v3"] .rs-state { font-weight: 800; font-size: 0.66rem; letter-spacing: 0.14em; }
+[data-look="v3"] .sheet-card { padding: 1.1rem 1.4rem 1.3rem; }
+
+/* ---------- Learn: a shelf of chapters ---------- */
+[data-look="v3"] .world { border-radius: 3px; padding: 0.85rem 1.2rem; grid-template-columns: 60px 1fr auto; transition: transform var(--t-fast) var(--ease-out), filter var(--t-fast) var(--ease-out); }
+[data-look="v3"] .world:hover { transform: translateX(3px); filter: brightness(1.05); }
+[data-look="v3"] .world h3 { font-size: 1.08rem; letter-spacing: 0.08em; }
+[data-look="v3"] .learn-side { border-radius: 3px; padding: 0.9rem 0.8rem 1rem 1rem; }
+[data-look="v3"] .toc-item { border-radius: 3px; font-family: var(--font-body); font-size: 0.98rem; }
+[data-look="v3"] .toc-item.active, [data-look="v3"] .toc-item.on { background: var(--cloth-weave), var(--cloth-red); background-blend-mode: normal, overlay, normal; }
+[data-look="v3"] .lesson-top { padding: 0.6rem 1rem 0.7rem; }
+[data-look="v3"] .lesson-foot { padding: 0.5rem 0.8rem; }
+[data-look="v3"] .sheet-toc { border: 0; border-radius: 3px; background: var(--marble-bg); box-shadow: var(--marble-edge), var(--shadow-rest); }
+
+/* ---------- the Arena: four games ---------- */
+[data-look="v3"] .mode-tile { border-left: 0; border-radius: 3px; padding: 1.2rem 1.3rem 1.3rem 5.6rem; position: relative; min-height: 132px; transition: transform var(--t-fast) var(--ease-press), filter var(--t-fast) var(--ease-out); }
+[data-look="v3"] .mode-tile::before { display: none; }
+[data-look="v3"] .mode-tile:hover { transform: translateY(-3px); filter: brightness(1.07); }
+[data-look="v3"] .mode-tile > .ico { position: absolute; left: 1.1rem; top: 1.1rem; width: 62px; height: 62px; padding: 6px; border-radius: 50%; background: var(--rim); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6), 3px 7px 12px -4px rgba(0, 0, 0, 0.7); }
+[data-look="v3"] .mode-tile > .ico::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: var(--medal-well); box-shadow: inset 2px 3px 6px rgba(0, 0, 0, 0.8); }
+[data-look="v3"] .mode-tile > .ico > * { position: relative; }
+[data-look="v3"] .mode-tile h3 { font-size: 1.08rem; letter-spacing: 0.1em; text-transform: uppercase; }
+[data-look="v3"] .mode-tile p { font-size: 1.04rem; line-height: 1.4; }
+
+/* ---------- Progress ---------- */
+[data-look="v3"] .rung { border: 0; border-radius: 3px; background: var(--well-bg); box-shadow: var(--well-edge); }
+[data-look="v3"] .rung.now { background: var(--cloth-weave), var(--cloth-purple); background-blend-mode: normal, overlay, normal; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5); }
+[data-look="v3"] .cuirass { border-radius: 3px; background: var(--marble-bg); box-shadow: var(--marble-edge), var(--shadow-rest); }
+
+/* ---------- the Gate ---------- */
+[data-look="v3"] .login-card { position: relative; width: min(470px, 94vw); margin-top: 10px; padding: 1.6rem 1.8rem 1.4rem; border: 0; border-radius: 0 0 3px 3px; background: var(--marble-bg); box-shadow: var(--marble-edge), var(--shadow-lift); backdrop-filter: none; animation: aRise var(--t-slow) var(--ease-out) both; }
+[data-look="v3"] .login-card::before { content: ''; position: absolute; left: -12px; right: -12px; top: -10px; height: 11px; border-radius: 2px 2px 0 0; background: var(--marble-bg); box-shadow: var(--marble-edge), 0 3px 5px rgba(0, 0, 0, 0.5); }
+[data-look="v3"] .login-card::after { display: none; }
+[data-look="v3"] .login-brand h1 { font-size: 2.2rem; letter-spacing: 0.14em; text-shadow: 0 -1px 0 var(--marble-cut), 0 1px 0 var(--marble-cut-lit); }
+[data-look="v3"] .login-brand .brand-sub { font-family: var(--font-hud); font-weight: 700; letter-spacing: 0.16em; }
+[data-look="v3"] .login-lede { font-size: 1.1rem; line-height: 1.45; }
+[data-look="v3"] .login input[type=text] { min-height: 52px; font-size: 1.25rem; }
+[data-look="v3"] .login-actions .btn { flex: 1 1 auto; }
+
+/* ---------- phone ---------- */
+@media (max-width: 900px) {
+  [data-look="v3"] .castra.v-camp { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  [data-look="v3"] .page-head { margin: 9px 9px 0.9rem; padding: 0.65rem 0.95rem 1.2rem; }
+  [data-look="v3"] .page-head::after { left: 0.95rem; right: 0.95rem; }
+  [data-look="v3"] .page-head p { font-size: 1rem; }
+  .v-place { padding: 0.7rem 0.7rem calc(0.7rem + env(safe-area-inset-bottom)); gap: 0.7rem; min-height: 0; }
+  .v-place-top { grid-template-columns: auto 1fr auto; gap: 0.4rem; }
+  .v-place-title { padding: 0.4rem 0.8rem 0.5rem; }
+  .v-place-top .v-count span:not(.ico) { display: none; }
+  .v-place .a-dock > [href="#/atrium"] { display: none; }   /* the gate button at the top left already goes there */
+  .v-cast.v-plate { border-radius: 6px; padding: 0.6rem 0.8rem; }
+  .v-cast p { font-size: 1.04rem; }
+  .v-cast .v-cast-medal { --medal: 56px !important; }
+  /* the dock is the floor of the screen on a phone: flush with the bottom edge and edge to edge, so nothing of the page
+     shows under or beside it while the page scrolls behind */
+  .v-place { padding-bottom: 0; min-height: 100dvh; }
+  .v-place .a-dock { position: sticky; bottom: 0; z-index: 3; justify-self: stretch; margin: 0 -0.7rem; border-radius: 0; padding: 0.45rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom)); gap: 0; }
+  .v-place .a-dock .a-dock-text i { display: none; }
+  [data-look="v3"] .mode-tile { padding: 1rem 1rem 1.1rem 4.9rem; }
+  [data-look="v3"] .mode-tile > .ico { left: 0.8rem; top: 1rem; width: 54px; height: 54px; }
+  [data-look="v3"] .world { grid-template-columns: 52px 1fr; }
+  [data-look="v3"] .world > .ico { width: 52px; height: 52px; }
+  [data-look="v3"] .world > .row { grid-column: 1 / -1; }
+  [data-look="v3"] .v-camp .hq-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .v-place-title, .v-place-body, .v-cast.v-plate, [data-look="v3"] .login-card { animation: none; } [data-look="v3"] :is(.shop-item, .rs-node, .world, .mode-tile) { transition: none; } }
+[data-motion="off"] .v-place-title, [data-motion="off"] .v-place-body, [data-motion="off"] .v-cast.v-plate, [data-look="v3"][data-motion="off"] .login-card { animation: none; }
+[data-look="v3"][data-motion="off"] :is(.shop-item, .rs-node, .world, .mode-tile) { transition: none; }
+@media (max-width: 520px) { [data-look="v3"] .login-card::before { left: -5px; right: -5px; } }

@@ -109,13 +109,27 @@ def _sweep_on_exit():
         pass
 
 
+# Selectors that hold in both looks (the shipped one, V3, and classic behind ?look=classic).
+HALL = ".dash-hero, .a-hall"                      # the Forum (classic) or the Atrium (V3)
+XP_SHOWN = ".xpbar, .v-hud-me, .a-account"        # wherever the signed-in player's XP is written
+
+
+def is_v3(page):
+    return page.evaluate("document.documentElement.dataset.look") == "v3"
+
+
+def set_look(page, look):
+    """Switch this test device to 'classic' or 'v3' (takes effect on the next load)."""
+    page.evaluate("l => localStorage.setItem('imperium.flags.v1', JSON.stringify({ v3look: l === 'v3' }))", look)
+
+
 def gate_create(page, base, name):
     """Create a fresh profile at the gate and land on the Forum."""
     page.goto(base, wait_until="load")
     page.wait_for_selector(".login input[type=text]", timeout=20000)
     page.fill(".login input[type=text]", name)
     page.click("text=Create profile")
-    page.wait_for_selector(".dash-hero", timeout=30000)
+    page.wait_for_selector(".dash-hero, .a-hall", timeout=30000)
 
 
 def gate_enter(page, base, name):
@@ -124,7 +138,7 @@ def gate_enter(page, base, name):
     page.wait_for_selector(".login input[type=text]", timeout=20000)
     page.fill(".login input[type=text]", name)
     page.keyboard.press("Enter")
-    page.wait_for_selector(".dash-hero", timeout=30000)
+    page.wait_for_selector(".dash-hero, .a-hall", timeout=30000)
 
 
 def to_camp(page, base):

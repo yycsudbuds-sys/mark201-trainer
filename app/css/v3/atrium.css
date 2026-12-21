@@ -124,7 +124,8 @@ a.v-dock-item:active { transform: translateY(1px); }
   .a-vex-cloth { gap: 0.55rem; padding: 16px 16px 58px; }
   .a-vex-name { font-size: 1.45rem; }
   .a-vex-stats { padding-top: 0.4rem; }
-  .a-dock { position: sticky; bottom: calc(0.6rem + env(safe-area-inset-bottom)); z-index: 3; margin: 0 0.7rem; justify-self: stretch; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0.45rem 0.3rem; gap: 0.1rem; }
+  .a-hall { padding-inline: 0.9rem; padding-bottom: 0; }
+  .a-dock { position: sticky; bottom: 0; z-index: 3; margin: 0 -0.9rem; border-radius: 0; justify-self: stretch; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0.45rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom)); gap: 0.1rem; }   /* the floor of the screen: see places.css */
   .v-dock-item { flex-direction: column; gap: 0.25rem; padding: 0.1rem; text-align: center; border-radius: 10px; }
   .v-dock-item .v-medal { --medal: 48px !important; }
   .a-dock-text b { font-size: 0.74rem; letter-spacing: 0.05em; }

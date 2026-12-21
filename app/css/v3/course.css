@@ -31,6 +31,9 @@
 .v-hud-rank .v-num { color: var(--accent-ink); }
 .v-hud .v-count { min-height: 38px; padding: 0.25rem 0.75rem 0.25rem 0.45rem; }
 .v-hud .v-count b { font-size: var(--hud-md); }
+/* the save light and the volume sit on the world like the counters do: night glass, whatever the watch */
+.v-hud-tools { min-height: 38px; padding: 0.15rem 0.55rem; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 238, 205, 0.1), rgba(0, 0, 0, 0.2)), rgba(24, 18, 13, 0.86); box-shadow: inset 0 0 0 1px rgba(214, 170, 90, 0.5), inset 0 1px 0 rgba(255, 238, 205, 0.22), 2px 5px 10px -3px rgba(0, 0, 0, 0.6); }
+[data-look="v3"] .v-hud-tools .chip { background: none; box-shadow: none; padding-inline: 0.2rem; }
 .v-hud .v-count.urgent { box-shadow: inset 0 0 0 1px var(--pompeii-light), 0 0 12px rgba(192, 74, 60, 0.5); }
 .v-gate { text-decoration: none; }
 
@@ -83,6 +86,20 @@
   box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.95), inset -1px -1px 0 rgba(88, 72, 50, 0.5), inset 0 0 0 1px rgba(88, 72, 50, 0.35), 0 3px 0 #8E8472, 4px 9px 14px -2px rgba(0, 0, 0, 0.6);
   transition: transform var(--t-fast) var(--ease-press), box-shadow var(--t-fast) var(--ease-out), filter var(--t-fast) var(--ease-out); }
 [data-look="v3"] .option.tablet::before { display: none; }
+/* the typed answer is cut into the same Carrara as the answer tablets: label, field, unit, and the steps when there are any */
+[data-look="v3"] .numeric-work { margin-top: 0.9rem; padding: 0.9rem 1.1rem 1rem; border-radius: 3px; gap: 0.6rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 42%, rgba(96, 78, 52, 0.2)), var(--tex-marble) 0 0 / 440px, var(--carrara);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.95), inset -1px -1px 0 rgba(88, 72, 50, 0.5), inset 0 0 0 1px rgba(88, 72, 50, 0.35), 0 3px 0 #8E8472, 4px 9px 14px -2px rgba(0, 0, 0, 0.6); }
+[data-look="v3"] .numeric-work:empty { display: none; }
+[data-look="v3"] .numeric-work .num-in { flex: 1 1 140px; min-width: 0; border-radius: 3px; border: 0; background: rgba(255, 252, 244, 0.92); box-shadow: inset 2px 2px 4px rgba(88, 72, 50, 0.35), inset 0 0 0 1px rgba(88, 72, 50, 0.55), 1px 1px 0 rgba(255, 255, 255, 0.9); }
+[data-look="v3"] .numeric-work .num-in:focus { outline: var(--focus); outline-offset: 2px; }
+[data-look="v3"] .numeric-work .num-unit { font-family: var(--font-hud); font-weight: 800; font-size: var(--hud-sm); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+[data-look="v3"] .numeric-work .num-hint { margin-top: 0.3rem; }   /* clear of the button's cast shadow when the row wraps */
+[data-look="v3"] .numeric-work .num-step { border-radius: 3px; border-color: rgba(88, 72, 50, 0.35); background: rgba(74, 56, 32, 0.07); }
+[data-look="v3"] .numeric-work .num-step.now { border-color: #A87A24; box-shadow: 0 0 0 1px rgba(168, 122, 36, 0.4); background: rgba(255, 252, 244, 0.6); }
+/* the abacus is a tool lying on the sheet: an ink-outlined tab closed, the dark counting board open */
+[data-look="v3"] .v-sheet .abacus-btn { --ghost-bg: rgba(74, 56, 32, 0.08); }
+[data-look="v3"] .v-sheet .abacus-btn .kbd { background: rgba(255, 252, 244, 0.7); border: 0; box-shadow: inset 0 0 0 1px rgba(88, 72, 50, 0.5); }
 [data-look="v3"] .option.tablet::after { inset: 5px; border: 1px solid rgba(88, 72, 50, 0.28); border-radius: 2px; box-shadow: 1px 1px 0 rgba(255, 255, 255, 0.75); animation: none; }
 [data-look="v3"] .option.tablet .key.coin { width: 38px; height: 38px; border: 0; background: conic-gradient(from 300deg, #FBEFC0, #D4A84E 16%, #8A5E20 36%, #4A2E08 50%, #9A6C26 68%, #E0BC5E 86%, #FBEFC0); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 2px 3px 5px rgba(40, 28, 10, 0.5); position: relative; }
 [data-look="v3"] .option.tablet .key.coin::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #F7DC98, #C99A44 60%, #9A6C26); box-shadow: inset 0 1px 2px rgba(74, 46, 8, 0.6); }
@@ -117,6 +134,7 @@
 [data-look="v3"] .feedback .verdict.no { --dye: var(--cloth-red); }
 [data-look="v3"] .feedback .verdict .xp-gain { margin-left: 0.9rem; font-family: var(--font-hud); font-weight: 800; }
 [data-look="v3"] .feedback .verdict .dn-gain { font-family: var(--font-hud); font-weight: 700; font-size: var(--hud-sm); letter-spacing: 0.06em; }
+[data-look="v3"] .feedback .verdict :is(.dn-gain.win, .dn-gain.loss) { color: var(--ink); }   /* cream on the dyed ribbon: gold does not carry on olive by day */
 [data-look="v3"] .feedback .explanation { font-size: 1.12rem; }
 @keyframes vUnroll { from { opacity: 0; scale: 1 0.6; } to { opacity: 1; scale: 1 1; } }
 
@@ -163,7 +181,7 @@
 [data-look="v3"] .v-result .btn.ghost::before { clip-path: none; border-radius: 5px; background: linear-gradient(180deg, rgba(255, 222, 150, 0.22), rgba(255, 222, 150, 0) 46%, rgba(0, 0, 0, 0.32)), linear-gradient(rgba(38, 24, 8, 0.5), rgba(38, 24, 8, 0.5)), var(--tex-bronze) 0 0 / 260px, #6B4A1E;
   box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.55), inset 0 -2px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(30, 18, 4, 0.85), 0 3px 0 var(--aes-dark), 3px 9px 14px -2px rgba(0, 0, 0, 0.55); }
 /* nothing is written straight onto the painted world: the heading over the misses gets a strip of cloth */
-[data-look="v3"] .v-result + .mt > h3 { width: fit-content; margin: 1.4rem 0 0.7rem; padding: 0.4rem 2rem 0.4rem 1.1rem; font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.1em; text-transform: uppercase;
+[data-look="v3"] .v-result + .mt > h3, [data-look="v3"] .runner > .mt > h2.mb { width: fit-content; margin: 1.4rem 0 0.7rem; padding: 0.4rem 2rem 0.4rem 1.1rem; font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.1em; text-transform: uppercase;
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.08) 18%, rgba(0, 0, 0, 0.12) 60%, rgba(0, 0, 0, 0.3)), var(--tex-cloth) 0 0 / 128px, var(--cloth-red); background-blend-mode: normal, overlay, normal; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%); }
 /* what was missed is study content: it goes on parchment */
 [data-look="v3"] .review-item { border: 0; border-radius: 2px; padding: 0.95rem 1.2rem 1rem; backdrop-filter: none; background: radial-gradient(120% 90% at 50% 40%, rgba(255, 250, 232, 0.5), rgba(255, 250, 232, 0) 55%, rgba(150, 108, 52, 0.2)), var(--tex-charta) 0 0 / 520px, var(--charta); box-shadow: inset 0 0 0 1px rgba(120, 88, 44, 0.35), 4px 9px 14px -4px rgba(0, 0, 0, 0.55); }

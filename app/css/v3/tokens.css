@@ -38,3 +38,49 @@
   --tex-charta: url("../../art/tex-parchment.webp");
   --tex-cloth: url("../../art/tex-cloth.webp");
 }
+
+/* Component tokens: how each material is painted. A screen never writes a gradient of its own; it names a material.
+   Marble follows the watch: Nero by night, Carrara by day. Bronze, cloth and parchment are the same at any hour. */
+:root {
+  --marble-bg: linear-gradient(135deg, rgba(255, 240, 214, 0.1), rgba(255, 240, 214, 0) 38%, rgba(0, 0, 0, 0.24)), var(--tex-marble-dark) 0 0 / 440px, var(--nero-lift);
+  --marble-edge: var(--bevel-dark), inset 0 0 0 1px rgba(0, 0, 0, 0.55);
+  --marble-cut: rgba(0, 0, 0, 0.5);            /* a line cut into the stone */
+  --marble-cut-lit: rgba(255, 238, 205, 0.14); /* the lit lip under a cut */
+  --marble-base: #100D0B;                      /* the slab's thickness, seen from the front */
+  --well-bg: rgba(0, 0, 0, 0.42);              /* a hollow carved into the surface: inputs, tags, tracks */
+  --well-edge: inset 1px 2px 3px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 238, 205, 0.14);
+  --tag-bg: rgba(0, 0, 0, 0.3);
+  --tag-edge: inset 0 0 0 1px rgba(214, 170, 90, 0.22);
+  --scrim: rgba(14, 11, 9, 0.82);              /* behind words that sit straight on the painted world */
+
+  --bronze-bg: linear-gradient(180deg, rgba(255, 222, 150, 0.22), rgba(255, 222, 150, 0) 46%, rgba(0, 0, 0, 0.32)), linear-gradient(rgba(38, 24, 8, 0.5), rgba(38, 24, 8, 0.5)), var(--tex-bronze) 0 0 / 260px, #6B4A1E;
+  --bronze-edge: inset 0 1px 0 rgba(255, 232, 180, 0.55), inset 0 -2px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(30, 18, 4, 0.85);
+  --bronze-drop: 0 3px 0 var(--aes-dark), 3px 9px 14px -2px rgba(0, 0, 0, 0.55);
+  --bronze-pressed: inset 0 2px 4px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(30, 18, 4, 0.85), 0 1px 0 var(--aes-dark);
+  --gold-bg: linear-gradient(180deg, #F7DC98, #DDB05A 46%, #B98A36 54%, #C99A44);
+  --gold-edge: inset 0 1px 0 rgba(255, 250, 225, 0.9), inset 0 -2px 0 rgba(96, 62, 14, 0.6), inset 0 0 0 1px rgba(74, 46, 8, 0.9);
+  --gold-drop: 0 3px 0 #4A2E08, 3px 10px 16px -2px rgba(0, 0, 0, 0.6);
+  --iron-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 46%, rgba(0, 0, 0, 0.3)), #3A3A3E;
+  --rim: conic-gradient(from 300deg, #F8E2A6, #B98A36 14%, #5E3E12 34%, #2E1D07 50%, #6E4A18 68%, #C99A44 86%, #F8E2A6);
+  --medal-well: radial-gradient(circle at 35% 28%, #4A3A2C, #1A130E 75%);
+
+  --cloth-weave: linear-gradient(90deg, rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.07) 14%, rgba(0, 0, 0, 0.14) 34%, rgba(255, 255, 255, 0.08) 56%, rgba(0, 0, 0, 0.16) 80%, rgba(0, 0, 0, 0.34)), var(--tex-cloth) 0 0 / 128px;
+  --charta-bg: radial-gradient(120% 90% at 50% 40%, rgba(255, 250, 232, 0.5), rgba(255, 250, 232, 0) 55%, rgba(150, 108, 52, 0.2)), var(--tex-charta) 0 0 / 520px, var(--charta);
+  --charta-edge: inset 0 0 0 1px rgba(120, 88, 44, 0.35), inset 0 0 34px rgba(140, 100, 46, 0.22);
+  --ribbon-cut: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%);
+  --ragged: polygon(0 5px, 0.8% 0, 28% 3px, 52% 0, 77% 4px, 99.2% 0, 100% 6px, 99.6% 45%, 100% calc(100% - 5px), 99% 100%, 70% calc(100% - 3px), 42% 100%, 18% calc(100% - 4px), 1% 100%, 0 calc(100% - 6px), 0.4% 52%);
+  --focus: 2px solid var(--aurum-pale);
+}
+:root[data-theme="light"] {
+  --marble-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 40%, rgba(96, 78, 52, 0.16)), var(--tex-marble) 0 0 / 440px, var(--carrara);
+  --marble-edge: var(--bevel-light), inset 0 0 0 1px rgba(88, 72, 50, 0.4);
+  --marble-cut: rgba(88, 72, 50, 0.42);
+  --marble-cut-lit: rgba(255, 255, 255, 0.8);
+  --marble-base: #8E8472;
+  --well-bg: rgba(74, 56, 32, 0.14);
+  --well-edge: inset 1px 2px 3px rgba(60, 44, 20, 0.4), 0 1px 0 rgba(255, 255, 255, 0.85);
+  --tag-bg: rgba(74, 56, 32, 0.1);
+  --tag-edge: inset 0 0 0 1px rgba(88, 72, 50, 0.3);
+  --scrim: rgba(244, 238, 226, 0.88);
+  --focus: 2px solid #7A4E12;
+}

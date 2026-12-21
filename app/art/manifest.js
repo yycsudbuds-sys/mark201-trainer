@@ -35,9 +35,51 @@ export const ART = {
   "h": 1080,
   "placeholder": true
  },
+ "scene-colosseum": {
+  "file": "scene-colosseum.webp",
+  "v": "46504",
+  "w": 1920,
+  "h": 1080,
+  "placeholder": true
+ },
+ "scene-curia": {
+  "file": "scene-curia.webp",
+  "v": "41216",
+  "w": 1920,
+  "h": 1080,
+  "placeholder": true
+ },
+ "scene-gate": {
+  "file": "scene-gate.webp",
+  "v": "27830",
+  "w": 1920,
+  "h": 1080,
+  "placeholder": true
+ },
+ "scene-library": {
+  "file": "scene-library.webp",
+  "v": "70438",
+  "w": 1920,
+  "h": 1080,
+  "placeholder": true
+ },
+ "scene-market": {
+  "file": "scene-market.webp",
+  "v": "49732",
+  "w": 1920,
+  "h": 1080,
+  "placeholder": true
+ },
  "scene-triumph": {
   "file": "scene-triumph.webp",
   "v": "57286",
+  "w": 1920,
+  "h": 1080,
+  "placeholder": true
+ },
+ "scene-wartable": {
+  "file": "scene-wartable.webp",
+  "v": "27094",
   "w": 1920,
   "h": 1080,
   "placeholder": true

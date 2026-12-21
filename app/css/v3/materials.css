@@ -117,18 +117,47 @@
 :root[data-motion="off"] .v-count.bump b { animation: none; }
 
 /* ---------- ink for classic components the new look re-clads ----------
-   These carry their old class names (tests and the audit find them by those), so the material is named here. */
-[data-look="v3"] :where(.v-hud-me, .v-sheet .pursuit-banner, .runner .wager, .feedback .verdict, .runner .runner-foot > .small, .v-result .btn.ghost,
-                         .option.tablet.dim .key.coin, .option.tablet.wrong .key.coin, .v-result + .mt > h3) {
+   These carry their old class names (tests and the audit find them by those), so the material is named here.
+   Four lists, each with the same weight, so between them the LATER one wins:
+     1. marble: follows the watch (light ink by night, dark ink by day)
+     2. carved into its parent: takes whatever ink the surface under it has
+     3. always dark: aged bronze, cloth, night glass
+     4. always light: polished bronze, parchment, Carrara tablets */
+[data-look="v3"] :where(.castra-main, .orders, .rs-node, .shop-item, .sheet-toc, .cohort-title, .rung, .palisade-wrap .page-head, .peek-label, .you-rank,
+                         .legion, .cuirass, .v-place, .v-plate, .phalera-cap) {
+  --ink: var(--t-ink); --ink-soft: var(--t-ink-soft); --ink-faint: var(--t-ink-faint); --accent-ink: var(--t-accent-ink);
+  --ink-good: var(--t-ink-good); --ink-bad: var(--t-ink-bad); --ink-warn: var(--t-ink-warn); --ink-gold: var(--t-ink-gold); --ink-link: var(--t-ink-link);
+  color: var(--ink);
+}
+[data-look="v3"] :where(.chip, .btn.ghost, .field, .seg, input, select, textarea, .toc-item, .pill, .modal input[type="text"], .sheet-toc .toc-item, .scroll .seg, .scroll .chip) {
+  --ink: inherit; --ink-soft: inherit; --ink-faint: inherit; --accent-ink: inherit;
+  --ink-good: inherit; --ink-bad: inherit; --ink-warn: inherit; --ink-gold: inherit; --ink-link: inherit;
+  color: var(--ink);
+}
+[data-look="v3"] :where(.btn:not(.ghost), a.back, .seg button, .chapter-picker button, .toast, .nav, .bottom-nav,
+                         .v-hud-me, .v-sheet .pursuit-banner, .runner .wager, .feedback .verdict, .runner .runner-foot > .small, .v-result .btn.ghost,
+                         .option.tablet.dim .key.coin, .option.tablet.wrong .key.coin, .v-result + .mt > h3, .v-ribbon, .v-on-dark,
+                         .v-dock-item.here, .peek-label, .v-camp .hq-ring .ring-wrap, .toc-item.active, .toc-item.on, .rung.now, .shop-item.on,
+                         .board-row.me, .bottom-nav a.active, .level-pill, .v-entry, .v-cer, .v-hud-tools, .abacus-body, .runner > .mt > h2.mb) {
   --ink: var(--on-dark); --ink-soft: var(--on-dark-soft); --ink-faint: var(--on-dark-faint); --accent-ink: var(--on-dark-accent);
   --ink-good: var(--on-dark-good); --ink-bad: var(--on-dark-bad); --ink-warn: var(--on-dark-warn); --ink-gold: var(--on-dark-gold); --ink-link: var(--on-dark-link);
   color: var(--ink);
 }
-[data-look="v3"] :where(.v-sheet .qmeta .chip, .runner .btn.primary, .v-result .btn.primary, .review-item) {
+[data-look="v3"] :where(.btn.primary, .seg button.on, .chapter-picker button.on, .scroll .seg button.on, .v-sheet .qmeta .chip, .review-item, .v-on-light,
+                         .numeric-work, .v-sheet .abacus) {
   --ink: var(--on-light); --ink-soft: var(--on-light-soft); --ink-faint: var(--on-light-faint); --accent-ink: var(--on-light-accent);
   --ink-good: var(--on-light-good); --ink-bad: var(--on-light-bad); --ink-warn: var(--on-light-warn); --ink-gold: var(--on-light-gold); --ink-link: var(--on-light-link);
   color: var(--ink);
 }
 [data-look="v3"] .feedback .verdict.ok, [data-look="v3"] .feedback .verdict.no { color: var(--ink); }
+/* small print that the soft ink cannot carry on its material: the Latin under the rail's current place (crimson cloth),
+   the second line of a polished button, a table heading on parchment (tags and counters: see components.css) */
+[data-look="v3"] .nav-link.active .nav-sub, [data-look="v3"] .btn.primary small { color: var(--ink); opacity: 1; }
+[data-look="v3"] :is(.feedback, .v-charta, .scroll, .sheet-paper, .review-item) table.fig th { color: var(--ink); }
+/* the typed answer: its labels are carved in the tablet's own ink */
+[data-look="v3"] .numeric-work :is(.eyebrow, .num-unit) { color: var(--accent-ink); }
+[data-look="v3"] .numeric-work .num-hint { color: var(--ink-soft); }
+[data-look="v3"] .numeric-work .num-in { color: var(--ink); }
+[data-look="v3"] .numeric-work .num-in::placeholder { color: var(--ink-soft); opacity: 1; }
 /* a banner's small labels keep the full ink: dyed cloth is too mid-toned for the soft one at 11 px */
 .a-vex-cloth { --ink-soft: var(--on-dark); --accent-ink: var(--aurum-pale); }

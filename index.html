@@ -12,7 +12,7 @@
   <!-- Cascade layers (V3): the shipped styles are one layer, the new look sits above it and wins without a
        specificity fight. "audit" is first so tools/contrast_audit.py can hide text whatever a later layer says. -->
   <style>
-    @layer audit, legacy, v3.tokens, v3.materials, v3.screens;
+    @layer audit, legacy, v3.tokens, v3.materials, v3.components, v3.screens;
     @import url("app/fonts/fonts.css");
     @import url("app/css/tokens.css") layer(legacy);
     @import url("app/css/base.css") layer(legacy);
@@ -24,10 +24,12 @@
     @import url("app/vendor/katex/katex.min.css") layer(legacy);
     @import url("app/css/v3/tokens.css") layer(v3.tokens);
     @import url("app/css/v3/materials.css") layer(v3.materials);
+    @import url("app/css/v3/components.css") layer(v3.components);
     @import url("app/css/v3/atrium.css") layer(v3.screens);
     @import url("app/css/v3/course.css") layer(v3.screens);
+    @import url("app/css/v3/places.css") layer(v3.screens);
+    @import url("app/css/v3/motion.css") layer(v3.screens);
   </style>
-  <script defer src="app/vendor/katex/katex.min.js"></script>
 </head>
 <body>
   <div id="app" class="app">

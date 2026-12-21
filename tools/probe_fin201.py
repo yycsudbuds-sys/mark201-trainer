@@ -3,7 +3,7 @@ siege fail -> retake the breach. Usage: python tools/probe_fin201.py [base]"""
 import os, sys
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from testlib import gate_create, calm, cleanup, test_name
+from testlib import gate_create, calm, cleanup, test_name, is_v3
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8791/"
 SHOTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shots")
@@ -19,10 +19,16 @@ try:
         pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None); pg.on("pageerror", lambda e: errors.append(str(e)))
         gate_create(pg, BASE, name); pg.wait_for_timeout(800)
         shot(pg, "f1_forum")
-        cards = pg.locator(".course-card")
-        check("Forum shows both course cards with Begin buttons", cards.count() == 3 and pg.locator(".course-card button.btn.ch").count() == 3)
-        cards.nth(2).locator("button.btn.ch").click(); pg.wait_for_timeout(1500)
-        check("FIN 201 opens on its first chapter", pg.evaluate("window.__app.course") == "fin201" and pg.evaluate("location.hash").startswith("#/campaign/"), pg.evaluate("location.hash"))
+        if is_v3(pg):   # the Atrium: every course is a banner or a shelf plaque, each one press from play
+            check("the hall shows all three courses, each with a way in", pg.locator(".a-vex, .a-plaque").count() == 3 and pg.locator(".a-vex .a-vex-cloth, .a-plaque .v-btn").count() == 3)
+            pg.locator("[data-course=fin201] .a-vex-cloth, [data-course=fin201] .v-btn").first.click(force=True)
+            pg.wait_for_function("window.__app.course === 'fin201' && !!document.querySelector('.castra')", timeout=20000); pg.wait_for_timeout(900)
+            check("FIN 201 opens on its camp", pg.evaluate("window.__app.course") == "fin201" and pg.evaluate("location.hash") == "#/home", pg.evaluate("location.hash"))
+        else:
+            cards = pg.locator(".course-card")
+            check("the hall shows all three courses, each with a way in", cards.count() == 3 and pg.locator(".course-card button.btn.ch").count() == 3)
+            cards.nth(2).locator("button.btn.ch").click(); pg.wait_for_timeout(1500)
+            check("FIN 201 opens on its first chapter", pg.evaluate("window.__app.course") == "fin201" and pg.evaluate("location.hash").startswith("#/campaign/"), pg.evaluate("location.hash"))
         calm(pg)
         pg.goto(BASE + "#/campaign", wait_until="load"); pg.wait_for_timeout(1500); shot(pg, "f2_campaign")
         check("finance map has one province per bundled chapter", pg.locator(".province").count() == pg.evaluate("window.__app.content.chapters.length"), pg.locator(".province").count())

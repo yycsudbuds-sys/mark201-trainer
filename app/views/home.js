@@ -6,6 +6,9 @@ import { readiness, masteryLevel, dueCount, levelForXp } from '../engine.js';
 import { nextAction } from './common.js';
 import { worldMap, chapterProgress } from '../map.js';
 import { legionaryAvatar, legionGround, rankLadder, dailyOrders, brazier, clepsydra, equipped } from '../legion.js';
+import { v3 } from '../look.js';
+import { castSays } from '../cast.js';
+import { examInfo, courseStatus } from '../courses/index.js';
 
 // The study plan (marching route) comes from the course pack.
 
@@ -22,7 +25,25 @@ export function render(app) {
   const eq = equipped();
   const clock = clepsydra(app);
 
-  const hero = h('section', { class: 'castra' },
+  // V3: the camp is a place, not a card. The Legatus gives the briefing, one polished button is the way on, and the
+  // state of the legion is told in a readiness medallion and six counters. Rank and name live in the HUD above.
+  const briefKey = () => { const info = examInfo(app.pack, st); const status = courseStatus(app.course, app.pack, st);
+    return counts[4] + counts[3] + counts[2] === 0 ? 'fresh' : status === 'complete' ? 'complete' : pursuits ? 'pursuit' : info.days !== null && info.days <= 3 && !info.passed ? 'examSoon' : due ? 'due' : r.score >= 0.85 ? 'ready' : 'steady'; };
+  const hero = v3() ? h('section', { class: 'castra v-camp' },
+    h('div', { class: 'v-camp-brief v-plate' },
+      h('div', { class: 'eyebrow' }, `${app.pack.title} · the camp (Castra)`),
+      h('h1', null, `Ave, ${st.name}.`),
+      castSays('legatus', briefKey(), { size: 72 }),
+      h('div', { class: 'v-camp-go' }, h('a', { class: 'btn primary big castra-cta', href: na.href }, na.cta), h('p', { class: 'small muted' }, h('b', null, na.title), ' · ', na.desc)),
+      h('div', { class: 'v-camp-state' },
+        h('div', { class: 'hq-ring' }, ring(r.score, { size: 104, stroke: 9, color: r.score >= 0.85 ? 'var(--good)' : 'var(--gold-leaf)', label: h('div', { class: 'center' }, h('div', { class: 'big', style: { fontSize: '1.5rem' } }, fmtPct(r.score)), h('div', { class: 'tiny muted' }, 'ready')) })),
+        h('div', { class: 'hq-stats' },
+          stat(counts[4], 'mastered', 'var(--ink-good)'), stat(counts[3], 'solid'), stat(islands, 'chapters cleared'),
+          stat(pursuits, 'pursuits open', pursuits ? 'var(--ink-bad)' : undefined), stat(due, 'due now', due ? 'var(--ink-warn)' : undefined), stat(today.answered, 'answered today')))),
+    h('div', { class: 'castra-side' },
+      h('a', { class: 'peek', href: '#/campaign', 'aria-label': 'Open the war table' }, h('div', { class: 'peek-tilt' }, worldMap(app, { compact: true })), h('span', { class: 'peek-label' }, icon('map', { size: 14, tone: 'gold' }), 'Campaign map')),
+      dailyOrders(app)))
+  : h('section', { class: 'castra' },
     h('div', { class: 'castra-fire', 'aria-hidden': 'true' }),
     h('div', { class: 'castra-you' },
       h('div', { class: 'you-avatar' }, legionaryAvatar(132, eq)),

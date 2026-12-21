@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from testlib import gate_create, to_camp, cleanup, test_name, wait_saved, cloud_profile
 NAME = test_name("prod")
-BASE = "https://yycsudbuds-sys.github.io/mark201-trainer/"
+BASE = os.environ.get("IMPERIUM_BASE", "https://yycsudbuds-sys.github.io/mark201-trainer/")   # IMPERIUM_BASE=http://127.0.0.1:8791/ rehearses the check before a deploy
 SHOTS = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "shots")
 os.makedirs(SHOTS, exist_ok=True)
 errors = []; results = []
@@ -34,7 +34,7 @@ try:
         pg.evaluate("window.__app.store.flush()"); wait_saved(pg, 20000)
         xp = pg.evaluate("window.__app.xp()"); cp = cloud_profile(NAME)
         check("progress saved to the cloud through that key", cp is not None and cp["total_xp"] == xp and xp > 0, (xp, cp and cp["total_xp"]))
-        pg.goto(BASE + "#/dash", wait_until="load"); pg.wait_for_selector(".board-row, .board-body .empty", timeout=20000); pg.wait_for_timeout(600)
+        pg.goto(BASE + ("#/rankings" if pg.evaluate("document.documentElement.dataset.look") == "v3" else "#/dash"), wait_until="load"); pg.wait_for_selector(".board-row, .board-body .empty", timeout=20000); pg.wait_for_timeout(600)
         board = pg.locator(".board-body").inner_text().lower()
         check("leaderboard hides test profiles", "zztest" not in board and pg.locator(".board-row").count() >= 1, board[:120])
         # light theme via settings UI

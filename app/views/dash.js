@@ -4,6 +4,7 @@ import { h, clear, ring, bar, fmtPct, timeAgo, modal } from '../ui.js';
 import { icon } from '../icons.js';
 import { COURSES, loadPack, packIfLoaded, examInfo, courseStatus, STATUS_LABEL } from '../courses/index.js';
 import { readiness, levelForXp, LEVELS, masteryLevel, chapterMastery } from '../engine.js';
+import { v3 } from '../look.js';
 import { legionaryAvatar, equipped, equippedFrom, brazier, dailyOrders, rankLadder } from '../legion.js';
 import { getDenarii } from '../cosmetic.js';
 import { nextAction } from './common.js';
@@ -110,7 +111,7 @@ export function examDateModal(app, c, pack, done) {
 function stat(v, k, color) { return h('div', { class: 'stat' }, h('div', { class: 'v', style: color ? { color } : null }, String(v)), h('div', { class: 'k' }, k)); }
 function relDay(key) { const today = new Date(); const d = new Date(key + 'T12:00:00'); const diff = Math.round((today.setHours(12, 0, 0, 0) - d.getTime()) / 86400000); return diff <= 0 ? 'today' : diff === 1 ? 'yesterday' : `${diff} d ago`; }
 
-function leaderboardCard(app) {
+export function leaderboardCard(app) {
   const tabs = [['overall', 'Total XP'], ['week', 'This week']].concat(COURSES.filter(c => c.ready).map(c => [`readiness:${c.id}`, `${c.title} readiness`]));
   let cur = 'overall';
   const seg = h('div', { class: 'seg wrap' });
@@ -147,7 +148,8 @@ function leaderboardCard(app) {
 /** Read-only public profile: #/legion/<profile id>. */
 export function renderProfile(app, params) {
   const id = params[0];
-  const host = h('div', { class: 'stack', style: { gap: '1.2rem' } }, h('a', { class: 'back', href: '#/dash' }, icon('arrow', { size: 14, tone: 'mono', cls: 'flip' }), ' Back to the Forum'), h('div', { class: 'empty' }, 'Reading the rolls…'));
+  const back = () => v3() ? h('a', { class: 'back', href: '#/rankings' }, icon('arrow', { size: 14, tone: 'mono', cls: 'flip' }), ' Back to the rankings') : h('a', { class: 'back', href: '#/dash' }, icon('arrow', { size: 14, tone: 'mono', cls: 'flip' }), ' Back to the Forum');
+  const host = h('div', { class: 'stack', style: { gap: '1.2rem' } }, back(), h('div', { class: 'empty' }, 'Reading the rolls…'));
   if (!id || !app.syncer) { host.lastChild.textContent = 'No such legionary.'; return host; }
   (async () => {
     try {
@@ -166,7 +168,7 @@ export function renderProfile(app, params) {
         if (c.ready) loadPack(c.id).then(pack => { const box = panel.querySelector('.by-chapter'); for (const ch of pack.content.chapters) { const m = chapterMastery(pack.content, st, ch.chapter); if (!m) continue; box.appendChild(h('div', { class: 'row wrap' }, h('span', { class: 'small', style: { width: '150px', fontWeight: 700 } }, `Ch ${ch.chapter} ${ch.short || ''}`), h('div', { class: 'grow', style: { minWidth: '140px' } }, bar(m.score, { color: ch.color, height: 8 })), h('span', { class: 'mono tiny muted' }, `${m.dist[4]} mastered · ${Math.round(m.score * 100)}%`))); } }).catch(() => {});
       }
       clear(host);
-      host.append(h('a', { class: 'back', href: '#/dash' }, icon('arrow', { size: 14, tone: 'mono', cls: 'flip' }), ' Back to the Forum'),
+      host.append(back(),
         h('section', { class: 'dash-hero' }, h('div', { class: 'dash-you' }, h('div', { class: 'you-avatar' }, legionaryAvatar(120, eq)), eq.name ? h('div', { class: 'tiny muted center' }, eq.name) : null),
           h('div', { class: 'dash-main' }, h('div', { class: 'eyebrow' }, 'Legionary · public record'), h('h1', null, row.username), h('div', { class: 'row wrap dash-rank' }, h('span', { class: 'level-pill' }, `Lv ${lv.number} · ${lv.title}`), h('span', { class: 'chip' }, icon('flame', { size: 13, tone: 'gold' }), `${row.streak || 0} day streak`), h('span', { class: 'chip' }, `${row.xp_week || 0} XP this week`), h('span', { class: 'chip' }, `on the rolls since ${new Date(row.created_at).toLocaleDateString()}`)),
             h('div', { class: 'xpbar wide' }, bar(lv.progress, { color: 'var(--gold-leaf)', height: 8 }), h('span', { class: 'mono small muted' }, `${total} XP`))),

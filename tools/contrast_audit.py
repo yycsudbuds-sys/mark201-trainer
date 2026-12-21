@@ -40,7 +40,8 @@ VIEWPORTS = {"desktop": {"width": 1440, "height": 900}, "phone": {"width": 390, 
 if arg("--viewport"): VIEWPORTS = {arg("--viewport"): VIEWPORTS[arg("--viewport")]}
 QUICK = "--quick" in sys.argv
 LIST = "--list" in sys.argv
-LOOK = arg("--look", "classic")   # v3: audit the new look (sets the v3look flag on the test device)
+SHOTS = "--shots" in sys.argv   # look only: one or two screenshots of each state, no measuring
+LOOK = arg("--look", "v3")   # v3 (the shipped look) or classic (the fallback behind ?look=classic); set on the test device before the first load
 os.makedirs(OUT, exist_ok=True)
 
 JS_LIVE_SIG = "[...document.querySelectorAll('.chip.sync')].map(e => e.className + ':' + e.textContent).join('|')"
@@ -66,6 +67,7 @@ JS_COLLECT = r"""() => {
     const el = n.parentElement; if (!el) continue;
     if (el.closest('script, style, noscript, canvas, [aria-hidden="true"], .audit-skip')) continue;
     if (modalOpen && !el.closest('.modal-overlay')) continue;   // behind an open dialog: not meant to be read
+    if (window.__auditScope && !el.closest(window.__auditScope)) continue;   // a state that measures one thing only (the toasts)
     if (el.closest('.toast:not(.audit-toast)')) continue;         // a passing toast is mid-fade; toasts are measured settled, in their own state
     const svgText = !!el.closest('svg');
     if (svgText && !el.closest('text')) continue;
@@ -172,6 +174,10 @@ class Audit:
         if LIST: return
         t_drive = time.time() - getattr(self, 't_last', time.time()); pg.wait_for_timeout(250); t_state = time.time()
         info = pg.evaluate(JS_SCROLLER); steps = max(1, min(getattr(self, 'max_steps', 14), int((info["h"] - 1) // max(200, int(info["c"] * 0.85))) + 1))
+        if SHOTS:
+            pg.screenshot(path=os.path.join(OUT, label + ".png"))
+            if steps > 1: pg.evaluate("y => { window.__auditScroller.scrollTop = y; }", int(info["c"] * 0.85)); pg.wait_for_timeout(120); pg.screenshot(path=os.path.join(OUT, label + "__2.png")); pg.evaluate("window.__auditScroller.scrollTop = 0")
+            return
         seen = {}
         for step in range(steps):
             pg.evaluate("y => { window.__auditScroller.scrollTop = y; }", step * int(info["c"] * 0.85)); pg.wait_for_timeout(90)
@@ -275,6 +281,15 @@ def run_states(A, pg, vp, theme, shared):
             if name == "atrium_tools": pg.locator(".a-vex-tools").first.click(force=True); pg.wait_for_selector(".modal", timeout=5000); pg.wait_for_timeout(300)
             A.page(pg, L(name))
             if name == "atrium_tools": pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+        for name in ("shop", "rankings", "duels", "empire"):      # the places of the whole profile
+            if not A.wanted(L(name)): continue
+            goto(pg, "#/" + name, 900); pg.wait_for_selector(f".v-place[data-place={name}]", timeout=15000)
+            if name == "rankings": pg.wait_for_selector(".board-row, .board-body .empty", timeout=20000)
+            pg.wait_for_timeout(600); A.page(pg, L(name))
+        if A.wanted(L("rankup")):                                  # an earned moment: the rank-up ceremony
+            goto(pg, "#/home", 600)
+            pg.evaluate("() => { import('./app/ceremony.js').then(m => m.rankUp(window.__app, { title: 'Centurio' })); }"); pg.wait_for_selector(".v-cer.show", timeout=5000); pg.wait_for_timeout(2300)
+            A.page(pg, L("rankup")); pg.keyboard.press("Enter"); pg.wait_for_timeout(600)
         if A.wanted(L("drill_result")):
             goto(pg, "#/drill", 500); pg.click("text=March out"); pg.wait_for_selector(".qcard, .intro-note", timeout=15000); pg.wait_for_timeout(300)
             for right in (True, False, False):
@@ -289,7 +304,8 @@ def run_states(A, pg, vp, theme, shared):
     if A.wanted(L("toasts")):
         goto(pg, "#/home", 500)
         pg.evaluate("""() => { let host = document.querySelector('.toasts'); if (!host) { host = document.createElement('div'); host.className = 'toasts'; document.body.appendChild(host); } for (const [k, m] of [['info', 'Saved on this device'], ['good', 'Solid: Marketing mix'], ['bad', 'The line broke: 3 denarii lost'], ['xp', 'Promotion! You are now II Legionarius']]) { const t = document.createElement('div'); t.className = 'toast toast-' + k + ' show audit-toast'; t.style.pointerEvents = 'auto'; t.textContent = m; host.appendChild(t); } }""")
-        pg.wait_for_timeout(200); A.page(pg, L("toasts")); pg.evaluate("document.querySelectorAll('.audit-toast').forEach(t => t.remove())")
+        pg.wait_for_timeout(200); pg.evaluate("window.__auditScope = '.toasts'")   # the page behind them is the home state; a toast's shadow on it is not a contrast fault
+        A.page(pg, L("toasts")); pg.evaluate("window.__auditScope = null; document.querySelectorAll('.audit-toast').forEach(t => t.remove())")
     if A.wanted(L("forum_exam_modal")) and LOOK != "v3":
         goto(pg, "#/dash", 600); pg.locator("[data-act=exam-date]").first.click(); pg.wait_for_selector(".modal", timeout=5000); pg.wait_for_timeout(300)
         A.page(pg, L("forum_exam_modal")); pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
@@ -412,6 +428,7 @@ def main():
             b = p.chromium.launch(args=["--disable-gpu"])
             for vp, size in VIEWPORTS.items():
                 ctx = b.new_context(viewport=size, device_scale_factor=1, has_touch=(vp == "phone"))
+                ctx.add_init_script("try { localStorage.setItem('imperium.flags.v1', JSON.stringify({ v3look: " + ('true' if LOOK == 'v3' else 'false') + " })); } catch (e) {}")   # the look under audit, from the very first load (the gate included)
                 pg = ctx.new_page(); pg.set_default_timeout(12000)
                 # the audit stylesheet is installed on every document load, so it survives the reload after login
                 pg.add_init_script("(() => { const css = " + json.dumps(NOTEXT_CSS) + "; const go = () => { if (document.getElementById('audit-css')) return; const s = document.createElement('style'); s.id = 'audit-css'; s.textContent = css; document.head.appendChild(s); document.documentElement.classList.add('audit'); }; if (document.head) go(); else document.addEventListener('DOMContentLoaded', go); })()")
@@ -420,11 +437,10 @@ def main():
                 A.page(pg, f"{vp}_dark_gate")
                 if vp == list(VIEWPORTS)[0]: gate_create(pg, BASE, NAME)
                 else:
-                    pg.fill(".login input[type=text]", NAME); pg.keyboard.press("Enter"); pg.wait_for_selector(".dash-hero", timeout=30000)
+                    pg.fill(".login input[type=text]", NAME); pg.keyboard.press("Enter"); pg.wait_for_selector(".dash-hero, .a-hall", timeout=30000)
                 pg.wait_for_timeout(400)
                 assert pg.evaluate("!!document.getElementById('audit-css') && document.documentElement.classList.contains('audit')"), "audit stylesheet missing"
-                if LOOK == "v3":
-                    pg.evaluate("localStorage.setItem('imperium.flags.v1', JSON.stringify({ v3look: true }))"); pg.reload(wait_until="load"); pg.wait_for_selector(".a-hall", timeout=30000); pg.wait_for_timeout(500)
+                assert pg.evaluate("document.documentElement.dataset.look") == LOOK, "the page is not wearing the look under audit"
                 open_course(pg, "mark201")
                 shared = {}
                 for theme in THEMES:

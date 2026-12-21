@@ -5,6 +5,7 @@ import { getCosmetic, setCosmetic } from '../cosmetic.js';
 import { shopView } from '../shop.js';
 import { MASTERY_LABELS } from '../engine.js';
 import { examInfo, courseStatus } from '../courses/index.js';
+import { v3 } from '../look.js';
 
 export function render(app) {
   const st = app.state; const s = st.settings;
@@ -31,9 +32,9 @@ export function render(app) {
     h('div', { class: 'card stack' }, h('h3', null, 'Legionary'),
       h('div', { class: 'row wrap between' },
         h('div', null, h('div', { class: 'eyebrow' }, 'Profile'), h('div', { style: { fontWeight: 700, fontSize: '1.15rem' } }, app.profile.username), h('div', { class: 'small muted' }, 'One name, every device. Type it at the gate on any device to open this camp: XP, coins, gear and every course campaign come with it.')),
-        h('div', { class: 'row wrap' }, h('a', { class: 'btn sm', href: '#/dash' }, 'The Forum'), h('button', { class: 'btn sm ghost', onClick: () => modal({ title: 'Switch profile?', body: h('p', null, 'Your progress is saved. The next name typed at the gate opens its own camp.'), actions: [{ label: 'Stay', kind: 'ghost' }, { label: 'Switch profile', kind: 'primary', onClick: () => { app.syncer && app.syncer.flushNow(); app.store.logout(); } }] }) }, 'Switch profile'))),
+        h('div', { class: 'row wrap' }, v3() ? h('a', { class: 'btn sm', href: '#/atrium' }, 'The Atrium') : h('a', { class: 'btn sm', href: '#/dash' }, 'The Forum'), h('button', { class: 'btn sm ghost', onClick: () => modal({ title: 'Switch profile?', body: h('p', null, 'Your progress is saved. The next name typed at the gate opens its own camp.'), actions: [{ label: 'Stay', kind: 'ghost' }, { label: 'Switch profile', kind: 'primary', onClick: () => { app.syncer && app.syncer.flushNow(); app.store.logout(); } }] }) }, 'Switch profile'))),
       h('p', { class: 'tiny muted' }, 'Progress saves to the cloud whenever you are online (the chip in the top bar says Saved, Saving or Offline). Offline sessions catch up the next time you are connected.')),
-    shopView(app),
+    v3() ? h('div', { class: 'card row between wrap' }, h('div', null, h('h3', null, 'The shop'), h('p', { class: 'small muted' }, 'The Quartermaster has moved to a place of his own. Crests, cloaks and standards are sold there.')), h('a', { class: 'btn', href: '#/shop' }, 'Go to the shop')) : shopView(app),
     h('div', { class: 'card stack' }, h('h3', null, 'Exam'),
       h('div', { class: 'field' }, h('label', null, `${app.pack.title} exam date and time (drives the countdown and plan)`), dateInput),
       h('p', { class: 'small muted exam-status' }, examStatusText()),

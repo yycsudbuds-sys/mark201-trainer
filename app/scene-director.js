@@ -17,15 +17,41 @@ const ROUTE_SCENES = {
   settings: { kind: 'armoury', amb: 'armoury', tint: 0.55, blur: 4 },
 };
 
+// V3: every place has a picture of its own (docs/ART_BRIEF.md). `art` is the file looked for in app/art, `or` a second
+// choice, and `drawn` the classic drawn scene used until a file exists (and for the places the classic look never had).
+const V3_SCENES = {
+  gate: { art: 'scene-gate', blur: 2, drawn: { kind: 'camp', amb: 'camp', tint: 0.55, blur: 4 } },
+  atrium: { art: 'scene-atrium', drawn: { kind: 'curia', amb: 'senate' } },
+  home: { art: 'scene-camp' },
+  campaign: { art: 'scene-wartable' },
+  learn: { art: 'scene-library' },
+  arcade: { art: 'scene-colosseum' },
+  progress: { art: 'scene-curia', or: 'scene-atrium', blur: 6 },
+  settings: { art: 'scene-armoury', or: 'scene-camp', blur: 7 },
+  shop: { art: 'scene-market', or: 'scene-atrium', blur: 5, drawn: { kind: 'armoury', amb: 'armoury', tint: 0.5, blur: 4 } },
+  rankings: { art: 'scene-curia', or: 'scene-atrium', blur: 5, drawn: { kind: 'curia', amb: 'senate', tint: 0.5, blur: 4 } },
+  legion: { art: 'scene-curia', or: 'scene-atrium', blur: 5, drawn: { kind: 'curia', amb: 'senate', tint: 0.5, blur: 4 } },
+  duels: { art: 'scene-colosseum', drawn: { kind: 'colosseum', amb: 'arena', tint: 0.5, blur: 4 } },
+  empire: { art: 'scene-orbis', drawn: { kind: 'italia', amb: 'sea', tint: 0.5, blur: 6 } },
+};
+
 /** Decide the scene for a route. Battle routes get the province landscape as the sky behind the front line. */
 export function sceneForRoute(key, params, pack = null) {
   const sc = classicSceneForRoute(key, params, pack);
   // V3: a painted picture from app/art when there is one for this place; the drawn scene above is the fallback.
-  if (v3()) { const name = key === 'atrium' ? 'scene-atrium' : sc.battle || key === 'drill' || key === 'home' ? 'scene-camp' : null; if (name && art(name)) return Object.assign({}, sc, { art: name, blur: key === 'atrium' ? 1.5 : 3 }); }
+  if (v3()) {
+    const own = V3_SCENES[key]; const place = own ? Object.assign({}, sc, own.drawn) : sc;
+    // a picture by file name when it exists: the place's own, and the camp behind a drill or a battle
+    const names = sc.battle || key === 'drill' ? ['scene-camp'] : own ? [own.art, own.or] : [];
+    const name = names.find(n => n && art(n));
+    if (name) return Object.assign({}, place, { art: name, blur: key === 'atrium' ? 1.5 : own && own.blur !== undefined ? own.blur : 3 });
+    return place;
+  }
   return sc;
 }
 function classicSceneForRoute(key, params, pack = null) {
   const base = ROUTE_SCENES[key] || ROUTE_SCENES.home;
+  if (key === 'gate') return { kind: 'camp', amb: 'camp', tint: 0.55, blur: 4 };   // the login screen
   if (key === 'dash' || key === 'legion' || key === 'atrium') return { kind: 'curia', amb: 'senate', tint: 0.5, blur: 4 };
   if (key === 'campaign' && params[0]) {
     const num = parseInt(params[0], 10);

@@ -14,7 +14,7 @@ function countdown(app) {
   const info = examInfo(app.pack, app.state);
   if (!info.iso || info.passed || courseStatus(app.course, app.pack, app.state) !== 'active') return null;
   const b = h('b', { class: 'v-num' }); const word = h('span', null, 'to exam');
-  const el = h('a', { class: 'v-count', href: '#/settings', title: 'Time to the exam (change the date in Settings)' }, icon('waterclock', { size: 18, tone: 'gold' }), b, word);
+  const el = h('a', { class: 'v-count', href: '#/settings', dataset: { exam: '1' }, title: 'Time to the exam (change the date in Settings)' }, icon('waterclock', { size: 18, tone: 'gold' }), b, word);
   const tick = () => {
     const d = info.time - Date.now();
     if (d <= 0) { b.textContent = 'Today'; word.textContent = 'exam day'; el.classList.add('urgent'); return; }

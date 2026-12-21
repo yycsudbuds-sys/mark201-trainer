@@ -7,6 +7,8 @@ export const COURSES = [
   { id: 'fin201', dye: 'lapis', title: 'FIN 201', name: 'Imperium Finance', sub: 'Midterm 2 · Chapters 8–13', ready: true, color: '#4FA3A5', load: () => import('./fin201/pack.js') },
 ];
 export const COURSE_IDS = COURSES.map(c => c.id);
+export { SUMMARY } from './summary.js';
+import { SUMMARY } from './summary.js';
 
 // ---- Course status and exam date (V3) ----
 // A registry entry may carry `status: 'archived'` (default: active). A player can override it per course with
@@ -15,9 +17,10 @@ export const COURSE_IDS = COURSES.map(c => c.id);
 // ever locked: a complete or archived course can still be opened and played.
 /** How long after its start an exam still counts as "today" before the course turns complete. */
 export const EXAM_GRACE_MS = 6 * 3600000;
-/** { iso, time, days, live, passed } for a course. `pack` may be null before it has loaded; `st` is the course state. */
-export function examInfo(pack, st, now = Date.now()) {
-  const iso = (st && st.settings && st.settings.examDate) || (pack && pack.exam && pack.exam.date) || null;
+/** { iso, time, days, live, passed } for a course. `pack` may be null before it has loaded; `st` is the course state.
+ *  `id` lets a caller without a pack fall back to the built summary (app/courses/summary.js) for the exam date. */
+export function examInfo(pack, st, now = Date.now(), id = null) {
+  const iso = (st && st.settings && st.settings.examDate) || (pack && pack.exam && pack.exam.date) || (id && SUMMARY[id] && SUMMARY[id].exam) || null;
   const time = iso ? new Date(iso).getTime() : NaN;
   if (!iso || Number.isNaN(time)) return { iso: null, time: null, days: null, live: false, passed: false };
   return { iso, time, days: Math.ceil((time - now) / 86400000), live: now >= time && now <= time + EXAM_GRACE_MS, passed: now > time + EXAM_GRACE_MS };
@@ -28,7 +31,7 @@ export function courseStatus(id, pack, st, now = Date.now()) {
   const own = st && st.settings && st.settings.status;
   const base = own === 'archived' || own === 'active' ? own : (meta && meta.status === 'archived' ? 'archived' : 'active');
   if (base === 'archived') return 'archived';
-  return examInfo(pack, st, now).passed ? 'complete' : 'active';
+  return examInfo(pack, st, now, id).passed ? 'complete' : 'active';
 }
 export const STATUS_LABEL = { active: 'On campaign', complete: 'Campaign complete', archived: 'Archived' };
 export function courseMeta(id) { return COURSES.find(c => c.id === id) || null; }

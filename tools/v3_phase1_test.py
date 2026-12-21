@@ -10,7 +10,7 @@ Usage: python tools/v3_phase1_test.py [base]"""
 import os, re, sys
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from testlib import gate_create, cleanup, test_name
+from testlib import is_v3, gate_create, cleanup, test_name
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8791/"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -33,12 +33,17 @@ try:
         pg.on("console", lambda m: errors.append(m.text) if m.type == "error" and "Failed to load resource" not in m.text else None)
         gate_create(pg, BASE, NAME)
 
-        # ---- 5a. courses: every pack's exam is in the past today, so the Forum says so and nothing counts down
-        pg.wait_for_selector(".course-card[data-status]", timeout=20000); pg.wait_for_timeout(1200)
-        st = pg.evaluate("[...document.querySelectorAll('.course-card')].map(c => [c.dataset.course, c.dataset.status, c.textContent.includes('Campaign complete'), /\\bpast\\b/i.test(c.textContent)])")
-        check("past exam: every course card says Campaign complete, none says 'past'", len(st) == 3 and all(s[1] == "complete" and s[2] and not s[3] for s in st), st)
+        # ---- 5a. courses: every pack's exam is in the past today, so the hall says so and nothing counts down
+        V3 = is_v3(pg)
+        if V3:   # the Atrium: a banner per course, with the day it was sat instead of a countdown
+            pg.wait_for_selector(".a-vex[data-status]", timeout=20000); pg.wait_for_timeout(1200)
+            st = pg.evaluate("[...document.querySelectorAll('.a-vex')].map(c => [c.dataset.course, c.dataset.status, (([...c.querySelectorAll('.a-stat b')].pop() || {}).textContent || '').trim() === 'Sat' && !/days? to exam/i.test(c.textContent), /\\bpast\\b/i.test(c.textContent)])")
+        else:
+            pg.wait_for_selector(".course-card[data-status]", timeout=20000); pg.wait_for_timeout(1200)
+            st = pg.evaluate("[...document.querySelectorAll('.course-card')].map(c => [c.dataset.course, c.dataset.status, c.textContent.includes('Campaign complete'), /\\bpast\\b/i.test(c.textContent)])")
+        check("past exam: every course says its campaign is complete, none says 'past'", len(st) == 3 and all(s[1] == "complete" and s[2] and not s[3] for s in st), st)
         open_course(pg, "mark201")
-        check("past exam: no countdown chip in the header, no 'Exam day'", pg.locator(".clepsydra").count() == 0 and "exam day" not in pg.locator("header, .topbar, .hud, body").first.inner_text().lower()[:4000], pg.locator(".clepsydra").count())
+        check("past exam: no countdown chip in the header, no 'Exam day'", pg.locator(".clepsydra, .v-hud [data-exam]").count() == 0 and "exam day" not in pg.locator("header, .topbar, .hud, body").first.inner_text().lower()[:4000], pg.locator(".clepsydra, .v-hud [data-exam]").count())
 
         # ---- 1. diagrams
         r = pg.evaluate(r"""async () => {
@@ -121,24 +126,44 @@ try:
         pg.set_viewport_size({"width": 1440, "height": 900})
 
         # ---- 5b. courses: a new date brings the campaign back; archive and reopen
-        go(pg, "#/dash", 700); pg.wait_for_selector(".course-card[data-course=mark201][data-status]", timeout=15000); pg.wait_for_timeout(600)
-        card = pg.locator(".course-card[data-course=mark201]")
-        card.locator("[data-act=exam-date]").click(); pg.wait_for_selector(".modal input[type=datetime-local]", timeout=5000)
         future = pg.evaluate("(() => { const d = new Date(Date.now() + 9.5 * 86400000); const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T09:00`; })()")
-        pg.fill(".modal input[type=datetime-local]", future); pg.locator(".modal .btn.primary", has_text="Save").click(); pg.wait_for_timeout(600)
-        txt = card.inner_text().lower()
-        check("a new exam date makes the course active with a day count", card.get_attribute("data-status") == "active" and "campaign complete" not in txt and re.search(r"\b(9|10)\b\s*days to exam", txt.replace("\n", " ")) is not None, txt.replace("\n", " ")[:160])
-        check("the date is stored in that course's own settings", pg.evaluate("window.__app.store.courseState('mark201').settings.examDate") == future)
-        open_course(pg, "mark201")
-        check("the countdown chip is back in the header", pg.locator(".clepsydra").count() >= 1 and re.search(r"\d+\s*d", pg.locator(".clepsydra").first.inner_text(), re.I) is not None, pg.locator(".clepsydra").count())
-        go(pg, "#/dash", 700); pg.wait_for_selector(".course-card[data-course=mark201][data-status]", timeout=15000); pg.wait_for_timeout(500)
-        card = pg.locator(".course-card[data-course=mark201]"); card.locator("[data-act=archive]").click(); pg.wait_for_timeout(400)
-        check("archive moves it to the shelf and keeps it playable", card.get_attribute("data-status") == "archived" and "archived" in card.inner_text().lower() and card.locator(".course-shelf").count() == 1 and card.locator("button.btn:not(.ghost)", has_text="Open").count() == 1 and pg.evaluate("window.__app.store.courseState('mark201').settings.status") == "archived")
-        open_course(pg, "mark201")
-        check("an archived course shows no countdown", pg.locator(".clepsydra").count() == 0)
-        go(pg, "#/dash", 700); pg.wait_for_selector(".course-card[data-course=mark201][data-status]", timeout=15000); pg.wait_for_timeout(500)
-        card = pg.locator(".course-card[data-course=mark201]"); card.locator("[data-act=reopen]").click(); pg.wait_for_timeout(400)
-        check("reopen makes it active again", card.get_attribute("data-status") == "active")
+        if V3:   # the Atrium: the gear on a banner opens its tools (exam date, archive); an archived course is a shelf plaque
+            HALLSEL = ".a-vex[data-course=mark201][data-status], .a-plaque[data-course=mark201]"
+            go(pg, "#/atrium", 700); pg.wait_for_selector(HALLSEL, timeout=15000); pg.wait_for_timeout(600)
+            pg.locator(".a-vex[data-course=mark201] .a-vex-tools").click(force=True); pg.locator(".modal .btn", has_text="Exam date").click(); pg.wait_for_selector(".modal input[type=datetime-local]", timeout=8000)
+            pg.fill(".modal input[type=datetime-local]", future); pg.locator(".modal .btn.primary", has_text="Save").click(); pg.wait_for_timeout(700)
+            card = pg.locator(".a-vex[data-course=mark201]"); txt = card.inner_text().lower()
+            check("a new exam date makes the course active with a day count", card.get_attribute("data-status") == "active" and re.search(r"\b(9|10)\b\s*days to exam", txt.replace("\n", " ")) is not None, txt.replace("\n", " ")[:160])
+            check("the date is stored in that course's own settings", pg.evaluate("window.__app.store.courseState('mark201').settings.examDate") == future)
+            open_course(pg, "mark201")
+            check("the countdown chip is back in the header", pg.locator(".clepsydra, .v-hud [data-exam]").count() >= 1 and re.search(r"\d+\s*d", pg.locator(".clepsydra, .v-hud [data-exam]").first.inner_text(), re.I) is not None, pg.locator(".clepsydra, .v-hud [data-exam]").count())
+            go(pg, "#/atrium", 700); pg.wait_for_selector(HALLSEL, timeout=15000); pg.wait_for_timeout(500)
+            pg.locator(".a-vex[data-course=mark201] .a-vex-tools").click(force=True); pg.locator(".modal .btn", has_text="Archive").click(); pg.wait_for_timeout(500)
+            plaque = pg.locator(".a-plaque[data-course=mark201]")
+            check("archive moves it to the shelf and keeps it playable", plaque.count() == 1 and pg.locator(".a-vex[data-course=mark201]").count() == 0 and plaque.locator(".v-btn", has_text="Open").count() == 1 and pg.evaluate("window.__app.store.courseState('mark201').settings.status") == "archived")
+            open_course(pg, "mark201")
+            check("an archived course shows no countdown", pg.locator(".clepsydra, .v-hud [data-exam]").count() == 0)
+            go(pg, "#/atrium", 700); pg.wait_for_selector(HALLSEL, timeout=15000); pg.wait_for_timeout(500)
+            pg.locator(".a-plaque[data-course=mark201] .v-link", has_text="Reopen").click(); pg.wait_for_timeout(500)
+            check("reopen makes it active again", pg.locator(".a-vex[data-course=mark201]").get_attribute("data-status") == "active")
+        else:
+            go(pg, "#/dash", 700); pg.wait_for_selector(".course-card[data-course=mark201][data-status]", timeout=15000); pg.wait_for_timeout(600)
+            card = pg.locator(".course-card[data-course=mark201]")
+            card.locator("[data-act=exam-date]").click(); pg.wait_for_selector(".modal input[type=datetime-local]", timeout=5000)
+            pg.fill(".modal input[type=datetime-local]", future); pg.locator(".modal .btn.primary", has_text="Save").click(); pg.wait_for_timeout(600)
+            txt = card.inner_text().lower()
+            check("a new exam date makes the course active with a day count", card.get_attribute("data-status") == "active" and "campaign complete" not in txt and re.search(r"\b(9|10)\b\s*days to exam", txt.replace("\n", " ")) is not None, txt.replace("\n", " ")[:160])
+            check("the date is stored in that course's own settings", pg.evaluate("window.__app.store.courseState('mark201').settings.examDate") == future)
+            open_course(pg, "mark201")
+            check("the countdown chip is back in the header", pg.locator(".clepsydra, .v-hud [data-exam]").count() >= 1 and re.search(r"\d+\s*d", pg.locator(".clepsydra, .v-hud [data-exam]").first.inner_text(), re.I) is not None, pg.locator(".clepsydra, .v-hud [data-exam]").count())
+            go(pg, "#/dash", 700); pg.wait_for_selector(".course-card[data-course=mark201][data-status]", timeout=15000); pg.wait_for_timeout(500)
+            card = pg.locator(".course-card[data-course=mark201]"); card.locator("[data-act=archive]").click(); pg.wait_for_timeout(400)
+            check("archive moves it to the shelf and keeps it playable", card.get_attribute("data-status") == "archived" and "archived" in card.inner_text().lower() and card.locator(".course-shelf").count() == 1 and card.locator("button.btn:not(.ghost)", has_text="Open").count() == 1 and pg.evaluate("window.__app.store.courseState('mark201').settings.status") == "archived")
+            open_course(pg, "mark201")
+            check("an archived course shows no countdown", pg.locator(".clepsydra, .v-hud [data-exam]").count() == 0)
+            go(pg, "#/dash", 700); pg.wait_for_selector(".course-card[data-course=mark201][data-status]", timeout=15000); pg.wait_for_timeout(500)
+            card = pg.locator(".course-card[data-course=mark201]"); card.locator("[data-act=reopen]").click(); pg.wait_for_timeout(400)
+            check("reopen makes it active again", card.get_attribute("data-status") == "active")
         other = pg.evaluate("['mark201f', 'fin201'].map(c => { const s = window.__app.store.courseState(c); return s ? [s.settings.status || null, s.settings.examDate || null] : null; })")
         check("the other courses were not touched", all(o is None or o[0] is None for o in other), other)
 

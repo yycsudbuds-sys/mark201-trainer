@@ -16,12 +16,15 @@ echo "== bundle"
 python tools/build_fin201.py
 python tools/build_mark201f.py
 python tools/build.py
+node tools/build_summary.mjs   # app/courses/summary.js: what the Atrium shows without loading a pack
 echo "== node tests"
 node tools/engine_test.mjs > /dev/null && echo "engine_test ok"
 node tools/nobleed_test.mjs | tail -1
 node tools/math_check.mjs 2>/dev/null | head -1
 node tools/exam_format_test.mjs | tail -1
 python tools/ink_lint.py | tail -1
+python tools/css_dead.py --check --chain app/css/tokens.css app/css/base.css app/css/components.css app/css/scenes.css app/css/modes.css app/css/dash.css app/css/surfaces.css | tail -1   # no override that can never win
+node tools/build_summary.mjs --check | tail -1
 echo "== migration test against the newest real backup (node tools/backup.mjs makes one)"
 node tools/migration_test.mjs | tail -1
 echo "== independent solver"

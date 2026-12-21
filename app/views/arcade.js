@@ -9,6 +9,7 @@ import { icon } from '../icons.js';
 import { mathText } from '../math.js';
 import { setCosmetic } from '../cosmetic.js';
 import { dayKeyOf } from '../legion.js';
+import { v3 } from '../look.js';
 
 export function render(app, params) {
   const [sub, arg] = params;
@@ -24,7 +25,7 @@ function hub(app) {
   const st = app.state.stats;
   const done = Object.values(app.state.activities).filter(a => a.done).length;
   return h('div', null,
-    h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Arcade'), h('p', null, 'Four quick game modes, same engine underneath: every answer updates mastery and the review schedule.'))),
+    h('div', { class: 'page-head' }, h('div', null, h('h1', null, v3() ? 'The Arena' : 'Arcade'), h('p', null, v3() ? 'Four games on the sand (Ludi). Same engine underneath: every answer updates mastery and the review schedule.' : 'Four quick game modes, same engine underneath: every answer updates mastery and the review schedule.'))),
     h('div', { class: 'grid two' },
       tile('#/arcade/blitz', 'gladius', 'Blitz · Skirmish', '90 seconds, three lives, combo multiplier. Short questions only. Best for warming up recall.', '#D28C3C', [`Best ${st.blitzBest || 0}`]),
       tile('#/arcade/duel', 'swords', 'Confusables Duel', 'Only “tell them apart” and “which is NOT” questions, 20 seconds each, 15 rounds, three lives.', '#A98BC9', [`Best ${st.duelBest || 0}/15`]),

@@ -5,7 +5,7 @@ import os
 import sys
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from testlib import gate_create, to_camp, cleanup, test_name
+from testlib import gate_create, to_camp, cleanup, test_name, XP_SHOWN
 NAME = test_name("check")
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8791/"
@@ -63,8 +63,8 @@ try:
         import json as _json
         same = lambda k: (imp[k] == snap[k]) if k == "xp" else (_json.loads(imp[k]) == _json.loads(snap[k]))
         check("export then import round-trips XP, mastery, pursuits, campaign", all(same(k) for k in ("xp", "concepts", "stats", "campaign")), f"xp {snap['xp']} -> {imp['xp']} as {imp['name']!r}")
-        pg.reload(wait_until="load"); pg.wait_for_selector(".xpbar", timeout=15000); pg.wait_for_timeout(500)
-        check("reload shows the same XP in the header", pg.evaluate("window.__app.state.xp") == imp["xp"] and str(pg.evaluate("window.__app.xp()")) in (pg.evaluate("document.querySelector('.xpbar').innerText") or ""), pg.evaluate("document.querySelector('.xpbar').innerText").replace("\n", " "))
+        pg.reload(wait_until="load"); pg.wait_for_selector(XP_SHOWN, timeout=15000); pg.wait_for_timeout(500)
+        check("reload shows the same XP in the header", pg.evaluate("window.__app.state.xp") == imp["xp"] and str(pg.evaluate("window.__app.xp()")) in (pg.evaluate("document.querySelector('.xpbar, .v-hud-me, .a-account').innerText") or ""), pg.evaluate("document.querySelector('.xpbar, .v-hud-me, .a-account').innerText").replace("\n", " "))
         # sound off: no audio nodes, no ambience
         pg.evaluate("() => { const a = window.__app; a.state.settings.sound = false; a.state.settings.briefings = false; a.applySettings(); a.store.flush(); }")
         pg.evaluate("() => { window.__nodes = 0; const P = (window.AudioContext || window.webkitAudioContext).prototype; for (const k of ['createOscillator', 'createBufferSource']) { const o = P[k]; P[k] = function () { window.__nodes++; return o.apply(this, arguments); }; } }")

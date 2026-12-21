@@ -193,6 +193,9 @@ for (const [key, was] of real) {
     }
     // an old client saving later (its copy is newer but lacks the keys) must not remove them either
     const later = structuredClone(row.state); later.updatedAt = (mine.updatedAt || 0) + 5000;
+    // the real row may hold these keys by now (a player archived a course, or dismissed the intro card): an old client's
+    // copy is one that never had them, so take them out of the copy before it merges
+    if (later.settings) { delete later.settings.introCard; delete later.settings.status; }
     const m2 = mergeCourseState(mine, later);
     ok(m2.settings.introCard === true && m2.settings.status === 'archived' && m2.settings.examDate === (later.settings && later.settings.examDate ? later.settings.examDate : custom), `${tag} an old client's later save keeps the new keys`, m2.settings);
   }

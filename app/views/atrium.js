@@ -1,14 +1,17 @@
 // The Atrium (V3): the hall you stand in after the gate. No side navigation and no course loaded: your account, one
 // hanging banner (vexillum) per campaign, archived campaigns on the trophy shelf, and a dock with the four places
 // that belong to the whole profile. It reads the profile and each course's saved state; it never needs app.pack.
+// A course's figures come from its pack when that is already in memory, and otherwise from the summary the save
+// keeps beside the state (state._derived: readiness, mastered, total). A pack is fetched only to fill a gap.
 import { h, clear, modal, cssVars } from '../ui.js';
 import { icon } from '../icons.js';
 import { art } from '../art.js';
-import { COURSES, loadPack, packIfLoaded, examInfo, courseStatus } from '../courses/index.js';
+import { COURSES, SUMMARY, loadPack, packIfLoaded, examInfo, courseStatus } from '../courses/index.js';
 import { readiness, levelForXp, masteryLevel } from '../engine.js';
 import { legionaryAvatar, equipped } from '../legion.js';
 import { getDenarii } from '../cosmetic.js';
 import { examDateModal, switchProfile } from './dash.js';
+import { placesDock } from './places.js';
 
 const DYES = { pompeii: 'var(--cloth-red)', tyrian: 'var(--cloth-purple)', lapis: 'var(--cloth-blue)', oliva: 'var(--cloth-olive)' };
 const fmtInt = n => Number(n || 0).toLocaleString('en-CA');
@@ -25,7 +28,7 @@ export function render(app) {
     cssVars(h('div', { class: 'v-medal' }, h('div', { class: 'v-well' }, legionaryAvatar(92, eq))), { '--medal': '112px' }),
     h('div', { class: 'a-xpring', 'aria-hidden': 'true', html: `<svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="${R}" class="track"/><circle cx="66" cy="66" r="${R}" class="fill" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - lv.progress)}" transform="rotate(-90 66 66)"/></svg>` }));
   const place = h('b', { class: 'v-num' }, '–');
-  const placeItem = h('a', { class: 'v-count', href: '#/rankings', title: 'Your place on this week\'s board', dataset: { soon: '1' } }, icon('laurel', { size: 20, tone: 'gold' }), place, h('span', null, 'this week'));
+  const placeItem = h('a', { class: 'v-count', href: '#/rankings', title: 'Your place on this week\'s board' }, icon('laurel', { size: 20, tone: 'gold' }), place, h('span', null, 'this week'));
   const account = h('header', { class: 'a-account v-marble' },
     medal,
     h('div', { class: 'a-who' },
@@ -53,7 +56,7 @@ export function render(app) {
   const shelf = h('section', { class: 'a-shelf', 'aria-label': 'Trophy shelf' });
   const place_ = (c) => {
     const pack = packIfLoaded(c.id); const st = app.store.courseState(c.id);
-    return pack ? courseStatus(c.id, pack, st) : ((st && st.settings && st.settings.status) === 'archived' || c.status === 'archived' ? 'archived' : 'active');
+    return courseStatus(c.id, pack, st);
   };
   const draw = () => {
     clear(hall); clear(shelf);
@@ -63,26 +66,22 @@ export function render(app) {
     hall.dataset.count = String(live.length);
   };
   draw();
-  for (const c of COURSES) if (c.ready && !packIfLoaded(c.id)) loadPack(c.id).then(draw).catch(() => { /* a pack that fails to load keeps its bare banner */ });
+  // a pack is fetched only when its banner cannot be filled from what is saved (a course never synced, or no exam date yet)
+  for (const c of COURSES) if (c.ready && !numbers(app, c)) loadPack(c.id).then(() => { if (hall.isConnected) draw(); }).catch(() => { /* a pack that fails to load keeps its bare banner */ });
 
-  // ---- the four places of the whole profile
-  const dock = h('nav', { class: 'a-dock v-marble', 'aria-label': 'Places' },
-    dockItem('map', 'Empire', 'Orbis Romanus', null),
-    dockItem('swords', 'Duels', 'Colosseum', null),
-    dockItem('amphora', 'Shop', 'Mercatus', '#/settings'),
-    dockItem('column', 'Rankings', 'Curia', null));
-
-  return h('div', { class: 'a-hall' }, account, hall, shelf, dock);
-}
-
-function dockItem(ico, label, latin, href) {
-  const inner = [cssVars(h('span', { class: 'v-medal' }, h('span', { class: 'v-well' }, icon(ico, { size: 26, tone: 'gold' }))), { '--medal': '58px' }), h('span', { class: 'a-dock-text' }, h('b', null, label), h('i', null, href ? latin : 'Opens in a later phase'))];
-  return href ? h('a', { class: 'v-dock-item v-focus', href }, inner) : h('span', { class: 'v-dock-item soon', 'aria-disabled': 'true', title: `${label} (${latin}) opens in a later phase` }, inner);
+  return h('div', { class: 'a-hall' }, account, hall, shelf, placesDock('atrium'));
 }
 
 function numbers(app, c) {
   const pack = packIfLoaded(c.id); const st = app.store.courseState(c.id);
-  if (!pack) return null;
+  if (!pack) {
+    const sum = SUMMARY[c.id]; const exam = examInfo(null, st, Date.now(), c.id);
+    const started = !!(st && st.stats && st.stats.answered);
+    // an untouched course is all zeros; a played one uses the summary saved beside its state
+    const d = started ? st._derived : { readiness: 0, mastered: 0, total: sum && sum.concepts };
+    if (!d || !(d.total || (sum && sum.concepts))) return null;
+    return { pack: null, st, r: { score: Number(d.readiness) || 0 }, mastered: d.mastered || 0, concepts: d.total || sum.concepts, exam, status: courseStatus(c.id, null, st), started };
+  }
   const content = pack.content;
   const r = st ? readiness(content, st) : { score: 0, mastery: 0 };
   let mastered = 0; if (st) for (const ch of content.chapters) for (const k of ch.concepts) if (masteryLevel(st.concepts[k.id]) >= 4) mastered++;
@@ -96,7 +95,7 @@ function vexillum(app, c, i, redraw) {
   const R = 25; const C = 2 * Math.PI * R; const score = n ? n.r.score : 0;
   const examLine = !n ? ['Loading…', ''] : n.status === 'complete' ? ['Sat', fmtDay(n.exam.time)]
     : n.exam.days === null ? ['No date', 'set an exam date'] : n.exam.live || n.exam.days <= 0 ? ['Today', 'exam day'] : [String(n.exam.days), n.exam.days === 1 ? 'day to exam' : 'days to exam'];
-  const open = () => app.openCourse(c.id, '#/home');
+  const open = () => app.openCourse(c.id, '#/home', cloth);
   const cloth = h('button', { class: 'a-vex-cloth v-focus', type: 'button', onClick: open, 'aria-label': `${c.title}: ${n ? Math.round(score * 100) + ' percent ready. ' : ''}Continue` },
     h('span', { class: 'a-vex-face v-cloth', 'aria-hidden': 'true' }),
     h('span', { class: 'a-vex-art', style: img ? { backgroundImage: `url("${img}")` } : null }, img ? null : icon('aquila', { size: 64, tone: 'gold' })),
@@ -120,9 +119,8 @@ function plaque(app, c, redraw) {
 }
 
 function campaignTools(app, c, redraw) {
-  const pack = packIfLoaded(c.id);
   modal({ title: c.title, body: h('p', null, 'Move the exam date, or put this campaign on the trophy shelf. An archived campaign keeps everything and can still be played.'),
     actions: [{ label: 'Close', kind: 'ghost' },
       { label: 'Archive', kind: 'ghost', onClick: () => { app.store.updateCourseSettings(c.id, { status: 'archived' }); redraw(); } },
-      { label: 'Exam date', kind: 'primary', onClick: () => { if (pack) setTimeout(() => examDateModal(app, c, pack, redraw), 0); } }] });
+      { label: 'Exam date', kind: 'primary', onClick: () => { loadPack(c.id).then(pack => examDateModal(app, c, pack, redraw)).catch(() => app.toast('The course could not be opened right now', 'bad')); } }] });
 }

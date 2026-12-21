@@ -25,9 +25,9 @@ try:
         pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None); pg.on("pageerror", lambda e: errors.append(str(e)))
         gate_create(pg, BASE, name); pg.wait_for_timeout(800)
         shot(pg, "mf1_forum")
-        cards = pg.locator(".course-card")
-        titles = [cards.nth(i).inner_text().split("\n")[0] for i in range(cards.count())]
-        check("Forum shows three course cards", cards.count() == 3, titles)
+        cards = pg.locator(".course-card, .a-vex, .a-plaque")   # classic Forum cards, or the Atrium's banners and plaques
+        titles = [cards.nth(i).get_attribute("data-course") for i in range(cards.count())]
+        check("the hall shows three courses", cards.count() == 3 and "mark201f" in titles, titles)
         pg.evaluate("window.__app.openCourse('mark201f', '#/home')"); pg.wait_for_timeout(1800)
         check("MARK 201 Final opens as its own course", pg.evaluate("window.__app.course") == "mark201f", pg.evaluate("location.hash"))
         calm(pg)

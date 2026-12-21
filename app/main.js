@@ -16,24 +16,54 @@ import { icon } from './icons.js';
 import { setMathTypesetting } from './math.js';
 import { getDenarii } from './cosmetic.js';
 import { brazier, clepsydra, legionaryAvatar } from './legion.js';
-import { ceremony } from './cutscene.js';
 import { loginScreen, brandSvg } from './views/login.js';
-import * as Dash from './views/dash.js';
-import * as Atrium from './views/atrium.js';
-import * as Home from './views/home.js';
-import * as Campaign from './views/campaign.js';
-import * as Drill from './views/drill.js';
-import * as Exam from './views/exam.js';
-import * as Arcade from './views/arcade.js';
-import * as Learn from './views/learn.js';
-import * as Progress from './views/progress.js';
-import * as Settings from './views/settings.js';
+import { routeChange, courseEntry } from './transitions.js';
 
+// Every screen is its own module, fetched the first time its route is opened. The Atrium and the other profile-level
+// places need no course pack; the heavy course modules (the runner, the battle, the maps) load only inside a course.
 const ROUTES = {
-  dash: Dash, atrium: Atrium, legion: { render: Dash.renderProfile },
-  home: Home, campaign: Campaign, drill: Drill, exam: Exam, arcade: Arcade, learn: Learn, progress: Progress, settings: Settings,
+  dash: () => import('./views/dash.js'),
+  atrium: () => import('./views/atrium.js'),
+  legion: () => v3() ? import('./views/places.js').then(m => m.Record) : import('./views/dash.js').then(m => ({ render: m.renderProfile })),
+  shop: () => import('./views/places.js').then(m => m.Shop),
+  rankings: () => import('./views/places.js').then(m => m.Rankings),
+  duels: () => import('./views/places.js').then(m => m.Duels),
+  empire: () => import('./views/places.js').then(m => m.Empire),
+  home: () => import('./views/home.js'), campaign: () => import('./views/campaign.js'), drill: () => import('./views/drill.js'), exam: () => import('./views/exam.js'),
+  arcade: () => import('./views/arcade.js'), learn: () => import('./views/learn.js'), progress: () => import('./views/progress.js'), settings: () => import('./views/settings.js'),
 };
-const COURSE_ROUTES = new Set(['home', 'campaign', 'drill', 'exam', 'arcade', 'learn', 'progress', 'settings']);
+const views = new Map();
+// The formula typesetter (KaTeX, 270 KB) is only needed inside a course, so it loads with the first course screen
+// and never for the Atrium or the profile's places. If it cannot load, formulas fall back to plain text (math.js).
+let katexLoad = null;
+function ensureKatex() {
+  if (window.katex) return Promise.resolve();
+  if (!katexLoad) katexLoad = new Promise(res => { const s = document.createElement('script'); s.src = 'app/vendor/katex/katex.min.js'; s.onload = res; s.onerror = () => { katexLoad = null; res(); }; document.head.appendChild(s); });
+  return katexLoad;
+}
+function loadView(key) { if (!views.has(key)) views.set(key, ROUTES[key]().catch(err => { views.delete(key); throw err; })); return views.get(key); }
+/** Places that belong to the whole profile (V3): full screen, no rail, no course pack needed. */
+const BARE = new Set(['atrium', 'shop', 'rankings', 'duels', 'empire', 'legion']);
+/** Where a route leads in the look that does not have it. Every old hash keeps working. */
+const CLASSIC_HOME = { atrium: '#/dash', shop: '#/settings', rankings: '#/dash', duels: '#/dash', empire: '#/dash' };
+// V3: the rail holds the places of the course you are in, then the four places of the whole profile. No Courses tab:
+// the gate in the HUD and the brand at the top both lead back to the Atrium.
+const NAV_V3 = [
+  ['home', 'brazier', 'Camp', 'Castra'],
+  ['campaign', 'map', 'Campaign', 'Bellum'],
+  ['drill', 'gladius', 'Smart Drill', 'Exercitatio'],
+  ['exam', 'scutum', 'Midterm Simulation', 'Proelium'],
+  ['arcade', 'swords', 'Arena', 'Ludi'],
+  ['learn', 'scroll', 'Learn', 'Schola'],
+  ['progress', 'aquila', 'Progress', 'Acta'],
+  null,
+  ['empire', 'map', 'Empire', 'Orbis Romanus'],
+  ['duels', 'swords', 'Duels', 'Colosseum'],
+  ['shop', 'amphora', 'Shop', 'Mercatus'],
+  ['rankings', 'column', 'Rankings', 'Curia'],
+  null,
+  ['settings', 'gear', 'Settings', 'Praetorium'],
+];
 const NAV = [
   ['dash', 'column', 'Courses', 'The Forum'],
   ['home', 'brazier', 'Home', 'Castra'],
@@ -91,11 +121,13 @@ const app = {
     return pack;
   },
   /** From the Forum: open a course and go to one of its routes. */
-  async openCourse(id, href = '#/home') {
-    try { await this.setCourse(id); } catch (err) { toast(err.message || 'That course is not open yet', 'info'); return; }
+  async openCourse(id, href = '#/home', from = null) {
+    const entry = v3() ? courseEntry(from, courseMeta(id)) : null;   // the banner opens while the pack loads
+    try { await Promise.all([this.setCourse(id), loadView((href.replace(/^#\/?/, '').split('/')[0]) || 'home').catch(() => null)]); } catch (err) { if (entry) entry.cancel(); toast(err.message || 'That course is not open yet', 'info'); return; }
+    if (entry) await entry.covered;
     applySettings(); buildShell();
-    this.navigate(href && href !== location.hash ? href : '#/home');
-    if (href === location.hash) route();
+    this.navigate(href || '#/home');   // navigate() routes by hand when the address is already that one
+    if (entry) entry.reveal();
   },
   /** Record an answer; handles XP, daily stats, achievements, event toasts. */
   answer(q, correct, ctx = {}) {
@@ -111,7 +143,7 @@ const app = {
     }
     const lvBefore = levelForXp(this.xp() - res.xp).index;
     const lvAfter = levelForXp(this.xp()).index;
-    if (lvAfter > lvBefore) { toast(`Promotion! You are now ${LEVEL_TITLE(lvAfter)}`, 'xp', 3200); this.confetti({ count: 80 }); this.sound('fanfare'); if (this.state.settings.briefings !== false) setTimeout(() => ceremony(this, LEVELS[lvAfter]), 900); }
+    if (lvAfter > lvBefore) { toast(`Promotion! You are now ${LEVEL_TITLE(lvAfter)}`, 'xp', 3200); this.confetti({ count: 80 }); this.sound('fanfare'); if (this.state.settings.briefings !== false) setTimeout(() => (v3() ? import('./ceremony.js').then(m => m.rankUp(this, LEVELS[lvAfter])) : import('./cutscene.js').then(m => m.ceremony(this, LEVELS[lvAfter]))).catch(() => { /* a ceremony is a nicety */ }), 900); }
     const unlocked = checkAchievements(this);
     for (const a of unlocked) { toast(`Honour earned: ${a.title}`, 'xp', 3000); }
     this.store.save();
@@ -148,7 +180,7 @@ function buildShell() {
     h('a', { class: 'brand', href: v3() ? '#/atrium' : '#/dash', title: v3() ? 'Back to the Atrium' : null },
       h('div', { class: 'brand-mark', html: brandSvg() }),
       h('div', null, h('div', { class: 'brand-name' }, title), h('div', { class: 'brand-sub' }, sub))),
-    NAV.filter(([key]) => !(v3() && key === 'dash')).map(([key, ico, label, roman]) => h('a', { class: 'nav-link', href: '#/' + key, dataset: { route: key } }, h('span', { class: 'ico' }, icon(ico, { size: 20, tone: 'gold' })), h('span', { class: 'nav-text' }, h('span', { class: 'nav-main' }, key === 'exam' ? examTitle() : label), h('span', { class: 'nav-sub' }, roman)), key === 'drill' ? h('span', { class: 'badge quiet', dataset: { due: '1' } }, '') : null)),
+    (v3() ? NAV_V3 : NAV).map(item => item === null ? h('div', { class: 'nav-rule', role: 'separator' }) : (([key, ico, label, roman]) => h('a', { class: 'nav-link' + (BARE.has(key) ? ' global' : ''), href: '#/' + key, dataset: { route: key } }, h('span', { class: 'ico' }, icon(ico, { size: 20, tone: 'gold' })), h('span', { class: 'nav-text' }, h('span', { class: 'nav-main' }, key === 'exam' ? examTitle() : label), h('span', { class: 'nav-sub' }, roman)), key === 'drill' ? h('span', { class: 'badge quiet', dataset: { due: '1' } }, '') : null))(item)),
     h('div', { class: 'nav-foot small muted' }, h('div', { dataset: { profileName: '1' } }), h('div', { class: 'tiny faint' }, app.content ? `${app.content.stats.questions} questions · ${app.content.stats.concepts} concepts` : '')),
   );
   headerEl = h('div', { class: 'topbar' });
@@ -156,13 +188,14 @@ function buildShell() {
   bottomEl = h('nav', { class: 'bottom-nav', 'aria-label': 'Main' },
     NAV.filter(([k]) => ['dash', 'home', 'campaign', 'drill', 'exam', 'progress'].includes(k)).map(([key, ico, label]) => v3() && key === 'dash'
       ? h('a', { href: '#/atrium', dataset: { route: 'atrium' } }, h('span', { class: 'ico' }, icon('gate', { size: 22, tone: 'gold' })), 'Atrium')
-      : h('a', { href: '#/' + key, dataset: { route: key } }, h('span', { class: 'ico' }, icon(ico, { size: 22, tone: 'gold' })), key === 'exam' ? examShort() : label === 'Smart Drill' ? 'Drill' : label)));
+      : h('a', { href: '#/' + key, dataset: { route: key } }, h('span', { class: 'ico' }, icon(ico, { size: 22, tone: 'gold' })), key === 'exam' ? examShort() : label === 'Smart Drill' ? 'Drill' : v3() && key === 'home' ? 'Camp' : label)));
   shell = h('div', { class: 'shell' }, navEl, mainEl, bottomEl);
   root.appendChild(shell);
 }
 
 export function renderHeader() {
   if (!headerEl || !app.state || !app.profile) return;
+  if (!app.pack || (shell && shell.classList.contains('bare'))) return;   // a profile-level place has its own top
   clear(headerEl);
   const st = app.state;
   headerEl.classList.toggle('v-hud', v3());
@@ -219,56 +252,60 @@ function parseHash() {
   const parts = raw.split('/').map(decodeURIComponent);
   return { key: parts[0] || 'dash', params: parts.slice(1) };
 }
-const CALM = new Set(['dash', 'atrium', 'legion', 'home', 'progress', 'learn', 'settings']);
+const CALM = new Set(['dash', 'atrium', 'legion', 'rankings', 'home', 'progress', 'learn', 'settings']);
 function isCalmRoute() { return CALM.has(parseHash().key) && !/\/(drill|boss|go)\b/.test(location.hash); }
 
 function examTitle() { return (app.pack && app.pack.exam && app.pack.exam.title) || 'Midterm Simulation'; }
 function examShort() { return (app.pack && app.pack.exam && app.pack.exam.short) || 'Midterm'; }
-let routing = false;
+let routing = false; let navSeq = 0; let lastKey = null;
 function route() {
   if (!app.profile) { showLogin(); return; }
   if (!shell) buildShell();
   const { key, params } = parseHash();
-  if (!ROUTES[key]) { location.hash = '#/dash'; return; }
-  // V3: the Atrium replaces the Forum. Old links keep working in both directions.
+  const hall = v3() ? '#/atrium' : '#/dash';
+  if (!ROUTES[key]) { location.hash = hall; return; }
+  // V3: the Atrium replaces the Forum and the profile's places get routes of their own. Old links keep working in
+  // both directions.
   if (key === 'dash' && v3()) { location.replace('#/atrium'); return; }
-  if (key === 'atrium' && !v3()) { location.replace('#/dash'); return; }
-  if (key === 'atrium') { renderBare(key, params); return; }
-  shell.classList.remove('bare');
-  if (!app.pack) { // a course is always active, so every view can read app.state
+  if (!v3() && CLASSIC_HOME[key]) { location.replace(CLASSIC_HOME[key]); return; }
+  const bare = v3() && BARE.has(key);
+  if (!bare && !app.pack) { // inside a course a pack is always active, so every view can read app.content
     if (routing) return; routing = true;
     const want = courseMeta(app.profile.lastCourse)?.ready ? app.profile.lastCourse : 'mark201';
     app.setCourse(want).then(() => { routing = false; applySettings(); buildShell(); route(); }).catch(err => { routing = false; console.error(err); });
     return;
   }
+  const seq = ++navSeq;
+  Promise.all([loadView(key).then(view => ({ view }), err => ({ err })), bare ? null : ensureKatex()]).then(([{ view, err }]) => {
+    if (seq !== navSeq || !shell) return;   // the player has already gone somewhere else
+    const from = lastKey; lastKey = key;
+    // a transition runs its swap a frame or more later: by then the player may have gone on, and a late swap must not
+    // draw an old place over the new one
+    routeChange(() => { if (seq === navSeq && shell) mount(key, params, bare, view, err); }, { from, to: key, motion: app.state ? app.state.settings.motion !== false : true });
+  });
+}
+
+/** Put a loaded view on the page. A bare place (V3) is full screen: no rail, no HUD, no course needed. */
+function mount(key, params, bare, view, loadErr) {
   const viewHost = mainEl.querySelector('.view');
   if (app.director) { try { const sc = sceneForRoute(key, params, app.pack); app.director.setScene(sc.kind, sc); } catch { /* scene is cosmetic */ } }
   if (app.currentView && app.currentView.cleanup) { try { app.currentView.cleanup(); } catch { /* ignore */ } }
   clear(viewHost);
+  shell.classList.toggle('bare', bare);
+  if (bare) clear(headerEl);
   let el;
   try {
-    el = ROUTES[key].render(app, params);
+    if (loadErr) throw loadErr;
+    el = view.render(app, params);
   } catch (err) {
     console.error(err);
-    el = h('div', { class: 'card' }, h('h2', null, 'Something went wrong'), h('p', { class: 'muted' }, String(err && err.message || err)), h('a', { class: 'btn mt', href: '#/dash' }, 'Back to the Forum'));
+    el = h('div', { class: 'card' }, h('h2', null, 'Something went wrong'), h('p', { class: 'muted' }, String(err && err.message || err)), h('a', { class: 'btn mt', href: v3() ? '#/atrium' : '#/dash' }, v3() ? 'Back to the Atrium' : 'Back to the Forum'));
   }
   app.currentView = el;
   viewHost.appendChild(el);
+  shell.dataset.route = key;
   setActive(key);
   renderHeader();
-  window.scrollTo({ top: 0, behavior: 'instant' });
-}
-
-/** A profile-level place (V3): full screen, no navigation, no course needed. */
-function renderBare(key, params) {
-  const viewHost = mainEl.querySelector('.view');
-  if (app.director) { try { const sc = sceneForRoute(key, params, app.pack); app.director.setScene(sc.kind, sc); } catch { /* scene is cosmetic */ } }
-  if (app.currentView && app.currentView.cleanup) { try { app.currentView.cleanup(); } catch { /* ignore */ } }
-  clear(viewHost); clear(headerEl);
-  shell.classList.add('bare');
-  let el;
-  try { el = ROUTES[key].render(app, params); } catch (err) { console.error(err); el = h('div', { class: 'card' }, h('h2', null, 'Something went wrong'), h('p', { class: 'muted' }, String(err && err.message || err))); }
-  app.currentView = el; viewHost.appendChild(el); setActive(key);
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -291,7 +328,7 @@ function showLogin() {
   app.currentView = null; app.pack = null; app.course = null; app.content = null; app.index = null;
   clear(root);
   applySettings();
-  if (app.director) { try { app.director.setScene('camp', { amb: 'camp', tint: 0.55, blur: 4 }); } catch { /* cosmetic */ } }
+  if (app.director) { try { const sc = sceneForRoute('gate', []); app.director.setScene(sc.kind, sc); } catch { /* cosmetic */ } }
   root.appendChild(loginScreen(app, { onEntered: () => enter({ pull: false }) }));
 }
 
@@ -299,7 +336,10 @@ function showLogin() {
 async function enter({ pull }) {
   const remembered = app.profile.lastCourse || (safeGet(DEVICE_KEY) || {}).lastCourse || 'mark201';
   const want = courseMeta(remembered)?.ready ? remembered : 'mark201';
-  try { await app.setCourse(want); } catch (err) { console.error(err); toast('The course pack failed to load. Reload the page.', 'bad'); return; }
+  // V3: the Atrium needs the profile and each course's saved state, never a pack. The pack of the course you last
+  // played is fetched when you walk into it (route() does that), so the first paint does not wait for it.
+  if (v3()) app.store.setCourse(want);
+  else { try { await app.setCourse(want); } catch (err) { console.error(err); toast('The course pack failed to load. Reload the page.', 'bad'); return; } }
   applySettings();
   buildShell();
   const { key } = parseHash();

@@ -408,6 +408,124 @@ def banner_harbour():
         yy = H * (0.72 + i * 0.05); d.line([(W * (0.05 + (i % 3) * 0.3), yy), (W * (0.2 + (i % 3) * 0.3), yy)], fill=(150, 176, 176), width=3)
     save("banner-fin201.webp", finish(to_arr(im), 83, wobble=3.0, vignette=0.42, crackle=0.1), q=82, kind="banner")
 
+
+# ---------------------------------------------------------------- the other places (stand-ins, same hand as the camp)
+def columns(d, xs, y0, y1, w, colour, shade):
+    for x in xs:
+        d.rectangle([x - w / 2, y0, x + w / 2, y1], fill=colour); d.rectangle([x + w * 0.12, y0, x + w / 2, y1], fill=shade)
+        d.rectangle([x - w * 0.72, y0 - w * 0.28, x + w * 0.72, y0], fill=colour); d.rectangle([x - w * 0.72, y1, x + w * 0.72, y1 + w * 0.3], fill=shade)
+
+def wartable():
+    """The commander's tent at night: a long table, a map, one lamp."""
+    W, H = 1920, 1080
+    a = vgrad(H, W, [(0, (38, 26, 22)), (0.45, (74, 48, 34)), (0.62, (96, 62, 40)), (1, (40, 28, 22))])
+    im = to_img(a); d = ImageDraw.Draw(im)
+    for i in range(9):                                                              # the tent's hanging cloth
+        x0 = i * W / 8 - 60; d.polygon([(x0, 0), (x0 + W / 8, 0), (x0 + W / 8 + 30, H * 0.56), (x0 + 30, H * 0.56)], fill=(92 + (i % 2) * 16, 34 + (i % 2) * 8, 28))
+    d.rectangle([0, H * 0.56, W, H * 0.6], fill=(54, 34, 24))
+    d.polygon([(W * 0.08, H * 0.74), (W * 0.92, H * 0.74), (W * 1.04, H), (-W * 0.04, H)], fill=(104, 72, 42))          # the table
+    d.polygon([(W * 0.2, H * 0.78), (W * 0.8, H * 0.78), (W * 0.88, H * 0.98), (W * 0.12, H * 0.98)], fill=(216, 190, 138))  # the map
+    for (x, y, r, c) in ((0.34, 0.86, 60, (150, 132, 92)), (0.52, 0.83, 90, (168, 146, 100)), (0.66, 0.9, 50, (150, 132, 92))): d.ellipse([W * x - r * 1.8, H * y - r * 0.5, W * x + r * 1.8, H * y + r * 0.5], fill=c)
+    for x, col in ((0.3, RED), (0.47, RED), (0.6, (60, 52, 92)), (0.71, RED)): d.polygon([(W * x - 14, H * 0.86), (W * x, H * 0.8), (W * x + 14, H * 0.86)], fill=col)
+    d.rectangle([W * 0.49, H * 0.5, W * 0.51, H * 0.66], fill=(40, 28, 20)); d.ellipse([W * 0.47, H * 0.44, W * 0.53, H * 0.54], fill=(255, 214, 130))
+    a = to_arr(im); a = glow(a, W * 0.5, H * 0.5, 620, (255, 196, 110), 0.5); a = glow(a, W * 0.5, H * 0.86, 520, (255, 214, 150), 0.18)
+    save("scene-wartable.webp", finish(a, 91, wobble=5.0, vignette=0.75, crackle=0.07))
+
+def library():
+    """A room of scrolls: pigeonhole shelves, a reading lamp, a high window."""
+    W, H = 1920, 1080
+    a = vgrad(H, W, [(0, (70, 52, 40)), (0.7, (112, 82, 56)), (1, (62, 44, 32))])
+    im = to_img(a); d = ImageDraw.Draw(im); rng = np.random.default_rng(93)
+    for bx in (0.02, 0.68):                                                         # two walls of pigeonholes
+        x0, x1 = W * bx, W * (bx + 0.3); d.rectangle([x0, H * 0.08, x1, H * 0.86], fill=(74, 50, 34))
+        for r in range(7):
+            for c in range(6):
+                cx0 = x0 + 14 + c * (x1 - x0 - 14) / 6; cy0 = H * 0.1 + r * H * 0.108
+                d.rectangle([cx0, cy0, cx0 + (x1 - x0) / 6 - 14, cy0 + H * 0.09], fill=(44, 30, 22))
+                for k in range(int(rng.integers(2, 5))): d.ellipse([cx0 + 8 + k * 16, cy0 + H * 0.04, cx0 + 24 + k * 16, cy0 + H * 0.085], fill=(214, 190, 142) if (r + c + k) % 3 else (176, 60, 44))
+    d.rectangle([W * 0.42, H * 0.1, W * 0.58, H * 0.5], fill=(250, 220, 160)); columns(d, [W * 0.4, W * 0.6], H * 0.1, H * 0.86, 44, (206, 188, 160), (150, 130, 106))
+    d.polygon([(0, H * 0.86), (W, H * 0.86), (W, H), (0, H)], fill=(96, 70, 48))
+    d.polygon([(W * 0.3, H * 0.9), (W * 0.7, H * 0.9), (W * 0.76, H), (W * 0.24, H)], fill=(128, 92, 58)); d.polygon([(W * 0.4, H * 0.92), (W * 0.6, H * 0.92), (W * 0.63, H * 0.99), (W * 0.37, H * 0.99)], fill=(226, 206, 160))
+    a = to_arr(im); a = glow(a, W * 0.5, H * 0.3, 700, (255, 220, 160), 0.42)
+    save("scene-library.webp", finish(a, 95, wobble=4.5, vignette=0.7, crackle=0.08))
+
+def colosseum():
+    """The arena from the sand: tiers of arches, an awning, the afternoon sky."""
+    W, H = 1920, 1080
+    a = vgrad(H, W, [(0, (88, 110, 164)), (0.3, (226, 168, 128)), (0.46, (250, 212, 150)), (1, (220, 186, 130))])
+    a = glow(a, W * 0.74, H * 0.36, 560, (255, 230, 170), 0.4)
+    im = to_img(a); d = ImageDraw.Draw(im)
+    for t, (y0, y1, col, n) in enumerate(((0.3, 0.44, (196, 170, 134), 22), (0.44, 0.58, (176, 150, 116), 18), (0.58, 0.72, (156, 130, 98), 15))):
+        sag = 40 - t * 12
+        d.polygon([(0, H * y0 - sag), (W * 0.5, H * y0), (W, H * y0 - sag), (W, H * y1), (0, H * y1)], fill=col)
+        for i in range(n):
+            x = (i + 0.5) * W / n; aw = W / n * 0.56; top = H * y0 + 26 - sag * abs(x - W / 2) / (W / 2) * 0.6
+            d.rectangle([x - aw / 2, top + aw / 2, x + aw / 2, H * y1 - 6], fill=(74, 52, 42)); d.ellipse([x - aw / 2, top, x + aw / 2, top + aw], fill=(74, 52, 42))
+    for i in range(12): d.polygon([(i * W / 11 - 80, H * 0.25), (i * W / 11 + 80, H * 0.25), (i * W / 11, H * 0.31)], fill=RED if i % 2 else CREAM)   # the awning's edge
+    g = to_img(vgrad(H, W, [(0, (214, 186, 132)), (0.72, (214, 186, 132)), (1, (150, 120, 76))])); m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).rectangle([0, int(H * 0.72), W, H], fill=255); im.paste(g, (0, 0), m)
+    d = ImageDraw.Draw(im); d.ellipse([W * 0.2, H * 0.8, W * 0.8, H * 1.1], fill=(226, 200, 148))
+    a = to_arr(im); a = glow(a, W * 0.5, H * 0.9, 760, (255, 232, 180), 0.2)
+    save("scene-colosseum.webp", finish(a, 97, wobble=5.0, vignette=0.6, crackle=0.07))
+
+def market():
+    """A street of stalls: striped awnings, amphorae, a colonnade in the sun."""
+    W, H = 1920, 1080
+    a = vgrad(H, W, [(0, (104, 128, 176)), (0.3, (236, 190, 140)), (0.5, (250, 220, 164)), (1, (206, 172, 124))])
+    a = glow(a, W * 0.18, H * 0.34, 520, (255, 232, 176), 0.42)
+    im = to_img(a); d = ImageDraw.Draw(im)
+    d.rectangle([0, H * 0.3, W, H * 0.7], fill=(214, 178, 132)); columns(d, [W * (0.06 + i * 0.11) for i in range(9)], H * 0.34, H * 0.68, 40, (236, 220, 190), (176, 150, 120))
+    d.rectangle([0, H * 0.27, W, H * 0.31], fill=(168, 78, 54))
+    for i, (x, w, col) in enumerate(((0.14, 0.2, RED), (0.4, 0.18, (60, 96, 120)), (0.63, 0.2, OCHRE), (0.87, 0.2, (92, 40, 84)))):
+        x0, x1 = W * (x - w / 2), W * (x + w / 2)
+        for k in range(8): d.polygon([(x0 + k * (x1 - x0) / 8, H * 0.5), (x0 + (k + 1) * (x1 - x0) / 8, H * 0.5), (x0 + (k + 1) * (x1 - x0) / 8 + 18, H * 0.6), (x0 + k * (x1 - x0) / 8 + 18, H * 0.6)], fill=col if k % 2 else CREAM)
+        d.rectangle([x0 + 10, H * 0.72, x1 + 10, H * 0.8], fill=(120, 84, 52)); d.rectangle([x0 + 10, H * 0.6, x0 + 20, H * 0.8], fill=(84, 58, 38)); d.rectangle([x1, H * 0.6, x1 + 10, H * 0.8], fill=(84, 58, 38))
+        for k in range(4): d.ellipse([x0 + 34 + k * (x1 - x0) / 4.6, H * 0.66, x0 + 78 + k * (x1 - x0) / 4.6, H * 0.74], fill=(184, 96, 60) if (i + k) % 2 else (206, 170, 92))
+    g = to_img(vgrad(H, W, [(0, (196, 164, 118)), (0.8, (196, 164, 118)), (1, (120, 94, 62))])); m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).rectangle([0, int(H * 0.8), W, H], fill=255); im.paste(g, (0, 0), m)
+    a = to_arr(im); a = glow(a, W * 0.2, H * 0.6, 700, (255, 226, 170), 0.16)
+    save("scene-market.webp", finish(a, 99, wobble=5.0, vignette=0.6, crackle=0.08))
+
+def curia():
+    """The senate house: tiers of benches, a bronze door, light from high windows."""
+    W, H = 1920, 1080
+    a = vgrad(H, W, [(0, (84, 62, 52)), (0.5, (170, 132, 100)), (1, (92, 66, 48))])
+    im = to_img(a); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, H * 0.5], fill=(150, 44, 36)); d.rectangle([0, H * 0.44, W, H * 0.5], fill=(204, 156, 76))
+    for i in range(5): d.rectangle([W * (0.1 + i * 0.2) - 60, H * 0.04, W * (0.1 + i * 0.2) + 60, H * 0.26], fill=(252, 226, 168))
+    columns(d, [W * (0.02 + i * 0.16) for i in range(7)], H * 0.06, H * 0.5, 52, (234, 220, 196), (170, 150, 128))
+    d.rectangle([W * 0.43, H * 0.16, W * 0.57, H * 0.5], fill=(112, 78, 40)); d.rectangle([W * 0.495, H * 0.16, W * 0.505, H * 0.5], fill=(60, 40, 20))
+    for t in range(4):                                                              # benches stepping down to the floor
+        y = H * (0.5 + t * 0.09); inset = W * (0.02 + t * 0.06)
+        d.polygon([(inset, y), (W * 0.36, y), (W * 0.4, y + H * 0.09), (inset - 30, y + H * 0.09)], fill=(214 - t * 14, 196 - t * 14, 168 - t * 14))
+        d.polygon([(W - inset, y), (W * 0.64, y), (W * 0.6, y + H * 0.09), (W - inset + 30, y + H * 0.09)], fill=(196 - t * 14, 178 - t * 14, 150 - t * 14))
+    d.polygon([(W * 0.36, H * 0.5), (W * 0.64, H * 0.5), (W * 0.76, H), (W * 0.24, H)], fill=(120, 96, 78))
+    for k in range(6): d.polygon([(W * 0.5 - (k % 2) * 0, H * (0.52 + k * 0.08)), (W * 0.5 + 60 + k * 22, H * (0.56 + k * 0.08)), (W * 0.5, H * (0.6 + k * 0.08)), (W * 0.5 - 60 - k * 22, H * (0.56 + k * 0.08))], fill=(150, 44, 36) if k % 2 else (226, 210, 180))
+    a = to_arr(im); a = glow(a, W * 0.5, H * 0.14, 760, (255, 226, 170), 0.36)
+    save("scene-curia.webp", finish(a, 101, wobble=4.5, vignette=0.72, crackle=0.09))
+
+def gate():
+    """The city gate at dusk: two towers, an arch, torches, the road in."""
+    W, H = 1920, 1080
+    a = vgrad(H, W, [(0, (44, 50, 96)), (0.34, (150, 96, 110)), (0.56, (238, 168, 110)), (0.66, (250, 206, 140)), (1, (120, 92, 66))])
+    a = glow(a, W * 0.5, H * 0.6, 600, (255, 214, 140), 0.5)
+    im = to_img(a); d = ImageDraw.Draw(im)
+    hills(im, ridge_line(W, H * 0.64, H * 0.1, 7, 103), (104, 86, 110))
+    wall = (92, 72, 60); dark = (58, 44, 38)
+    d.rectangle([0, H * 0.42, W, H * 0.8], fill=wall)
+    for x in range(0, W, 64): d.rectangle([x, H * 0.38, x + 36, H * 0.42], fill=wall)
+    for tx in (0.36, 0.64):
+        d.rectangle([W * tx - 130, H * 0.16, W * tx + 130, H * 0.8], fill=(108, 86, 72)); d.rectangle([W * tx + 40, H * 0.16, W * tx + 130, H * 0.8], fill=(80, 62, 52))
+        for k in range(5): d.rectangle([W * tx - 130 + k * 58, H * 0.12, W * tx - 100 + k * 58, H * 0.16], fill=(108, 86, 72))
+        d.rectangle([W * tx - 16, H * 0.3, W * tx + 16, H * 0.4], fill=dark)
+    d.rectangle([W * 0.36 + 130, H * 0.3, W * 0.64 - 130, H * 0.8], fill=(100, 80, 66))
+    d.ellipse([W * 0.435, H * 0.4, W * 0.565, H * 0.64], fill=(252, 214, 150)); d.rectangle([W * 0.435, H * 0.52, W * 0.565, H * 0.8], fill=(252, 214, 150))
+    d.polygon([(W * 0.435, H * 0.8), (W * 0.565, H * 0.8), (W * 0.74, H), (W * 0.26, H)], fill=(170, 140, 104))
+    g = Image.new("RGB", (W, H), (70, 58, 44)); m = Image.new("L", (W, H), 0); md = ImageDraw.Draw(m); md.polygon([(0, H * 0.8), (W * 0.435, H * 0.8), (W * 0.26, H), (0, H)], fill=255); md.polygon([(W, H * 0.8), (W * 0.565, H * 0.8), (W * 0.74, H), (W, H)], fill=255); im.paste(g, (0, 0), m)
+    d = ImageDraw.Draw(im)
+    for tx in (0.3, 0.7): d.rectangle([W * tx - 5, H * 0.5, W * tx + 5, H * 0.64], fill=dark); d.ellipse([W * tx - 20, H * 0.45, W * tx + 20, H * 0.52], fill=(255, 196, 96))
+    a = to_arr(im)
+    for tx in (0.3, 0.7): a = glow(a, W * tx, H * 0.48, 260, (255, 180, 90), 0.55)
+    save("scene-gate.webp", finish(a, 105, wobble=5.0, vignette=0.68, crackle=0.08))
+
 JOBS = [
     ("tex-marble.webp", lambda: save("tex-marble.webp", marble(512, (233, 226, 213), (140, 136, 132), (16, 16, 18), 5), 84, "texture")),
     ("tex-marble-dark.webp", lambda: save("tex-marble-dark.webp", marble(512, (40, 34, 30), (150, 124, 84), (12, 10, 9), 6, 0.4), 84, "texture")),
@@ -415,6 +533,7 @@ JOBS = [
     ("tex-parchment.webp", lambda: save("tex-parchment.webp", parchment(512, 8), 84, "texture")),
     ("tex-cloth.webp", lambda: save("tex-cloth.webp", cloth(256, 9), 86, "texture")),
     ("scene-atrium.webp", atrium), ("scene-camp.webp", camp), ("scene-triumph.webp", triumph),
+    ("scene-wartable.webp", wartable), ("scene-library.webp", library), ("scene-colosseum.webp", colosseum), ("scene-market.webp", market), ("scene-curia.webp", curia), ("scene-gate.webp", gate),
     ("banner-mark201.webp", banner_forum), ("banner-mark201f.webp", banner_capitol), ("banner-fin201.webp", banner_harbour),
 ]
 

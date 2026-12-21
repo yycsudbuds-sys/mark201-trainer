@@ -6,7 +6,7 @@ import os
 import sys
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from testlib import gate_create, gate_enter, to_camp, calm, wait_saved, cloud_profile, cloud_courses, cleanup, test_name, key_of
+from testlib import gate_create, gate_enter, to_camp, calm, wait_saved, cloud_profile, cloud_courses, cleanup, test_name, key_of, HALL, XP_SHOWN
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8791/"
 results = []
@@ -47,7 +47,7 @@ try:
         wait_saved(a, 30000)
         xa2 = a.evaluate("window.__app.xp()"); cp2 = cloud_profile(name)
         check("device A back online: merged, cloud XP >= both devices' work", xa2 >= max(xa_off, xb) and cp2["total_xp"] == xa2, (xa_off, xb, xa2, cp2["total_xp"]))
-        bb.reload(wait_until="load"); bb.wait_for_selector(".xpbar", timeout=20000); bb.wait_for_timeout(2500)
+        bb.reload(wait_until="load"); bb.wait_for_selector(XP_SHOWN, timeout=20000); bb.wait_for_timeout(2500)
         check("device B after reload sees the merged total", bb.evaluate("window.__app.xp()") == xa2, (bb.evaluate("window.__app.xp()"), xa2))
         rows = cloud_courses(cp2["id"])
         check("course_progress row carries readiness and totals", rows and rows[0]["course_id"] == "mark201" and rows[0]["total_concepts"] == 230 and rows[0]["xp"] == xa2, rows)
@@ -68,11 +68,11 @@ try:
           localStorage.setItem('mark201.cosmetic.v1', JSON.stringify({ denarii: 50, owned: ['crest:gold'], equipped: { crest: 'gold' } })); }""")
         c.reload(wait_until="load"); c.wait_for_selector(".login-legacy", timeout=15000)
         check("legacy save is offered at the gate", c.locator(".login-legacy .li").count() == 1 and "777 XP" in c.locator(".login-legacy").inner_text())
-        c.click("text=Bring this progress into a profile"); c.fill(".login input[type=text]", legacy_name); c.click("text=Create profile"); c.wait_for_selector(".dash-hero", timeout=30000); c.wait_for_timeout(600)
+        c.click("text=Bring this progress into a profile"); c.fill(".login input[type=text]", legacy_name); c.click("text=Create profile"); c.wait_for_selector(HALL, timeout=30000); c.wait_for_timeout(600)
         got = c.evaluate("() => { const a = window.__app; const s = a.store.courseState('mark201'); return [a.xp(), !!s.concepts['mark201-c07-product'], !!s.campaign.topics['mark201-t07-1'], a.profile.coins, (a.profile.cosmetics.owned || []).includes('crest:gold'), a.profile.cosmetics.equipped && a.profile.cosmetics.equipped.crest, !!localStorage.getItem('mark201.state.v1.pLegacy'), Object.keys(s.concepts).every(k => k.startsWith('mark201-'))]; }")
         check("claimed legacy save: XP, prefixed ids, coins and gear carried; old keys kept", got == [777, True, True, 50, True, "gold", True, True], got)
         to_camp(c, BASE); c.wait_for_timeout(300)
-        check("claimed profile's camp shows the legacy XP in the header", "777" in c.locator(".xpbar").inner_text())
+        check("claimed profile's camp shows the legacy XP in the header", "777" in c.locator(XP_SHOWN).first.inner_text())
         wait_saved(c, 20000)
         cpl = cloud_profile(legacy_name)
         check("claimed progress reached the cloud", cpl is not None and cpl["total_xp"] == 777 and cpl["coins"] == 50, cpl and (cpl["total_xp"], cpl["coins"]))
@@ -87,6 +87,7 @@ try:
         m.screenshot(path=os.path.join(os.path.dirname(__file__), "shots", "p1_mobile_dash.png"), full_page=True)
         check("phone width: no horizontal overflow on the gate or the Forum", not ov1 and not ov2, (ov1, ov2))
         # V3: this test profile has XP and is on the rolls right now, yet no board may show a zztest row
+        if m.locator(".a-hall").count(): m.evaluate("location.hash = '#/rankings'")   # the new look keeps the rolls in a place of their own
         m.wait_for_selector(".board-row, .board-body .empty", timeout=20000); m.wait_for_timeout(500)
         board = m.locator(".board-body").inner_text().lower()
         check("leaderboard hides test profiles", "zztest" not in board, board[:160])

@@ -13,7 +13,7 @@
   --basalt: #1C1612;             /* dark volcanic stone */
   --basalt-2: #2A241D;
   --basalt-3: #3A322A;
-  --bronze: #8C6B4A;
+
   --bronze-light: #B48C5E;
   --bronze-dark: #5A4330;
   --gold-leaf: #C9A227;
@@ -31,7 +31,7 @@
   --wax-red: #8B1E1E;
   --leather: #4A3418;
   --leather-light: #6B4B2A;
-  --iron: #5A5A5E;
+
   --iron-light: #8C8C90;
   --iron-dark: #2B2B2E;
   --tyrian: #66023C;             /* reserved for rare and legendary */
@@ -67,9 +67,8 @@
   --dur-cinematic: 1200ms;
 
   /* Type */
-  --font-display: 'Cinzel', 'Times New Roman', serif;
-  --font-body: 'EB Garamond', Georgia, 'Times New Roman', serif;
-  --font-mono: 'Cinzel', 'Times New Roman', serif;
+
+
   --measure: 65ch;
   --lh-body: 1.65;
   --lh-tight: 1.15;
@@ -78,52 +77,40 @@
 
 /* MARK 201 Trainer — "midnight aisle" design system */
 :root {
-  --bg: #121726;
-  --bg-2: #0C101C;
-  --surface: #1A2134;
-  --surface-2: #222B42;
-  --surface-3: #2A3450;
-  --line: rgba(242, 239, 233, 0.09);
-  --line-strong: rgba(242, 239, 233, 0.18);
-  --text: #F2EFE9;
-  --muted: #9AA3B8;
-  --faint: #6B7489;
-  --accent: #FFB84D;
-  --good: #4ADE80;
-  --bad: #FB7185;
-  --warn: #FBBF24;
-  --info: #38BDF8;
-  --ring-track: rgba(242, 239, 233, 0.1);
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  --radius: 16px;
-  --radius-sm: 10px;
-  --font-display: 'Bricolage Grotesque', 'Manrope', system-ui, sans-serif;
-  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   --nav-w: 232px;
   --ch: var(--accent);
-  color-scheme: dark;
+
 }
 
 :root[data-theme="light"] {
-  --bg: #EEF1F7;
-  --bg-2: #E3E8F2;
-  --surface: #FFFFFF;
-  --surface-2: #F3F5FA;
-  --surface-3: #E8ECF5;
-  --line: rgba(21, 26, 43, 0.09);
-  --line-strong: rgba(21, 26, 43, 0.2);
-  --text: #151A2B;
-  --muted: #5B6478;
-  --faint: #8C94A8;
-  --accent: #D97706;
+
+
+
+
+
+
+
   --good: #16A34A;
   --bad: #E11D48;
   --warn: #D97706;
   --info: #0284C7;
-  --ring-track: rgba(21, 26, 43, 0.1);
-  --shadow: 0 10px 30px rgba(21, 26, 43, 0.1);
-  color-scheme: light;
+
+
 }
 
 /* ===== ROMAN EMPIRE CONQUEST THEME =====
@@ -175,8 +162,7 @@
   --line: rgba(59, 42, 23, 0.14);
   --line-strong: rgba(59, 42, 23, 0.3);
   --text: #2E2114;
-  --muted: #6E5A3E;
-  --faint: #9A8565;
+
   --accent: #8B1E1E;
   --ring-track: rgba(59, 42, 23, 0.12);
   --shadow: 0 14px 30px rgba(59, 42, 23, 0.25);

@@ -1,0 +1,83 @@
+/* Imperium V3 motion (layer v3.screens): route changes and the entry into a course.
+   One easing set (tokens.css), 150 to 400 ms. Motion off (data-motion="off") and prefers-reduced-motion switch every
+   rule here off: app/transitions.js does not start a transition then, and the keyframes below are guarded as well. */
+
+/* ---------- shared elements: what stays put while the place changes ---------- */
+@supports (view-transition-name: none) {
+  [data-look="v3"] .scene-stage { view-transition-name: world; }
+  [data-look="v3"] .shell > .nav { view-transition-name: rail; }
+  [data-look="v3"] .view { view-transition-name: place; }
+  [data-look="v3"] .a-medal, [data-look="v3"] .v-hud-medal { view-transition-name: medal; }
+  [data-look="v3"] .a-dock { view-transition-name: dock; }
+  /* the page under a running transition is already the new place: let clicks through, so a quick second tap is not lost */
+  ::view-transition { pointer-events: none; }
+  ::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-old(world), ::view-transition-new(world) { animation-duration: 400ms; }
+  ::view-transition-old(place) { animation: vtLeave 160ms cubic-bezier(0.6, 0, 0.2, 1) both; }
+  ::view-transition-new(place) { animation: vtArrive 280ms cubic-bezier(0.2, 0.8, 0.2, 1) 60ms both; }
+  /* walking in: the new place comes towards you. walking out: it falls away behind you. */
+  [data-nav="in"]::view-transition-old(place) { animation-name: vtLeaveIn; }
+  [data-nav="in"]::view-transition-new(place) { animation-name: vtArriveIn; }
+  [data-nav="out"]::view-transition-old(place) { animation-name: vtLeaveOut; }
+  [data-nav="out"]::view-transition-new(place) { animation-name: vtArriveOut; }
+  ::view-transition-old(rail), ::view-transition-new(rail) { animation-duration: 260ms; }
+}
+@keyframes vtLeave { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vtArrive { from { opacity: 0; transform: translateY(10px); } }
+@keyframes vtLeaveIn { to { opacity: 0; transform: scale(1.06); } }
+@keyframes vtArriveIn { from { opacity: 0; transform: scale(0.96); } }
+@keyframes vtLeaveOut { to { opacity: 0; transform: scale(0.95); } }
+@keyframes vtArriveOut { from { opacity: 0; transform: scale(1.05); } }
+
+/* ---------- the entry into a course: the banner's cloth opens over the screen, then lifts ---------- */
+.v-entry { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; background: var(--cloth-weave), var(--dye); background-blend-mode: normal, overlay, normal; will-change: clip-path, opacity, transform; }
+.v-entry-in { display: grid; justify-items: center; gap: 0.3rem; text-align: center; animation: vEntryName 300ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms both; }
+.v-entry-in .v-eyebrow { font-size: var(--hud-md); letter-spacing: 0.26em; }
+.v-entry-name { font-family: var(--font-display); font-weight: 900; font-size: clamp(2rem, 7vw, 4.2rem); letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35); }
+@keyframes vEntryName { from { opacity: 0; transform: translateY(14px) scale(0.96); } }
+/* the camp pushes in, the HUD drops into place, the rail slides out of the wall */
+[data-arrive] .shell > .main > .view { animation: vPush 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+[data-arrive] .shell > .main > .topbar { animation: vDrop 360ms cubic-bezier(0.2, 0.8, 0.2, 1) 80ms both; }
+[data-arrive] .shell > .nav { animation: vSlide 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes vPush { from { opacity: 0; transform: scale(1.05); } }
+@keyframes vDrop { from { opacity: 0; transform: translateY(-18px); } }
+@keyframes vSlide { from { opacity: 0; transform: translateX(-24px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .v-entry { display: none; } [data-arrive] .shell > .main > .view, [data-arrive] .shell > .main > .topbar, [data-arrive] .shell > .nav, .v-entry-in { animation: none; }
+}
+[data-motion="off"]::view-transition-group(*), [data-motion="off"]::view-transition-old(*), [data-motion="off"]::view-transition-new(*) { animation: none !important; }
+[data-motion="off"] .v-entry { display: none; }
+[data-motion="off"][data-arrive] .shell > .main > .view, [data-motion="off"][data-arrive] .shell > .main > .topbar, [data-motion="off"][data-arrive] .shell > .nav { animation: none; }
+
+/* ---------- earned moments: the ceremony stage (app/ceremony.js) ---------- */
+.v-cer { position: fixed; inset: 0; z-index: 130; display: grid; place-items: center; overflow: hidden; opacity: 0; transition: opacity var(--t-med) var(--ease-out); padding: 1rem; }
+.v-cer.show { opacity: 1; } .v-cer.leave { transition-duration: 300ms; }
+.v-cer-sky { position: absolute; inset: -4%; background: radial-gradient(120% 90% at 50% 20%, #7A4A2A, #2A1810 60%, #0E0906) center / cover; filter: blur(5px) brightness(0.55) saturate(1.1); transform: scale(1.06); }
+.v-cer.show .v-cer-sky { animation: vCerPush 9s linear both; }
+.v-cer::before { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(70% 60% at 50% 42%, transparent, rgba(8, 5, 3, 0.82)); }
+.v-cer-rays { position: absolute; z-index: 1; left: 50%; top: 38%; width: 160vmax; height: 160vmax; margin: -80vmax 0 0 -80vmax; background: repeating-conic-gradient(from 0deg, rgba(255, 214, 130, 0.09) 0 7deg, transparent 7deg 18deg); -webkit-mask: radial-gradient(closest-side, #000 8%, transparent 62%); mask: radial-gradient(closest-side, #000 8%, transparent 62%); animation: vCerRays 40s linear infinite; }
+.v-cer-in { position: relative; z-index: 2; display: grid; justify-items: center; gap: 1.1rem; width: min(100%, 34rem); }
+.v-cer-piece { display: grid; justify-items: center; gap: 1.1rem; width: 100%; }
+.v-cer-banner { position: relative; display: grid; justify-items: center; gap: 0.55rem; width: min(100%, 21rem); padding: 1.5rem 1.4rem 3.1rem; text-align: center; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 2.2rem), 0 100%); box-shadow: inset 0 9px 0 rgba(0, 0, 0, 0.3), inset 0 10px 0 rgba(255, 220, 150, 0.35); transform-origin: 50% 0; }
+.v-cer.show .v-cer-banner { animation: vCerDrop 420ms cubic-bezier(0.2, 0.9, 0.25, 1.12) both; }
+.v-cer-banner .v-eyebrow { letter-spacing: 0.2em; }
+.v-cer.show .v-cer-medal { animation: vCerStrike 380ms cubic-bezier(0.3, 1.5, 0.5, 1) 520ms both; }
+.v-cer-title { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: clamp(1.9rem, 7vw, 2.9rem); letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.05; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.4); }
+.v-cer.show .v-cer-title { animation: vEntryName 320ms var(--ease-out) 780ms both; }
+.v-cer-sub { margin: 0; font-family: var(--font-body); font-style: italic; font-size: 1.05rem; }
+.v-cer.show .v-cer-say { animation: aRise 360ms var(--ease-out) 1100ms both; }
+.v-cer.show .v-cer-go { animation: aRise 320ms var(--ease-out) 1400ms both; }
+.v-cer-skip { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(0.8rem + env(safe-area-inset-bottom)); margin: 0; text-align: center; font-family: var(--font-hud); font-weight: 700; font-size: var(--hud-xs); letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
+@keyframes vCerDrop { from { transform: translateY(-110%) scaleY(0.7); } }
+@keyframes vCerStrike { from { opacity: 0; transform: scale(1.9) rotate(-14deg); } }
+@keyframes vCerRays { to { transform: rotate(360deg); } }
+@keyframes vCerPush { from { transform: scale(1.06); } to { transform: scale(1.16); } }
+@media (max-height: 640px) { .v-cer-in, .v-cer-piece { gap: 0.6rem; } .v-cer-banner { padding: 0.9rem 1rem 2.6rem; } .v-cer-medal { --medal: 92px !important; } .v-cer-skip { display: none; } }
+@media (prefers-reduced-motion: reduce) { .v-cer, .v-cer.show :is(.v-cer-sky, .v-cer-banner, .v-cer-medal, .v-cer-title, .v-cer-say, .v-cer-go), .v-cer-rays { animation: none !important; transition: none; } }
+[data-motion="off"] .v-cer, [data-motion="off"] .v-cer.show :is(.v-cer-sky, .v-cer-banner, .v-cer-medal, .v-cer-title, .v-cer-say, .v-cer-go), [data-motion="off"] .v-cer-rays { animation: none !important; transition: none; }
+/* the laurel fills the phalera: the icon's own box has no size to take a percentage of, so size the box, then the drawing */
+.v-cer-medal > .v-well > .ico { display: block; width: 58%; height: 58%; }
+.v-cer-medal > .v-well > .ico > svg { display: block; width: 100%; height: 100%; }

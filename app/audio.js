@@ -10,8 +10,16 @@ const cos = readCos();
 let volume = typeof cos.volume === 'number' ? cos.volume : 0.75;
 let muted = !!cos.muted;
 
-/** Optional samples: name -> [ogg, mp3] relative to app/audio/. Missing files fall back to synthesis. */
-const MANIFEST = {};
+/** Recorded samples: name -> files relative to app/audio/, tried in order. A sample plays once it has loaded; the
+ *  first call, a missing file or one the browser cannot decode falls back to the synthesised sound of the same name.
+ *  Sources and licences (all CC0): app/audio/CREDITS.md. */
+const MANIFEST = {
+  coin: ['coin.mp3'], coins: ['coins.mp3'], rustle: ['rustle.mp3'], seal: ['seal.mp3'], gate: ['gate.mp3'],
+  pila: ['pila.mp3'], knock: ['knock.mp3'], tick: ['tick.mp3'],
+};
+/** Fetch and decode every sample ahead of use (called once sound is unlocked), so the first coin already rings true. */
+export function preloadSamples() { if (!A.ctx) return; for (const key of Object.keys(MANIFEST)) if (!buffers.has(key)) loadSample(key); }
+export function sampleKeys() { return Object.keys(MANIFEST).filter(k => !!buffers.get(k)); }
 const buffers = new Map();
 
 export function initAudio(getEnabled) { A.enabled = getEnabled || (() => true); }
@@ -50,6 +58,7 @@ export function unlock() {
   const ctx = ensure(); if (!ctx) return;
   try { const b = ctx.createBuffer(1, 1, 22050); const s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(0); } catch { /* ignore */ }
   if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+  setTimeout(preloadSamples, 600);   // 55 KB in all, fetched after the first tap so it never delays a screen
 }
 function autoUnlock() { unlock(); if (A.unlocked) { window.removeEventListener('pointerdown', autoUnlock); window.removeEventListener('keydown', autoUnlock); } }
 window.addEventListener('pointerdown', autoUnlock, { passive: true }); window.addEventListener('keydown', autoUnlock);
